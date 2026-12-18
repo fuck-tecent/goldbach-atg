@@ -3,7 +3,7 @@
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
     "updated": "2026-12-19",
-    "source": "ATG.md (MA1–MA13, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma13_b5b3_admissibility.lean, ATG-probes-v2.tex, ATG-probes-v2.pdf",
+    "source": "ATG.md (MA1–MA14, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ATG-probes-v2.tex, ATG-probes-v2.pdf",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
@@ -16,9 +16,9 @@
     "id": "root",
     "label": "Close RawTypeIILittleO via ATG",
     "status": "pending",
-    "milestone": "MA1–MA13 · M258–M281",
+    "milestone": "MA1–MA14 · M258–M281",
     "evidence": "Target · currently blocked",
-    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and pending B5b1–B5b4; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. MA12 paper-closes B5b1/B5b2 for the changed-legs product and proves a signed lower bound plus an unconditional repeated-character normalized-budget no-go; literal B5b3 admissibility and general Q5 remain open. No Type-II estimate is claimed. MA13 refutes B5b3/B5b4 for the explicit product candidate (transcendental principal coordinate; fixed-N budget >> 1); the surviving selected-atom route is the MA4 root-degree encoding.",
+    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and B5b; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. MA12 paper-closes B5b1/B5b2 for the changed-legs product and proves a signed lower bound plus an unconditional repeated-character normalized-budget no-go; MA13 refutes B5b3/B5b4 for the explicit product candidate (transcendental principal coordinate; fixed-N budget >> 1), leaving the MA4 root-degree encoding as the surviving selected-atom route. MA14 splits the remaining Goldbach local admissibility and fixed-N budget into route-scoped L1–L5 for that root-degree candidate (L1 verified/scoped; L2/L4/L5 pending; L3 unstarted/conditional), with uniform assembly kept separate. No Type-II estimate is claimed.",
     "tags": [
       "target",
       "blocked"
@@ -109,9 +109,9 @@
                 "id": "uniformity",
                 "label": "Uniform thresholds / character format as N varies",
                 "status": "pending",
-                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
-                "evidence": "Split: MA11-A dead; B1/B3a/B4/B5a verified; B2 pending; B3b1 dead; B3b2/B3c/B3d open; B5b1–B5b4 pending",
-                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation has a verified forward-transfer core (MA11.2.2) but stays pending on exact library linkage; MA11-B3 is split in MA11.2.8–9 with B3a verified against the real library definitions, including smoke tests and the negative-price refutation; MA11.2.12–13 split B3b: only the copied posInstance wire-layout package (B3b1) is refuted by the rank-cut bound, while other nonconstant/growing instances (B3b2) remain open; B3c/B3d are blocked or inapplicable for posInstance and open/unstarted for other instances, not independently refuted. MA11-B4 growth and conditional composition are verified but now have no known nondegenerate growing instance satisfying the grid-containment premise; MA11-B5 is split into verified B5a and pending B5b1–B5b4. The actual character application remains open; MA11-A stays dead and the budget limb remains conditional.",
+                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13 · MA12 · MA13 · MA14",
+                "evidence": "Split: MA11-A dead; B1/B3a/B4/B5a verified; B5b1/B5b2 paper-verified; B2 pending; B3b1/B5b3/B5b4 dead; B3b2/B3c/B3d open",
+                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation has a verified forward-transfer core (MA11.2.2) but stays pending on exact library linkage; MA11-B3 is split in MA11.2.8–9 with B3a verified against the real library definitions, including smoke tests and the negative-price refutation; MA11.2.12–13 split B3b: only the copied posInstance wire-layout package (B3b1) is refuted by the rank-cut bound, while other nonconstant/growing instances (B3b2) remain open; B3c/B3d are blocked or inapplicable for posInstance and open/unstarted for other instances, not independently refuted. MA11-B4 growth and conditional composition are verified but now have no known nondegenerate growing instance satisfying the grid-containment premise; MA11-B5 is split into verified B5a and B5b; B5b1/B5b2 are paper-verified by MA12 while B5b3/B5b4 are dead for the explicit product candidate by MA13. MA14 splits the surviving root-degree local admissibility package into L1–L5. The actual character application remains open; MA11-A stays dead and the budget limb remains conditional.",
                 "tags": [
                   "split",
                   "pending",
@@ -136,9 +136,9 @@
                     "id": "ma11b-general-uniformity",
                     "label": "MA11-B1–B5 — revised MA11-B split",
                     "status": "pending",
-                    "milestone": "MA11.2 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
-                    "evidence": "B1/B3a verified; B3b1 dead; B3b2/B3c/B3d open; B2/B4/B5b pending or conditional",
-                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation has a verified transfer core (MA11.2.2) with exact library linkage pending; MA11-B3 is split in MA11.2.8–9: B3a is verified against the real library definitions with the negative-price refutation; MA11.2.12–13 split B3b: B3b1 (copied posInstance wire-layout package) is dead by the rank-cut refutation, while B3b2 (other nonconstant/growing instances) remains open; B3c/B3d are blocked only for posInstance and remain open/unstarted otherwise, not independently refuted. MA11-B4 conditional growth/composition is verified but has no known nondegenerate growing instance; MA11-B5 is split into verified B5a and pending B5b1–B5b4.",
+                    "milestone": "MA11.2 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13 · MA12 · MA13",
+                    "evidence": "B1/B3a verified; B3b1/B5b3/B5b4 dead; B3b2/B3c/B3d open; B2/B4/B5b1/B5b2 paper-verified or pending",
+                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation has a verified transfer core (MA11.2.2) with exact library linkage pending; MA11-B3 is split in MA11.2.8–9: B3a is verified against the real library definitions with the negative-price refutation; MA11.2.12–13 split B3b: B3b1 (copied posInstance wire-layout package) is dead by the rank-cut refutation, while B3b2 (other nonconstant/growing instances) remains open; B3c/B3d are blocked only for posInstance and remain open/unstarted otherwise, not independently refuted. MA11-B4 conditional growth/composition is verified but has no known nondegenerate growing instance; MA11-B5 is split into verified B5a and B5b; B5b1/B5b2 are paper-verified by MA12, and B5b3/B5b4 are dead for the explicit product candidate by MA13 (root-degree route remains open).",
                     "tags": [
                       "split",
                       "pending",
@@ -323,9 +323,9 @@
                             "id": "ma11-b5b-goldbach-compatible",
                             "label": "MA11-B5b — Goldbach-compatible specialized assembler",
                             "status": "pending",
-                            "milestone": "MA11.2.1 §5 · MA11.2.3 · MA11.2.6–MA11.2.7 · MA12",
-                            "evidence": "MA12: B5b1/B5b2 independently audited paper proofs; repeated-character normalized-gain no-go; B5b3/B5b4 remain scoped",
-                            "summary": "B5b1/B5b2 paper-closed (audited, ATG-probes-v2) for the explicit changed-legs product, but MA12 §4 + MA13 close B5b3/B5b4 negatively for that candidate: literal character legs are never qbar-valued (transcendental principal coordinate) and the repeated-character family has no normalized gain. The B5b product route is dead for the literal legs; the general Goldbach-compatible specialized assembler remains open — MA4 root-degree repair and other algebraic encodings are not covered by either no-go.",
+                            "milestone": "MA11.2.1 §5 · MA11.2.3 · MA11.2.6–MA11.2.7 · MA12 · MA13 · MA14",
+                            "evidence": "B5b1/B5b2 paper-verified; B5b3/B5b4 dead for explicit product candidate; other variants pending",
+                            "summary": "B5b1/B5b2 are paper-closed (audited, ATG-probes-v2) for the explicit changed-legs product, but MA12 §4 + MA13 close B5b3/B5b4 negatively for that candidate: literal character legs are never qbar-valued (transcendental principal coordinate) and the repeated-character family has no normalized gain. The B5b product route is dead for the literal legs; the general Goldbach-compatible specialized assembler remains open — the MA4 root-degree repair (left open by MA13 and split into L1–L5 in MA14) and other algebraic encodings are not covered by either no-go.",
                             "tags": [
                               "split",
                               "bridge compatibility",
@@ -513,9 +513,9 @@
                 "id": "exact-zero-to-quant",
                 "label": "Quantitative use of exact vanishing",
                 "status": "pending",
-                "milestone": "MA2 §6 · MA11.2.11",
+                "milestone": "MA2 §6 · MA11.2.11 · MA14",
                 "evidence": "Split: two verified library mechanisms; Goldbach local package and uniform assembly open",
-                "summary": "Exact PairVanishes does not directly imply o(N). norm_splitDot_step and PairVanishes.far are distinct verified alternatives: the former gives a conditional local magnitude bound, the latter root separation. Still open are the Goldbach-specific perturbation/vanishing/admissibility/budget package and the uniform N,epsilon assembly, including diagonal parameters, bridge normalization, and the nonunit reflected error.",
+                "summary": "Exact PairVanishes does not directly imply o(N). norm_splitDot_step and PairVanishes.far are distinct verified alternatives: the former gives a conditional local magnitude bound, the latter root separation. MA14 splits the remaining Goldbach-local admissibility/fixed-N budget into route-scoped L1–L5 for the ordered pair-supported f=M root-degree candidate; uniform little-o assembly stays separate.",
                 "tags": [
                   "split",
                   "quantitative passage",
@@ -550,24 +550,90 @@
                   },
                   {
                     "id": "exact-zero-goldbach-local",
-                    "label": "Goldbach local admissibility and budget",
+                    "label": "Root-degree pair-supported local admissibility and fixed-N budget",
                     "status": "pending",
-                    "milestone": "MA11.2.11 §3",
-                    "evidence": "Open",
-                    "summary": "Supply the actual perturbation e and its size bound, full line vanishing, atom/target admissibility, degree eligibility, proximity P, and a normalized negative exponent for the signed Goldbach readout. Corrected MA11.1 §3 supplies conditional obstructions only; the invalid max inference is withdrawn.",
+                    "milestone": "MA11.2.11 §3 · MA14",
+                    "evidence": "Route-scoped split: L1 verified (scoped); L2/L4/L5 pending; L3 unstarted/conditional",
+                    "summary": "MA14 splits the former aggregate for the ordered pair-supported f=M root-degree candidate of MA4–MA7 (the route left open by MA13; literal-character product candidate dead; non-pair-supported probes and other algebraic encodings outside this split). Fixed-N means fixed finite encoding parameters; no diagonal or N-uniformity is included. norm_splitDot_step itself requires format/height/entry/hvan/degree eligibility, not Atom/IsTarget/TP; those enter only when the selected-atom assembler supplies vanishing. L5 depends on L1, L2, L4 and on L3 exactly when the assembler supplies hvan; L2 and L4 may be jointly constructed but checked separately. Existing root-degree nodes root-atoms, root-bridge-limit, ma5-budget, branch2, root-tp-cheap are cross-referenced rather than duplicated.",
                     "tags": [
-                      "open",
-                      "budget",
-                      "on-path"
+                      "pending",
+                      "on-path",
+                      "route-scoped",
+                      "MA14"
+                    ],
+                    "children": [
+                      {
+                        "id": "ma14-l1-algebraic-core",
+                        "label": "L1 — algebraic atoms, houses, and exact readout",
+                        "status": "verified",
+                        "milestone": "MA14 §2",
+                        "evidence": "Scoped verified · ma4_root_degree.lean; cross-ref root-atoms, root-bridge-limit, ma5-budget, branch2",
+                        "summary": "Collects the existing positive algebraic core for the root-degree candidate: q^(1/r)−1 and p^(1/r)−1 are algebraic integers with the proved all-conjugates house bound and MA5 additive-constant correction; pair-supported split-power/splitDot give the finite double sum A_r; for fixed finite data r²A_r→T^× as r→∞; general-n ordered-pair readout includes the n(n-1) placement normalization of MA6. Does not supply IsTarget, TP, a perturbation, hvan, a useful height rate, or uniformity; f=M is not known 0/±1-valued; corrected MA7 Branch-2 identities remain paper-level.",
+                        "tags": [
+                          "verified (scoped)",
+                          "on-path",
+                          "cross-ref root-degree"
+                        ]
+                      },
+                      {
+                        "id": "ma14-l2-perturbation-proximity",
+                        "label": "L2 — Branch-2 perturbation and proximity certificate",
+                        "status": "pending",
+                        "milestone": "MA14 §3",
+                        "evidence": "Pending; actual perturbation e and size package",
+                        "summary": "For the surviving ordered-pair model, specify the actual perturbation e and numerical data H,P and prove ‖a i‖≤e^H, ‖b i‖≤e^H, 0≤P, ‖e i‖≤e^{H−P}; P>0 is needed to activate full hvan. Must identify every base, direction, and perturbed-line atom used by L3/L4. MA6 closes Branch 1 (e(1)=1) analytically; corrected MA7 leaves Branch 2 (e(1)≠1) open at R=1; MA4/MA5 proximity bounds (including P>4L_N/(n−4) under current assembler constraints) are necessary tests, not a construction of e or a sufficient budget.",
+                        "tags": [
+                          "pending",
+                          "on-path"
+                        ]
+                      },
+                      {
+                        "id": "ma14-l3-target-tp-admissibility",
+                        "label": "L3 — target representation and selected-atom TP admissibility",
+                        "status": "unstarted",
+                        "milestone": "MA14 §4",
+                        "evidence": "Unstarted complete Goldbach package; conditional/on-path for the assembler implementation",
+                        "summary": "Once L2 fixes the selected configurations, supply the actual integral target and IsTarget representation; format/house/price hypotheses for selected base/direction atoms; all-conjugate and lifted TP for every selected and perturbed-line atom; auxiliary layout/lift/price/evaluation parameters for a fixed-N instance (uniformity outside). Integrality/house bounds from L1 do not imply TP; zero-atom cheapness is irrelevant for nonconstant root atoms. Cross-references root-tp-cheap rather than duplicating it; does not assume refuted posInstance or general grid containment. A direct non-assembler proof of L4 could bypass L3.",
+                        "tags": [
+                          "unstarted",
+                          "conditional/on-path",
+                          "cross-ref root-tp-cheap"
+                        ]
+                      },
+                      {
+                        "id": "ma14-l4-line-vanishing-degree",
+                        "label": "L4 — full line vanishing and degree/rate eligibility",
+                        "status": "pending",
+                        "milestone": "MA14 §5",
+                        "evidence": "Pending; same probe and legs as L1 readout",
+                        "summary": "Prove the complete local vanishing package for the same probe and legs used by L1: PairVanishes f θ' (a−e) (b+t·e) for every scalar t in the P>0 branch (not only order zero at one pair); degree-one eligibility 1≤θn; positive gain Δ=θ'−θ>0; and, when invoking the current assembler, its restrictions including n>4 and θ'<1/4. Line polynomials and MA3 factor test are mandatory; corrected MA7 excludes R≥2 for Branch 2 and reduces R=1 to A=B and A₀=E₀=0, with an abstract nonzero-target example. May be built jointly with L2 but checked separately.",
+                        "tags": [
+                          "pending",
+                          "on-path"
+                        ]
+                      },
+                      {
+                        "id": "ma14-l5-strict-gain-budget",
+                        "label": "L5 — strict gain and normalized fixed-N readout bound",
+                        "status": "pending",
+                        "milestone": "MA14 §6",
+                        "evidence": "Pending positive Branch-2 package; conditional on components used from L1–L4",
+                        "summary": "Instantiate n(D+F+4+H−ΔP), Δ=θ'−θ, with the actual format/height/root houses/proximity: prove hD, hf, ha, hb for the same data without asserting F=0; establish negative exponent (strict raw-gain test D+F+4+H<ΔP); track exact finite-r readout normalization including r², any n(n−1) ordered-support factor, and all divisors/rescalings; conclude explicit finite-N finite-r upper bound on normalized readout with visible parameters. Strict raw gain alone can be erased by normalization. Output is conditional local magnitude only, not little-o and no interchange of r,N limits.",
+                        "tags": [
+                          "pending",
+                          "conditional",
+                          "on-path"
+                        ]
+                      }
                     ]
                   },
                   {
                     "id": "exact-zero-uniform-assembly",
                     "label": "Uniform little-o assembly",
                     "status": "pending",
-                    "milestone": "MA11.2.11 §4",
+                    "milestone": "MA11.2.11 §4 · MA14 §7",
                     "evidence": "Open",
-                    "summary": "Control uniformity in N and auxiliary parameters, justify diagonal n/r/proximity choices, normalize by n(n−1)φ(N), absorb the nonunit reflected error R_N, and prove ∀ε>0 ∃N₀ ∀N≥N₀ along even targets. Local library estimates supply none of this uniformity.",
+                    "summary": "MA14 §7 scope update: the normalization n(n−1)φ(N) belongs to the character bridge, not every encoding. For the root-degree route this node must combine an L5 family with the root-approximation error, MA5 uniform two-variable/diagonal criterion, controlled thresholds, the exact finite-r readout normalization including r² and any ordered-support factor, absorption of the nonunit reflected error R_N, and the final ∀ε>0 quantifier order. Existing root-uniform-diagonal is part of this continuation; no fixed-N local bound discharges it. Uniformity in N and auxiliary parameters, diagonal choices, and little-o conclusion remain open.",
                     "tags": [
                       "open",
                       "uniformity",
@@ -934,9 +1000,9 @@
             "id": "root-degree",
             "label": "Root-degree encoding (pair-supported f=M)",
             "status": "pending",
-            "milestone": "MA4–MA7 (corrected)",
+            "milestone": "MA4–MA7 (corrected) · MA13–MA14",
             "evidence": "Lean MA4–MA6 · corrected/audited MA7",
-            "summary": "Root atoms and the exact r²A_r→T^× limit work. Branch 1 is closed analytically by MA6, and Branch 2 R≥2 is impossible for A≠0. Corrected MA7 reopens Branch 2 at R=1: full vanishing gives A=B and A₀=E₀=0 with no condition forcing A=0; an abstract nonzero-target algebraic example exists. The pair-supported f=M root-degree bridge is therefore NOT closed; the proximity/size budget remains to be tested.",
+            "summary": "Root atoms and the exact r²A_r→T^× limit work. Branch 1 is closed analytically by MA6, and Branch 2 R≥2 is impossible for A≠0. Corrected MA7 reopens Branch 2 at R=1: full vanishing gives A=B and A₀=E₀=0 with no condition forcing A=0; an abstract nonzero-target algebraic example exists. The pair-supported f=M root-degree bridge is therefore NOT closed; MA13 leaves it as the surviving selected-atom route after the literal-character product candidate is refuted. MA14 splits its local admissibility and fixed-N budget into L1–L5 under exact-zero-goldbach-local, referencing the existing root-degree nodes.",
             "tags": [
               "closed encoding",
               "dead end"

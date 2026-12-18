@@ -3,7 +3,7 @@
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
     "updated": "2026-12-18",
-    "source": "ATG.md (MA1–MA11.1, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma4_root_degree.lean, ma10_bridge.lean, ma11_uniform_threshold.lean",
+    "source": "ATG.md (MA1–MA11.2.1, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Open, untried, or only partially established; not yet proved or disproved.",
@@ -14,9 +14,9 @@
     "id": "root",
     "label": "Close RawTypeIILittleO via ATG",
     "status": "pending",
-    "milestone": "MA1–MA11.1 · M258–M281",
+    "milestone": "MA1–MA11.2.1 · M258–M281",
     "evidence": "Target · currently blocked",
-    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut is what MA2 closes; MA9 shows the prescribed two-equal-character support caps vanishing order at 2 (Branch A framework-inert, Branch B budget-impossible) without closing probe compatibility or a specialized assembly theorem; MA10 kernel-checks the sign-normalized bridge identity and refutes MA1 §5's literal rawTypeII form; MA11.1 splits nonuniformity of the current compression step (dead) from open general assembler uniformity and corrects the budget limb to a conditional obstruction.",
+    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut is what MA2 closes; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 separates the verified algebraic grid obstruction (MA11-B1) from pending/routine source instantiation (B2), open cheap-locus containment (B3), conditional character growth/composition (B4), and open specialized-variant scope (B5). The actual character application remains open.",
     "tags": [
       "target",
       "blocked"
@@ -106,13 +106,12 @@
                 "id": "uniformity",
                 "label": "Uniform thresholds / character format as N varies",
                 "status": "pending",
-                "milestone": "MA2 §6 · ATG.block §6 · MA11.1",
-                "evidence": "Split: compression-step threshold dead; general assembler uniformity open",
-                "summary": "MA11.1 splits the obligation into two lemmas. Lemma MA11-A (dead): the current span-compression statement has no uniform threshold in N; compression at (n,ε) forces C(card I,n) ≤ 2^(εn), along the current chain ε=g/404 and card X=card I=φ(N)+1, so fixed/bounded g has no N-independent threshold for the current proof chain. This does not exclude all degrees n≥5 or a diagonal n(N). Lemma MA11-B (pending): uniformity of the existential probe conclusion of Multiplicity.assemblyStep, or a specialized variant, remains open; compression failure is only a one-way implication, and a different proof, growing g(N), bounded-X lift, or specialized assembler is not excluded. The corrected budget limb is only a conditional obstruction for the existing Archimedean estimate in the nondegenerate regime; the broad no-admissible-copy-number and max-inequality claims are withdrawn.",
+                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1",
+                "evidence": "Split: MA11-A dead; B1 verified; B2/B3/B4/B5 pending/conditional",
+                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation is pending/routine; MA11-B3 actual cheap-locus containment is open; MA11-B4 character house growth inputs are valid but composition is conditional on B2 and B3; MA11-B5 specialized/reduced-locus/copy-dependent variants are open. The actual character-application and general/specialized uniformity claims remain open; MA11-A current compression-step threshold stays dead and the corrected budget limb remains only conditional.",
                 "tags": [
-                  "split status",
-                  "threshold",
-                  "budget",
+                  "split",
+                  "pending",
                   "conditional"
                 ],
                 "children": [
@@ -120,7 +119,7 @@
                     "id": "ma11-threshold",
                     "label": "MA11.1 Lemma MA11-A — current compression-step threshold nonuniform",
                     "status": "dead",
-                    "milestone": "MA11.1 §1 · MA11 §1–2",
+                    "milestone": "MA11.1 §1 · MA11 §1–2 · MA11.2.1 §6",
                     "evidence": "K-port · compress_requires_choose_le, not_compressHolds_of_small",
                     "summary": "For eventually_compress at (n,ε), the setInd construction proves C(card I,n) ≤ 2^(εn); for ε≤1 compression fails at every 2≤n≤card I/2, and generally any positive eventual threshold satisfies n₀ ≥ card I/2^(ε+1). Along the assembler proof chain ε=g/404 and card X=card I=φ(N)+1, so for fixed or bounded g there is no N-independent threshold for the compression statement or the current proof chain. It does not exclude every degree in the unbounded range n≥5 or an explicitly chosen diagonal n(N).",
                     "tags": [
@@ -131,21 +130,88 @@
                   },
                   {
                     "id": "ma11b-general-uniformity",
-                    "label": "MA11.1 Lemma MA11-B — general assembler / specialized-variant uniformity",
+                    "label": "MA11-B1–B5 — revised MA11-B split",
                     "status": "pending",
-                    "milestone": "MA11.1 §2",
-                    "evidence": "Open / pending",
-                    "summary": "Whether the existential probe conclusion of Multiplicity.assemblyStep, or a specialized variant, admits uniform or adequately controlled thresholds as the character format varies with N remains open. Compression failure at small n does not imply failure of the existential conclusion: the current proof gives only compression-good n + other eventual premises ⇒ assembler-good n. A different proof could avoid compression; growing g(N), a lift onto bounded X, or a specialized assembler are not excluded.",
+                    "milestone": "MA11.2 · MA11.2.1",
+                    "evidence": "B1 kernel-verified; B2/B3/B4/B5 pending or conditional",
+                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation is mostly bookkeeping and pending; MA11-B3 containment is open; MA11-B4 growth inputs are valid with composition conditional on B2/B3; MA11-B5 specialized/reduced-locus/copy-dependent variants remain open.",
                     "tags": [
-                      "open",
-                      "uniformity"
+                      "split",
+                      "pending",
+                      "conditional"
+                    ],
+                    "children": [
+                      {
+                        "id": "ma11-b1-grid",
+                        "label": "MA11-B1 — algebraic grid obstruction (verified)",
+                        "status": "verified",
+                        "milestone": "MA11.2 §1–4 · MA11.2.1 §1",
+                        "evidence": "K-port · ma11b_grid_threshold.lean (12 theorems)",
+                        "summary": "form_eq_zero_of_grid and splitDot_zero_eq_zero_of_grid; not_assemblerHolds_of_grid/box/geom_grid; tensorSupply_geom_grid_le and tensorSupply_box_le; assembler_requires_copy_gt_logb_house; no_uniform_threshold; norm_Pchi_one_ge; character_format_copy_gt_logb_log. Order-zero PairVanishes gives F(a)=0 on the cheap base grid; side at least n+1 forces F≡0, contradicting target nonvanishing. Independent of the assembler's proof, probe support, coefficient height, and symmetry. All twelve declarations compile with 0 sorry and standard axioms.",
+                        "tags": [
+                          "K-port",
+                          "verified",
+                          "grid obstruction"
+                        ]
+                      },
+                      {
+                        "id": "ma11-b2-instantiation",
+                        "label": "MA11-B2 — exact instantiation of the source assembler",
+                        "status": "pending",
+                        "milestone": "MA11.2.1 §2",
+                        "evidence": "Mostly routine but not yet formalized against the source; abstract forward bookkeeping in ma11b2_b4.lean",
+                        "summary": "The formal AssemblerHolds statement uses sets of complex functions, while the source assembler quantifies over qbar-valued Atoms with integrality in every coordinate, ‖σ(T i)‖ ≤ 2^B for every conjugate σ, and TP of every conjugate after the prescribed lift at the chosen price. An exact application must identify canonical complex images, include all-conjugate and lifted TP conditions, and convert the source house 2^B to a natural-log house H = B·log 2; downstream H in norm_splitDot_step is not automatically the assembler's B. Direction nonemptiness is routine: the zero algebraic atom is integral, satisfies every house bound, and is cheap by TP.zero including after an entry or Laurent lift. Warning: an upper bound on houses of members of A is not the reverse containment needed by the grid theorem.",
+                        "tags": [
+                          "pending",
+                          "bookkeeping",
+                          "source instantiation"
+                        ]
+                      },
+                      {
+                        "id": "ma11-b3-containment",
+                        "label": "MA11-B3 — actual cheap-locus containment",
+                        "status": "pending",
+                        "milestone": "MA11.2.1 §3",
+                        "evidence": "Open / currently missing",
+                        "summary": "The library's TP L T p requires ∀ε>0 eventually ShortSupply (L.pow n) (tpow T n) ((p+ε)n) (εn): exact wire-network representations with cost and short-sum budgets, depending on the layout and lifted tensor. By contrast tensorSupply in ma11b_grid_threshold.lean only counts scalar entry values {∏_k a(i_k)}. Small scalar supply does not by itself supply the required summands or indicator tensors. Unproved assertions: geometric grids are cheap at every positive price; their price is width·log(Wn+1)/n; integer boxes are cheap exactly when the displayed inequality holds; the character cheap locus contains a house-sized geometric grid. The sign of w−g also needs explicit treatment; growing g(N) can make the proposed grid hypothesis fail unless ruled out.",
+                        "tags": [
+                          "open",
+                          "TP gap",
+                          "central missing step"
+                        ]
+                      },
+                      {
+                        "id": "ma11-b4-growth",
+                        "label": "MA11-B4 — character house growth and composition",
+                        "status": "pending",
+                        "milestone": "MA11.2.1 §4",
+                        "evidence": "Growth inputs valid; composition conditional on MA11-B2 and MA11-B3; conditional Lean composition in ma11b2_b4.lean",
+                        "summary": "The Bertrand lower bound is correct: for even N≥4, |P_{χ₀}| ≥ log(N/2) (norm_Pchi_one_ge). If the literal direction atom is admitted with shared house e^H, then e^H ≥ |P_{χ₀}|; combined with house-sized grid containment this gives n > log₂ log(N/2). A stronger potential source is the genuine Multiplicity.lift premise card I ≤ 2^B, which forces B_N ≥ log₂(φ(N)+1) on the character format; if geometric-grid containment at house 2^(B_N) were proved, the grid obstruction gives n > B_N without relying on the principal entry. The same missing TP containment (B3) remains indispensable. Chebyshev/Parseval sharpenings do not repair the gap; the Parseval cutoff and large-N regime must be stated (large U can make every Dχ vanish). Surviving conditional statement: if specified actual cheap base loci contain grids of sizes growing without bound and direction loci are nonempty, then exact assembler copy numbers must grow without bound.",
+                        "tags": [
+                          "conditional",
+                          "character growth",
+                          "TP dependent"
+                        ]
+                      },
+                      {
+                        "id": "ma11-b5-variants",
+                        "label": "MA11-B5 — specialized, reduced-locus, or copy-dependent variants",
+                        "status": "pending",
+                        "milestone": "MA11.2.1 §5",
+                        "evidence": "Open / pending",
+                        "summary": "MA11-B1 does not exclude a specialized theorem that requires vanishing only on selected Goldbach atoms or on a reduced grid-free cheap locus; changes the house or price structure, including separate base/direction bounds without the additional growth argument; or allows house and price parameters to depend on the copy number. A variant retaining order-zero vanishing on the same growing grids inherits the obstruction. Variants without that hypothesis remain outside it. PairVanishes.far needs only one appropriate pair, so a finite prescribed-pair theorem can feed it; MA11.2's initial universal claim that such variants give no separation is withdrawn.",
+                        "tags": [
+                          "open",
+                          "specialized variants"
+                        ]
+                      }
                     ]
                   },
                   {
                     "id": "ma11-budget",
                     "label": "MA11.1 §3 — corrected budget limb (conditional obstruction)",
                     "status": "pending",
-                    "milestone": "MA11.1 §3",
+                    "milestone": "MA11.1 §3 · MA11.2.1 §6",
                     "evidence": "K-port arithmetic budget_absurd · conditional interpretation",
                     "summary": "Proximity computations survive with hypotheses: Branch A P≤2H−log|T^×|, Branch B P≤H; Δ≤1/2 comes from the current assembler's order bound, not abstract norm_splitDot_step alone. Correct inequalities are lower bounds on R: R≥B·τ^(nΔ) (Branch A) and R≥B (Branch B or P=0). MA11's replacement of R by a smaller quantity B·max(1,τ^(nΔ)) is invalid and withdrawn, as is the universal no-target conclusion. budget_absurd proves B>C for n≥4, 0<ε≤1 under its totient hypotheses: Branch B or P=0 and Branch A with τ≥1 cannot deliver the target; Branch A with 0<τ<1 and nΔ>0 has no fixed-N contradiction. Surviving statement: conditional obstruction for the existing Archimedean estimate in the nondegenerate regime.",
                     "tags": [
@@ -170,9 +236,9 @@
                     "id": "ma11-scope",
                     "label": "MA11.1 §3–4 — corrected scope and verification",
                     "status": "pending",
-                    "milestone": "MA11.1 §3–4",
+                    "milestone": "MA11.1 §3–4 · MA11.2.1 §6",
                     "evidence": "Scope note",
-                    "summary": "ma11_uniform_threshold.lean compiles under pinned Lean 4.36.0 / Mathlib with 0 sorry; no Type-II estimate, probe-existence result, or general assembler impossibility theorem is claimed. The threshold bound is governed by card X (evadable by a bounded-index lift); the budget argument is governed by card I. TP-cheapness, all-conjugates house bounds, IsTarget, integrality, and principal-character main term remain open.",
+                    "summary": "ma11_uniform_threshold.lean compiles under pinned Lean 4.36.0 / Mathlib with 0 sorry; no Type-II estimate, probe-existence result, or general assembler impossibility theorem is claimed. MA11.2.1 §6: no different proof, growing g(N), bounded lifted X, or specialized variant is closed without the corresponding grid-containment and house hypotheses. The threshold statement applies to eventually_compress as stated; budget obstruction concerns the existing Archimedean estimate. TP-cheapness, all-conjugates house bounds, IsTarget, integrality, and principal-character main term remain open.",
                     "tags": [
                       "scope",
                       "caveat"
@@ -776,7 +842,7 @@
                 "label": "Specialized assembly theorem compatible with the Goldbach bridge",
                 "status": "pending",
                 "milestone": "MA2 §5 · MA8.1",
-                "summary": "Prove a specialized variant of assemblyStep producing a probe with the required two-equal-character format, sign f(i)=χ(−1), and bridge support. MA8.1 keeps this path pending; MA9 shows the prescribed-support multiplicity mechanism itself is capped at order 2 or budget-impossible, without showing such a probe cannot exist.",
+                "summary": "Prove a specialized variant of assemblyStep producing a probe with the required two-equal-character format, sign f(i)=χ(−1), and bridge support. MA8.1 keeps this path pending; MA9 shows the prescribed-support multiplicity mechanism itself is capped at order 2 or budget-impossible, without showing such a probe cannot exist. MA11.2: this is no longer a uniformity escape — any specialized assembly theorem that keeps the cheap-locus vanishing has a threshold exceeding log₂ of the house bound of the cheap locus; only a variant that vanishes on finitely many prescribed atoms avoids the obstruction, and such a variant gives no separation.",
                 "tags": [
                   "open"
                 ]

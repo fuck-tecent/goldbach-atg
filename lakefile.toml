@@ -40,3 +40,10 @@ relaxedAutoImplicit = false
 maxSynthPendingDepth = 3
 pp.unicode.fun = true
 maxHeartbeats = 4000000
+
+[[lean_lib]]
+name = "ERH"
+srcDir = "ERH/src"
+roots = ["OAI.NumberTheory.ExtendedRiemannHypothesis.Main"]
+globs = ["OAI.NumberTheory.ExtendedRiemannHypothesis.+", "OAI.NumberTheory.Transcendence.+", "OAI.Probability.Perceptron.+", "OAI.LinearAlgebra.SpectralBooks.+", "OAI.Analysis.AffineBernstein.+"]
+moreLeanArgs = ["-DautoImplicit=false", "-DmaxHeartbeats=20000000"]

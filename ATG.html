@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ATG Path Trees</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --panel: #ffffff;
+    --ink: #17212b;
+    --muted: #5f6b7a;
+    --line: #d4dce6;
+    --accent: #2457a6;
+    --accent-soft: #e8f0fc;
+    --dead: #c0392b;
+    --dead-bg: #fdecea;
+    --dead-border: #f3c4be;
+    --pending: #a86b08;
+    --pending-bg: #fff6df;
+    --pending-border: #f0d79a;
+    --verified: #1e7d4f;
+    --verified-bg: #e9f8f0;
+    --verified-border: #b5e2cb;
+    --unstarted: #64748b;
+    --unstarted-bg: #f1f5f9;
+    --unstarted-border: #cbd5e1;
+    --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 3px 10px rgba(15, 23, 42, .04);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.45;
+    font-size: 14px;
+  }
+  header {
+    background: linear-gradient(135deg, #16273d 0%, #1f4563 55%, #25637a 100%);
+    color: #fff;
+    padding: 26px 28px 22px;
+    box-shadow: 0 2px 12px rgba(15, 23, 42, .18);
+  }
+  header h1 {
+    margin: 0 0 4px;
+    font-size: 26px;
+    letter-spacing: -0.02em;
+  }
+  header .subtitle { color: #cfe3f2; font-size: 14px; margin-bottom: 10px; }
+  header .meta {
+    color: #b9d2e6;
+    font-size: 12px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    align-items: center;
+  }
+  header .meta a { color: #fff; text-decoration: underline; text-underline-offset: 2px; }
+  .wrap {
+    max-width: 1480px;
+    margin: 0 auto;
+    padding: 18px 20px 48px;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(110px, 1fr));
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+  .stat {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    box-shadow: var(--shadow);
+  }
+  .stat .num { font-size: 24px; font-weight: 700; line-height: 1.1; }
+  .stat .lbl { color: var(--muted); font-size: 12px; margin-top: 3px; text-transform: uppercase; letter-spacing: .05em; }
+  .stat.dead .num { color: var(--dead); }
+  .stat.pending .num { color: var(--pending); }
+  .stat.verified .num { color: var(--verified); }
+  .stat.unstarted .num { color: var(--unstarted); }
+
+  .toolbar {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: center;
+    box-shadow: var(--shadow);
+  }
+  .toolbar input[type="search"] {
+    flex: 1 1 230px;
+    min-width: 180px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    font: inherit;
+    outline: none;
+  }
+  .toolbar input[type="search"]:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+  .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+  .filter-btn, .action-btn, .file-label {
+    border: 1px solid var(--line);
+    background: #fff;
+    color: var(--ink);
+    border-radius: 7px;
+    padding: 7px 11px;
+    font: inherit;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background .12s, border-color .12s, color .12s;
+  }
+  .filter-btn:hover, .action-btn:hover, .file-label:hover { background: #f0f4f9; }
+  .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .filter-btn.dead.active { background: var(--dead); border-color: var(--dead); }
+  .filter-btn.pending.active { background: var(--pending); border-color: var(--pending); }
+  .filter-btn.verified.active { background: var(--verified); border-color: var(--verified); }
+  .filter-btn.unstarted.active { background: var(--unstarted); border-color: var(--unstarted); }
+  .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  #fileInput { display: none; }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: #eef2f7;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .legend .item { display: flex; align-items: center; gap: 7px; }
+  .dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; flex: 0 0 auto; }
+  .dot.dead { background: var(--dead); }
+  .dot.pending { background: var(--pending); }
+  .dot.verified { background: var(--verified); }
+  .dot.unstarted { background: var(--unstarted); }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 340px;
+    gap: 16px;
+    align-items: start;
+  }
+  .tree-panel {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 18px 18px 22px;
+    box-shadow: var(--shadow);
+    min-width: 0;
+  }
+  .tree { --indent: 24px; }
+  .node { position: relative; }
+  .node-children {
+    margin-left: 13px;
+    padding-left: var(--indent);
+    border-left: 2px solid var(--line);
+  }
+  .node-children > .node::before {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--indent));
+    top: 25px;
+    width: var(--indent);
+    height: 2px;
+    background: var(--line);
+  }
+  .node-children > .node:last-child::after {
+    content: "";
+    position: absolute;
+    left: calc(-1 * var(--indent) - 2px);
+    top: 26px;
+    bottom: 0;
+    width: 2px;
+    background: var(--panel);
+  }
+  .node-head {
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    margin: 7px 0;
+  }
+  .caret {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    margin-top: 4px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--muted);
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 12px;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform .12s, background .12s;
+  }
+  .caret:hover { background: #edf2f8; color: var(--ink); }
+  .caret.collapsed { transform: rotate(-90deg); }
+  .caret.leaf { visibility: hidden; pointer-events: none; }
+
+  .card {
+    flex: 1 1 auto;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-left: 4px solid var(--line);
+    border-radius: 9px;
+    padding: 9px 12px 10px;
+    cursor: pointer;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, .03);
+    transition: border-color .12s, box-shadow .12s, transform .12s, opacity .12s;
+  }
+  .card:hover { box-shadow: 0 2px 9px rgba(15, 23, 42, .09); }
+  .card.selected { outline: 2px solid var(--accent); outline-offset: 1px; box-shadow: 0 2px 12px rgba(36, 87, 166, .16); }
+  .card.status-dead { border-left-color: var(--dead); background: linear-gradient(90deg, var(--dead-bg), #fff 42%); }
+  .card.status-pending { border-left-color: var(--pending); background: linear-gradient(90deg, var(--pending-bg), #fff 42%); }
+  .card.status-verified { border-left-color: var(--verified); background: linear-gradient(90deg, var(--verified-bg), #fff 42%); }
+  .card.status-unstarted { border-left-color: var(--unstarted); background: linear-gradient(90deg, var(--unstarted-bg), #fff 42%); }
+  .card.context-only { opacity: .62; }
+  .card-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 8px;
+    margin-bottom: 3px;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .badge.dead { color: var(--dead); background: var(--dead-bg); border-color: var(--dead-border); }
+  .badge.pending { color: var(--pending); background: var(--pending-bg); border-color: var(--pending-border); }
+  .badge.verified { color: var(--verified); background: var(--verified-bg); border-color: var(--verified-border); }
+  .badge.unstarted { color: var(--unstarted); background: var(--unstarted-bg); border-color: var(--unstarted-border); }
+  .node-title { font-weight: 650; font-size: 14px; }
+  .milestone-tag {
+    font-size: 11px;
+    color: var(--muted);
+    background: #eef2f7;
+    border: 1px solid #e1e7ef;
+    border-radius: 5px;
+    padding: 1px 6px;
+    white-space: nowrap;
+  }
+  .node-summary { color: #394554; font-size: 13px; }
+  .node-evidence { color: var(--muted); font-size: 11.5px; margin-top: 4px; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 5px; }
+  .tag {
+    font-size: 10.5px;
+    color: #46607a;
+    background: #edf3f9;
+    border-radius: 4px;
+    padding: 1px 6px;
+  }
+
+  .detail {
+    position: sticky;
+    top: 14px;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 16px;
+    box-shadow: var(--shadow);
+    max-height: calc(100vh - 28px);
+    overflow: auto;
+  }
+  .detail h2 {
+    font-size: 15px;
+    margin: 8px 0 2px;
+    line-height: 1.3;
+  }
+  .detail .d-status-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+  .detail .d-block { margin-top: 12px; }
+  .detail .d-label {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--muted);
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    margin-bottom: 3px;
+  }
+  .detail .d-text { font-size: 13px; color: #33404f; }
+  .detail .d-mono { font-size: 12px; color: #33404f; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; word-break: break-word; }
+  .child-list { list-style: none; padding: 0; margin: 0; }
+  .child-list li { margin: 0 0 4px; }
+  .child-list button {
+    width: 100%;
+    text-align: left;
+    border: 1px solid var(--line);
+    background: #fff;
+    border-radius: 6px;
+    padding: 6px 8px;
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    display: flex;
+    gap: 7px;
+    align-items: center;
+  }
+  .child-list button:hover { background: #f2f6fb; }
+  .hint { color: var(--muted); font-size: 12px; }
+  .error-box {
+    background: var(--dead-bg);
+    border: 1px solid var(--dead-border);
+    color: #7d2218;
+    border-radius: 10px;
+    padding: 14px 16px;
+    margin: 16px 0;
+  }
+  .error-box code { background: #fff; padding: 1px 5px; border-radius: 4px; }
+  .empty { color: var(--muted); padding: 18px 4px; }
+  @media (max-width: 1020px) {
+    .layout { grid-template-columns: 1fr; }
+    .detail { position: static; max-height: none; }
+    .stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+  }
+  @media (max-width: 560px) {
+    header { padding: 20px 16px 16px; }
+    .wrap { padding: 14px 12px 36px; }
+    .tree-panel { padding: 12px 10px 16px; }
+    .node-children { --indent: 16px; margin-left: 7px; padding-left: 16px; }
+    .node-children > .node::before { width: 16px; left: -16px; }
+    .node-children > .node:last-child::after { left: -18px; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="pageTitle">ATG Path Trees</h1>
+  <div class="subtitle" id="pageSubtitle">Route status for closing RawTypeIILittleO via ATG</div>
+  <div class="meta">
+    <span id="updatedMeta"></span>
+    <span id="sourceMeta"></span>
+    <span><a href="ATG.md">Open ATG.md</a></span>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="stats" id="stats"></div>
+
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Search routes, milestones, evidence…" aria-label="Search">
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-status="all">All</button>
+      <button class="filter-btn dead" data-status="dead">Dead</button>
+      <button class="filter-btn pending" data-status="pending">Pending</button>
+      <button class="filter-btn verified" data-status="verified">Verified</button>
+      <button class="filter-btn unstarted" data-status="unstarted">Unstarted</button>
+    </div>
+    <div class="actions">
+      <button class="action-btn" id="expandAll">Expand all</button>
+      <button class="action-btn" id="collapseAll">Collapse all</button>
+      <button class="action-btn" id="reloadBtn">Reload ATG.json</button>
+      <label class="file-label" for="fileInput">Load local JSON</label>
+      <input id="fileInput" type="file" accept="application/json,.json">
+    </div>
+  </div>
+
+  <div class="legend" id="legend"></div>
+  <div id="loadError"></div>
+
+  <div class="layout" id="layout">
+    <div class="tree-panel">
+      <div class="tree" id="tree"></div>
+    </div>
+    <aside class="detail" id="detail"></aside>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  let DATA = null;
+  let selectedId = null;
+  let expanded = new Set();
+  let query = "";
+  let statusFilter = "all";
+  let activeFiltering = false;
+
+  const els = {
+    title: document.getElementById("pageTitle"),
+    subtitle: document.getElementById("pageSubtitle"),
+    updated: document.getElementById("updatedMeta"),
+    source: document.getElementById("sourceMeta"),
+    stats: document.getElementById("stats"),
+    legend: document.getElementById("legend"),
+    tree: document.getElementById("tree"),
+    detail: document.getElementById("detail"),
+    search: document.getElementById("search"),
+    filters: document.getElementById("filters"),
+    expandAll: document.getElementById("expandAll"),
+    collapseAll: document.getElementById("collapseAll"),
+    reloadBtn: document.getElementById("reloadBtn"),
+    fileInput: document.getElementById("fileInput"),
+    loadError: document.getElementById("loadError"),
+    layout: document.getElementById("layout")
+  };
+
+  function esc(value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function walk(node, fn, depth, parent) {
+    fn(node, depth || 0, parent || null);
+    (node.children || []).forEach(child => walk(child, fn, (depth || 0) + 1, node));
+  }
+
+  function findNode(node, id) {
+    if (!node) return null;
+    if (node.id === id) return node;
+    for (const child of node.children || []) {
+      const found = findNode(child, id);
+      if (found) return found;
+    }
+    return null;
+  }
+
+  function countStatuses(node) {
+    const counts = { total: 0, dead: 0, pending: 0, verified: 0, unstarted: 0 };
+    walk(node, n => {
+      counts.total += 1;
+      if (n.status in counts) counts[n.status] += 1;
+    });
+    return counts;
+  }
+
+  function initDefaultExpanded() {
+    expanded = new Set();
+    if (!DATA) return;
+    walk(DATA.root, (node, depth) => {
+      if ((node.children || []).length && depth <= 1) expanded.add(node.id);
+    });
+  }
+
+  function renderMeta() {
+    const meta = DATA.meta || {};
+    document.title = meta.title || "ATG Path Trees";
+    els.title.textContent = meta.title || "ATG Path Trees";
+    els.subtitle.textContent = meta.subtitle || "";
+    els.updated.textContent = meta.updated ? "Updated: " + meta.updated : "";
+    els.source.textContent = meta.source ? "Sources: " + meta.source : "";
+  }
+
+  function renderStats() {
+    const c = countStatuses(DATA.root);
+    els.stats.innerHTML = [
+      `<div class="stat"><div class="num">${c.total}</div><div class="lbl">Total nodes</div></div>`,
+      `<div class="stat dead"><div class="num">${c.dead}</div><div class="lbl">Dead</div></div>`,
+      `<div class="stat pending"><div class="num">${c.pending}</div><div class="lbl">Pending</div></div>`,
+      `<div class="stat verified"><div class="num">${c.verified}</div><div class="lbl">Verified</div></div>`,
+      `<div class="stat unstarted"><div class="num">${c.unstarted}</div><div class="lbl">Unstarted</div></div>`
+    ].join("");
+  }
+
+  function renderLegend() {
+    const help = (DATA.meta && DATA.meta.statusHelp) || {};
+    els.legend.innerHTML = [
+      ["dead", "Dead", help.dead || "Closed or insufficient."],
+      ["pending", "Pending", help.pending || "Open or partial."],
+      ["verified", "Verified", help.verified || "Checked component."],
+      ["unstarted", "Unstarted", help.unstarted || "Open, with no substantive work yet."]
+    ].map(([status, label, text]) =>
+      `<div class="item"><span class="dot ${status}"></span><strong>${esc(label)}:</strong> ${esc(text)}</div>`
+    ).join("");
+  }
+
+  function nodeMatches(node, q) {
+    if (!q) return true;
+    const hay = [
+      node.id, node.label, node.summary, node.milestone, node.evidence,
+      ...(node.tags || [])
+    ].join(" ").toLowerCase();
+    return hay.includes(q);
+  }
+
+  function filterNode(node, q, status) {
+    const selfMatch = (status === "all" || node.status === status) && nodeMatches(node, q);
+    const children = (node.children || [])
+      .map(child => filterNode(child, q, status))
+      .filter(Boolean);
+    if (selfMatch || children.length) {
+      return Object.assign({}, node, { children: children, _selfMatch: selfMatch });
+    }
+    return null;
+  }
+
+  function renderCard(node, depth) {
+    const hasChildren = (node.children || []).length > 0;
+    const isOpen = activeFiltering ? true : expanded.has(node.id);
+    const selected = node.id === selectedId;
+    const contextOnly = activeFiltering && node._selfMatch === false;
+    const status = node.status || "pending";
+    const tags = (node.tags || []).slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+
+    const caret = hasChildren
+      ? `<button class="caret ${isOpen ? "" : "collapsed"}" data-toggle="${esc(node.id)}" aria-label="Toggle children" title="Toggle children">▾</button>`
+      : `<span class="caret leaf">▾</span>`;
+
+    const card = `
+      <div class="card status-${esc(status)} ${selected ? "selected" : ""} ${contextOnly ? "context-only" : ""}" data-select="${esc(node.id)}">
+        <div class="card-head">
+          <span class="badge ${esc(status)}">${esc(status)}</span>
+          <span class="node-title">${esc(node.label)}</span>
+          ${node.milestone ? `<span class="milestone-tag">${esc(node.milestone)}</span>` : ""}
+        </div>
+        ${node.summary ? `<div class="node-summary">${esc(node.summary)}</div>` : ""}
+        ${node.evidence ? `<div class="node-evidence">${esc(node.evidence)}</div>` : ""}
+        ${tags ? `<div class="tag-row">${tags}</div>` : ""}
+      </div>`;
+
+    const childrenHtml = hasChildren && isOpen
+      ? `<div class="node-children">${(node.children || []).map(c => renderCard(c, depth + 1)).join("")}</div>`
+      : "";
+
+    return `<div class="node" data-node="${esc(node.id)}">
+      <div class="node-head">${caret}${card}</div>
+      ${childrenHtml}
+    </div>`;
+  }
+
+  function renderTree() {
+    if (!DATA) return;
+    const q = query.trim().toLowerCase();
+    activeFiltering = Boolean(q) || statusFilter !== "all";
+    let visibleRoot;
+    if (activeFiltering) {
+      visibleRoot = filterNode(DATA.root, q, statusFilter);
+    } else {
+      visibleRoot = DATA.root;
+    }
+    if (!visibleRoot) {
+      els.tree.innerHTML = `<div class="empty">No nodes match the current filter.</div>`;
+      return;
+    }
+    els.tree.innerHTML = renderCard(visibleRoot, 0);
+  }
+
+  function renderDetail() {
+    if (!DATA) return;
+    const node = findNode(DATA.root, selectedId) || DATA.root;
+    selectedId = node.id;
+    const help = (DATA.meta && DATA.meta.statusHelp) || {};
+    const status = node.status || "pending";
+    const children = node.children || [];
+    const tags = (node.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join("");
+
+    const childrenHtml = children.length
+      ? `<div class="d-block">
+          <div class="d-label">Children (${children.length})</div>
+          <ul class="child-list">
+            ${children.map(c => `
+              <li>
+                <button data-select="${esc(c.id)}">
+                  <span class="dot ${esc(c.status)}"></span>
+                  <span>${esc(c.label)}</span>
+                </button>
+              </li>`).join("")}
+          </ul>
+        </div>`
+      : `<div class="d-block"><div class="d-label">Children</div><div class="d-text hint">Leaf node.</div></div>`;
+
+    els.detail.innerHTML = `
+      <div class="d-status-row">
+        <span class="badge ${esc(status)}">${esc(status)}</span>
+        ${node.milestone ? `<span class="milestone-tag">${esc(node.milestone)}</span>` : ""}
+      </div>
+      <h2>${esc(node.label)}</h2>
+      <div class="hint">${esc(help[status] || "")}</div>
+      ${node.summary ? `<div class="d-block"><div class="d-label">Summary</div><div class="d-text">${esc(node.summary)}</div></div>` : ""}
+      ${node.evidence ? `<div class="d-block"><div class="d-label">Evidence</div><div class="d-mono">${esc(node.evidence)}</div></div>` : ""}
+      ${node.id ? `<div class="d-block"><div class="d-label">Node ID</div><div class="d-mono">${esc(node.id)}</div></div>` : ""}
+      ${tags ? `<div class="d-block"><div class="d-label">Tags</div><div class="tag-row">${tags}</div></div>` : ""}
+      ${childrenHtml}
+    `;
+  }
+
+  function renderAll() {
+    renderMeta();
+    renderStats();
+    renderLegend();
+    renderTree();
+    renderDetail();
+  }
+
+  function selectNode(id, scrollToNode) {
+    selectedId = id;
+    renderTree();
+    renderDetail();
+    if (scrollToNode) {
+      const target = els.tree.querySelector(`[data-node="${CSS.escape(id)}"] > .node-head .card`);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }
+
+  function toggleNode(id) {
+    if (expanded.has(id)) expanded.delete(id);
+    else expanded.add(id);
+    renderTree();
+  }
+
+  function expandAll() {
+    expanded = new Set();
+    walk(DATA.root, node => {
+      if ((node.children || []).length) expanded.add(node.id);
+    });
+    renderTree();
+  }
+
+  function collapseAll() {
+    expanded = new Set();
+    renderTree();
+  }
+
+  els.tree.addEventListener("click", evt => {
+    const toggle = evt.target.closest("[data-toggle]");
+    if (toggle) {
+      evt.stopPropagation();
+      toggleNode(toggle.getAttribute("data-toggle"));
+      return;
+    }
+    const select = evt.target.closest("[data-select]");
+    if (select) {
+      selectNode(select.getAttribute("data-select"), false);
+    }
+  });
+
+  els.detail.addEventListener("click", evt => {
+    const select = evt.target.closest("[data-select]");
+    if (select) {
+      const id = select.getAttribute("data-select");
+      // Expand ancestors so the selected child is visible in the tree.
+      const ancestors = [];
+      (function findPath(node, targetId, path) {
+        if (!node) return false;
+        if (node.id === targetId) { ancestors.push(...path); return true; }
+        for (const child of node.children || []) {
+          if (findPath(child, targetId, path.concat(node.id))) return true;
+        }
+        return false;
+      })(DATA.root, id, []);
+      ancestors.forEach(a => expanded.add(a));
+      selectNode(id, true);
+    }
+  });
+
+  els.search.addEventListener("input", () => {
+    query = els.search.value;
+    renderTree();
+  });
+
+  els.filters.addEventListener("click", evt => {
+    const btn = evt.target.closest(".filter-btn");
+    if (!btn) return;
+    statusFilter = btn.getAttribute("data-status");
+    els.filters.querySelectorAll(".filter-btn").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    renderTree();
+  });
+
+  els.expandAll.addEventListener("click", () => { if (DATA) expandAll(); });
+  els.collapseAll.addEventListener("click", () => { if (DATA) collapseAll(); });
+  els.reloadBtn.addEventListener("click", () => { loadFromUrl(); });
+
+  els.fileInput.addEventListener("change", async () => {
+    const file = els.fileInput.files && els.fileInput.files[0];
+    if (!file) return;
+    try {
+      const text = await file.text();
+      initData(JSON.parse(text));
+    } catch (err) {
+      showLoadError("Could not parse the selected JSON file: " + err.message);
+    } finally {
+      els.fileInput.value = "";
+    }
+  });
+
+  function showLoadError(message) {
+    els.loadError.innerHTML = `
+      <div class="error-box">
+        <strong>Could not load ATG.json.</strong> ${esc(message || "")}
+        <div style="margin-top:8px">
+          If you opened this page with <code>file://</code>, the browser may block local fetch.
+          Run <code>go run atg_server.go</code> in this folder and open
+          <code>http://127.0.0.1:8000/ATG.html</code>, or use the
+          <strong>Load local JSON</strong> button above and choose <code>ATG.json</code>.
+        </div>
+      </div>`;
+    els.layout.style.display = "none";
+  }
+
+  function initData(data) {
+    if (!data || !data.root || typeof data.root !== "object") {
+      showLoadError("JSON does not contain a root node.");
+      return;
+    }
+    try {
+      DATA = data;
+      els.loadError.innerHTML = "";
+      els.layout.style.display = "";
+      initDefaultExpanded();
+      if (!findNode(DATA.root, selectedId)) selectedId = DATA.root.id || "root";
+      renderAll();
+    } catch (err) {
+      showLoadError("Rendering failed: " + err.message);
+    }
+  }
+
+  async function loadFromUrl() {
+    try {
+      const response = await fetch("ATG.json", { cache: "no-store" });
+      if (!response.ok) throw new Error("HTTP " + response.status + " " + response.statusText);
+      const data = await response.json();
+      initData(data);
+    } catch (err) {
+      showLoadError(err && err.message ? err.message : String(err));
+    }
+  }
+
+  loadFromUrl();
+})();
+</script>
+</body>
+</html>

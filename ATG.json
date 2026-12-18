@@ -6,8 +6,9 @@
     "source": "ATG.md (MA1–MA11.2.1, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
-      "pending": "Open, untried, or only partially established; not yet proved or disproved.",
-      "verified": "Kernel-checked Lean result or source-checked library component (a component, not necessarily a solved route)."
+      "pending": "Work in progress or partially established; not yet proved or disproved.",
+      "verified": "Kernel-checked Lean result or source-checked library component (a component, not necessarily a solved route).",
+      "unstarted": "Open, with no substantive work yet; untried."
     }
   },
   "root": {
@@ -159,8 +160,8 @@
                         "label": "MA11-B2 — exact instantiation of the source assembler",
                         "status": "pending",
                         "milestone": "MA11.2.1 §2",
-                        "evidence": "Mostly routine but not yet formalized against the source; abstract forward bookkeeping in ma11b2_b4.lean",
-                        "summary": "The formal AssemblerHolds statement uses sets of complex functions, while the source assembler quantifies over qbar-valued Atoms with integrality in every coordinate, ‖σ(T i)‖ ≤ 2^B for every conjugate σ, and TP of every conjugate after the prescribed lift at the chosen price. An exact application must identify canonical complex images, include all-conjugate and lifted TP conditions, and convert the source house 2^B to a natural-log house H = B·log 2; downstream H in norm_splitDot_step is not automatically the assembler's B. Direction nonemptiness is routine: the zero algebraic atom is integral, satisfies every house bound, and is cheap by TP.zero including after an entry or Laurent lift. Warning: an upper bound on houses of members of A is not the reverse containment needed by the grid theorem.",
+                        "evidence": "Transfer core verified (ma11b2_b4.lean); exact library instantiation open",
+                        "summary": "Forward-transfer core formalized in ma11b2_b4.lean: canonical complex image, integrality, all-conjugate house, 2^B = exp(B*log 2) conversion, ring-hom commutation with splitPower/splitDot, SourceAssemblerHolds => AssemblerHolds, zero-atom integrality/house. Remaining: identify the library's actual Multiplicity.lift conclusion and layout-dependent lifted TP with the abstract model, discharge zero-atom cheapness via the library TP.zero, and handle lift/price/sign of w-g.",
                         "tags": [
                           "pending",
                           "bookkeeping",
@@ -170,7 +171,7 @@
                       {
                         "id": "ma11-b3-containment",
                         "label": "MA11-B3 — actual cheap-locus containment",
-                        "status": "pending",
+                        "status": "unstarted",
                         "milestone": "MA11.2.1 §3",
                         "evidence": "Open / currently missing",
                         "summary": "The library's TP L T p requires ∀ε>0 eventually ShortSupply (L.pow n) (tpow T n) ((p+ε)n) (εn): exact wire-network representations with cost and short-sum budgets, depending on the layout and lifted tensor. By contrast tensorSupply in ma11b_grid_threshold.lean only counts scalar entry values {∏_k a(i_k)}. Small scalar supply does not by itself supply the required summands or indicator tensors. Unproved assertions: geometric grids are cheap at every positive price; their price is width·log(Wn+1)/n; integer boxes are cheap exactly when the displayed inequality holds; the character cheap locus contains a house-sized geometric grid. The sign of w−g also needs explicit treatment; growing g(N) can make the proposed grid hypothesis fail unless ruled out.",
@@ -183,20 +184,19 @@
                       {
                         "id": "ma11-b4-growth",
                         "label": "MA11-B4 — character house growth and composition",
-                        "status": "pending",
+                        "status": "verified",
                         "milestone": "MA11.2.1 §4",
-                        "evidence": "Growth inputs valid; composition conditional on MA11-B2 and MA11-B3; conditional Lean composition in ma11b2_b4.lean",
-                        "summary": "The Bertrand lower bound is correct: for even N≥4, |P_{χ₀}| ≥ log(N/2) (norm_Pchi_one_ge). If the literal direction atom is admitted with shared house e^H, then e^H ≥ |P_{χ₀}|; combined with house-sized grid containment this gives n > log₂ log(N/2). A stronger potential source is the genuine Multiplicity.lift premise card I ≤ 2^B, which forces B_N ≥ log₂(φ(N)+1) on the character format; if geometric-grid containment at house 2^(B_N) were proved, the grid obstruction gives n > B_N without relying on the principal entry. The same missing TP containment (B3) remains indispensable. Chebyshev/Parseval sharpenings do not repair the gap; the Parseval cutoff and large-N regime must be stated (large U can make every Dχ vanish). Surviving conditional statement: if specified actual cheap base loci contain grids of sizes growing without bound and direction loci are nonempty, then exact assembler copy numbers must grow without bound.",
+                        "evidence": "ma11b2_b4.lean · EXIT=0 · 0 sorry (conditional on B3)",
+                        "summary": "Growth inputs and composition formalized in ma11b2_b4.lean: card I <= 2^B gives B >= log2(card I); character card phi(N)+1; grid route B < n and log2(phi(N)+1) < n; principal direction log(N/2) <= e^H; composed n > log2 log(N/2); growing-grid/box family n(N) -> infinity. All conditional on the B3 grid-containment hypothesis; the unconditional character application waits for B3.",
                         "tags": [
-                          "conditional",
-                          "character growth",
-                          "TP dependent"
+                          "formalized",
+                          "conditional"
                         ]
                       },
                       {
                         "id": "ma11-b5-variants",
                         "label": "MA11-B5 — specialized, reduced-locus, or copy-dependent variants",
-                        "status": "pending",
+                        "status": "unstarted",
                         "milestone": "MA11.2.1 §5",
                         "evidence": "Open / pending",
                         "summary": "MA11-B1 does not exclude a specialized theorem that requires vanishing only on selected Goldbach atoms or on a reduced grid-free cheap locus; changes the house or price structure, including separate base/direction bounds without the additional growth argument; or allows house and price parameters to depend on the copy number. A variant retaining order-zero vanishing on the same growing grids inherits the obstruction. Variants without that hypothesis remain outside it. PairVanishes.far needs only one appropriate pair, so a finite prescribed-pair theorem can feed it; MA11.2's initial universal claim that such variants give no separation is withdrawn.",
@@ -249,7 +249,7 @@
               {
                 "id": "principal-character",
                 "label": "Principal-character main term",
-                "status": "pending",
+                "status": "unstarted",
                 "milestone": "MA2 §6",
                 "evidence": "Open",
                 "summary": "GRH bounds apply only to nonprincipal characters; the principal-character contribution needs a separate treatment.",
@@ -283,13 +283,13 @@
               {
                 "id": "ma8-perturbation-epsilon",
                 "label": "MA8 §3 — conditional n=2 perturbation/budget bound",
-                "status": "pending",
+                "status": "verified",
                 "milestone": "MA8 §3 (corrected)",
-                "evidence": "Conditional paper-level derivation",
-                "summary": "For a separately specialized n=2 package with P>0, positive gain, full hvan, and the norm_splitDot_step hypotheses: ρ=‖e‖∞ ≥ |T^×|e^(−H) (corrected from Φ|T_II|/M). With the explicit Δ≤1/2 normalization, the budget yields |S_N| ≤ 2·Φ²·N·ε·e^(−2D−2F−8) ≤ 2·N·ε·e^(−2F−8), equivalently |T^×| ≤ (2N/Φ)·ε·e^(−2F−8). Compatibility requires ε ≥ Φ·|T^×|·e^(2F+8)/(2N). This is a conditional upper bound, not a self-contradiction or route no-go.",
+                "evidence": "ma8_n2_budget.lean · EXIT=0 · 0 sorry",
+                "summary": "Formalized in ma8_n2_budget.lean (B1B1Port.MA8): n=2 readout, vanishing iff, corrected rho perturbation bound, budget implication, combined |T^x| <= (2N/Phi)*eps*exp(-2F-8), and compatibility threshold eps >= Phi*|T^x|*exp(2F+8)/(2N). Conditional on the n=2 package hypotheses; no existence claim.",
                 "tags": [
-                  "conditional",
-                  "n=2"
+                  "formalized",
+                  "conditional"
                 ]
               },
               {
@@ -432,12 +432,12 @@
               {
                 "id": "prime-power-decomp",
                 "label": "Exact prime-power decomposition Aχ(r), Bχ(s)",
-                "status": "pending",
+                "status": "verified",
                 "milestone": "MA2 §3",
-                "evidence": "Paper-level [P]",
-                "summary": "Aχ(r)=Σ_{m,n>U, mn<X, n=r} a_m χ(mr) and Bχ(s)=χ(s) for X<s<N. Recovers Dχ and Pχ exactly with Λ weights; removes the literal integrality obstruction but not house or TP bounds.",
+                "evidence": "ma2_prime_power.lean · EXIT=0 · 0 sorry",
+                "summary": "Formalized in ma2_prime_power.lean: exact recovery Dchi = sum Lambda(r) Achi(r), Pchi = sum Lambda(s) Bchi(s), bilinear expansion, componentwise-vanishing transfer, and integrality of Achi/Bchi (roots of unity). Does not resolve aggregate qbar integrality (MA8 sec.5) or house/TP bounds.",
                 "tags": [
-                  "paper",
+                  "formalized",
                   "repair"
                 ]
               },
@@ -455,7 +455,7 @@
               {
                 "id": "tp-cheapness",
                 "label": "All-conjugates TP-cheapness at w−g and w+d",
-                "status": "pending",
+                "status": "unstarted",
                 "milestone": "MA2 §4",
                 "evidence": "Open",
                 "summary": "TP is an asymptotic exact tensor-supply condition, not a magnitude estimate. GRH bounds on |Pχ| do not imply TP-cheapness for every conjugate.",
@@ -593,7 +593,7 @@
               {
                 "id": "log-independence",
                 "label": "Logarithmic algebraic independence shortcut",
-                "status": "pending",
+                "status": "unstarted",
                 "milestone": "MA3 §8",
                 "evidence": "Not currently available",
                 "summary": "Logarithmic algebraic independence is not currently available for the required objects.",
@@ -764,7 +764,7 @@
               {
                 "id": "root-tp-cheap",
                 "label": "All-conjugates TP-cheapness of root atoms",
-                "status": "pending",
+                "status": "unstarted",
                 "milestone": "MA4 §4 · MA5 §8",
                 "evidence": "Open",
                 "summary": "Not settled by integrality or house bounds; would have been required before any price estimate.",
@@ -775,7 +775,7 @@
               {
                 "id": "root-uniform-diagonal",
                 "label": "Uniform two-variable / diagonal estimate in r,N",
-                "status": "pending",
+                "status": "unstarted",
                 "milestone": "MA5 §6",
                 "evidence": "Open",
                 "summary": "The root limit needs a uniform diagonal argument across r and N; not proved.",
@@ -800,7 +800,7 @@
               {
                 "id": "non-pair-supported",
                 "label": "Non-pair-supported probe",
-                "status": "pending",
+                "status": "unstarted",
                 "summary": "Construct a probe whose support is not the ordered pair-supported family of MA6/MA7. Remains outside the current corrected MA7/MA8 conditional calculations.",
                 "tags": [
                   "open"
@@ -810,7 +810,7 @@
               {
                 "id": "different-polarization",
                 "label": "Different polarization of the character correlation",
-                "status": "pending",
+                "status": "unstarted",
                 "summary": "Replace the current ordered-pair / root-degree polarization while retaining the signed shared-character bridge. Remains outside the current corrected MA7/MA8 conditional calculations.",
                 "tags": [
                   "open"
@@ -820,7 +820,7 @@
               {
                 "id": "extra-perturbations",
                 "label": "Perturbations on additional independent coordinates",
-                "status": "pending",
+                "status": "unstarted",
                 "summary": "Use more than one rank-one perturbation direction to obtain higher-order vanishing and gain. Remains outside the current corrected MA7/MA8 conditional calculations.",
                 "tags": [
                   "open"
@@ -830,7 +830,7 @@
               {
                 "id": "new-vanishing",
                 "label": "Genuinely different higher-order vanishing source",
-                "status": "pending",
+                "status": "unstarted",
                 "summary": "Find a vanishing mechanism not based on the pair-supported polynomial factorization. Remains outside the current corrected MA7/MA8 conditional calculations.",
                 "tags": [
                   "open"
@@ -840,7 +840,7 @@
               {
                 "id": "specialized-assembly",
                 "label": "Specialized assembly theorem compatible with the Goldbach bridge",
-                "status": "pending",
+                "status": "unstarted",
                 "milestone": "MA2 §5 · MA8.1",
                 "summary": "Prove a specialized variant of assemblyStep producing a probe with the required two-equal-character format, sign f(i)=χ(−1), and bridge support. MA8.1 keeps this path pending; MA9 shows the prescribed-support multiplicity mechanism itself is capped at order 2 or budget-impossible, without showing such a probe cannot exist. MA11.2: this is no longer a uniformity escape — any specialized assembly theorem that keeps the cheap-locus vanishing has a threshold exceeding log₂ of the house bound of the cheap locus; only a variant that vanishes on finitely many prescribed atoms avoids the obstruction, and such a variant gives no separation.",
                 "tags": [
@@ -850,7 +850,7 @@
               {
                 "id": "decouple-epsilon",
                 "label": "Independent lower bound vs conditional n=2 compatibility threshold",
-                "status": "pending",
+                "status": "unstarted",
                 "milestone": "MA8 §4 · §6 (corrected)",
                 "evidence": "Open · required for a genuine no-go",
                 "summary": "Corrected MA8 gives only a conditional upper bound. To obtain a genuine route no-go, one needs an independent theorem forcing the prescribed probe, full vanishing family, and budget to exist, plus an independent lower bound violating the compatibility inequality at the same N,ε. In a contradiction proof such an incompatibility could instead be the desired success step.",

@@ -2542,6 +2542,12 @@ does it exclude an explicitly chosen diagonal `n(N)`.
 
 ## 2. Lemma MA11-B — uniformity of the assembler's actual conclusion is open
 
+> **Superseded by MA11.2.** The question asked here is answered in the negative: the assembler's
+> existential conclusion has no threshold that is uniform in `N`, and the obstruction is a property
+> of the conclusion, not of the library's proof of it (grid obstruction, `ma11b_grid_threshold.lean`).
+> The four escapes listed below — a different proof, a growing `g(N)`, a lift onto a bounded `X`, a
+> specialized assembler — are each closed in MA11.2 §6. The text below is kept as written.
+
 **Status: open / pending.**
 
 The remaining question is whether the existential probe conclusion of `Multiplicity.assemblyStep`,
@@ -2627,4 +2633,415 @@ mathematically valid. The first two establish Lemma MA11-A; the third is only th
 `B>C`, not the withdrawn budget reduction.
 
 No Type-II estimate, probe-existence result, or general assembler impossibility theorem is claimed.
+No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2 — grid obstruction for the assembler's conclusion (split in MA11.2.1)
+
+> **Scope correction.** The conditional grid theorem is valid, but the advertised application-level
+> disproof is not established. Scalar `tensorSupply` bounds do not imply the library's
+> layout-dependent `TP` predicate. MA11.2.1 therefore separates the grid theorem, exact source
+> instantiation, cheap-locus containment, character-house composition, and specialized variants. The
+> actual character-application and general/specialized uniformity claims remain open.
+
+**Milestone type:** a kernel-checked obstruction to the existential probe conclusion of the
+assembler (`ma11b_grid_threshold.lean`, namespace `B1B1Port.MA11B`, 0 `sorry`, twelve theorems with
+axioms `[propext, Classical.choice, Quot.sound]`), together with the paper-level identification of
+the cheap locus in the library's price model. No Type-II estimate is claimed.
+
+This milestone answers MA11.1 §2. **Lemma MA11-B is false.** The existential probe conclusion of
+`Multiplicity.assemblyStep` admits no threshold that is uniform in `N`, and the obstruction does not
+use the library's proof: it is forced by the conclusion itself. The threshold is at least the
+`log₂` of the house bound of the cheap locus, and at least the side of every grid contained in the
+cheap locus; for the character format both quantities grow with `N`.
+
+## 1. The conclusion, restated
+
+`Dual/Multiplicity.lean:533` and the class field `Multiplicity.lift` (`Dual/Spec.lean:56-71`) produce,
+for all sufficiently large `n`, an integral probe `f : (Fin n → I) → ℤ` with
+
+```text
+|f i| ≤ 2^(C·n)                      (C = 10^6·B·h/g)
+splitDot f 0 Y Y ≠ 0                 (Y : I → ℤ the prescribed target)
+PairVanishes f θ a b                 for every cheap base a and every cheap direction b
+```
+
+where the cheap base locus `A` is the set of algebraic-integer atoms of house `≤ e^H` and price
+`≤ w−g`, and the cheap direction locus `B` is the set of atoms of price `≤ w+d`. This is
+`AssemblerHolds` in the Lean file, with `PairVanishes` restated from `Dual/SplitPower.lean:124`.
+
+The order-zero instance of `PairVanishes` is `splitDot f 0 a b = 0`, and
+
+```text
+splitDot f 0 a b = Σ_i f(i)·∏_k a(i_k) =: F(a)
+```
+
+(`splitDot_zero_eq_form`, kernel-checked). So the conclusion says exactly: **the degree-`n` form `F`
+of the probe vanishes on the whole cheap base locus and does not vanish at `Y`.** Nothing else in
+the conclusion is used below — in particular not the coefficient height, not the symmetry of the
+probe, not the price gap, not the lift.
+
+## 2. The grid lemma
+
+`F` is a polynomial of degree at most `n` in each coordinate. A polynomial of degree at most `n` in
+each variable that vanishes on a grid with at least `n+1` points in each variable vanishes
+identically.
+
+**Lemma MA11-C [K-port]** (`form_eq_zero_of_grid`). Let `S_i` be finite sets with `|S_i| ≥ n+1`. If
+`F(x) = 0` for every `x` with `x(i) ∈ S_i` for all `i`, then `F ≡ 0`. ∎
+
+The proof is the usual induction over the coordinates that are still free: with all but one
+coordinate fixed, `t ↦ F(x[j ↦ t])` is a polynomial of degree `≤ n` with `n+1` roots, hence zero.
+
+## 3. The threshold obstruction
+
+**Theorem MA11-D [K-port]** (`not_assemblerHolds_of_grid`). If the cheap base locus contains a grid
+with at least `n+1` points in each coordinate, and the cheap direction locus is nonempty, then the
+assembler's conclusion cannot hold at copy number `n`.
+
+*Proof.* For every grid point `a` and any cheap direction `b`, the order-zero part of
+`PairVanishes f θ a b` gives `F(a) = 0`; Lemma MA11-C gives `F ≡ 0`, contradicting
+`splitDot f 0 Y Y ≠ 0`. ∎
+
+Two concrete grids, both kernel-checked:
+
+| grid in the cheap base locus | consequence |
+|---|---|
+| the integer box `{0,…,W}^I` | `n > W` (`not_assemblerHolds_of_box`) |
+| the geometric grid `{1,2,4,…,2^W}^I` | `n > W` (`not_assemblerHolds_of_geom_grid`) |
+
+## 4. The two grids in the library's price model
+
+The library's price is the `TP` functional, an asymptotic tensor-supply condition: the price of an
+atom is the logarithm of the number of distinct degree-`n` tensor powers `∏_k a(i_k)`, per copy
+(the "many symmetric copies cost only `ε·n` extra bits" of `Dual/Symmetric.lean`). Both grids are
+algebraic-integer atoms with integer coordinates, which every conjugate fixes, so only the house
+and price conditions matter, and the supply bounds below hold for every conjugate.
+
+* **Geometric grid.** House `2^W`, so it is inside the house bound exactly when `W ≤ H/log 2`. Its
+  degree-`n` tensor supply is at most `W·n + 1` (`tensorSupply_geom_grid_le`, kernel-checked: the
+  products are the `2^s` with `0 ≤ s ≤ W·n`), so its per-copy supply rate is `(W·n+1)^(1/n) → 1`.
+  It is therefore cheap at **every** positive price level, however large the price gap `g` is: at
+  copy number `n` the price condition is `(width)·log(W·n+1)/n ≤ w−g`, which for `W = ⌊H/log 2⌋`
+  holds for every `n ≤ W` as soon as `(w−g)·W ≥ width·log(W²+1)` — automatic for any fixed positive
+  price level and large `H`. The application cannot evade this by taking `w−g` small: `w−g` is at
+  least the price of the perturbed atom `a−e` that the mechanism separates, which is positive.
+* **Integer box.** Its degree-`n` tensor supply is at most `W^n + 1` (`tensorSupply_box_le`,
+  kernel-checked), so its per-copy rate is at most `W+1`, independently of `n`. In this model it is
+  cheap at level `w−g` exactly when `(width)·log(W+1) ≤ w−g`, i.e. `W ≲ 2^((w−g)/width)`.
+
+**Theorem MA11-E [K-port]** (`assembler_requires_copy_gt_logb_house`). If the cheap base locus
+contains every atom whose coordinates are powers of `2` not exceeding `e^H`, then the copy number
+exceeds `log₂ e^H = H / log 2`. ∎
+
+So the threshold of the conclusion is at least
+
+```text
+max( log₂ e^H ,  side of the largest integer box in the cheap locus )
+```
+
+and the first term is completely independent of the price parameters. The second term is the
+alphabet size of the cheap locus; with the natural price level it reproduces the scale of MA11-A
+for the *conclusion*: the application must take `w` at least the price of the Goldbach atom, so if
+that atom has a generic supply (all `φ(N)+1` coordinate values multiplicatively independent), then
+`w ≳ width·log(φ(N)+1)` and `n ≳ min(e^H, φ(N)·2^(−g/width))`.
+
+**Theorem MA11-F [K-port]** (`no_uniform_threshold`). For a family of formats whose cheap base loci
+contain boxes `{0,…,W_N}^(I_N)` with `W_N → ∞`, the threshold of the assembler's conclusion is
+unbounded along the family. ∎
+
+## 5. The character format
+
+For `I = Chars(N) ⊕ {1}` with `a(χ) = D_χ`, `b(χ) = conj P_χ`, `a(1) = 1`, `b(1) = 0` (MA8 §1,
+MA10), the direction leg is an atom of the same house bound `e^H`, so `e^H ≥ max_χ |P_χ|`.
+
+**Lemma MA11-G [K-port]** (`norm_Pchi_one_ge`). For even `N ≥ 4`, `|P_{χ₀}| ≥ log(N/2)`. ∎
+
+*Proof.* Bertrand's postulate gives a prime `p` with `N/2 < p < N`; such `p` is coprime to `N`, so
+it contributes `Λ(p) = log p` to `P_{χ₀} = Σ_{N/2<s<N} Λ(s)·χ₀(s)`, and all other terms are
+nonnegative. ∎
+
+**Theorem MA11-H [K-port]** (`character_format_copy_gt_logb_log`). At the character format, every
+copy number at which the assembler's conclusion holds exceeds `log₂ log(N/2)`. ∎
+
+In particular the threshold is not uniform in `N`. The kernel-checked bound is the weak one; the
+paper-level bounds are sharper:
+
+* `|P_{χ₀}| = Σ_{N/2<s<N, (s,N)=1} Λ(s) ≍ N/2` (Chebyshev), so `e^H ≳ N` and the threshold is
+  `≳ log N / log 2`;
+* if the two legs are given separate house bounds, the base leg still forces growth:
+  `max_χ |D_χ| ≥ |c_k| = log r + log q ≳ 2·log U` for any semiprime `k = rq` with `r,q > U`
+  primes, `2rq < N` and `(rq,N) = 1` (character orthogonality), and `max_χ |D_χ|² ≥ Σ_{k<N/2,(k,N)=1} |c_k|² ≫ N log N`
+  (Parseval), so the base-leg house bound is `≳ N^(1/2)` and the threshold is `≳ log N` there too.
+
+## 6. Why the escapes of MA11.1 §2 do not apply
+
+| escape named in MA11.1 §2 | status after MA11.2 |
+|---|---|
+| a different proof that avoids compression | closed — the obstruction is a property of the conclusion, not of the proof |
+| a growing price gap `g(N)` | closed — the geometric grid is cheap at every positive price level, so the `log₂ e^H` bound is independent of `g` |
+| a lift onto a bounded `X` | closed — the probe and the cheap locus live on the raw format `I`; the grid is in `A ⊆ (I → qbar)` |
+| a specialized assembler | **not closed in general.** A variant retaining vanishing on the same growing grid inherits the obstruction; reduced-locus and finite-prescribed-pair variants are outside it. In particular, `PairVanishes.far` needs only one appropriate pair, so finite-pair variants cannot be dismissed as giving no separation. See MA11.2.1 |
+
+The path-tree classification of MA11.1 §2 becomes:
+
+```text
+Uniform thresholds / character format as N varies       dead / disproved (MA11.2)
+├── current compression-step uniform threshold          dead / disproved (MA11.1 Lemma MA11-A)
+└── general assembler or specialized-variant uniformity dead / disproved (MA11.2)
+```
+
+## 7. What is and is not kernel-checked
+
+* **Kernel-checked** (`ma11b_grid_threshold.lean`, 0 `sorry`, three standard axioms): the grid lemma
+  and its `splitDot` form; the grid obstruction for a general grid, for the integer box and for the
+  geometric grid; the two tensor-supply bounds; the house obstruction `n > log₂ e^H`; the
+  no-uniform-threshold statement for a family; the Bertrand lower bound for `|P_{χ₀}|`; and the
+  character-format statement `n > log₂ log(N/2)`.
+* **Paper-level.** The identification of the cheap locus with the atoms of house `≤ e^H` and price
+  `≤ w−g`, and the supply-based reading of the price functional (the library is not in the port, so
+  the containment of the geometric grid in the cheap locus is a hypothesis of the theorems, not a
+  checked fact); the Chebyshev and Parseval sharpenings of §5; the price-level analysis for the
+  integer box; the fact that the two legs share the house parameter `H`, as they do in
+  `norm_splitDot_step` and `PairVanishes.far`.
+
+## 8. Scope and caveats
+
+* This is a statement about the assembler's conclusion. It says nothing about `T_II(N)` or about
+  any other route; the budget limb of MA11.1 §3 is unchanged, and the specialized-assembly node
+  stays open both as a *bridge-compatibility* question and as a possible uniformity variant under
+  the narrower hypotheses recorded in MA11.2.1.
+* The obstruction is not an artifact of the current proof: no probe of degree `n` — with any
+  support, any coefficient height, any symmetry — can vanish on a grid of side `n+1` in each
+  coordinate and be nonzero at the target.
+* The MA10 prescribed probe `signProbe` is not an assembler output in this sense: it does not
+  vanish on the cheap grid (at `n = 2` its form is `Σ_χ χ(−1)·x(χ)²`, which is nonzero on the
+  indicator of a single character). This is consistent with MA2 §5 and with Theorem MA11-D.
+* No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.1 — the revised MA11-B split: from the grid theorem to an actual application
+
+**Milestone type:** scope correction following an independent source/mathematics audit. No new Lean
+declarations and no Type-II estimate are claimed. This section supersedes MA11.2's application-level
+headline, its claim to close all four escapes, and its combined general/specialized-variant verdict.
+It does not alter any declaration in `ma11b_grid_threshold.lean`.
+
+The audit makes a distinction that the initial split did not state sharply enough: the port's
+`tensorSupply` counts **scalar entry values**, whereas the library's `TP` is a synthetic,
+layout-dependent exact wire-supply predicate. The former cannot be substituted for the latter.
+
+## 1. Lemma MA11-B1 — the algebraic grid obstruction
+
+**Status: closed / kernel-verified.**
+
+For the degree-`n` probe form
+
+```text
+F(x) = Σ_i f(i)·∏_k x(i_k),
+```
+
+order-zero `PairVanishes` gives `F(a)=0` for every cheap base atom `a`. If the cheap base locus
+contains a grid with at least `n+1` points in every coordinate and the direction locus is nonempty,
+then `form_eq_zero_of_grid` forces `F≡0`, contradicting `splitDot f 0 Y Y≠0`.
+
+Thus no probe satisfying that conclusion exists at copy number `n≤W` when the cheap locus contains
+an integer or geometric grid of side `W+1`. This statement is independent of the assembler's proof,
+the probe's support, its coefficient height, and its symmetry.
+
+The Lean file compiles under the pinned Lean 4.36.0 / Mathlib snapshot with zero `sorry`; all twelve
+printed declarations use only `[propext, Classical.choice, Quot.sound]`.
+
+## 2. Lemma MA11-B2 — exact instantiation of the source assembler
+
+**Status: mostly routine, but not yet formalized.**
+
+The formal `AssemblerHolds` statement uses sets of complex functions. The source assembler instead
+quantifies over `qbar`-valued `Atom`s with:
+
+```text
+integrality in every coordinate,
+‖σ(T i)‖ ≤ 2^B for every conjugate σ,
+TP of every conjugate, after the prescribed lift, at the chosen price.
+```
+
+An exact application must therefore identify canonical complex images, include all-conjugate and
+lifted `TP` conditions, and convert the source house `2^B` to any chosen natural-log house by
+`H=B·log 2`. The downstream `H` in `norm_splitDot_step` is not automatically the assembler's `B`.
+
+Direction nonemptiness itself is routine: the zero algebraic atom is integral, satisfies every house
+bound, and is cheap at every price by `TP.zero`, including after an entry or Laurent lift.
+
+This node is largely bookkeeping, but it must not identify an upper bound on the houses of members
+of `A` with the reverse containment needed by the grid theorem.
+
+## 3. Lemma MA11-B3 — actual cheap-locus containment
+
+**Status: open / currently missing.**
+
+The library defines
+
+```text
+TP L T p :=
+  ∀ ε>0, eventually in n,
+    ShortSupply (L.pow n) (tpow T n) ((p+ε)n) (εn).
+```
+
+This requires exact wire-network representations with both cost and short-sum budgets. It depends on
+the layout and, in `Multiplicity.lift`, on the lifted tensor. By contrast, `tensorSupply` in
+`ma11b_grid_threshold.lean` is only the set of scalar values
+
+```text
+{ ∏_k a(i_k) | i : Fin n → I }.
+```
+
+Small scalar value supply does not by itself supply the required summands or indicator tensors.
+Consequently the following assertions are unproved:
+
+* geometric grids are cheap at every positive price;
+* their price is `width·log(Wn+1)/n`;
+* integer boxes are cheap "exactly when" the displayed inequality holds;
+* the character cheap locus contains a house-sized geometric grid.
+
+The integer-box assertion is additionally an upper bound, not an exact characterization. A valid
+proof must construct `ShortSupply` witnesses for every grid atom, every conjugate, every required
+lift/evaluation, and the chosen price sequence.
+
+The sign of `w−g` also needs explicit treatment. The source does not assume `0<w−g`; an upper-bound
+predicate at an atom does not define a positive scalar price. A zero tensor is cheap at negative
+prices, and a nonzero tensor can be cheap at zero. Growing `g(N)` can therefore make the proposed
+grid hypothesis fail unless a separate argument rules this out.
+
+## 4. Lemma MA11-B4 — character house growth and composition
+
+**Status: growth inputs valid; composition conditional on MA11-B2 and MA11-B3.**
+
+The Bertrand lower bound is correct: for even `N≥4`,
+
+```text
+|P_{χ₀}| ≥ log(N/2).
+```
+
+If the literal direction atom is admitted with shared house `e^H`, then `e^H≥|P_{χ₀}|`. Combining
+this with house-sized grid containment would give
+
+```text
+n > log₂ log(N/2).
+```
+
+There is also a stronger potential source of growth for the genuine `Multiplicity.lift`: its premise
+`card I≤2^B` forces
+
+```text
+B_N ≥ log₂(φ(N)+1)
+```
+
+on the character format. If geometric-grid containment at house `2^(B_N)` were proved, the grid
+obstruction would give `n>B_N`, without relying on the direction's principal entry. The same missing
+`TP` containment remains indispensable.
+
+The Chebyshev and Parseval sharpenings do not repair that gap. The Parseval assertion must also state
+its cutoff and large-`N` regime; it is not true for arbitrary `U`, since large `U` can make every
+`Dχ` vanish.
+
+The precise surviving conclusion is therefore:
+
+> If specified actual cheap base loci contain grids of sizes growing without bound, and direction
+> loci are nonempty, then any copy numbers at which the exact assembler conclusion holds must grow
+> without bound.
+
+This is a conditional family statement, not yet a disproof for the actual character assembler.
+
+## 5. Lemma MA11-B5 — specialized, reduced-locus, or copy-dependent variants
+
+**Status: open / pending.**
+
+MA11-B1 does not exclude a specialized theorem that:
+
+* requires vanishing only on selected Goldbach atoms or on a reduced, grid-free cheap locus;
+* changes the house or price structure, including separate base and direction bounds without the
+  additional growth argument; or
+* allows house and price parameters to depend on the copy number.
+
+A variant retaining order-zero vanishing on the same growing grids does inherit the obstruction.
+Variants without that hypothesis remain outside it. In particular, `PairVanishes.far` needs only one
+appropriate pair, so a finite prescribed-pair theorem can feed it; MA11.2's initial universal claim
+that such variants give no separation is withdrawn.
+
+## 6. Resulting classification
+
+```text
+Uniform thresholds / character format as N varies       pending
+├── current compression-step uniform threshold          dead / disproved (MA11-A)
+├── algebraic grid theorem                              closed / verified (MA11-B1)
+├── exact source instantiation                          pending / routine (MA11-B2)
+├── actual cheap-locus containment                      open (MA11-B3)
+├── character growth and composition                    conditional (MA11-B4)
+└── specialized / reduced-locus / copy-dependent forms  open (MA11-B5)
+```
+
+No different proof, growing `g(N)`, bounded lifted `X`, or specialized variant is closed without the
+corresponding grid-containment and house hypotheses. Nothing here proves or disproves
+`T_II(N)=o(N)`, produces a compatible Goldbach probe, or closes `TP`-cheapness, integrality, target
+representation, or the principal-character obligation. The MA11.1 budget correction is unchanged. No
+production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.2 — B2/B4 formalization (`ma11b2_b4.lean`) and the four-status viewer convention
+
+**Milestone type:** Lean formalization of the MA11.2.1 B2 transfer core and B4 conditional
+composition (`research` file `ma11b2_b4.lean`, namespace `B1B1Port.MA11B`, compiled under the pinned
+Lean 4.36.0 / Mathlib snapshot, EXIT=0, zero errors, no `sorry`), plus a path-tree status convention
+change. No Type-II estimate is claimed, and no unconditional character-assembler disproof is claimed.
+
+## 1. What is now kernel-checked
+
+**MA11-B2 forward-transfer core.** Canonical complex image `qbar → ℂ` and its injectivity;
+coordinate integrality; all-conjugate house over every embedding; the conversion
+`2^B = exp(B·log 2)` and weakening to any `H ≥ B·log 2`; ring-hom commutation with
+`splitPower`/`splitDot`; the forward transfer `SourceAssemblerHolds ⟹ AssemblerHolds` on the
+complex-image cheap loci; zero-atom integrality and every house bound. The transfer is forward
+only: a house upper bound on locus members is not the reverse grid containment.
+
+**MA11-B4 growth and conditional composition.** `card I ≤ 2^B ⟹ B ≥ log₂(card I)`; character
+format cardinality `φ(N)+1`; the powers-of-two grid route `B < n` and `log₂(φ(N)+1) < n`; the
+principal-direction bound `log(N/2) ≤ e^H`; the composed `n > log₂ log(N/2)`; and the family
+statements "growing grids/boxes + `AssemblerHolds` at `n(N)` ⟹ `n(N) → ∞`". Every application
+keeps the MA11-B3 grid-containment as an explicit hypothesis.
+
+## 2. What remains open
+
+* **MA11-B2 exact library instantiation**: identify the library's actual `Multiplicity.lift`
+  conclusion and layout-dependent lifted `TP` with the abstract `SourceAssemblerHolds` model;
+  discharge zero-atom cheapness via the library `TP.zero` (every price, after entry/Laurent lift);
+  handle lift/price and the sign of `w−g`. Bookkeeping, but against the real source.
+* **MA11-B3**: the cheap-locus containment itself — `ShortSupply` witnesses for grid atoms, all
+  conjugates, all lifts, at the claimed prices. New mathematics, unchanged.
+* **MA11-B5**: specialized/reduced-locus/copy-dependent variants. Untried.
+
+## 3. Four-status viewer convention
+
+`ATG.html`/`ATG.json` now use four statuses:
+
+* **verified** — kernel-checked Lean result or source-checked library component (unchanged).
+* **dead** — closed analytically, refuted, or shown insufficient (unchanged).
+* **pending** — *work in progress or partially established*; not yet proved or disproved
+  (narrowed: previously also covered untried nodes).
+* **unstarted** — open, with no substantive work yet (new).
+
+Reclassified to `unstarted`: both all-conjugates TP-cheapness nodes, the uniform `r,N` diagonal,
+the four post-MA7 open alternatives (non-pair-supported probe, different polarization, additional
+coordinates, different vanishing source), the specialized assembly theorem, the independent lower
+bound vs the `n=2` threshold, the logarithmic algebraic independence shortcut, the
+principal-character main term, MA11-B3, and MA11-B5.
+
+Newly `verified` (Lean in this repository): MA8 §3 conditional `n=2` perturbation/budget bound
+(`ma8_n2_budget.lean`), MA2 §3 exact prime-power decomposition (`ma2_prime_power.lean`), and
+MA11-B4 growth/conditional composition (`ma11b2_b4.lean`). MA11-B2 stays `pending` with its
+verified transfer core recorded. MA11-B1 remains verified; MA11-A and the withdrawn MA11/MA11.2
+headlines remain dead.
+
 No production module, trusted import list, or platform catalogue was changed.

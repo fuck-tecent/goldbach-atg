@@ -3,7 +3,7 @@
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
     "updated": "2026-12-18",
-    "source": "ATG.md (MA1–MA11.2.12, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean",
+    "source": "ATG.md (MA1–MA11.2.13, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
@@ -16,9 +16,9 @@
     "id": "root",
     "label": "Close RawTypeIILittleO via ATG",
     "status": "pending",
-    "milestone": "MA1–MA11.2.12 · M258–M281",
+    "milestone": "MA1–MA11.2.13 · M258–M281",
     "evidence": "Target · currently blocked",
-    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and pending B5b1–B5b4; MA11.2.10 formalizes the exact principal-character contribution in ma11b_principal.lean; MA11.2.11 splits quantitative exact vanishing into verified local magnitude/root-separation mechanisms and open Goldbach-local/uniform obligations; MA11.2.12 resolves B3b negatively on the wire layout by a rank-cut obstruction, refuting the amended geometric-grid containment instance and leaving B3c/B3d without input; alternate instances remain open. No Type-II estimate is claimed.",
+    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and pending B5b1–B5b4; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. No Type-II estimate is claimed.",
     "tags": [
       "target",
       "blocked"
@@ -109,9 +109,9 @@
                 "id": "uniformity",
                 "label": "Uniform thresholds / character format as N varies",
                 "status": "pending",
-                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12",
-                "evidence": "Split: MA11-A dead; B1/B3a/B4/B5a verified; B2 pending; B3b–B3d dead; B5b1–B5b4 pending",
-                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation has a verified forward-transfer core (MA11.2.2) but stays pending on exact library linkage; MA11-B3 is split in MA11.2.8–9 with B3a verified against the real library definitions, including smoke tests and the negative-price refutation; MA11.2.12 resolves B3b negatively on the wire layout: a rank-cut bound refutes TP for the non-local grid atom at price 1/2 and hence the amended containment instance; B3c/B3d lose their B3b input for that instance. Whether another instance admits true containment remains open. MA11-B4 growth and conditional composition are verified but now have no known instance satisfying the grid-containment premise; MA11-B5 is split into verified B5a and pending B5b1–B5b4. The actual character application remains open; MA11-A stays dead and the budget limb remains conditional.",
+                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
+                "evidence": "Split: MA11-A dead; B1/B3a/B4/B5a verified; B2 pending; B3b1 dead; B3b2/B3c/B3d open; B5b1–B5b4 pending",
+                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation has a verified forward-transfer core (MA11.2.2) but stays pending on exact library linkage; MA11-B3 is split in MA11.2.8–9 with B3a verified against the real library definitions, including smoke tests and the negative-price refutation; MA11.2.12–13 split B3b: only the copied posInstance wire-layout package (B3b1) is refuted by the rank-cut bound, while other nonconstant/growing instances (B3b2) remain open; B3c/B3d are blocked or inapplicable for posInstance and open/unstarted for other instances, not independently refuted. MA11-B4 growth and conditional composition are verified but now have no known nondegenerate growing instance satisfying the grid-containment premise; MA11-B5 is split into verified B5a and pending B5b1–B5b4. The actual character application remains open; MA11-A stays dead and the budget limb remains conditional.",
                 "tags": [
                   "split",
                   "pending",
@@ -136,9 +136,9 @@
                     "id": "ma11b-general-uniformity",
                     "label": "MA11-B1–B5 — revised MA11-B split",
                     "status": "pending",
-                    "milestone": "MA11.2 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12",
-                    "evidence": "B1/B3a verified; B3b refuted on wire layout; B3c/B3d dead; B2/B4/B5b pending or conditional",
-                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation has a verified transfer core (MA11.2.2) with exact library linkage pending; MA11-B3 is split in MA11.2.8–9: B3a is verified against the real library definitions with the negative-price refutation; MA11.2.12 resolves B3b negatively on the wire layout via a rank-cut obstruction, refuting the amended containment instance and leaving B3c/B3d without input for that instance; alternate instances remain open. MA11-B4 conditional growth/composition is verified but has no known satisfying instance; MA11-B5 is split into verified B5a and pending B5b1–B5b4.",
+                    "milestone": "MA11.2 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
+                    "evidence": "B1/B3a verified; B3b1 dead; B3b2/B3c/B3d open; B2/B4/B5b pending or conditional",
+                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation has a verified transfer core (MA11.2.2) with exact library linkage pending; MA11-B3 is split in MA11.2.8–9: B3a is verified against the real library definitions with the negative-price refutation; MA11.2.12–13 split B3b: B3b1 (copied posInstance wire-layout package) is dead by the rank-cut refutation, while B3b2 (other nonconstant/growing instances) remains open; B3c/B3d are blocked only for posInstance and remain open/unstarted otherwise, not independently refuted. MA11-B4 conditional growth/composition is verified but has no known nondegenerate growing instance; MA11-B5 is split into verified B5a and pending B5b1–B5b4.",
                     "tags": [
                       "split",
                       "pending",
@@ -177,14 +177,14 @@
                         "id": "ma11-b3-containment",
                         "label": "MA11-B3 — actual cheap-locus containment",
                         "status": "pending",
-                        "milestone": "MA11.2.1 §3 · MA11.2.8 · MA11.2.9 · MA11.2.12",
-                        "evidence": "Split: B3a verified; B3b dead (wire-layout refutation); B3c/B3d dead (input refuted); alternate instances open",
-                        "summary": "B3 is split into exact instance/smoke tests, finite-n wire construction, conjugate/lift/asymptotic propagation, and conditional character composition. MA11.2.9 closes B3a against the real TP/ShortSupply definitions: exact B3Instance, algebraic house/integrality/conjugate facts, zero/singleton smoke tests, and negative-price refutation of the naive containment. MA11.2.12 resolves B3b negatively on the wire layout: the rank-cut bound shows Supply factors across cuts with rank at most 2^(P+δ), so the nonlocal grid atom cannot satisfy TP at price 1/2; posInstance containment is refuted and B3c/B3d lose their input for that instance. Whether some different layout or lift instance of the source hypotheses admits a true containment remains open. No Type-II estimate is claimed.",
+                        "milestone": "MA11.2.1 §3 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
+                        "evidence": "Split: B3a verified; B3b split B3b1 dead/B3b2 open; B3c/B3d blocked for posInstance, open otherwise · off-path",
+                        "summary": "B3 is split into exact instance/smoke tests, finite-n wire construction, conjugate/lift/asymptotic propagation, and conditional character composition. MA11.2.9 closes B3a against the real TP/ShortSupply definitions: exact B3Instance, algebraic house/integrality/conjugate facts, zero/singleton smoke tests, and negative-price refutation of the naive containment. MA11.2.12–13 split B3b: the rank-cut bound refutes only the copied posInstance wire-layout package (B3b1), leaving other layouts, lifts, prices, and nonconstant/growing character grids open (B3b2). B3c/B3d are blocked or inapplicable for the copied posInstance branch but remain open/unstarted for other instances, not independently refuted. Degenerate W=0 singleton containment exists and is irrelevant to the growing-grid application.",
                         "tags": [
                           "split",
                           "TP gap",
                           "off-path audit",
-                          "wire-layout refutation"
+                          "instance-scoped status"
                         ],
                         "offPath": true,
                         "children": [
@@ -206,30 +206,61 @@
                           },
                           {
                             "id": "ma11-b3b-finite-grid-construction",
-                            "label": "MA11-B3b — wire-layout refutation of geometric-grid containment",
-                            "status": "dead",
-                            "milestone": "MA11.2.8 · MA11.2.9 · MA11.2.12",
-                            "evidence": "Library-toolchain Lean · ma11b3b_rank_cut.lean (46 decls, 0 sorry, v4.34.1)",
-                            "summary": "B3b is resolved negatively on the amended posInstance wire layout. The rank-cut obstruction: exists_cut_factor and card_crossing factor any Supply tensor across a separating cut through labels of crossing wires; exists_sphere_cut gives a cheap cut and supply_factor yields matOf n U = X·Y with card K ≤ 2^(P+δ). The grid atom gridAtom(i)=2^{i.1∧i.2} lies in geomGrid (Bool × Bool) 1; its n-th tensor power is the invertible matrix [[1,1],[1,2]]^{⊗n}, so rank ≥ 2^n, while TP posLayout gridT (1/2) at ε=1/8 would bound rank by 2^(7/8 n). Hence not_tp_gridT, not_B3bTarget, and posInstance_not_containment. General barrier: TP (wire s t X) T p ⇒ p ≥ dist(s,t)·bits X for tensors with invertible s-t matrix (posInstance formalized). The singleton smoke test of B3a is unaffected. No ShortSupply witness for a nonconstant grid atom, no containment at a nonnegative price, no port v4.36 artifact; alternate layout/lift instances remain open.",
+                            "label": "MA11-B3b — finite-n geometric-grid containment (split B3b1/B3b2)",
+                            "status": "pending",
+                            "milestone": "MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
+                            "evidence": "Split: B3b1 dead (copied posInstance wire-layout refutation); B3b2 open (other instances) · off-path",
+                            "summary": "MA11.2.12–13 split B3b into the copied posInstance wire-layout package and other nonconstant/growing instances. B3b1 is dead: the rank-cut obstruction refutes TP posLayout gridT (1/2), not_B3bTarget, and posInstance_not_containment for the exact copied posInstance. B3b2 remains open: other layouts, lifts, prices, and nonconstant/growing character grids are not covered by the rank-cut argument without a fresh proof. Degenerate W=0 singleton containment already exists and does not resolve the nonconstant/growing question. The general single-wire price barrier remains paper-level; only the posInstance case is formalized. No ShortSupply witness for a nonconstant grid atom at cheap price or Type-II estimate is claimed.",
                             "tags": [
-                              "dead",
-                              "library toolchain",
-                              "wire-layout counterexample",
-                              "rank-cut",
-                              "off-path"
+                              "split",
+                              "pending",
+                              "off-path audit",
+                              "instance-scoped status"
                             ],
-                            "offPath": true
+                            "offPath": true,
+                            "children": [
+                              {
+                                "id": "ma11-b3b1-posinstance-refutation",
+                                "label": "MA11-B3b1 — copied posInstance wire-layout package (refuted)",
+                                "status": "dead",
+                                "milestone": "MA11.2.12 · MA11.2.13",
+                                "evidence": "Library-toolchain Lean · ma11b3b_rank_cut.lean (46 decls, 0 sorry, v4.34.1)",
+                                "summary": "Kernel-verified rank-cut refutation of the copied posInstance wire-layout package. exists_cut_factor/card_crossing factor Supply across separating cuts; exists_sphere_cut/supply_factor give matOf n U = X·Y with card K ≤ 2^(P+δ). For gridAtom(i)=2^{i.1∧i.2}, the n-th tensor power is the invertible matrix [[1,1],[1,2]]^{⊗n} with rank ≥ 2^n, whereas TP posLayout gridT (1/2) at ε=1/8 would bound rank by 2^(7/8 n). Hence not_tp_gridT, not_B3bTarget, and posInstance_not_containment. The singleton smoke test remains valid. MA11B3b.posInstance is definitionally a copy of the B3a instance, not the same exported constant; no shared-definition bridge theorem is claimed. Only this posInstance package is refuted; other instances are not.",
+                                "tags": [
+                                  "dead",
+                                  "library toolchain",
+                                  "rank-cut",
+                                  "wire-layout counterexample",
+                                  "off-path"
+                                ],
+                                "offPath": true
+                              },
+                              {
+                                "id": "ma11-b3b2-other-instances",
+                                "label": "MA11-B3b2 — other nonconstant/growing instances (open)",
+                                "status": "unstarted",
+                                "milestone": "MA11.2.13",
+                                "evidence": "Open; rank-cut argument does not apply without a fresh proof",
+                                "summary": "Covers other layouts, lifts, prices, and nonconstant/growing character grids, including the existence question whether any nonconstant growing instance satisfies the geometric-grid containment and hence the premise of the verified conditional MA11-B4 growth statements. Degenerate W=0 singleton containment already exists and is irrelevant to the growing-grid application. The general single-wire price barrier TP (wire s t X) T p ⇒ p ≥ d·bits X remains paper-level; only the posInstance case is formalized in ma11b3b_rank_cut.lean. No ShortSupply witness or Type-II estimate is claimed.",
+                                "tags": [
+                                  "open",
+                                  "off-path",
+                                  "nonconstant/growing instances"
+                                ],
+                                "offPath": true
+                              }
+                            ]
                           },
                           {
                             "id": "ma11-b3c-conjugates-lifts-limit",
                             "label": "MA11-B3c — conjugates, lifts, and the TP limit",
-                            "status": "dead",
-                            "milestone": "MA11.2.8 · MA11.2.9 · MA11.2.12",
-                            "evidence": "Input refuted by B3b on the wire layout (MA11.2.12)",
-                            "summary": "B3c was conditional on finite-n B3b constructions. MA11.2.12 refutes the B3b containment target for the amended posInstance on the wire layout, so B3c has no input left for that instance. A revival would require a different layout or lift instance and a fresh statement; the conjugate step for grid atoms (geomGrid_conj) and lift/TP-limit obligations remain as conditional tasks only. No ShortSupply witness or Type-II estimate is claimed.",
+                            "status": "unstarted",
+                            "milestone": "MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
+                            "evidence": "Blocked/inapplicable for copied posInstance (B3b1 false); open otherwise (B3b2)",
+                            "summary": "B3c propagates finite-n B3b constructions through conjugates, lifts, and the TP limit. For the copied posInstance branch its premise is false (B3b1), so it is blocked or inapplicable there; for other instances (B3b2) it remains open/unstarted and requires a fresh B3b construction. The conjugate step for grid atoms is closed for the B3a algebraic facts (geomGrid_conj), but lift compatibilities and the quantitative TP limit remain open. No inference from scalar supply or finitely many n is claimed.",
                             "tags": [
-                              "dead",
-                              "input refuted",
+                              "blocked for posInstance",
+                              "open otherwise",
                               "off-path"
                             ],
                             "offPath": true
@@ -237,13 +268,13 @@
                           {
                             "id": "ma11-b3d-character-composition",
                             "label": "MA11-B3d — growing character grids and B4 composition",
-                            "status": "dead",
-                            "milestone": "MA11.2.8 · MA11.2.9 · MA11.2.12",
-                            "evidence": "Input refuted by B3b on the wire layout (MA11.2.12)",
-                            "summary": "B3d was conditional on B3a–B3c. MA11.2.12 refutes the B3b containment target for the amended posInstance wire layout, so B3d has no input left for that instance. The verified conditional MA11-B4 growth composition keeps its hypotheses but now has no known instance satisfying the grid-containment premise. Growing-house character grids and any unconditional character-assembler disproof remain open for other instances.",
+                            "status": "unstarted",
+                            "milestone": "MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13",
+                            "evidence": "Blocked for copied posInstance (B3b1 false); open otherwise (B3b2)",
+                            "summary": "B3d chooses growing character grids and composes with the verified conditional MA11-B4 growth statements. For the copied posInstance branch it is blocked by the B3b1 refutation; for other instances (B3b2) it remains open/unstarted and requires an actual nonconstant/growing cheap-locus containment instance first. No nondegenerate growing character-grid instance satisfying the grid-containment premise is currently known; no unconditional character-assembler disproof or Type-II estimate is claimed.",
                             "tags": [
-                              "dead",
-                              "input refuted",
+                              "blocked for posInstance",
+                              "open otherwise",
                               "off-path"
                             ],
                             "offPath": true

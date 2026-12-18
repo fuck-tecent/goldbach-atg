@@ -13,8 +13,9 @@ coefficients vanish below order `R` at `(a, b)`, for every direction `b` normali
 `b u = 0`.
 
 This is a genuine finite/reduced-locus construction, not an instance of the original
-all-cheap-atoms assembler.  It does not prescribe the Goldbach bridge probe, prove
-`TP`-cheapness, or supply a uniform coefficient-height or proximity estimate.
+all-cheap-atoms assembler.  It has a fixed exponential height rate for each fixed `q`,
+but does not prescribe the Goldbach bridge probe, prove `TP`-cheapness, or supply height
+and proximity estimates uniform over varying atoms.
 -/
 
 namespace B1B1Port.MA11B5
@@ -128,6 +129,161 @@ theorem polynomialProbe_target {I : Type} [Fintype I]
   · simp [hYu]
   · simp
 
+/-! ## A fixed exponential coefficient-height rate -/
+
+/-- Polynomial whose coefficients are the real absolute values of those of `p`. -/
+def absPoly (p : ℤ[X]) : ℝ[X] :=
+  p.sum fun n c => C |(c : ℝ)| * X ^ n
+
+/-- The `ℓ¹` mass of the coefficients of an integer polynomial. -/
+def coeffMass (p : ℤ[X]) : ℝ := (absPoly p).eval 1
+
+lemma coeff_absPoly (p : ℤ[X]) (m : ℕ) :
+    (absPoly p).coeff m = |(p.coeff m : ℝ)| := by
+  classical
+  simp only [absPoly, Polynomial.sum_def, finsetSum_coeff, coeff_C_mul_X_pow]
+  by_cases hm : m ∈ p.support
+  · rw [Finset.sum_eq_single m]
+    · simp
+    · intro b hb hbm
+      simp [Ne.symm hbm]
+    · simp [hm]
+  · rw [Finset.sum_eq_zero]
+    · simp only [Polynomial.mem_support_iff, not_not] at hm
+      simp [hm]
+    · intro b hb
+      have hbm : b ≠ m := fun h => hm (h ▸ hb)
+      simp [Ne.symm hbm]
+
+lemma natDegree_absPoly_le (p : ℤ[X]) :
+    (absPoly p).natDegree ≤ p.natDegree := by
+  rw [Polynomial.natDegree_le_iff_coeff_eq_zero]
+  intro n hn
+  rw [coeff_absPoly, p.coeff_eq_zero_of_natDegree_lt hn]
+  simp
+
+lemma coeffMass_eq_sum (p : ℤ[X]) :
+    coeffMass p = ∑ m ∈ range (p.natDegree + 1), |(p.coeff m : ℝ)| := by
+  rw [coeffMass, Polynomial.eval_eq_sum_range'
+    (lt_of_le_of_lt (natDegree_absPoly_le p) (Nat.lt_succ_self _)) 1]
+  apply Finset.sum_congr rfl
+  intro m hm
+  rw [coeff_absPoly]
+  simp
+
+lemma coeffMass_nonneg (p : ℤ[X]) : 0 ≤ coeffMass p := by
+  rw [coeffMass_eq_sum]
+  positivity
+
+lemma coeff_le_absPoly_mul (p q : ℤ[X]) (m : ℕ) :
+    |((p * q).coeff m : ℝ)| ≤ ((absPoly p) * (absPoly q)).coeff m := by
+  rw [Polynomial.coeff_mul, Polynomial.coeff_mul]
+  push_cast
+  simp_rw [coeff_absPoly]
+  refine (Finset.abs_sum_le_sum_abs _ _).trans_eq ?_
+  apply Finset.sum_congr rfl
+  intro x hx
+  rw [abs_mul]
+
+lemma absPoly_one : absPoly (1 : ℤ[X]) = 1 := by
+  change (1 : ℤ[X]).sum (fun n c => C |(c : ℝ)| * X ^ n) = 1
+  rw [show (1 : ℤ[X]) = C 1 by rfl, Polynomial.sum_C_index (by simp)]
+  simp
+
+/-- Coefficient mass is submultiplicative. -/
+lemma coeffMass_mul_le (p q : ℤ[X]) :
+    coeffMass (p * q) ≤ coeffMass p * coeffMass q := by
+  let N := (p * q).natDegree + (absPoly p * absPoly q).natDegree + 1
+  have hpq : (p * q).natDegree < N := by simp [N]
+  have habs : (absPoly p * absPoly q).natDegree < N := by simp [N]
+  simp only [coeffMass]
+  rw [← Polynomial.eval_mul]
+  rw [Polynomial.eval_eq_sum_range' habs 1]
+  have hmass : (absPoly (p * q)).eval 1 =
+      ∑ m ∈ range N, |((p * q).coeff m : ℝ)| := by
+    change Polynomial.eval₂ (RingHom.id ℝ) 1
+      ((p * q).sum fun n c => C |(c : ℝ)| * X ^ n) = _
+    rw [Polynomial.eval₂_sum]
+    rw [Polynomial.sum_over_range' (p * q) (fun n => by simp) N hpq]
+    apply Finset.sum_congr rfl
+    intro m hm
+    simp
+  rw [hmass]
+  simp only [one_pow, mul_one]
+  exact Finset.sum_le_sum fun m _ => coeff_le_absPoly_mul p q m
+
+lemma coeffMass_pow_le (q : ℤ[X]) (r : ℕ) :
+    coeffMass (q ^ r) ≤ coeffMass q ^ r := by
+  induction r with
+  | zero => simp [coeffMass, absPoly_one]
+  | succ r ih =>
+      calc
+        coeffMass (q ^ (r + 1)) = coeffMass (q ^ r * q) := by rw [pow_succ]
+        _ ≤ coeffMass (q ^ r) * coeffMass q := coeffMass_mul_le _ _
+        _ ≤ coeffMass q ^ r * coeffMass q :=
+          mul_le_mul_of_nonneg_right ih (coeffMass_nonneg q)
+        _ = coeffMass q ^ (r + 1) := by rw [pow_succ]
+
+lemma abs_polynomialProbe_le {I : Type} (u k : I) (p : ℤ[X])
+    (i : Fin p.natDegree → I) :
+    |(polynomialProbe u k p i : ℝ)| ≤ coeffMass p := by
+  classical
+  rw [coeffMass_eq_sum]
+  unfold polynomialProbe
+  push_cast
+  refine (Finset.abs_sum_le_sum_abs _ _).trans ?_
+  apply Finset.sum_le_sum
+  intro m hm
+  split_ifs <;> simp
+
+/-- Every coefficient of the power probe is bounded by `coeffMass q ^ r`. -/
+lemma polynomialProbe_pow_le {I : Type} (u k : I) (q : ℤ[X]) (r : ℕ)
+    (i : Fin (q ^ r).natDegree → I) :
+    |(polynomialProbe u k (q ^ r) i : ℝ)| ≤ coeffMass q ^ r :=
+  (abs_polynomialProbe_le u k (q ^ r) i).trans (coeffMass_pow_le q r)
+
+lemma one_le_coeffMass (q : ℤ[X]) (hq : q ≠ 0) :
+    1 ≤ coeffMass q := by
+  rw [coeffMass_eq_sum]
+  have hne : q.coeff q.natDegree ≠ 0 := Polynomial.leadingCoeff_ne_zero.mpr hq
+  have habs : (1 : ℝ) ≤ |(q.coeff q.natDegree : ℝ)| := by
+    exact_mod_cast Int.one_le_abs hne
+  exact habs.trans (Finset.single_le_sum
+    (fun m _ => abs_nonneg (q.coeff m : ℝ))
+    (Finset.mem_range.mpr (Nat.lt_succ_self _)))
+
+/-- **Fixed exponential height rate.**  For nonzero nonconstant `q`, the rate
+`log(coeffMass q) / deg q` is independent of the power `r`. -/
+lemma polynomialProbe_pow_exp_height {I : Type} (u k : I)
+    (q : ℤ[X]) (r : ℕ) (hq : q ≠ 0) (hd : 0 < q.natDegree)
+    (i : Fin (q ^ r).natDegree → I) :
+    |(polynomialProbe u k (q ^ r) i : ℝ)| ≤
+      Real.exp ((Real.log (coeffMass q) / q.natDegree) * (q ^ r).natDegree) := by
+  have hdR : (0 : ℝ) < q.natDegree := by exact_mod_cast hd
+  have hA : 0 < coeffMass q := zero_lt_one.trans_le (one_le_coeffMass q hq)
+  refine (polynomialProbe_pow_le u k q r i).trans ?_
+  rw [Polynomial.natDegree_pow]
+  push_cast
+  calc
+    coeffMass q ^ r = Real.exp ((r : ℝ) * Real.log (coeffMass q)) := by
+      rw [Real.exp_nat_mul, Real.exp_log hA]
+    _ = Real.exp (Real.log (coeffMass q) / q.natDegree *
+        (r * q.natDegree)) := by
+      congr 1
+      field_simp
+    _ ≤ _ := le_rfl
+
+lemma natDegree_pos_of_separating {S : Type} [CommRing S]
+    (q : ℤ[X]) (x y : S)
+    (hq : Polynomial.aeval x q = 0) (hqY : Polynomial.aeval y q ≠ 0) :
+    0 < q.natDegree := by
+  rcases Nat.eq_zero_or_pos q.natDegree with hd | hd
+  · have hqC := q.eq_C_of_natDegree_eq_zero hd
+    rw [hqC] at hq hqY
+    simp only [Polynomial.aeval_C] at hq hqY
+    exact (hqY hq).elim
+  · exact hd
+
 /-- **Normalized single-pair assembler.**  If an integral polynomial annihilates the
 selected base coordinate but not the corresponding target coordinate, then for every
 `R` there is an integral probe nonzero at the target and vanishing below order `R` on
@@ -145,6 +301,41 @@ theorem exists_singlePair_probe {I : Type} [Fintype I]
     exact_mod_cast pow_ne_zero r hqY
   · intro j hj
     exact polynomialProbe_pow_coeff_eq_zero q r j a b hau hbu hq hj
+
+/-- The normalized single-pair probe simultaneously has target nonvanishing, vanishing
+below the prescribed order, and the fixed exponential height rate supplied by `q`. -/
+theorem exists_singlePair_probe_with_height {I : Type} [Fintype I]
+    {u k : I} (q : ℤ[X]) (r : ℕ) (Y : I → ℤ) (a b : I → ℂ)
+    (hYu : Y u = 1) (hau : a u = 1) (hbu : b u = 0)
+    (hq : Polynomial.aeval (a k) q = 0)
+    (hqY : Polynomial.aeval (Y k) q ≠ 0) :
+    ∃ f : (Fin (q ^ r).natDegree → I) → ℤ,
+      splitDot f 0 (fun i => (Y i : ℂ)) 0 ≠ 0 ∧
+      (∀ j < r, splitDot f j a b = 0) ∧
+      ∀ i, |(f i : ℝ)| ≤ Real.exp ((Real.log (coeffMass q) / q.natDegree) *
+        (q ^ r).natDegree) := by
+  have hq0 : q ≠ 0 := by
+    intro hzero
+    rw [hzero] at hqY
+    simp at hqY
+  have hqYC : Polynomial.aeval (Y k : ℂ) q ≠ 0 := by
+    intro hzero
+    apply hqY
+    have hinj : Function.Injective (fun z : ℤ => (z : ℂ)) := Int.cast_injective
+    apply hinj
+    change (Int.castRingHom ℂ) (Polynomial.aeval (Y k) q) = 0
+    rw [Polynomial.map_aeval_eq_aeval_map
+      (R := ℤ) (φ := RingHom.id ℤ) (ψ := Int.castRingHom ℂ) (by ext; simp)]
+    simpa using hzero
+  have hd : 0 < q.natDegree :=
+    natDegree_pos_of_separating q (a k) (Y k : ℂ) hq hqYC
+  refine ⟨polynomialProbe u k (q ^ r), ?_, ?_, ?_⟩
+  · rw [polynomialProbe_target (q ^ r) Y hYu, map_pow]
+    exact_mod_cast pow_ne_zero r hqY
+  · intro j hj
+    exact polynomialProbe_pow_coeff_eq_zero q r j a b hau hbu hq hj
+  · intro i
+    exact polynomialProbe_pow_exp_height u k q r hq0 hd i
 
 /-- The same construction supplies `PairVanishes` whenever `θ * n < R`. -/
 theorem polynomialProbe_pow_pairVanishes {I R : Type} [Fintype I] [CommRing R]
@@ -379,7 +570,10 @@ end
 #print axioms B1B1Port.MA11B5.splitDot_polynomialProbe_eq_coeff
 #print axioms B1B1Port.MA11B5.polynomialProbe_pow_coeff_eq_zero
 #print axioms B1B1Port.MA11B5.polynomialProbe_target
+#print axioms B1B1Port.MA11B5.coeffMass_pow_le
+#print axioms B1B1Port.MA11B5.polynomialProbe_pow_exp_height
 #print axioms B1B1Port.MA11B5.exists_singlePair_probe
+#print axioms B1B1Port.MA11B5.exists_singlePair_probe_with_height
 #print axioms B1B1Port.MA11B5.polynomialProbe_pow_pairVanishes
 #print axioms B1B1Port.MA11B5.polynomialProbe_pow_pairVanishes_of_degree
 #print axioms B1B1Port.MA11B5.minpoly_pairVanishes

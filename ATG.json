@@ -2,12 +2,12 @@
   "meta": {
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
-    "updated": "2026-12-18",
-    "source": "ATG.md (MA1–MA11.2.13, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean",
+    "updated": "2026-12-19",
+    "source": "ATG.md (MA1–MA13, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma13_b5b3_admissibility.lean, ATG-probes-v2.tex, ATG-probes-v2.pdf",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
-      "verified": "Kernel-checked Lean result or source-checked library component (a component, not necessarily a solved route).",
+      "verified": "Kernel-checked or source-checked library result, or an explicitly identified independently audited paper result. This is a component verdict, not necessarily a solved route; paper evidence is never implied to be Lean-verified.",
       "unstarted": "Open, with no substantive work yet; untried.",
       "offPath": "Orthogonal flag: not on the logical path to the Type-II conclusion. Audits, no-gos, constraints, numerics, or withdrawn claims — they prune strategies or sanity-check candidates but cannot themselves be steps of the positive proof. Status (verified/pending/unstarted/dead) is tracked independently."
     }
@@ -16,9 +16,9 @@
     "id": "root",
     "label": "Close RawTypeIILittleO via ATG",
     "status": "pending",
-    "milestone": "MA1–MA11.2.13 · M258–M281",
+    "milestone": "MA1–MA13 · M258–M281",
     "evidence": "Target · currently blocked",
-    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and pending B5b1–B5b4; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. No Type-II estimate is claimed.",
+    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and pending B5b1–B5b4; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. MA12 paper-closes B5b1/B5b2 for the changed-legs product and proves a signed lower bound plus an unconditional repeated-character normalized-budget no-go; literal B5b3 admissibility and general Q5 remain open. No Type-II estimate is claimed. MA13 refutes B5b3/B5b4 for the explicit product candidate (transcendental principal coordinate; fixed-N budget >> 1); the surviving selected-atom route is the MA4 root-degree encoding.",
     "tags": [
       "target",
       "blocked"
@@ -298,9 +298,9 @@
                         "id": "ma11-b5-variants",
                         "label": "MA11-B5 — specialized, reduced-locus, or copy-dependent variants",
                         "status": "pending",
-                        "milestone": "MA11.2.1 §5 · MA11.2.3–MA11.2.7",
-                        "evidence": "Split in MA11.2.6: B5a verified; B5b pending",
-                        "summary": "B5 is split between a proved local algebraic construction and its unproved Goldbach application. B5a verifies the normalized integral single-pair criterion, explicit copy-dependent vanishing rate, fixed-per-atom exponential height, and the θ≥1 far no-go. B5b asks for one probe that additionally carries the Goldbach readout and the required TP, proximity, atom-uniform height, and N,r-uniformity inputs. The parent remains pending and on-path.",
+                        "milestone": "MA11.2.1 §5 · MA11.2.3–MA11.2.7 · MA12",
+                        "evidence": "Split: B5a kernel-verified; B5b1/B5b2 paper-verified in MA12; repeated-character gain route dead; other variants pending",
+                        "summary": "B5a remains the kernel-verified local separator. MA12 paper-closes the explicit changed-legs product algebra and nondegeneracy/normalization, but proves that the repeated-character product family cannot supply normalized gain through the stated estimate. Literal selected-atom admissibility and unrelated specialized variants remain open, so the parent stays pending and on-path.",
                         "tags": [
                           "split",
                           "specialized variants"
@@ -323,9 +323,9 @@
                             "id": "ma11-b5b-goldbach-compatible",
                             "label": "MA11-B5b — Goldbach-compatible specialized assembler",
                             "status": "pending",
-                            "milestone": "MA11.2.1 §5 · MA11.2.3 · MA11.2.6–MA11.2.7",
-                            "evidence": "Refined in MA11.2.7: product-probe algebra and normalization, then admissibility/budget, then uniform assembly",
-                            "summary": "B5b is refined into four node-sized tasks. B5b1 tests the exact algebra of a product of MA10's signProbe with a B5a separator on a fresh coordinate. B5b2 proves its readout nondegeneracy, target normalization, and height contribution. B5b3 combines that candidate with selected-atom admissibility and the fixed-N norm budget, explicitly depending on MA11-B3 for TP rather than duplicating it. B5b4 conditionally assembles a controlled fixed-N family into the asymptotic conclusion. No product-probe success or Type-II estimate is claimed yet.",
+                            "milestone": "MA11.2.1 §5 · MA11.2.3 · MA11.2.6–MA11.2.7 · MA12",
+                            "evidence": "MA12: B5b1/B5b2 independently audited paper proofs; repeated-character normalized-gain no-go; B5b3/B5b4 remain scoped",
+                            "summary": "B5b1/B5b2 paper-closed (audited, ATG-probes-v2) for the explicit changed-legs product, but MA12 §4 + MA13 close B5b3/B5b4 negatively for that candidate: literal character legs are never qbar-valued (transcendental principal coordinate) and the repeated-character family has no normalized gain. The B5b product route is dead for the literal legs; the general Goldbach-compatible specialized assembler remains open — MA4 root-degree repair and other algebraic encodings are not covered by either no-go.",
                             "tags": [
                               "split",
                               "bridge compatibility",
@@ -335,54 +335,74 @@
                               {
                                 "id": "ma11-b5b1-product-probe-algebra",
                                 "label": "MA11-B5b1 — product-probe algebra",
-                                "status": "pending",
-                                "milestone": "MA11.2.7",
-                                "evidence": "Concrete candidate: signProbe form G times a B5a separator H on a fresh coordinate",
-                                "summary": "Define the ordered tensor-product probe representing F=G·H, where G is the MA10 signProbe form and H is the normalized B5a polynomial separator. Prove the exact split coefficients of F along an affine line, especially readout F₁=G₁H(0)+G(0)H₁, and show that H's order-R vanishing gives the required reduced-locus vanishing of F. This is fixed-N algebra with no TP or asymptotic hypothesis. The candidate is identified but not yet proved or formalized.",
+                                "status": "verified",
+                                "milestone": "MA11.2.7 · MA12 §1–2",
+                                "evidence": "Independently audited paper proof · ATG-probes-v2.tex §§1–2,12 · not Lean-verified",
+                                "summary": "The ordered tensor product is defined without lost or duplicated words. The exact readout is c(2J(y)S_N+G(A)J₁), and the changed real/imaginary legs give G(A♯)=G(B♯)=0 while preserving S_N. The resulting explicit product has the full required reduced-line vanishing range and exact degree-one Goldbach readout. This closes the algebra for that candidate only; it does not assert normalized gain.",
                                 "tags": [
-                                  "next concrete task",
+                                  "paper proof",
                                   "product probe",
                                   "algebra"
-                                ]
+                                ],
+                                "offPath": true
                               },
                               {
                                 "id": "ma11-b5b2-product-nondegeneracy",
                                 "label": "MA11-B5b2 — product nondegeneracy and normalization",
-                                "status": "pending",
-                                "milestone": "MA11.2.7",
-                                "evidence": "Open normalization and coefficient-height computation for the B5b1 candidate",
-                                "summary": "Choose the fresh-coordinate legs so H₁=0 on the Goldbach line, prove H(0)≠0 and F(Y)≠0, and evaluate the resulting readout normalization exactly. Compute the product coefficient height from signProbe height zero and B5a's F(q)=log(coeffMass q)/deg(q). Track every power of H(0) and normalization divisor so that an apparent saving cannot be erased silently. This is the arithmetic companion to B5b1, not an analytic success claim.",
+                                "status": "verified",
+                                "milestone": "MA11.2.7 · MA12 §2",
+                                "evidence": "Independently audited paper proof · ATG-probes-v2.tex §§2,12 · not Lean-verified",
+                                "summary": "For the changed-legs candidate, H₁=0, H(0)=ρ^d≠0, the integral target is nonzero, and the exact readout and target constants are computed. Coefficient height remains one, M♯≤√2M, and with all positions and ρ=1 the readout factor is n(n−1). This is nondegeneracy/normalization only, not normalized-gain success.",
                                 "tags": [
+                                  "paper proof",
                                   "nondegeneracy",
                                   "normalization",
                                   "coefficient height"
-                                ]
+                                ],
+                                "offPath": true
                               },
                               {
                                 "id": "ma11-b5b3-admissibility-fixed-budget",
                                 "label": "MA11-B5b3 — selected-atom admissibility and fixed-N budget",
-                                "status": "pending",
-                                "milestone": "MA11.2.7",
-                                "evidence": "Conditional on B5b1/B5b2; TP admissibility references MA11-B3",
-                                "summary": "For the explicit product candidate, supply qbar integrality, IsTarget representation, all-conjugate lifted TP for the selected perturbed atoms, proximity e, and the norm-step parameters. Test D+F+4+H < (θ'−θ)P and compute the actual bound on the normalized Goldbach readout. MA11-B3 remains the general TP-containment obligation; this node only instantiates the selected candidate. The likely decisive test is whether separator normalization leaves any genuine gain.",
+                                "status": "dead",
+                                "milestone": "MA11.2.7 · MA12 §5",
+                                "evidence": "MA13 · ma13_b5b3_admissibility.lean (algebraic core K-checked; Hermite–Lindemann as explicit hypothesis) + exact fixed-N budget",
+                                "summary": "REFUTED for the explicit product candidate (MA13): the reflected leg's principal-character coordinate is P_chi0 = log m_N with integer m_N >= 2 (Bertrand), transcendental by Hermite–Lindemann, so no qbar lift and no Atom exists at every even N >= 4; Baker shows every nonzero literal/changed-leg coordinate is transcendental. The fixed-N normalized budget is computed exactly and is >> 1 uniformly in (n, gamma, rho): strict gain and a small bound are in direct conflict (optimum at rho=1 fails gain; gain regime worsens the bound). TP/IsTarget obligations moot.",
                                 "tags": [
                                   "conditional",
                                   "TP dependency",
                                   "fixed-N budget"
-                                ]
+                                ],
+                                "offPath": true
                               },
                               {
                                 "id": "ma11-b5b4-uniform-assembly",
                                 "label": "MA11-B5b4 — uniform asymptotic assembly",
-                                "status": "pending",
-                                "milestone": "MA11.2.7",
-                                "evidence": "Conditional on a controlled family of fixed-N B5b3 packages",
-                                "summary": "Assuming fixed-N packages with controlled thresholds, height, price, proximity, and readout normalization, formulate the uniformity statement in N and any auxiliary encoding parameters, choose any required diagonal sequence, absorb the non-unit reflected error, and derive the little-o conclusion. This node is a precise conditional assembly task; it does not supply the missing fixed-N packages or interchange limits without hypotheses.",
+                                "status": "dead",
+                                "milestone": "MA11.2.7 · MA12 §5",
+                                "evidence": "MA12 §4 normalized-budget no-go + MA13 §4 · closed for the explicit product candidate",
+                                "summary": "Closed negatively for the explicit product candidate: MA12 §4 rules out uniform normalized gain for the whole repeated-character support class (B >= c0*N^(3/5)/(log N)^3 along an unbounded sequence, using the repaired signed lower bound max|T^x| >> X^(3/5)/(log X)^2), and MA13 closes the literal candidate at every fixed N. The paper-level infimum/diagonal criterion survives as a conditional statement only. Other encodings (MA4 root-degree, other algebraic encodings, probes without the Atom/TP package) are outside both no-gos.",
                                 "tags": [
                                   "conditional",
                                   "uniformity",
                                   "diagonal assembly"
-                                ]
+                                ],
+                                "offPath": true
+                              },
+                              {
+                                "id": "ma12-repeated-character-no-go",
+                                "label": "MA12 — repeated-character normalized-budget no-go",
+                                "status": "dead",
+                                "milestone": "MA12 §3–5",
+                                "evidence": "Independently audited paper proof · signed lower bound + support bound · not Lean-verified",
+                                "summary": "V2 proves max_{even N≤X}|T^×(N)|≫X^(3/5)/(log X)^2, using exact moving-cutoff intervals and per-k sampling to absorb the complementary terms. Under the local hypotheses, the support bound gives B≥exp(4n)/(n3^(n−1))·(L^n/V)·|T^×|/N. If every surviving monomial repeats a character, V≤C(n,2)φ(N)L^(n−2), so on an unbounded sequence B≥c₀N^(3/5)/(log N)^3 with c₀ independent of n and other probe parameters. Thus no repeated-character/GJ product family can certify little-o through the stated normalized estimate. This does not refute T=o(N), close literal B5b3 admissibility, or settle unrestricted Q5.",
+                                "tags": [
+                                  "paper proof",
+                                  "normalized-budget no-go",
+                                  "repeated-character support",
+                                  "off-path"
+                                ],
+                                "offPath": true
                               }
                             ]
                           }
@@ -423,7 +443,7 @@
                     "status": "pending",
                     "milestone": "MA11.1 §3–4 · MA11.2.1 §6",
                     "evidence": "Scope note",
-                    "summary": "ma11_uniform_threshold.lean compiles under pinned Lean 4.36.0 / Mathlib with 0 sorry; no Type-II estimate, probe-existence result, or general assembler impossibility theorem is claimed. MA11.2.1 §6: no different proof, growing g(N), bounded lifted X, or specialized variant is closed without the corresponding grid-containment and house hypotheses. The threshold statement applies to eventually_compress as stated; budget obstruction concerns the existing Archimedean estimate. TP-cheapness, all-conjugates house bounds, IsTarget, integrality, and principal-character main term remain open.",
+                    "summary": "ma11_uniform_threshold.lean compiles under pinned Lean 4.36.0 / Mathlib with 0 sorry; no Type-II estimate, probe-existence result, or general assembler impossibility theorem is claimed. MA11.2.1 §6: no different proof, growing g(N), bounded lifted X, or specialized variant is closed without the corresponding grid-containment and house hypotheses. The threshold statement applies to eventually_compress as stated; budget obstruction concerns the existing Archimedean estimate. TP-cheapness, all-conjugates house bounds, IsTarget, and integrality remain open; the exact principal-character contribution and Bertrand house growth are verified, while the optional GRH decomposition is conditional.",
                     "tags": [
                       "scope",
                       "caveat"
@@ -1152,7 +1172,7 @@
                 "label": "Specialized assembly theorem compatible with the Goldbach bridge",
                 "status": "unstarted",
                 "milestone": "MA2 §5 · MA8.1",
-                "summary": "Prove a specialized variant of assemblyStep producing a probe with the required two-equal-character format, sign f(i)=χ(−1), and bridge support. MA8.1 keeps this path pending; MA9 shows the prescribed-support multiplicity mechanism itself is capped at order 2 or budget-impossible, without showing such a probe cannot exist. MA11.2: this is no longer a uniformity escape — any specialized assembly theorem that keeps the cheap-locus vanishing has a threshold exceeding log₂ of the house bound of the cheap locus; only a variant that vanishes on finitely many prescribed atoms avoids the obstruction, and such a variant gives no separation.",
+                "summary": "Prove a specialized variant of assemblyStep producing a probe with the required two-equal-character format, sign f(i)=χ(−1), and bridge support. MA8.1 keeps this path pending; MA9 shows the prescribed-support multiplicity mechanism itself is capped at order 2 or budget-impossible, without showing such a probe cannot exist. MA11.2: this is no longer a uniformity escape — any specialized assembly theorem that keeps the cheap-locus vanishing has a threshold exceeding log₂ of the house bound of the cheap locus; only a variant that vanishes on finitely many prescribed atoms avoids the obstruction, and such a variant gives no separation. MA13 does not close this general node: its refutation covers only the explicit product candidate; other algebraic encodings and probes without the Atom/TP package remain open.",
                 "tags": [
                   "open"
                 ]

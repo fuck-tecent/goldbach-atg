@@ -10,7 +10,7 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 name = "ATG"
 roots = ["atg_type_ii", "ma2_prime_power", "ma4_root_degree", "ma8_n2_budget", "ma10_bridge",
   "ma11_uniform_threshold", "ma11b_grid_threshold", "ma11b2_b4", "ma11b5_reduced_locus",
-  "ma11b_principal", "ma12_product_probe"]
+  "ma11b_principal", "ma12_product_probe", "ma13_b5b3_admissibility"]
 
 [[lean_lib]]
 name = "Lib"

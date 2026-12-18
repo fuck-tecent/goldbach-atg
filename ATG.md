@@ -2879,6 +2879,21 @@ of `A` with the reverse containment needed by the grid theorem.
 
 ## 3. Lemma MA11-B3 — actual cheap-locus containment
 
+> **Status update (MA11.2.8):** B3 is split into B3a–B3d below. The finite-`n` wire construction B3b
+> is only a positive-or-negative experiment; no `ShortSupply` witness or counterexample has been
+> constructed, and all four nodes remain unstarted and off-path.
+
+> **Status update (MA11.2.9):** B3a is closed. The exact instance is specified and both smoke tests
+> are kernel-checked against the real `TP`/`ShortSupply`; the containment proposed here is refuted
+> whenever `w−g < 0`, a regime the source's hypotheses do not exclude. B3b–B3d remain unstarted and
+> must be stated for the amended instance. See the final milestone below.
+
+> **Status update (MA11.2.12–13):** B3b1 is closed negatively for the copied `posInstance`. On that
+> wire layout the grid atom `2^{i.1 ∧ i.2}` is not cheap at price `w−g = 1/2`, so
+> `¬ posInstance.containment` is kernel-checked. The general wire-price barrier is paper-level. Other
+> nonconstant/growing instances remain open under B3b2. B3c and B3d have no input for this instance,
+> but are not independently refuted. See the final milestone below.
+
 **Status: open / currently missing.**
 
 The library defines
@@ -2915,6 +2930,11 @@ prices, and a nonzero tensor can be cheap at zero. Growing `g(N)` can therefore 
 grid hypothesis fail unless a separate argument rules this out.
 
 ## 4. Lemma MA11-B4 — character house growth and composition
+
+> **Status update (MA11.2.12–13):** the growth inputs and the conditional composition below are
+> unchanged and stay verified, but the grid-containment premise is refuted on the copied
+> `posInstance` branch (MA11-B3b1). No nondegenerate growing character-grid instance is currently
+> known to satisfy that premise; other instances remain open under B3b2.
 
 **Status: growth inputs valid; composition conditional on MA11-B2 and MA11-B3.**
 
@@ -2958,7 +2978,8 @@ This is a conditional family statement, not yet a disproof for the actual charac
 
 > **Status update (MA11.2.3):** the normalized integral single-pair fragment is now proved exactly
 > in `ma11b5_reduced_locus.lean`, together with a general `θ≥1` no-go. The bridge-compatible
-> Goldbach application and a useful uniform budget remain open; see the final milestone below.
+> Goldbach application and a useful uniform budget remain open. MA11.2.6 splits these into B5a
+> (verified) and B5b (pending); see the final milestones below.
 
 **Status: open / pending.**
 
@@ -2981,9 +3002,9 @@ Uniform thresholds / character format as N varies       pending
 ├── current compression-step uniform threshold          dead / disproved (MA11-A)
 ├── algebraic grid theorem                              closed / verified (MA11-B1)
 ├── exact source instantiation                          pending / routine (MA11-B2)
-├── actual cheap-locus containment                      open (MA11-B3)
+├── actual cheap-locus containment                      split: B3a verified; B3b1 refuted on posInstance, B3b2 open; B3c–d instance-scoped (MA11.2.13)
 ├── character growth and composition                    conditional (MA11-B4)
-└── specialized / reduced-locus / copy-dependent forms  open (MA11-B5)
+└── specialized / reduced-locus / copy-dependent forms  split: B5a verified, B5b pending (MA11.2.6)
 ```
 
 No different proof, growing `g(N)`, bounded lifted `X`, or specialized variant is closed without the
@@ -3163,11 +3184,14 @@ is independent of the grid theorem and of all price and house hypotheses.
 ## 4. What this feeds, and what it does not
 
 For the `PairVanishes.far` direction `b=Y-a`, the normalized conditions at `u` are automatic from
-`Y(u)=a(u)=1`. The construction therefore supplies its vanishing and target-nonvanishing inputs.
-At positive copy number, `exists_coefficient_height` also shows that some exponential coefficient
-bound `|f(i)|≤exp(Fn)` exists. This is only a separate bound for each constructed probe: no fixed,
-`R`-independent height constant is claimed by that lemma. The alphabet bound, target bound,
+`Y(u)=a(u)=1`. Assuming `a≠Y`, `R>0`, and the rate restriction `θ·deg(q)<1` (or directly
+`θ·deg(q^R)<R`), the construction supplies its vanishing and target-nonvanishing inputs. The
+remaining `far` hypotheses, including `P≥0`, are not supplied. The alphabet bound, target bound,
 `D+F+4+H<θP`, and any quantitative conclusion still have to be supplied.
+
+**Height update (MA11.2.5):** the explicit power probe has a fixed exponential rate for each fixed
+`q`, independent of `R`; see the final section below. The rate still depends on the selected atom
+through `q=minpoly ℤ (a k)`, so this is not a height bound uniform over a varying reduced locus.
 
 Most importantly, the new `f` is **not** the prescribed `signProbe` from MA10. The construction
 controls target evaluation and local vanishing but does not prove the Goldbach readout identity
@@ -3185,7 +3209,8 @@ constraints are unaffected.
 
 **Resulting status:** the normalized integral single-pair fragment is **verified**; the unrestricted
 all-cheap-locus claim is not revived; the bridge-compatible specialized/copy-dependent Goldbach
-assembler is **pending**, not proved or disproved. MA11-B3 is untouched.
+assembler is **pending**, not proved or disproved. In MA11.2.6 these become respectively B5a and
+B5b. MA11-B3 is untouched.
 
 ## 5. Verification and scope
 
@@ -3209,7 +3234,7 @@ of the positive proof. Status (`verified`/`pending`/`unstarted`/`dead`) is track
 MA11-B1 is verified *and* off-path; MA11-B3 is unstarted *and* off-path; MA11.1 §3 is pending *and*
 off-path.
 
-Flagged (47 nodes): the MA3 obstruction audit subtree (including the logarithmic-independence
+Flagged (51 nodes after the B3 split in MA11.2.8): the MA3 obstruction audit subtree (including the logarithmic-independence
 shortcut), the MA9 prescribed-support subtree, MA11-A, the MA11-B1–B4 audit pieces, the MA11.1 §3
 budget limb and scope nodes, the withdrawn MA11/MA8 §2 claims, MA8 §3–§4 (conditional constraint
 and numerics), the dead representation/summation/finite-place/naive-`n=2`/Branch-1 leaves, the
@@ -3218,11 +3243,1105 @@ subtree.
 
 **Explicit exceptions (on-path).** MA11-B5 and its parent container are *not* off-path: MA11.2.3's
 normalized reduced-locus polynomial probe is a positive construction candidate (exact single-pair
-criterion, kernel-checked), with Goldbach readout compatibility, height rate, TP-cheapness,
-proximity budget, and uniform control still open. The secondary routes (Pressure/Sector, Fan,
-FrobRead, Primes/Digit) remain on-path as alternative positive routes, and the uniformity
-obligation itself is on-path — only its MA11-B audit is off-path. The required hard core
+criterion, kernel-checked), with Goldbach readout compatibility, height rates uniform over varying
+atoms, TP-cheapness, proximity budget, and uniform control still open. The secondary routes
+(Pressure/Sector, Fan, FrobRead, Primes/Digit) remain on-path as alternative positive routes, and
+the uniformity obligation itself is on-path — only its MA11-B audit is off-path. The required hard core
 (Goldbach-atom TP-cheapness, probe compatibility, multiplicity-supplied gain, quantitative passage)
 is on-path throughout.
 
 No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.5 — a fixed exponential height rate for the B5 power probe
+
+**Milestone type:** strengthening of MA11.2.3, formalized in the same
+`ma11b5_reduced_locus.lean`. No Type-II estimate or atom-uniform height bound is claimed.
+
+For `p : ℤ[X]`, define `absPoly p` by replacing every coefficient with its real absolute value, and
+set
+
+```text
+coeffMass p = (absPoly p)(1) = Σ_m |p_m|.
+```
+
+The coefficient-mass proof shows that this quantity is submultiplicative (`coeffMass_mul_le`), hence
+
+```text
+coeffMass (q^R) ≤ (coeffMass q)^R.
+```
+
+Possible collisions between prefix words are handled by the triangle inequality, so no injectivity
+or `u≠k` assumption is needed for the coefficient estimate. The resulting bound is
+`polynomialProbe_pow_le`:
+
+```text
+|polynomialProbe u k (q^R) i| ≤ (coeffMass q)^R.
+```
+
+If `q` is nonzero and nonconstant, its leading coefficient gives `1≤coeffMass q`. Put
+
+```latex
+M(q)=\operatorname{coeffMass}(q),\qquad
+F(q)=\frac{\log M(q)}{\deg q},\qquad n=R\,\deg q.
+```
+
+Then `polynomialProbe_pow_exp_height` proves
+
+```text
+|polynomialProbe u k (q^R) i| ≤ exp(F(q)·n).
+```
+
+Thus the rate is **independent of `R`**, exactly the shape required by `norm_splitDot_step` and
+`PairVanishes.far`. In the single-pair construction, `q≠0` follows from `q(Y(k))≠0`, and
+`0<deg q` follows because a degree-zero polynomial cannot vanish at `a(k)` while remaining nonzero
+at `Y(k)` (`natDegree_pos_of_separating`). The package
+`exists_singlePair_probe_with_height` combines target nonvanishing, all coefficients below `R`
+vanishing, and this fixed exponential height bound.
+
+The dependence is now explicit: `F(q)` is independent of the power and copy number, but it depends
+on `q`. For the minimal-polynomial construction, `q=minpoly ℤ (a k)`, so the rate can still vary
+with the selected atom. No bound uniform over the Goldbach atoms, over `N`, or over a growing
+reduced locus follows. Goldbach readout compatibility, `TP`-cheapness, and the proximity budget
+remain exactly as open as in MA11.2.3.
+
+The strengthened file compiles under the pinned Lean 4.36.0 / Mathlib snapshot with no `sorry`;
+all printed declarations, including the height results, use only
+`[propext, Classical.choice, Quot.sound]`. No production module, trusted import list, or platform
+catalogue was changed.
+
+---
+
+# MA11.2.6 — split MA11-B5 into the proved local probe and the open Goldbach application
+
+**Milestone type:** path-tree reorganization. No new Lean declaration and no change to the
+mathematical conclusions of MA11.2.3 or MA11.2.5.
+
+The former single B5 node mixed a completed local theorem with an unresolved application. It is now
+split as follows:
+
+```text
+MA11-B5  specialized / reduced-locus / copy-dependent variants   pending, on-path
+├── MA11-B5a  normalized single-pair / reduced-locus probe       verified, on-path
+└── MA11-B5b  Goldbach-compatible specialized assembler          pending, on-path
+```
+
+**B5a** contains exactly the kernel-checked positive fragment: the criterion `a≠Y` for normalized
+integral single-pair separation; the explicit `q^R` probe and its rate condition; the fixed
+exponential height `F(q)=log(coeffMass q)/deg q`; and the general `θ≥1` no-go. Calling this node
+`verified` does not assert an all-cheap-locus assembler or any Goldbach readout.
+
+**B5b** contains the remaining positive task. One and the same probe must carry B5a's vanishing and
+height conclusion as well as the MA10 Goldbach readout, while supplying `TP`-cheapness, target and
+proximity data, height control uniform over the selected atoms, and the required uniform `N,r`
+control. B5a's arbitrary polynomial probe is not `signProbe`, so B5b is not discharged by
+substituting that probe into the bridge. The MA9 support cap and MA6/MA7 padding constraints remain
+applicable.
+
+The parent B5 stays `pending`: one child is verified, but the Goldbach-compatible purpose of the
+variant remains open. Both nodes are on-path because B5a is a positive construction and B5b is a
+possible positive continuation; the auxiliary no-go does not make the parent an audit-only node.
+No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.7 — the node-sized B5b split: product algebra, normalization, fixed-`N` budget, uniformity
+
+> **Status update (MA12):** the explicit product algebra and nondegeneracy/normalization are now
+> paper-closed by the changed-legs construction in `ATG-probes-v2.tex`. The repeated-character product
+> family has an unconditional paper-level normalized-budget no-go. The literal B5b3 admissibility task
+> remains open, and B5b4 has no positive assembly for this failed family. General Q5 and the Type-II
+> target remain open. See the final milestone.
+
+**Milestone type:** refinement of the MA11.2.6 path-tree split. No new Lean declaration, no proof
+that the product candidate succeeds, and no Type-II estimate are claimed.
+
+B5b was still too broad: it combined the search for a compatible probe with all arithmetic and
+analytic obligations. It is now divided into four concrete nodes:
+
+```text
+MA11-B5b  Goldbach-compatible specialized assembler             pending, on-path
+├── B5b1  product-probe algebra                                 pending, on-path
+├── B5b2  product nondegeneracy and normalization               pending, on-path
+├── B5b3  selected-atom admissibility and fixed-N budget        pending, on-path
+└── B5b4  uniform asymptotic assembly                           pending, on-path
+```
+
+## 1. B5b1 — product-probe algebra
+
+Use a candidate `F=G·H`, where `G` is the form of MA10's `signProbe` and `H` is a normalized B5a
+polynomial separator on a fresh coordinate. The task is to define the ordered tensor-product probe
+representing this product and prove the exact affine-line coefficient identities. In particular,
+the degree-one readout must be
+
+```text
+F₁ = G₁·H(0) + G(0)·H₁,
+```
+
+and order-`R` vanishing of `H` must imply the required reduced-locus vanishing of `F`. This is a
+fixed-`N` algebraic task with no `TP`, price, or asymptotic hypothesis. It is the next concrete task,
+but it is not yet proved or formalized.
+
+## 2. B5b2 — product nondegeneracy and normalization
+
+Choose the fresh-coordinate legs so that `H₁=0` on the Goldbach line, then prove `H(0)≠0` and
+`F(Y)≠0`. Evaluate the resulting readout normalization exactly. Compute the product coefficient
+height from the known height of `signProbe` and B5a's rate `F(q)=log(coeffMass q)/deg q`.
+
+Every factor of `H(0)`, every normalization divisor, and every power of the copy number must be
+tracked explicitly. The purpose is to prevent an apparent norm-estimate saving from being erased by
+the subsequent readout normalization, as happened in the earlier pure-padding calculations. This is
+the arithmetic companion to B5b1, not an analytic success claim.
+
+## 3. B5b3 — selected-atom admissibility and fixed-`N` budget
+
+For the explicit product candidate, supply:
+
+* `qbar` integrality and the `IsTarget` representation;
+* all-conjugate lifted `TP` for the selected perturbed atoms;
+* the proximity vector `e` and its size bound;
+* the norm-step parameters and the strict gain `D+F+4+H < (θ'−θ)P`.
+
+Then compute the actual upper bound on the normalized Goldbach readout. This node depends on B5b1
+and B5b2 and **references MA11-B3 for the general `TP` obligation rather than duplicating it**. Its
+decisive test is whether the separator's coefficient height and readout normalization leave any
+genuine gain. The MA9 support cap and MA6/MA7 padding constraints remain mandatory checks.
+
+## 4. B5b4 — uniform asymptotic assembly
+
+Assume a family of fixed-`N` packages from B5b3 with controlled thresholds, heights, prices,
+proximity parameters, and readout normalizations. State the required uniformity in `N` and every
+auxiliary encoding parameter, justify any diagonal choice, absorb the non-unit reflected error, and
+derive the little-`o` conclusion.
+
+This is a precise conditional assembly task. It supplies neither the fixed-`N` packages nor any
+interchange of limits without hypotheses. B5b1 and B5b2 can be attacked independently; B5b3 depends
+on them and on the relevant admissibility inputs; B5b4 depends on a controlled B5b3 family.
+
+The path tree in `ATG.json` is synchronized with this split. B5a remains verified, while all four
+B5b subnodes remain pending and on-path. No production module, trusted import list, or platform
+catalogue was changed.
+
+---
+
+# MA11.2.8 — split MA11-B3 into instantiation, finite wire construction, TP propagation, and composition
+
+**Milestone type:** path-tree refinement and precise statement of the missing construction. No new
+Lean declaration, no `ShortSupply` witness, and no cheap-locus containment theorem are claimed.
+In particular, B3b is **not** presented as known-provable.
+
+B3 previously combined the choice of a source instance, explicit wire networks, an asymptotic limit,
+and the character application. It is now split as follows:
+
+```text
+MA11-B3   actual cheap-locus containment                         unstarted, off-path
+├── B3a   exact instance and smoke tests                         unstarted, off-path
+├── B3b   finite-n geometric-grid wire construction              unstarted, off-path
+├── B3c   conjugates, lifts, and the TP limit                    unstarted, off-path
+└── B3d   growing character grids and B4 composition             unstarted, off-path
+```
+
+## 1. B3a — exact instance and smoke tests
+
+> **Status update (MA11.2.9):** this node is closed. The instance is specified in `B3Instance`, both
+> smoke tests are kernel-checked against the real definitions, and the sign of `w−g` is settled:
+> the containment is false at a negative price. See the final milestone below.
+
+Before attempting a proof, specify the layout `L`, entry or Laurent lift `E`, price `w−g`, house
+bound, and geometric-grid width. Treat the sign of `w−g` explicitly; the source does not assume it
+is positive. Test zero and singleton-grid instances directly against the real `TP` and `ShortSupply`
+definitions.
+
+This small specification node is intended to detect malformed or false instances before substantial
+work on wire networks. It supplies no containment evidence by itself.
+
+## 2. B3b — finite-`n` geometric-grid wire construction
+
+> **Status update (MA11.2.12):** this node is closed negatively. The layout-specific counterexample
+> exists: for the amended instance, `¬ posInstance.containment` is kernel-checked in
+> `ma11b3b_rank_cut.lean`. See the final milestone below.
+
+For one geometric-grid atom at the canonical complex embedding and with the identity lift, seek an
+explicit finite-`n` construction containing all of the following:
+
+* a wire network and its exact cost bound;
+* the equality certified by `W.layout.Res`;
+* the short-sum decomposition and its cardinality bound.
+
+The target is a quantitative bound of the shape
+
+```text
+ShortSupply (L.pow n) (tpow a n)
+  (p·n + error(n)) (r·n + error'(n)),
+```
+
+with errors controlled well enough for the later `TP` limit. A first nonconstant test case is
+`a=(1,2)` on a two-letter format.
+
+**No proof of B3b is currently known.** The proved scalar bound `tensorSupply_geom_grid_le` counts
+only the values of the products; it supplies neither the wires nor the required summands. B3b may
+be resolved positively by explicit witnesses or negatively by a layout-specific counterexample. A
+counterexample would refute the proposed containment instance and would also be a valid resolution.
+
+## 3. B3c — conjugates, lifts, and the TP limit
+
+Conditional on B3b, propagate the finite-`n` construction through every required conjugate and every
+entry/Laurent lift. Integer grid coordinates should be fixed by conjugation, but that observation
+and all lift compatibilities still require exact proofs.
+
+Only after obtaining quantitative finite-`n` bounds should one derive
+
+```text
+∀ ε>0, ∀ᶠ n, ShortSupply (L.pow n) (tpow a n) ((p+ε)n) (εn).
+```
+
+No inference from scalar supply, or from finitely many values of `n`, to this eventual statement is
+claimed.
+
+## 4. B3d — growing character grids and B4 composition
+
+Conditional on B3a–B3c, choose growing house and grid parameters for the character format, verify
+the actual cheap-locus containment at the selected prices, and only then compose with the verified
+conditional MA11-B4 growth statements. This node supplies neither an unconditional character
+assembler disproof nor a uniform-threshold theorem.
+
+The dependency order is B3a → B3b → B3c → B3d, although counterexamples or simplifications found at
+any stage should be propagated back to the proposed instance. The path tree in `ATG.json` is
+synchronized. B3 and all four children remain `unstarted` and off-path because this is an audit of
+the grid-obstruction application, not a positive Type-II construction. No production module,
+trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.9 — B3a: exact instance, smoke tests, and the negative-price refutation
+
+**Milestone type:** kernel-checked specification and smoke tests for MA11-B3a (`ma11b3a_smoke.lean`,
+namespace `MA11B3a`, 0 `sorry`, all 57 declarations on `[propext, Classical.choice, Quot.sound]`),
+written against the **real** library definitions. No `ShortSupply` witness for a nonconstant grid
+atom, no cheap-locus containment at a nonnegative price, and no Type-II estimate are claimed.
+
+## 1. What is checked, and against what
+
+B3a asks for the real `TP` and `ShortSupply`, which exist only in `openai/math/lean`. The file
+therefore imports the library's own modules
+
+```text
+OAI.NumberTheory.Transcendence.Tensor.Dual.Spec         (Atom, EntryLift, Multiplicity)
+OAI.NumberTheory.Transcendence.Tensor.Dual.LaurentSpec  (LaurentLift, LaurentMultiplicity)
+OAI.NumberTheory.Transcendence.Tensor.Price.Basic       (Supply, ShortSupply, TP calculus)
+OAI.NumberTheory.Transcendence.Tensor.Price.Width       (Width, tp_format)
+```
+
+and is checked with the library's pinned toolchain, Lean `v4.34.1` — not with the port's `v4.36.0`
+snapshot. As in MA1, nothing is imported across the two. The check is
+
+```text
+cd ~/github.com/openai/math/lean
+lake env lean <this repository>/ma11b3a_smoke.lean     # EXIT=0, no sorry
+```
+
+## 2. The exact instance
+
+`B3Instance I X` bundles the hypotheses of `Multiplicity.lift` (`Dual/Spec.lean:56-71`) verbatim —
+layout `L : Layout Plane X`, entry lift `E : EntryLift I X`, target `Y : I → ℤ`, the parameters
+`w g d h B θ`, `Finite I`, `IsTarget L (E.act Y) w`, `Width L.supp 100`, `100 ≤ B`, both cardinality
+bounds, `0 < g ≤ d`, `1 ≤ d ≤ h`, `∀ T, TP L (E.act T) (w+h)`, `0 ≤ θ ≤ 1/2`, and the rate — and
+adds the geometric-grid width `W`. The cheap loci are the actual ones,
+
+```text
+cheapBase    = { a | Atom (fun T => TP L (E.act T)) B (w-g) a }
+cheapDir     = { b | Atom (fun T => TP L (E.act T)) B (w+d) b }
+geomGrid I W = { a : I → qbar | ∀ i, ∃ k ≤ W, a i = 2^k }
+containment  = geomGrid I W ⊆ cheapBase
+```
+
+The algebraic half of the containment is closed here: grid atoms are algebraic integers
+(`geomGrid_integral`), satisfy the source house bound `2^B` as soon as `W ≤ B` (`geomGrid_house`),
+and every conjugate fixes them (`geomGrid_conj`). Consequently (`containment_iff'`) the containment
+is equivalent to one price statement per atom,
+
+```text
+∀ a ∈ geomGrid I W,  TP L (E.act (fun i => (a i : ℂ))) (w-g).
+```
+
+## 3. The two smoke tests
+
+* **Zero instance.** `atom_zero` and `atom_zero_laurent`: the zero atom is integral, satisfies every
+  house bound, and is cheap at **every** price — negative prices included — after any entry or
+  Laurent lift. This discharges the direction-nonemptiness remark of MA11.2.1 §2
+  (`cheapDir_nonempty`) and puts the zero atom in the base locus at any price
+  (`zero_mem_cheapBase`).
+* **Singleton-grid instance.** For a general lift the all-ones atom is cheap exactly when the
+  lift's sign pattern is cheap (`atom_one_iff`), so the lift has to be priced. For the identity lift
+  of `Multiplicity.exists_sep` the answer is exact (`atom_one_iff_idLift`): cheap iff `0 ≤ B` and
+  `0 ≤ p`. `atom_one_iff_laurent` is the Laurent version, with the monomial pattern
+  `t ^ degree · * sign ·` at every `t ≠ 0`.
+
+At price zero nonzero tensors are cheap (`exists_ne_zero_tp_zero`), matching the remark of
+MA11.2.1 §3. None of this supplies a single wire for a nonconstant atom.
+
+## 4. The sign of `w−g`
+
+Wire networks never cost less than zero (`wires_cost_nonneg`), so `Supply L T p` is impossible for
+`p < 0` (`not_supply_of_neg`), a short sum at a negative price has no summands
+(`eq_zero_of_shortSupply_of_neg`), and therefore
+
+```text
+TP L T p  ∧  p < 0   ⟹   T = 0        (eq_zero_of_tp_of_neg, tp_neg_iff)
+```
+
+At a negative price the cheap tensors are exactly the zero tensor. The source's hypotheses force
+`0 ≤ w` (`isTarget_nonneg`), `0 ≤ w + h` (`w_add_h_nonneg`) and exclude the degenerate lift
+`sign = 0` (`sign_ne_zero`), but they do **not** force `0 ≤ w − g`. In that regime the proposed
+containment is false:
+
+```text
+w - g < 0   ⟹   no atom of geomGrid I W is cheap at price w-g
+```
+
+(`not_geomGrid_cheap_of_neg`, and `not_geomGrid_cheap_laurent_of_neg` for the Laurent lift.)
+`toyInstance` is a realizable instance of the source's hypotheses with `w − g < 0`
+(`toyInstance_neg`), and its containment is false (`toyInstance_not_containment`). The naive
+instance of MA11-B3 — the geometric grid inside the cheap base locus, read with the source's
+hypotheses as stated — is therefore refuted in that regime. This is the malformed-or-false instance
+the node was designed to detect.
+
+## 5. What this changes for B3b–B3d
+
+B3b–B3d are to be stated for the amended instance: `0 ≤ w − g` (equivalently `g ≤ w`), `W ≤ B`, and a
+lift whose sign pattern is priced; the identity lift remains the natural candidate. With these side
+conditions the B3b target is exactly the displayed price statement of §2, at the canonical
+embedding. The conjugate step of B3c for grid atoms is closed here (`geomGrid_conj`: the
+all-conjugates condition is a single condition), so B3c keeps only the lift compatibilities and the
+`TP` limit, and B3d keeps the growing-parameter choice. `posInstance` (one wire of price `1`,
+identity lift, `g = 1/2`) shows that the amended instance is non-vacuous and that the singleton smoke
+test passes there (`posInstance_one_mem_cheapBase`); its containment is the statement that every
+`{1,2}`-valued function on `Bool × Bool` is cheap at price `1/2` on the wire layout.
+
+The MA11.2 §4 sentence that the geometric grid "is cheap at every positive price level" is not
+contradicted; it is now confined to nonnegative prices, where it remains unproved.
+
+> **Status update (MA11.2.12):** that containment statement is false, and it is now kernel-checked:
+> `not_B3bTarget` and `posInstance_not_containment` in `ma11b3b_rank_cut.lean`. The amended instance
+> stays non-vacuous — the all-ones atom is still cheap at price `1/2` — but the non-local grid atoms
+> are not. See the final milestone below.
+
+## 6. Scope and caveats
+
+* B3a supplies no containment evidence at a nonnegative price, no `ShortSupply` witness for a
+  nonconstant grid atom, and nothing about `T_II(N)`, the character assembler, or uniformity.
+* The refutation concerns the proposed instance, not the grid theorem MA11-B1, which is conditional
+  on containment and is unaffected.
+* The Lean file is verified with the library's toolchain; no port-toolchain (`v4.36.0`) artifact is
+  claimed for it.
+* `ATG.json`/`ATG.html` are not yet re-synchronized: they still carry B3a as `unstarted`.
+
+The path tree after this milestone:
+
+```text
+MA11-B3   actual cheap-locus containment                    split, off-path
+├── B3a   exact instance and smoke tests                    verified (library toolchain), off-path
+├── B3b   finite-n geometric-grid wire construction         unstarted, off-path
+├── B3c   conjugates, lifts, and the TP limit               unstarted, off-path
+└── B3d   growing character grids and B4 composition        unstarted, off-path
+```
+
+B3b–B3d remain `unstarted` and off-path. No production module, trusted import list, or platform
+catalogue was changed.
+
+---
+
+# MA11.2.10 — split the principal-character obligation
+
+**Milestone type:** mathematical scope clarification and path-tree split, followed by Lean
+formalization of the exact contribution in `ma11b_principal.lean`. No Type-II estimate is claimed.
+The former single `unstarted` node "Principal-character main term" combined exact character
+accounting, a proved house-growth input, and an optional analytic GRH issue. Those are now separate.
+
+## 1. Principal exact contribution
+
+**Status: verified; on-path when used in the signed bridge.**
+
+For the principal character `χ₀`, one has `χ₀(s)=1` on units and `χ₀(s)=0` on nonunits, with
+`χ₀(-1)=1`. Hence
+
+```text
+Pχ₀ = Σ_{N/2<s<N, (s,N)=1} Λ(s),
+Dχ₀ = Σ_{m,n>U, 2mn<N, (mn,N)=1} a_m·Λ(n).
+```
+
+Its contribution to `S_N` is exactly `Dχ₀·Pχ₀`, and its normalized contribution to the Type-II sum is
+`Dχ₀·Pχ₀/φ(N)`. Here `Dχ₀` is signed, while `Pχ₀` is real and nonnegative. No nonprincipal GRH bound
+is needed for this accounting.
+
+This exact algebraic package is formalized in `ma11b_principal.lean`: `principal_apply`,
+`principal_neg_one`, `Pchi_one_eq_sum_filter`, `Pchi_one_eq_sum_real`, `Pchi_one_real_nonneg`,
+`star_Pchi_one`, `Dchi_one_eq_sum_filter`, `Dchi_one_eq_sum_real`, `principal_term_eq`,
+`charCorrelation_split_principal`, and `unitTypeII_eq_principal_add_rest`. The module compiles under
+the pinned Lean 4.36.0 / Mathlib snapshot with zero `sorry`, and `lake build ATG` succeeds. The key
+declarations use only `[propext, Classical.choice, Quot.sound]`.
+
+## 2. Principal house growth
+
+**Status: verified for the Bertrand lower bound; on-path when used in a house estimate.**
+
+MA11-B's kernel-checked `norm_Pchi_one_ge` proves, for even `N≥4`,
+
+```text
+|Pχ₀| ≥ log(N/2).
+```
+
+Thus any admitted direction atom with shared house `e^H` forces `e^H≥log(N/2)`. The stronger
+`Pχ₀∼N/2` follows by the standard Chebyshev/prime-number-theorem estimate, with the nonunit prime
+powers absorbed in the usual small error; that sharpening remains paper-level here.
+
+This node does not assert the unproved geometric-grid `TP` containment from MA11-B3.
+
+## 3. Principal-versus-nonprincipal analytic treatment
+
+**Status: pending and conditional; off-path unless a proof actually uses this decomposition.**
+
+Any argument applying nonprincipal GRH character bounds must separately handle the principal
+character, including the principal `L`-function pole where relevant. The MA10 exact bridge itself does
+not require such a decomposition. This optional analytic task must therefore not be presented as a
+necessary unresolved obligation for every ATG route.
+
+## 4. Resulting classification
+
+```text
+Principal-character main term                         pending, on-path
+├── exact principal-character contribution           verified, on-path
+├── principal house growth                           verified (Bertrand), on-path
+└── principal/nonprincipal GRH analytic treatment    pending, conditional, off-path
+```
+
+The parent remains pending as an aggregate because the optional GRH component is still pending; the
+exact algebraic and Bertrand house-growth components are both verified. No Type-II estimate,
+character-atom construction, or
+nonnegative-price grid-containment result is claimed. `ATG.json` is synchronized with this split. No
+production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.11 — split the quantitative use of exact vanishing
+
+**Milestone type:** mathematical scope clarification and path-tree split. No new Lean declarations and
+no Type-II estimate are claimed. The former node "Exact vanishing → quantitative `o(N)` smallness"
+suggested a direct implication and mixed two distinct library mechanisms with two Goldbach-specific
+obligations. Those are now separate.
+
+## 1. Exact vanishing to a local magnitude estimate
+
+**Status: verified generic library component; on-path.**
+
+`norm_splitDot_step` (`Dual/SplitPowerLocal.lean:98`) converts the full line-vanishing family,
+perturbation bound, degree eligibility, and gain hypotheses into
+
+```text
+‖splitDot f j a b‖ ≤ exp(n(D+F+4+H-(θ'-θ)P)).
+```
+
+This is a real quantitative estimate, but only after the entire local package is supplied. The source
+result is checked in its own library environment; no cross-toolchain import is claimed.
+
+## 2. Exact vanishing to root separation
+
+**Status: verified generic library component; on-path as an alternative mechanism.**
+
+`PairVanishes.far` (`Dual/SplitPowerLocal.lean:145`) uses order-zero vanishing and target nonvanishing
+to exclude excessive proximity to an integral target. It is not the same statement as
+`norm_splitDot_step`, and a proof need not use both. The parent node must not treat "separation" and
+the local magnitude estimate as one interchangeable step.
+
+## 3. Goldbach local admissibility and budget
+
+**Status: open; on-path.**
+
+This node requires the actual perturbation `e`, its size bound, the full line-vanishing family,
+atom/target admissibility, degree eligibility, proximity `P`, and a normalized negative exponent
+sufficient for the signed Goldbach readout. The corrected MA11.1 §3 calculation supplies conditional
+obstructions, not this package. The invalid `max` budget inference remains withdrawn.
+
+## 4. Uniform little-`o` assembly
+
+**Status: open; on-path.**
+
+This node requires uniformity in `N` and every auxiliary parameter, any diagonal choice of `n`, `r`,
+or proximity parameters, normalization by `n(n-1)φ(N)`, absorption of the nonunit reflected error
+`R_N`, and the quantifier order
+
+```text
+∀ ε>0, ∃ N₀, ∀ N≥N₀, |rawTypeII N|≤εN
+```
+
+along the intended even targets. No interchange of limits or uniformity is supplied by the local
+library estimates.
+
+## 5. Resulting classification
+
+```text
+Quantitative use of exact vanishing                  pending, on-path
+├── local magnitude estimate                         verified (library), on-path
+├── root-separation alternative                      verified (library), on-path
+├── Goldbach local admissibility and budget          pending, on-path
+└── uniform little-o assembly                        pending, on-path
+```
+
+The parent is renamed from an apparent direct implication to "Quantitative use of exact vanishing."
+Only the last two nodes are open Goldbach obligations; the two generic mechanisms are already
+established. No Type-II estimate, probe existence, or grid-containment result is claimed.
+`ATG.json` is synchronized with this split. No production module, trusted import list, or platform
+catalogue was changed.
+
+---
+
+# MA11.2.12 — B3b: the wire-layout refutation of the geometric-grid containment
+
+> **Status scope (MA11.2.13):** only the copied `posInstance` wire-layout package is refuted. Other
+> layouts, lifts, prices, and growing character-grid instances remain open. B3c/B3d are blocked for
+> this instance, not independently refuted. The B3b1/B3b2 split is recorded below.
+
+**Milestone type:** kernel-checked negative resolution of MA11-B3b for the copied `posInstance`
+(`ma11b3b_rank_cut.lean`, namespace `MA11B3b`, 46 declarations, 0 `sorry`, the three headline
+declarations on `[propext, Classical.choice, Quot.sound]`), written against the **real** library
+definitions. No `ShortSupply` witness for a nonconstant grid atom at the target cheap price, no general
+containment at a nonnegative price, and no Type-II estimate are claimed.
+
+## 1. What is checked, and against what
+
+B3b asks for the real `TP` and `ShortSupply`, which exist only in `openai/math/lean`. The file
+therefore imports the library's own modules
+
+```text
+OAI.NumberTheory.Transcendence.Tensor.Dual.Spec         (Atom, EntryLift, Multiplicity)
+OAI.NumberTheory.Transcendence.Tensor.Dual.LaurentSpec  (LaurentLift, LaurentMultiplicity)
+OAI.NumberTheory.Transcendence.Tensor.Price.Basic       (Supply, ShortSupply, TP calculus)
+OAI.NumberTheory.Transcendence.Tensor.Price.Width       (Width, tp_format)
+OAI.NumberTheory.Transcendence.MatrixApprox.Factor      (rank_le_iff_factor, le_rank_iff_op)
+```
+
+and is checked with the library's pinned toolchain, Lean `v4.34.1` — not with the port's `v4.36.0`
+snapshot. As in MA1, nothing is imported across the two. The check is
+
+```text
+cd ~/github.com/openai/math/lean
+lake env lean <this repository>/ma11b3b_rank_cut.lean     # EXIT=0, no sorry
+```
+
+The instance is `posInstance` of MA11-B3a, copied with all of its source hypotheses: the wire layout
+`posLayout` between two sites at distance `1` on the alphabet `Bool`, the identity lift, `w = 1`,
+`g = 1/2`, `d = 1`, `h = 2`, `B = 100`, `θ = 0`, `W = 1`.
+
+## 2. The cut bound
+
+The obstruction is a rank bound across the two sites. Read a tensor on `posLayout.pow n` as a
+`2^n × 2^n` matrix `matOf n U`, with rows the `s`-coordinates and columns the `t`-coordinates.
+
+`exists_cut_factor` shows that a tensor supplied by a wire network `W` factors through the labels of
+the wires crossing any cut `R` that separates the two sites:
+
+```text
+Supply (posLayout.pow n) U P,   s ∈ R,   t ∉ R
+  ⟹  matOf n U = X · Y
+      X : Matrix (Fin n → Bool) K ℂ,   Y : Matrix K (Fin n → Bool) ℂ
+      card K = 2 ^ (Σ_{i crossing R} bits (W.alphabet i))            (card_crossing)
+```
+
+Auxiliary sites are allowed anywhere in the plane. The proof splits the wire labels into crossing
+labels, labels internal to `R`, and labels internal to its complement (`labelEquiv`); the site-local
+factors of `Res` on either side depend only on that side's data, so the internal labels are summed
+out inside each factor. The conclusion is the usual "rank across a cut is bounded by the bond
+dimension across the cut", in the exact form `rank_le_iff_factor` consumes.
+
+## 3. A cheap cut exists
+
+`exists_sphere_cut` exhibits a cut of small capacity. Among the `N` spheres of radius `k/N` around
+the first site, one is crossed by wires of total bit size at most
+
+```text
+cost(W) + (Σ_i bits (W.alphabet i)) / N,
+```
+
+because a wire of length `ℓ` crosses at most `N·ℓ + 1` of the spheres (`card_grid_le`) and the two
+endpoint distances from `s` differ by at most `ℓ`. Choosing `N` large gives `supply_factor`: for
+every `δ > 0`,
+
+```text
+Supply (posLayout.pow n) U P   ⟹   matOf n U = X · Y   with   card K ≤ 2 ^ (P + δ).
+```
+
+This is the finite-`n` statement B3b asks for, read in the negative direction: a summand at price `P`
+has `s`–`t` rank at most `2^(P+δ)`, whatever the network and its auxiliary sites.
+
+## 4. The refutation
+
+The grid atom `gridAtom(i) = 2^{i.1 ∧ i.2}` lies in `geomGrid (Bool × Bool) 1` (`gridAtom_mem`). Its
+`n`-th tensor power is the matrix `[[1,1],[1,2]]^{⊗n}`, which is invertible, so `card_le_rank_tpow`
+gives `2^n ≤ rank`. On the other hand `TP posLayout gridT (1/2)` at `ε = 1/8` would give a short sum
+of at most `2^{n/8}` summands, each of rank at most `2^{(5/8+1/8)n}`, hence a matrix of rank at most
+`2^{(7/8)n}`. Therefore
+
+```text
+¬ TP posLayout gridT (1/2)                                                (not_tp_gridT)
+¬ ∀ a ∈ geomGrid (Bool × Bool) 1,
+    TP posLayout ((idLift (Bool × Bool)).act (fun i => (a i : ℂ))) (1/2)    (not_B3bTarget)
+¬ posInstance.containment                                                 (posInstance_not_containment)
+```
+
+The last statement is the B3b target for the amended instance of MA11.2.9 §5, read with the source's
+own hypotheses. The singleton smoke test of B3a is unaffected: the all-ones atom has rank `1` and
+stays cheap at price `1/2` (`posInstance_one_mem_cheapBase`), so the instance remains non-vacuous.
+
+## 5. The general barrier
+
+The same proof gives, for a wire layout `wire s t X` with `d = dist s t` and any tensor whose `s`–`t`
+matrix is invertible over `ℂ`,
+
+```text
+TP (wire s t X) T p   ⟹   p ≥ d · bits X.
+```
+
+Only the `posInstance` case (`d = 1`, `X = Bool`, `T = gridT`) is formalized here. In particular the
+non-local grid atoms — those whose `2 × 2` matrix has nonzero determinant, such as `2^{i.1 ∧ i.2}` —
+cost the full wire price `w` on this layout, never `w − g`. This is why the scalar bound
+`tensorSupply_geom_grid_le` could not be upgraded to a `ShortSupply` witness: the values of the
+products are small, but the required summands are not cheap.
+
+## 6. What this changes for B3b–B3d
+
+B3b is resolved negatively, in the sense of MA11.2.8 §2: a layout-specific counterexample refutes the
+proposed containment instance. B3c and B3d were stated conditionally on B3b, so for the amended
+instance they have no input left. A revival would require a different instance — a different layout or
+lift — and a fresh statement. Whether some nonconstant, growing character-grid instance admits a true
+containment remains open. Degenerate `W=0` singleton containment already exists and is irrelevant to
+the growing-grid application. The verified conditional composition of MA11-B4 keeps its hypotheses;
+this counterexample supplies no nondegenerate growing instance satisfying its grid-containment premise.
+
+## 7. Scope and caveats
+
+* The refutation concerns the proposed containment instance, not the grid theorem MA11-B1, which is
+  conditional on containment and is unaffected.
+* It says nothing about `T_II(N)`, the character assembler, uniformity, or any layout other than the
+  wire layout.
+* The Lean file is verified with the library's toolchain; no port-toolchain (`v4.36.0`) artifact is
+  claimed for it.
+* `ATG.json`/`ATG.html` are not re-synchronized by this milestone: they still carry B3b as
+  `unstarted`.
+
+The path tree after this milestone:
+
+```text
+MA11-B3   actual cheap-locus containment                    split, off-path
+├── B3a   exact instance and smoke tests                    verified (library toolchain), off-path
+├── B3b   finite-n geometric-grid wire construction         split / pending, off-path
+│   ├── B3b1  copied posInstance wire-layout package        dead / refuted, kernel-verified, off-path
+│   └── B3b2  other nonconstant/growing instances           open, off-path
+├── B3c   conjugates, lifts, and the TP limit               blocked for posInstance; open otherwise
+└── B3d   growing character grids and B4 composition        blocked for posInstance; open otherwise
+```
+
+No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.13 — B3b status split: the copied wire instance is dead, other instances remain open
+
+**Milestone type:** status/scope correction after independent audit of the rank-cut refutation. No new
+Lean declarations and no Type-II estimate are claimed.
+
+The B3b counterexample is accepted mathematically: the invertible `2×2` character grid matrix has full
+rank `2^n` after tensoring, while the assumed `TP` price `1/2`, with `ε=1/8`, gives rank at most
+`2^(7n/8)`. The cut factorization allows arbitrary auxiliary sites and arbitrary networks for the
+short-sum summands. The three headline declarations compile against the real library with only the
+standard axioms.
+
+The status split is:
+
+```text
+MA11-B3b  finite-n geometric-grid containment              pending, off-path
+├── B3b1  copied posInstance wire-layout package           dead, kernel-verified, off-path
+└── B3b2  other nonconstant/growing instances              open, off-path
+```
+
+**B3b1** contains `not_tp_gridT`, `not_B3bTarget`, and `posInstance_not_containment`. Its
+`MA11B3b.posInstance` is definitionally a copy of the B3a instance, not the same exported constant as
+`MA11B3a.posInstance`; the mathematical transfer is immediate, but no shared-definition or bridge
+theorem is claimed.
+
+**B3b2** covers other layouts, lifts, prices, and nonconstant growing character grids. The rank-cut
+argument does not apply to them without a fresh proof. Degenerate `W=0` singleton containment is
+already available and does not resolve this nonconstant/growing question.
+
+B3c and B3d are **blocked or inapplicable for the copied `posInstance` branch**, because its B3b
+premise is false. They remain open or unstarted for other instances and are not independently
+refuted. The general single-wire price barrier remains paper-level; only the `posInstance` case is
+formalized in `ma11b3b_rank_cut.lean`.
+
+This result does not alter B5b3. It would affect B5b3 only if that positive construction used the
+same copied wire layout, identity lift, price `1/2`, and the implicated nonconstant grid atom or full
+grid. Selected-atom admissibility otherwise remains open and on-path.
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation-only update. No production module,
+trusted import list, or platform catalogue was changed.
+
+---
+
+# MA12 — the corrected product construction and the repeated-character normalized-budget no-go
+
+**Milestone type:** paper-level mathematical construction and analytic proof, independently audited in
+`ATG-probes-v2.tex` / `ATG-probes-v2.pdf`. No new Lean declarations and no Type-II estimate are
+claimed. The v2 document supersedes the erroneous portions of `ATG-probes.tex`.
+
+This milestone records genuine progress on Q4 and on a **restricted** form of Q5. The explicit B5
+product algebra is repaired, and the repeated-character product family is closed negatively for the
+stated normalized estimate. The original uniform Type-II problem and general Q5 remain open.
+
+## 1. Correction of the pure-character terms
+
+With `G(X)=Σ_χ χ(-1)X_χ²`, the correct identity is
+
+```text
+G(A+zB)=G(A)+2zS_N+z²G(B),   S_N=φ(N)·T^×(N).
+```
+
+The initial pure-zero assertions were false: Dirichlet orthogonality selects multiplicative
+congruences for these terms. Exact counterexamples occur at `N=100` for `G(B)` and `N=160` for `G(A)`.
+All v1 statements relying on pure zero vanishing are superseded.
+
+For the product candidate, the exact degree-one readout is
+
+```text
+c·(2J(y)S_N+G(A)J₁),
+```
+
+so the intended normalization requires `G(A)J₁=0`. On the original reduced line, vanishing always
+holds through degree `d-1`, holds through `d` exactly when `G(A)=0`, and holds through `d+1` exactly
+when additionally `S_N=0`.
+
+## 2. B5b1/B5b2 are paper-closed for the explicit changed-legs candidate
+
+V2 gives a valid ordered product with no duplicated or lost support words. It also gives explicit
+integral targets, nonvanishing criteria, and exact normalization factors.
+
+To obtain the extra reduced-line degree, transform each nonreal conjugate pair by real and imaginary
+coordinates, with the indicated sign on the imaginary `B` coordinate. The pure terms become signed
+absolute squares and vanish by the correct additive interval argument, while the mixed correlation is
+preserved:
+
+```text
+G(A♯)=G(B♯)=0,   [A♯,B♯]=S_N,
+G(A♯+zB♯)=2zS_N.
+```
+
+The resulting product has `Q₁=2cρ^d S_N` and the full required reduced-line vanishing range for every
+`d≥1`. Its target is nonzero, `H₁=0`, `H(0)=ρ^d≠0`, its coefficient height is one, and the house cost
+satisfies `M♯≤√2·M`. With all character positions allowed and `ρ=1`, the readout factor is exactly
+`n(n-1)`.
+
+Thus:
+
+* **B5b1 (product algebra): paper-closed for this explicit candidate.**
+* **B5b2 (nondegeneracy and normalization): paper-closed for the same candidate.**
+
+These are not Lean/kernel verification claims and do not assert normalized gain.
+
+## 3. The signed arithmetic lower bound is repaired
+
+V2 proves, by a paper-level circle-method argument,
+
+```text
+max_{2≤N≤X, 2|N} |T^×(N)| ≫ X^(3/5)/(log X)².
+```
+
+Consequently, `|T^×(N)|≫N^(3/5)/(log N)²` along an unbounded sequence of even `N`, with the same
+statement for `|T(N)|` after absorbing the nonunit error.
+
+The initial proof's absolute bound for the first complementary term was too large. V2 replaces it by
+an exact moving-cutoff interval and samples each truncated exponential sum separately. This gives
+
+```text
+Σ_{α∈A} |I₀(α)| ≪ X^(8/5).
+```
+
+The remaining complementary term is `X^(19/10+o(1))`; both are `o(X²/log²X)`, so subtraction preserves
+the prime lower bound. The final large-sieve maximization and nonunit-error passage were independently
+checked. This is a paper proof, not a formalized theorem.
+
+## 4. Restricted Q5: an unconditional normalized-budget no-go
+
+For a nonzero probe, let `V` be the total ordered-word mass of its surviving collected monomials. Under
+the exact local vanishing and size hypotheses, the normalized budget satisfies the support bound
+
+```text
+B ≥ exp(4n)/(n·3^(n-1)) · (L^n/V) · |T^×(N)|/N.
+```
+
+If every surviving monomial contains two occurrences of some common character letter, then
+
+```text
+V ≤ C(n,2)·φ(N)·L^(n-2).
+```
+
+The resulting prefactor has a strictly positive infimum over all `n≥2`, including when `n` varies with
+`N`. Combining this with §3 and `φ(N)≫N/log N` gives an absolute `c₀>0` and an unbounded sequence of
+even `N` on which every probe in this repeated-character support class has
+
+```text
+B ≥ c₀·N^(3/5)/(log N)^3.
+```
+
+Therefore no choice of probes in this class can certify little-`o` through the displayed normalized
+estimate at all sufficiently large even `N`. The conclusion covers arbitrary admissible perturbations,
+ordered tensor representations, and products `GJ`, including separators depending on character letters.
+It does not apply to unrelated support patterns or sharper estimates.
+
+The separate fixed-character-leg bound (6), including its `φ(N)N` and `φ(N)log N` scale and rescaling
+conclusions, was also checked and is correct: it retains the alphabet factor `L²`. An earlier audit
+objection that omitted `L²` was withdrawn.
+
+## 5. Consequences for the B5b split
+
+* **B5b1 and B5b2:** paper-closed as described in §2.
+* **B5b3:** the literal selected-atom admissibility task is not closed. `qbar` integrality and
+  all-conjugate lifted `TP` are not supplied. Independently, §4 rules out uniform normalized gain for
+  this repeated-character product family through the stated estimate.
+* **B5b4:** no positive uniform assembly exists for this failed family through that estimate. V2 does
+  supply a paper-level conditional infimum/diagonal-assembly criterion, including nonunit-error
+  absorption, but this is not a Goldbach little-`o` theorem.
+
+Thus the **B5 product route is closed negatively for the normalized-gain purpose**, while
+selected-atom routes outside that support class remain open. General Q5 is not resolved.
+
+## 6. Independent analytic results
+
+The uniform identity
+
+```text
+2T(N)=R_2(N)-N·𝔖(N)+O_J(N(log N)^(-J))
+```
+
+and the almost-all polylogarithmic exceptional-set upper bound were independently audited without
+mathematical error. Their singular-series normalization, Bombieri–Vinogradov ranges, major/minor arcs,
+and exception counts are consistent. They are independent of the probe no-go and do not supply the
+missing uniform minor-arc bound needed for binary Goldbach.
+
+## 7. Verification and scope
+
+`ATG-probes-v2.tex` compiles successfully and produces a 15-page PDF. Independent audits covered the
+pure identities, product and changed-leg constructions, normalized support bounds, repaired signed
+lower bound, and independent analytic results. No new Lean verification is claimed.
+
+Nothing here proves or disproves `T_II(N)=o(N)` in general, supplies an arithmetic-admissible positive
+probe, or settles unrestricted Q5. `ATG.json`/`ATG.html` are not synchronized by this documentation
+update. No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA13 — MA11-B5b3 is refuted for the explicit product candidate
+
+**Milestone type:** disproof of a pending node. Paper-level argument (Hermite–Lindemann / Baker plus
+an elementary fixed-`N` budget computation), with the algebraic core formalized in
+`ma13_b5b3_admissibility.lean` (namespace `B1B1Port.MA13`, no `sorry`, every printed declaration
+`[propext, Classical.choice, Quot.sound]`). No Type-II estimate is claimed.
+
+This milestone closes MA11-B5b3, which MA11.2.7 left `pending` and MA12 §5 recorded as "the literal
+selected-atom admissibility task is not closed". The literal task is not merely unproved: for the
+explicit product candidate it is **false**, and its budget half has no gain at any fixed `N`.
+
+## 1. Verdict
+
+B5b3 asks, for the explicit product candidate, for four things. The answers are:
+
+| B5b3 obligation | answer |
+|---|---|
+| `qbar` integrality of the selected atoms | **impossible** — the reflected leg has a transcendental coordinate at every even `N ≥ 4` (§2) |
+| `IsTarget` representation and all-conjugate lifted `TP` | **moot** — `Atom` cannot be formed for this leg at all, so no `TP` instance is even statable |
+| proximity vector `e` and its size bound | supplied: `e = (0,ρ)`, `‖e‖∞ = ρ = exp(H−P)` (§3) |
+| norm-step parameters, strict gain, normalized readout bound | **computed exactly, and it is `≫ 1`** at every even `N ≥ N₀`, uniformly in every admissible parameter (§3) |
+
+Consequently B5b3 and B5b4 are **closed negatively for the explicit product candidate**. B5b1 and
+B5b2 remain exactly as MA12 §2 records them — valid algebraic statements about the changed-legs
+product — but they no longer feed a positive route. The B5b product route is therefore dead **for
+the literal character legs**, and the surviving selected-atom route is the MA4 root-degree encoding,
+which is not covered by either this refutation or MA12's repeated-character no-go (§4).
+
+## 2. The integrality obligation is false, not open
+
+The framework's `Atom` (`Dual/Spec.lean:37`) is a structure over a map `T : I → qbar`; its first
+field is `integral (i : I) : IsIntegral ℤ (T i)`. The explicit product candidate of MA11.2.7 uses
+the MA10 legs `a(χ) = D_χ`, `b(χ) = conj P_χ` on `I = Chars ⊕ {1}`, and the MA12 changed legs keep
+every real character unchanged (`ATG-probes-v2.tex` page 12: "Keep the entries of real characters
+unchanged"), so in both cases the coordinate of the reflected leg at the principal character is
+`conj P_χ₀ = P_χ₀`.
+
+**Proposition 2.1.** For every even `N ≥ 4` there is an integer `m_N ≥ 2` with
+
+```latex
+P_{\chi_0}(N)=\sum_{\substack{N/2<s<N\\(s,N)=1}}\Lambda(s)=\log m_N .
+```
+
+Indeed `Λ(s) = log(minFac s)` on prime powers and `0` otherwise, so the sum is the logarithm of the
+product of the primes occurring as bases of prime powers in `(N/2,N)` coprime to `N`. Bertrand's
+postulate gives a prime `p` with `N/2 < p ≤ N`; `N` even and `N ≥ 4` is not prime, so `p < N`, and
+then `p ∤ N` (otherwise `N ≥ 2p > N`). Hence `p` occurs in the product and `m_N ≥ p ≥ 2`.
+This is kernel-checked: `Pchi_principal`, `reflectedUnitMass_eq_log`, `exists_prime_reflected`,
+`two_le_reflectedUnitProd`, `bridgeB_principal`.
+
+**Proposition 2.2 (Hermite–Lindemann).** For an integer `m ≥ 2`, `log m` is transcendental over `ℚ`.
+Indeed `log m ≠ 0` and `exp(log m) = m` is algebraic, whereas `exp` of a nonzero algebraic number is
+transcendental.
+
+**Corollary 2.3.** For every even `N ≥ 4` the principal-character coordinate of the reflected leg is
+transcendental, hence is not the image of any element of `qbar = algebraicClosure ℚ ℂ` under the
+canonical inclusion. Therefore there is **no** `T : I → qbar` whose coordinates are those of the
+reflected leg, and a fortiori no `T` satisfying the `Atom` integrality field. This is formalized as
+`no_qbar_lift_bridgeB`, `no_atom_integral_bridgeB`, and the packaged
+`ma13_reflected_leg_not_qbar`, which takes as its only hypothesis the classical statement
+`∀ m ≥ 2, log m` transcendental.
+
+Two remarks complete the picture.
+
+* **No accidental cancellation.** MA2 §2 and MA8 §5 left open whether the aggregated coordinates
+  could cancel to an algebraic number. Baker's theorem on linear forms in logarithms settles it:
+
+  ```latex
+  D_\chi=\sum_p\gamma_{p,\chi}\log p,\qquad
+  \overline{P_\chi}=\sum_p\delta_{p,\chi}\log p,
+  \qquad \gamma_{p,\chi},\delta_{p,\chi}\in\mathbb Z[\zeta_N],
+  ```
+
+  so **every coordinate of the literal legs is either exactly `0` or transcendental**. The MA12
+  changed legs `√2·Re B_χ`, `−√2·Im B_χ` are algebraic linear combinations of the same forms, so the
+  same conclusion holds for them. Since the principal-character coordinate is nonzero, the
+  `Atom` integrality obligation fails; Baker is needed only to say that *all* nonzero coordinates
+  fail, while the single principal coordinate (which is what refutes B5b3) needs only
+  Hermite–Lindemann.
+
+* **The B5a separator also cannot be built at that coordinate.** MA11.2.3's reduced-locus probe
+  takes `q = minpoly ℤ (a k)`, which requires `a k` to be an algebraic integer. At the
+  principal-character coordinate no nonzero integer polynomial vanishes at all. This is formalized
+  as `no_separator_poly` / `ma13_no_separator`. Scope: this blocks the separator at *that*
+  coordinate only. A separator on the fresh coordinate is still available — MA12's monomial
+  `J(y)=y_u^d` needs no algebraicity there — so this bullet constrains the reduced-locus route
+  rather than closing it; the `Atom` obstruction of Corollary 2.3 is the decisive one.
+
+The only non-elementary input is a classical transcendence theorem that Mathlib does not contain;
+it is stated as an explicit hypothesis in the Lean file, and everything else is kernel-checked.
+
+## 3. The fixed-`N` budget leaves no gain
+
+For the explicit changed-legs candidate the admissible parameters are forced up to the free
+parameters `(n, γ, ρ)`:
+
+```text
+I = Chars ⊕ {u},  L = φ(N)+1,  D = log(φ(N)+1),  F = 0,  H = log M,
+M = max(1, ‖A♯‖∞, ‖B♯‖∞),  P = log(M/ρ),  e = (0,ρ),
+n = d+2 ≥ 3,  θ = 1/n,  θ' = (d+1−γ)/n,  0 < γ < d (the paper writes 0 < γ ≤ 1, which is
+  automatic for d ≥ 2),  0 < ρ ≤ 1,
+K = 2cρ^d with c = C(n,2) (all placements) or c = 1 (concatenation).
+```
+
+Here `θ' n < d+1` is exactly the reduced-line vanishing range
+`P_f(a♯−e+z(b♯+te)) = 2cρ^d t^d z^{d+1} S_N`, and `θ n ≥ 1` is degree-one eligibility. With
+`λ = n(θ'−θ) = d−γ`, `norm_splitDot_step` gives `|T^×(N)|/N ≤ B` with
+
+```latex
+\mathcal B=\frac{\exp\!\bigl(n(D+F+4+H)\bigr)\,\delta^{\lambda}}{|K|\,\varphi(N)\,N}
+=\frac{(\varphi(N)+1)^n e^{4n} M^{2+\gamma}}{n(n-1)\,\rho^{\gamma}\,\varphi(N)\,N}.
+```
+
+This is MA12's (3); the point here is that it can be minimized explicitly.
+
+**The strict gain and a small bound are in direct conflict.** B5b3 also asks for the strict gain
+`D+F+4+H < (θ'−θ)P`. With the parameters above it is equivalent to
+
+```latex
+\log(1/\rho)\ >\ \frac{d+2}{d-\gamma}\bigl(\log(\varphi(N)+1)+4\bigr)
++\frac{2+\gamma}{d-\gamma}\log M ,
+```
+
+so `ρ` must be exponentially small in `φ(N)` and polynomially small in `M`. But `B` contains
+`ρ^{−γ}`, so making the strict gain hold only makes `B` larger. There is no parameter regime in
+which both the strict gain and `B ≤ ε` hold: the optimum computed below lies at `ρ = 1`, where the
+strict gain fails by a wide margin, and the strict-gain regime is strictly worse for the bound.
+
+**Proposition 3.1.** For every even `N ≥ 4` with `S_N ≠ 0` (equivalently `T^×(N) ≠ 0`; otherwise the
+readout itself vanishes and the node is vacuous) and every admissible `(n,γ,ρ)`,
+
+```latex
+\mathcal B\ \ge\ \frac{(\varphi(N)+1)^n e^{4n}M^2}{n(n-1)\,\varphi(N)\,N}
+\ \ge\ \frac{e^{4n}h^{n-2}M^2}{n(n-1)\,N}
+\ \ge\ \frac{e^{12}}{6}\cdot\frac{hM^2}{N},
+\qquad h=\varphi(N)\ge 1 .
+```
+
+The first bound is the **exact infimum** over `(γ,ρ)`: as a function of `ρ` the quantity
+`M^{2+γ}/ρ^γ` is decreasing while `ρ ≤ M` and, if `ρ > 1` is allowed, the admissible `M` becomes
+`max(M,ρ)` and the expression is increasing in `ρ` beyond that point; the optimum is therefore
+`M^{2+γ}/ρ^γ = M²`. With the paper's constraint `ρ ≤ 1 ≤ M` the same value is approached by
+`ρ = 1` and `γ ↓ 0`. The second inequality uses `(h+1)^n/h ≥ h^{n−1}`, the third `n ≥ 3`.
+
+**Corollary 3.2.** The principal-character coordinate gives `M ≥ P_χ₀(N)`, so:
+
+* by the prime number theorem, `Σ_{N/2<s<N}Λ(s) = N/2 + o(N)`, and the nonunit powers of primes
+  dividing `N` cost at most `Σ_{p|N} log p ≤ log N`, hence `P_χ₀(N) = N/2 + o(N)`, `M ≥ cN`, and
+
+  ```latex
+  \mathcal B\ \ge\ \frac{e^{12}c^2}{6}\,N\ \longrightarrow\ \infty ;
+  ```
+
+* even without the prime number theorem, Bertrand gives `M ≥ log(N/2)`, and the standard
+  `φ(N) ≫ N/log log N` gives `B ≫ e^{12}(log N)²/(log log N) → ∞`.
+
+In both versions the bound is `≥ 1` for all sufficiently large even `N`, **uniformly in the copy
+number `n` and in every auxiliary parameter**. For instance at `N = 1000`, `n = 3`, `γ = 1`, `ρ = 1`
+the formula gives `B > 5·10^14`.
+
+So the "decisive test" of B5b3 — whether the separator's coefficient height and readout
+normalization leave any genuine gain — has a negative answer at every fixed `N`: the normalized
+readout bound is not small, it is unbounded. This does not replace MA12 §4, which covers *arbitrary*
+admissible perturbations at the price of the deep signed lower bound and therefore only along an
+unbounded subsequence. It complements it by carrying out the fixed-`N` computation that B5b3
+actually asks for, with no arithmetic input beyond the size of a single coordinate: the format cost
+`(φ(N)+1)^n` and the leg size `M^n` are both large, while the readout normalization
+`|K| = 2cρ^d ≤ 2c` is bounded.
+
+## 4. Scope: what this does and does not close
+
+* **Closed.** MA11-B5b3 for the explicit product candidate, and with it MA11-B5b4 for that
+  candidate. The literal character legs (original or changed) can never be `qbar`-valued, so the
+  `Atom` package — integrality, house, all-conjugate `TP`, and the `IsTarget` format that goes with
+  it — cannot be instantiated for the bridge legs.
+
+* **Not closed.**
+  1. The MA4 **root-degree repair**: the atoms `q^{1/r}−1`, `p^{1/r}−1` are algebraic integers with
+     the proved house bound (`ma4_root_degree.lean`); its index type `Q ⊕ P ⊕ {1}` contains no
+     character letters at all and its support words carry one `Q` and one `P` coordinate, so
+     MA12's repeated-character support bound does not apply; and its readout `A_r` is only
+     asymptotically `T^×/r²`. So neither MA12's support no-go nor this refutation applies to it.
+     Its `TP`-cheapness, proximity, and MA5's sharp budget remain open.
+  2. Any other algebraic encoding of the signed character correlation, and any probe whose
+     vanishing is obtained without the framework's `Atom`/`TP` package. (Note that
+     `norm_splitDot_step` itself does not require integrality; the obstruction is specifically the
+     `Atom`/`TP`/`IsTarget` package that B5b3 asks for.)
+  3. The Type-II estimate itself. Nothing here touches `T_II(N)=o(N)`, and no statement about
+     `rawTypeII` or about the principal-character main term is made.
+
+* **Relation to MA12 §4.** The repeated-character normalized-budget no-go remains valid and
+  unchanged. MA13 does not use it: the two refutations are independent, and MA13's is a fixed-`N`
+  statement.
+
+## 5. Verification and scope
+
+`ma13_b5b3_admissibility.lean` compiles under Lean 4.36.0 / Mathlib
+`fc4f59e577feb1a4956671bc04ac18aaaf8cd842`; `lake build ATG` succeeds and all printed declarations
+use only `[propext, Classical.choice, Quot.sound]`. The paper-level inputs are Hermite–Lindemann
+(used only through the explicit hypothesis), Baker's theorem (used only for the "all nonzero
+coordinates" remark), Bertrand's postulate (kernel-checked), and the prime number theorem or the
+standard totient lower bound (used only in Corollary 3.2, in the two alternative forms displayed).
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation update; the tree node
+`ma11-b5b3-admissibility-fixed-budget` should become `dead` for the explicit product candidate, with
+the root-degree selected-atom route split off as a separate node. No production module, trusted
+import list, or platform catalogue was changed.

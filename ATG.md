@@ -3756,7 +3756,14 @@ the local magnitude estimate as one interchangeable step.
 
 ## 3. Goldbach local admissibility and budget
 
-**Status: open; on-path.**
+> **Status update (MA14):** this aggregate mixed several independently falsifiable obligations and was
+> too coarse for a single positive resolution. It is now split, for the MA4 root-degree candidate left
+> open by MA13, into the algebraic/readout core, perturbation and proximity, target/`TP`
+> admissibility, full line vanishing and degree eligibility, and the normalized fixed-`N` budget. The
+> explicit literal-character product candidate remains dead by MA13; other encodings are not covered
+> by this route-specific split.
+
+**Status: open; on-path; split in MA14.**
 
 This node requires the actual perturbation `e`, its size bound, the full line-vanishing family,
 atom/target admissibility, degree eligibility, proximity `P`, and a normalized negative exponent
@@ -3764,6 +3771,12 @@ sufficient for the signed Goldbach readout. The corrected MA11.1 §3 calculation
 obstructions, not this package. The invalid `max` budget inference remains withdrawn.
 
 ## 4. Uniform little-`o` assembly
+
+> **Scope update (MA14):** the normalization `n(n-1)φ(N)` below is that of the character bridge, not
+> a universal normalization for every encoding. The root-degree route must use its exact finite-`r`
+> readout normalization, including `r²` and any ordered-support factor. Its root-approximation error,
+> uniform or diagonal choice of parameters, nonunit reflected error, and final epsilon quantifiers
+> remain in this node, outside the fixed-`N` local package.
 
 **Status: open; on-path.**
 
@@ -4345,3 +4358,599 @@ standard totient lower bound (used only in Corollary 3.2, in the two alternative
 `ma11-b5b3-admissibility-fixed-budget` should become `dead` for the explicit product candidate, with
 the root-degree selected-atom route split off as a separate node. No production module, trusted
 import list, or platform catalogue was changed.
+
+---
+
+# MA14 — node-sized split of Goldbach local admissibility and the fixed-`N` budget
+
+**Milestone type:** mathematical scope clarification and path-tree split. No new Lean declarations and
+no Type-II estimate are claimed. All verification labels below are inherited from the cited earlier
+milestones; this milestone does not rerun or enlarge them.
+
+MA11.2.11 §3 asked one node to supply the perturbation, its size, full line vanishing, atom and target
+admissibility, degree eligibility, proximity, and a normalized Goldbach estimate. That is the whole
+fixed-`N` joint local package rather than a node-sized theorem. Its components have different inputs
+and can fail independently: MA13, for example, refutes both the integrality and the numerical budget
+of the explicit product candidate. This milestone separates the obligations without claiming that
+their constructions are independent or that any open component has been solved.
+
+## 1. Route scope and the exact theorem boundary
+
+The split is scoped to the **ordered pair-supported `f=M` root-degree candidate** of MA4–MA7. MA13
+closes the explicit literal-character product candidate and explicitly leaves this root-degree repair
+open. Non-pair-supported probes, other algebraic encodings, and arguments avoiding the
+`Atom`/`TP`/`IsTarget` package remain outside this split; none is hereby closed.
+
+It is also important not to ascribe extra hypotheses to the generic local theorem. The source
+`norm_splitDot_step` requires the format and coefficient bounds, entry houses, `0≤P`, the perturbation
+bound, the full line-vanishing family when `P>0`, and degree eligibility. It does **not** itself require
+`Atom`, `IsTarget`, or `TP`. Those conditions enter when the selected-atom assembler is used to supply
+vanishing. Consequently L3 below is on-path for that implementation, but a direct proof of the same
+`hvan` package without the assembler could bypass it, as MA13 §4 already observes.
+
+The former aggregate is therefore renamed for this branch:
+
+```text
+Root-degree pair-supported local admissibility and fixed-N budget    pending, on-path
+```
+
+“Fixed-`N`” also means fixed finite encoding parameters for the local estimate. No diagonal choice or
+uniformity in `N` is included in L1–L5. L1 recalls the fixed-`N` root limit only as an exact readout
+identity; no quantitative use of that limit is included, and L5's conclusion is strictly finite-`r`.
+
+## 2. L1 — algebraic atoms, houses, and the exact readout
+
+**Status: verified in the stated scope; on-path.**
+
+L1 collects only the existing positive algebraic core from `ma4_root_degree.lean`:
+
+* `q^(1/r)−1` and `p^(1/r)−1` are algebraic integers, with the proved all-conjugates house bound and
+  the MA5 additive-constant correction;
+* the pair-supported split-power and `splitDot` evaluations give the finite double sum `A_r`;
+* for fixed finite data, `r²A_r→T^×` as `r→∞`;
+* for the general-`n` ordered-pair convention, the exact readout includes the `n(n-1)` placement
+  normalization recorded in MA6.
+
+This node does not supply `IsTarget`, `TP`, a perturbation, `hvan`, a useful coefficient-height rate,
+or uniformity. In particular, the explicit bridge functional `f=M` is not known to be `0/±1`-valued,
+and the generic assembler's existential probe is not known to equal that functional or to have its
+support. The corrected MA7 Branch-2 coefficient identities remain independently audited paper-level
+results; L1 does not relabel them as new kernel-checked declarations.
+
+## 3. L2 — Branch-2 perturbation and proximity certificate
+
+**Status: pending; on-path.**
+
+For the surviving ordered-pair model, specify the actual perturbation `e` and numerical data `H,P`,
+and prove the exact local size package:
+
+```text
+‖a i‖ ≤ exp H,   ‖b i‖ ≤ exp H,
+0 ≤ P,           ‖e i‖ ≤ exp(H-P).
+```
+
+The intended nondegenerate gain branch also needs `P>0`, since that is what activates the full `hvan`
+hypothesis of `norm_splitDot_step`. The construction must identify every base, direction, and
+perturbed-line atom later used by L3 and L4.
+
+The existing branch analysis narrows but does not discharge this task. MA6 closes Branch 1
+(`e(1)=1`) analytically because `P≤H` leaves a positive Archimedean exponent, including under the
+studied padding rescaling. Corrected MA7 leaves Branch 2 (`e(1)≠1`) open at `R=1`. MA4/MA5's proximity
+calculation, including the conditional bound `P>4L_N/(n-4)` under the current assembler constraints,
+is a necessary test, not a construction of `e` and not a sufficient budget theorem.
+
+## 4. L3 — target representation and selected-atom `TP` admissibility
+
+**Status: unstarted as a complete Goldbach package; on-path for the assembler implementation.**
+
+Once L2 fixes the selected configurations, supply the arithmetic admissibility needed by the intended
+assembler:
+
+* the actual integral target and its `IsTarget` representation;
+* the format, house, and price hypotheses for the selected base and direction atoms;
+* all-conjugate and prescribed-lift `TP` for every selected and perturbed-line atom whose vanishing is
+  to be obtained from the assembler;
+* the auxiliary layout, lift, price, and evaluation parameters needed to state a fixed-`N` instance;
+  their asymptotic uniformity remains outside this node.
+
+Integrality and house bounds from L1 do not imply `TP`. The zero atom's cheapness is likewise
+irrelevant to the required nonconstant root atoms. This node references the existing open
+`root-tp-cheap` obligation rather than duplicating it, and it does not assume the refuted
+`posInstance` geometric-grid containment or any general grid containment.
+
+A direct non-assembler proof of L4 could avoid this node altogether. Conversely, completing L3 without
+L4 would supply admissible atoms but no Goldbach estimate.
+
+## 5. L4 — full line vanishing and degree/rate eligibility
+
+**Status: pending; on-path.**
+
+For the **same probe and legs used by L1's readout**, prove the complete local vanishing package:
+
+* `PairVanishes f θ' (a-e) (b+t•e)` for every scalar `t` in the `P>0` branch, not merely order-zero
+  vanishing at one selected pair;
+* degree-one eligibility `1≤θn`;
+* a positive gain `Δ=θ'-θ>0` for the intended saving;
+* if the current assembler is invoked, its additional numerical restrictions, including MA5's `n>4`
+  and `θ'<1/4`, rather than treating those as restrictions on abstract `norm_splitDot_step`.
+
+The actual line polynomials and the MA3 factor test are mandatory checks. For Branch 2 with nonzero
+`A_r`, corrected MA7 excludes `R≥2` and reduces the surviving `R=1` order-zero/one conditions to
+`A=B` together with `A₀=E₀=0`. Its abstract nonzero-target example shows that these algebraic
+identities do not force the readout to vanish. It does not supply L2's size bounds, L3's arithmetic
+admissibility, or L5's numerical gain.
+
+L2 and L4 may require a joint construction: choosing `e` determines the line polynomials, while the
+vanishing conditions constrain `e`. The split separates the deliverables, not a circular dependency
+into an unsupported linear proof order.
+
+## 6. L5 — strict gain and the normalized fixed-`N` readout bound
+
+**Status: pending as a positive Branch-2 package; conditional on the components actually used from
+L1–L4; on-path.**
+
+Instantiate the full Archimedean exponent
+
+```text
+n(D+F+4+H-ΔP),   Δ=θ'-θ,
+```
+
+with the actual index format, coefficient height, root houses, and proximity. The estimate must:
+
+* prove `hD`, `hf`, `ha`, and `hb` for the same data, without setting `F=0` by assertion;
+* establish a genuinely negative exponent, with `D+F+4+H<ΔP` as the strict raw-gain test;
+* track the exact finite-`r` readout normalization, including `r²`, any `n(n-1)` ordered-support
+  factor, and every additional divisor or rescaling;
+* conclude an explicit finite-`N`, finite-`r` upper bound on the normalized readout, with all
+  remaining parameters visible.
+
+Strict raw gain alone is not enough: the subsequent normalization can erase it. Conversely, the
+MA4/MA5 format-dominated lower bounds and the corrected MA11.1 §3 calculations are necessary or
+conditional obstructions, not a positive L5 package. MA6's negative budget for Branch 1 and MA13's
+negative budget for the explicit character product do not decide Branch 2.
+
+The output of L5 is only a conditional local magnitude bound. It is not a little-`o` theorem and does
+not permit an interchange of the `r` and `N` limits.
+
+## 7. Resulting classification and the uniform-assembly boundary
+
+```text
+Root-degree pair-supported local admissibility and fixed-N budget   pending, on-path
+├── L1  algebraic atoms, houses, and exact readout                  verified (scoped), on-path
+├── L2  Branch-2 perturbation and proximity certificate             pending, on-path
+├── L3  target and selected-atom TP admissibility                   unstarted, conditional/on-path
+├── L4  full line vanishing and degree/rate eligibility             pending, on-path
+└── L5  strict gain and normalized fixed-N readout bound            pending, conditional/on-path
+```
+
+L5 depends on L1, L2, L4, and on L3 exactly when the assembler supplies the vanishing. L2 and L4 can
+be developed together but must be checked and reported separately. Existing root-degree nodes such as
+`root-atoms`, `root-bridge-limit`, `ma5-budget`, `branch2`, and `root-tp-cheap` should be referenced
+when the viewer is synchronized, rather than copied into a second independent subtree.
+
+MA11.2.11 §4 remains the separate uniform-assembly obligation. It must combine an L5 family with the
+root-approximation error, the MA5 uniform two-variable or diagonal criterion, controlled thresholds,
+the actual readout normalization, absorption of the nonunit reflected error `R_N`, and the final
+`∀ε>0` quantifier order. The existing `root-uniform-diagonal` node is part of that continuation. No
+fixed-`N` local bound by itself discharges it.
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation-only update. When they are updated,
+`exact-zero-goldbach-local` should become the route-scoped parent above or link to it explicitly, with
+cross-references to the existing root-degree nodes and no duplication of B5b3/B5b4. No Type-II
+estimate, compatible probe existence, selected-atom `TP`, proximity construction, or uniform
+little-`o` conclusion is claimed. No production module, trusted import list, or platform catalogue
+was changed.
+
+---
+
+# MA14.1 — the Branch-2 perturbation certificate: exact conditions, proximity obstruction, and the closure of L2
+
+**Milestone type:** paper-level exact coefficient computation and analytic no-go, with an independent
+exact symbolic check (`sympy`, recomputed from the definitions of `splitPower`/`splitDot`) and a
+numerical evaluation on the actual Goldbach incidence matrix. No new Lean declaration, no
+kernel-checked statement, and no Type-II estimate are claimed. This milestone supersedes the
+`pending` status of MA14 §3 (L2) and the L2 line of the MA14 §7 classification.
+
+MA14 §3 left L2 open as "the actual perturbation `e` and numerical data `H,P`, with the exact local
+size package". Attempting to discharge it gives a two-sided answer that must be read exactly:
+
+* the four displayed size inequalities **are** satisfiable with `P>0`, but only vacuously: the
+  perturbation that satisfies them forces the readout itself to vanish, so it cannot serve L4;
+* every perturbation that L4 can actually use satisfies an exact bilinear identity that forces
+  `house(e) ≳ 1`, hence `P ≤ H − O(1)`, while L5 needs `P > 4 log N`. Branch 2 is therefore closed
+  analytically, exactly as MA6 closed Branch 1.
+
+The scope is the ordered pair-supported `f=M` root-degree candidate of MA14 §1, in Branch 2:
+`I = Q ⊕ P ⊕ {1}`, `a(q)=α_q=q^(1/r)−1`, `a(p)=a(1)=1`, `b(q)=b(1)=0`, `b(p)=β_p=p^(1/r)−1`, `f=M_qp`
+on each of the `n(n−1)` ordered tuples carrying one `q`, one `p` and `n−2` unit coordinates, and
+`e(q)=ε_q`, `e(p)=η_p`, `e(1)=δ≠1`, with `U=1−δ≠0` and `C=n(n−1)`.
+
+## 1. The literal size package is satisfiable, and vacuous
+
+The four inequalities of MA14 §3 are exactly the hypotheses `ha`, `hb`, `hP`, `he` of
+`norm_splitDot_step` at the Archimedean place. They are discharged by
+
+```text
+H = log(N^(1/r) + 1),   e(1) = 1/2,   e(Q) = e(P) = 0,   P = H + log 2 > 0
+```
+
+because the MA5 all-conjugate house bound gives `house(a_i), house(b_i) ≤ N^(1/r)+1 = exp H`, and
+`house(e_i) ≤ 1/2 = exp(H−P)`. But this `e` has `B := Σ M_qp β_p ε_q = 0`, so the MA7 §1 root
+condition `A = B` becomes `A_r = 0`: the certificate exists only when the target has already
+vanished. As a proximity certificate for a nonzero target, the literal package is empty.
+
+## 2. Exact Branch-2 conditions with `e(P)` free
+
+MA6 and MA7 set `e(P)=0`. Keeping `η_p` free, the exact perturbed-line coefficients at `(a−e, b+t·e)`
+are
+
+```text
+J₀ = C·U^(n−2)·Σ_{q,p} M_qp (α_q − ε_q)(1 − η_p)
+
+J₁ = C·U^(n−2)·Σ_{q,p} M_qp β_p (α_q − ε_q)
+   + C·t·U^(n−3)·[ U·Σ_{q,p} M_qp ( ε_q(1−η_p) + (α_q−ε_q)η_p )
+                    + (n−2)·δ·Σ_{q,p} M_qp (α_q−ε_q)(1−η_p) ]
+```
+
+`R=1` is forced in Branch 2 exactly as in MA7 §1: degree-one eligibility gives `θ'n > θn ≥ 1`, so
+`R=⌊θ'n⌋ ≥ 1`; MA3's Lemma 2 forces `(1+u)^R ∣ h₁`; and with `A_r ≠ 0` and `δ ≠ 1` the factor
+`(1+u)` occurs exactly once in `h₁(u)=C(1+uδ)^(n−2)(A+uB)`, so `R=1`, i.e. `1 ≤ θ'n < 2`. The full
+`hvan` family is therefore `J₀ = J₁ = 0` for every scalar `t`, which is exactly
+
+```text
+(I)    Σ_{q,p} M_qp (α_q − ε_q)(1 − η_p)                      = 0
+(II)   Σ_{q,p} M_qp [ ε_q(1−η_p) + (α_q−ε_q) η_p ]            = 0
+(III)  Σ_{q,p} M_qp β_p (α_q − ε_q)                           = 0
+```
+
+Adding (I) and (II) collapses to one identity, which is the content of this milestone:
+
+```text
+A₀ := Σ_q m_q α_q  =  Σ_{q,p} M_qp ε_q η_p ,        m_q := Σ_p M_qp
+```
+
+Two consequences follow immediately.
+
+* **MA7's conditions are the `η=0` specialization.** With `e(P)=0`, (I) and (II) reduce to
+  `A₀ = E₀ = 0`, and (III) to `A = B`, which is MA7 §3. So MA7's `A₀ = E₀ = 0` is not the general
+  Branch-2 condition; it is the special case in which the perturbation does not move the `P`
+  coordinates.
+* **The MA7 §3 abstract counterexample is not evidence for the actual `M`.** It uses one `q` with
+  weights `M = 1, −1`, i.e. row sum `m_q = 0`, which is exactly what makes `A₀ = 0` possible. For the
+  Goldbach matrix the row sums do not vanish (see §6).
+
+## 3. The proximity obstruction
+
+For `r ≥ 2` and distinct primes, `{q^(1/r)} ∪ {1}` is linearly independent over `ℚ`, so
+
+```text
+A₀ = 0   ⟺   m_q = 0 for every q
+```
+
+i.e. `A₀ = 0` is a condition on the Goldbach incidence matrix alone, independent of `e`. When
+`A₀ ≠ 0`, the identity of §2 forces `η ≠ 0` and, in the house (all-conjugate) reading,
+
+```text
+house(e)²  ≥  house(A₀) / S_M ,          S_M := Σ_{q,p} |M_qp|
+```
+
+Averaging over the conjugates `q^(1/r) ↦ ζ^(k_q) q^(1/r)` of `ℚ(q^(1/r) : q ∈ Q)` gives the rigorous
+lower bound
+
+```text
+house(A₀)²  ≥  Σ_q m_q² q^(2/r) + ( Σ_q m_q )²
+```
+
+and therefore
+
+```text
+house(e)  ≥  ( Σ_q m_q² q^(2/r) + (Σ_q m_q)² )^(1/4) / sqrt(S_M)
+```
+
+The elementary mass bound
+
+```text
+S_M  ≤  Σ_{m,n > U, 2mn < N} |a_m|  ≤  (N/2)·Σ_{m ≤ N} d(m)/m  ≤  (N/2)·(1 + log N)²
+```
+
+is enough for the budget. Note that no lower bound on the target `A_r` is used anywhere: the
+obstruction comes from the row sums, not from the readout.
+
+## 4. The budget: Branch 2 cannot reach a negative exponent
+
+With `H ≤ log 2 + (log N)/r`, `D ≥ log(card I) ≥ log N − log log N − O(1)` (reflected primes, PNT),
+`F ≥ 0`, `Δ = θ'−θ < 1/4` (MA5 §2, assembler range) and the §3 bound,
+
+```text
+P   ≤ H − log house(e) ≤ (1/r + 1/2)·log N + O(log log N)
+Δ·P ≤ (1/8 + 1/(4r))·log N + O(log log N)
+```
+
+while MA5.2 §1 requires, for the same data,
+
+```text
+Δ·P ≥ (1 − 1/n + 1/r)·log N − log log N + O(1)  ≥  1.8·log N − O(log log N)   (n ≥ 5)
+```
+
+The gap is about `1.4·log N` and grows with `N`. Equivalently, the Archimedean exponent of
+`norm_splitDot_step` stays positive:
+
+```text
+E = D + F + 4 + H − Δ·P  ≥  (7/8 + 3/(4r))·log N − O(log log N)  >  0
+```
+
+so the bound on `|splitDot f 1 a b|` is `exp(n·E) ≫ N`. This is MA6 §3's Branch-1 no-go, now for
+Branch 2.
+
+## 5. The assembler route gives an unconditional `P ≤ H`
+
+If L3 supplies `hvan` through the current assembler, the closure needs no arithmetic input at all.
+`Multiplicity.lift` requires the base and direction atoms to satisfy `Atom`, whose `integral` field is
+`IsIntegral ℤ`. The base atom of the `hvan` family is `a − e`, and `a = a_r` is integral by L1, so
+
+```text
+e = a − (a − e)  is a nonzero algebraic integer
+```
+
+and any nonzero algebraic integer has house at least `1` (its norm is a nonzero integer). Hence
+`exp(H−P) ≥ house(e_i) ≥ 1` for a nonzero entry, i.e. `P ≤ H`, and MA6 §3 applies verbatim:
+
+```text
+E = D + F + 4 + H − Δ·P ≥ D + F + 4 + (1−Δ)·H ≥ D + F + 4 + (3/4)·H > 0
+```
+
+**Scope caveat.** This uses the all-conjugate (house) reading of the size package, which is the
+reading used by MA4–MA7 and by the MA5.2 value of `H`. `norm_splitDot_step` itself is per-place, and
+the library's `PairVanishes.far` is stated at a single embedding, where an algebraic integer may have
+absolute value below `1`; in that reading §5 does not apply and the argument of §3–§4 is the one that
+carries the weight.
+
+## 6. Numerical evaluation on the actual incidence matrix
+
+`M_qp` was rebuilt from the MA3 §1 formula with `U = ⌊N^(1/5)⌋`, `a_m = Σ_{d|m, d>U} μ(d)`,
+`X = N/2`, and validated against the exact bridge identity
+`Σ_{q,p} M_qp·log q·log p = Σ_{k<N/2, (N−k,N)=1} c_k·Λ(N−k)` with `c_k = Σ_{mn=k, m,n>U} a_m Λ(n)`
+(relative error `≤ 1.3·10^(−15)` at `N = 200, 1000, 2000, 8000, 20000`). At every tested even `N`
+**no row sum vanishes**; this also holds under the alternative convention `a_m = μ(m)`.
+
+```text
+   N     r   |Q|   |P|    S_M   zero rows  house(A₀)≥  house(e)≥   P ≤ H−log   L5 needs (n=5)  (n→∞)
+   200    2     8    12     28       0         43.8      1.251      2.49        190.0       41.1
+  1000    2    12    27     58       0         86.9      1.224      3.28        226.5       49.7
+  2000    2    21    64    159       0        229.1      1.200      3.64        242.6       53.5
+  8000    2    64   264    883       0       1206.3      1.169      4.35        275.3       61.1
+ 20000    2   107   590   1972       0       2684.1      1.167      4.81        297.2       66.2
+ 50000    2   239  1471   5564       0       7402.3      1.153      5.27        319.2       71.4
+```
+
+The last two columns are the MA5.2 proximity floors at `n=5` and in the large-`n` limit. The gap
+widens with `N`. The conjugate enumeration at `r=2` confirms the §3 bound with room to spare (at
+`N=2000`, `house(A₀)=739.5` against the proved `229.1`).
+
+The system (I)–(III) was also solved explicitly. An L4-compatible `e` exists — for instance at
+`N=2000`, `r=2`, `n=5` with `ε` supported on one `q` and `η` on two `p` — but it has `|e| = 26.9` at
+the identity embedding, i.e. `P = 0.53`, which is already far below the L5 floor. Its all-conjugate
+house was computed only at `N=200` and `N=500` (the `2^(|Q|+|P|)` conjugate enumeration is infeasible
+at `N=2000`); there it is `6.0·10⁶` and `3.0·10⁶`, because the conjugates of the chosen denominator
+`C_q` become small. The certificate exists only in the useless range, as the bound predicts.
+
+## 7. Resulting status and what remains open
+
+```text
+Root-degree pair-supported local admissibility and fixed-N budget   pending, on-path
+├── L1  algebraic atoms, houses, and exact readout                  verified (scoped), on-path
+├── L2  Branch-2 perturbation and proximity certificate             closed (analytic no-go), off-path
+├── L3  target and selected-atom TP admissibility                   unstarted, conditional/on-path
+├── L4  full line vanishing and degree/rate eligibility             pending, on-path
+└── L5  strict gain and normalized fixed-N readout bound            pending, conditional/on-path
+```
+
+* **L2 is closed as a proximity certificate.** The literal size package remains satisfiable, but only
+  vacuously; every L4-compatible perturbation has `P ≤ H − O(1)` in the house reading.
+* **Both perturbation branches of this candidate are now closed for the fixed-`N` budget**: Branch 1
+  by MA6, Branch 2 by this milestone — unconditionally in the assembler route (§5), and in the direct
+  non-assembler route under the row-sum condition `m_q ≢ 0` (§3–§4).
+* **L4 and L5 stay formally open as nodes, but are unreachable from L2 inside this model.** The exact
+  `R=1` conditions (I)–(III) remain the correct L4 test; what fails is the L5 strict-gain test
+  `D+F+4+H < ΔP` for every perturbation that can pass L4.
+* **Not closed by this milestone.** Other encodings, non-pair-supported `f`, the character route of
+  MA8–MA10, the B5b product route (separately closed by MA13), any argument that avoids the
+  `Atom`/`TP`/`IsTarget` package with a different local estimate, and any route whose perturbation is
+  not constrained by the ordered pair-supported readout.
+* **The one genuinely open arithmetic input** is the row-sum nonvanishing `m_q = Σ_p M_qp ≢ 0` for the
+  actual `M`. It is verified numerically for every tested even `N ≤ 50000` in both `a_m` conventions,
+  but a general proof is a Goldbach-type nonvanishing statement (for the largest row `q` it reduces to
+  primality of `N − (U+1)q` in a short interval) and is not supplied here.
+
+## 8. Verification and scope
+
+The model-level identities — the closed forms for `J₀`, `J₁`, `h₀`, `h₁`, the equivalence of full
+`R=1` line vanishing with (I)–(III), and the identity `A₀ = Σ M_qp ε_q η_p` — are checked by an exact
+symbolic computation that recomputes `splitDot` from the framework's own coefficient definition over
+all ordered tuples of the support (`sympy`, exact radicals, `n=5`; the same method as MA6.1). They are
+**not** kernel-checked. The linear independence of prime `r`-th roots is classical. The house bounds
+of §3 are paper-level, with the `r=2` conjugate enumeration as a numerical cross-check. The
+incidence-matrix computation is validated against the exact bridge identity, not against an
+independent implementation of the MA3 §1 formula. MA5.3's published `ρ` values are not reproduced
+exactly here: the alternative convention `a_m = μ(m)` reproduces them closely (`ρ = 2.91, 7.72, 1.68`
+against the published `3.00, 8.04, 1.67` at `N=2000 r=2`, `N=50000 r=2`, `N=50000 r=4`), which suggests
+a convention difference rather than a discrepancy in the argument; the conclusions of this milestone
+hold in both conventions.
+
+Scripts: `/tmp/opencode/ma14l2/verify_conditions.py` (symbolic identities),
+`/tmp/opencode/ma14l2/incidence.py` and `validate.py` (incidence matrix, bridge check, row sums),
+`/tmp/opencode/ma14l2/construct_e.py` and `house_e.py` (explicit L4-compatible perturbation and its
+house). These are scratch files outside the repository.
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation-only update; the node
+`ma14-l2-perturbation-proximity` should become `closed`/`dead` for the ordered pair-supported `f=M`
+root-degree candidate, with the row-sum condition and the per-place reading recorded as the two scope
+qualifiers. No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA14.2 — independent audit of MA14.1: the house/assembler no-go and the unresolved per-place claim
+
+**Milestone type:** independent paper-level mathematical audit. No new Lean declaration, kernel-checked
+statement, numerical claim, or Type-II estimate is introduced. This audit checks the MA14.1 formulas,
+re-derives the decisive inequalities, and reruns the cited symbolic and sample numerical scripts. It
+supersedes neither the valid algebra nor the assembler/house no-go, but it narrows the claimed closure
+of the direct non-assembler route.
+
+## 1. Verdict
+
+MA14.1 is **not correct at the full scope claimed**. Its exact Branch-2 coefficient computation is
+sound, and its no-go is valid for the current assembler under the all-conjugate house reading. The
+claimed direct, single-place/non-assembler closure is not established: the argument substitutes a lower
+bound on `house(A₀)` for a lower bound on `|A₀|` at the embedding used by `norm_splitDot_step`.
+There is also a numerical typo in the budget display, and the summary asserts stronger proximity bounds
+than the preceding sections prove.
+
+The corrected conclusion is therefore scope-dependent rather than a blanket closure of L2:
+
+* **current assembler plus global house size:** closed, with no row-sum input needed;
+* **direct non-assembler route plus global house size:** the conditional no-go is salvageable after the
+  repair in §4 below, still assuming a nonzero row sum;
+* **generic single-place `norm_splitDot_step`:** not closed by MA14.1.
+
+## 2. The exact Branch-2 algebra checks out
+
+The formulas for `J₀`, `J₁`, and `h₁`, the equivalence of full `R=1` line vanishing with MA14.1's
+conditions (I)–(III), and the bilinear identity
+
+```latex
+A_0=\sum_{q,p}M_{qp}\varepsilon_q\eta_p
+```
+
+are correct. For nonzero `A` and `δ≠1`, the affine factor occurs exactly once in `h₁`, so `R≥2` is
+impossible and `R=1` is forced. The conjugate-averaging inequality for `house(A₀)` and the elementary
+upper bound on `S_M` are also valid in the all-conjugate setting.
+
+The symbolic script `/tmp/opencode/ma14l2/verify_conditions.py` was rerun and confirmed the displayed
+coefficient identities. The sample constructions and incidence calculations in `construct_e.py` and
+`incidence.py` also reproduced their reported outputs. These checks support the algebra; they do not
+repair the separate embedding issue below.
+
+## 3. The decisive gap: a house bound does not control the selected place
+
+At a fixed embedding `σ`, the generic local theorem assumes only
+
+```latex
+\max_i|\sigma(e_i)|\leq e^{H-P}.
+```
+
+The bilinear identity then gives
+
+```latex
+|\sigma(A_0)|
+ \leq S_M\,\max_i|\sigma(e_i)|^2.
+```
+
+MA14.1 §3, however, proves a lower bound for
+
+```latex
+\operatorname{house}(A_0)=\max_\tau|\tau(A_0)|,
+```
+
+not for `|σ(A₀)|` at the particular place where the norm estimate is being applied. These quantities
+cannot be interchanged: a nonzero algebraic number may be small at one embedding and large at another.
+Row-sum nonvanishing gives `A₀≠0`, but no quantitative lower bound at the selected embedding.
+
+Likewise, the single-place hypothesis on `e` does not imply
+
+```latex
+\operatorname{house}(e)\leq e^{H-P}.
+```
+
+Consequently MA14.1 §5's scope caveat does not rescue the per-place reading. In particular, its
+statement that §§3–4 "carry the weight" when §5 does not apply is unjustified: §§3–4 themselves use the
+all-conjugate house estimate. A direct per-place closure requires a new selected-place lower bound for
+`A₀`, or a different argument.
+
+## 4. The direct proof uses assembler-only restrictions, but the house version is repairable
+
+MA14.1 §4 uses `Δ<1/4` and `n≥5`. As MA14 §4 correctly records, these are restrictions of the current
+assembler, not hypotheses of abstract `norm_splitDot_step`. They cannot simply be used in the claimed
+direct non-assembler proof.
+
+In the global house reading, this defect can be repaired. Nonzero `A` forces `R=1`, hence
+
+```latex
+1\leq\theta n<\theta'n<2,
+\qquad\text{and therefore}\qquad
+\Delta n<1.
+```
+
+The bridge has `n≥2`, so `Δ<1/2`. Combining this with MA14.1's house estimate gives, for the standard
+root-size choice of `H`,
+
+```latex
+\Delta P
+ \leq \left(\frac14+\frac{1}{2r}\right)\log N
+     +O(\log\log N),
+```
+
+and therefore
+
+```latex
+E=D+F+4+H-\Delta P
+ \geq \left(\frac34+\frac{1}{2r}\right)\log N
+      -O(\log\log N)>0
+```
+
+for sufficiently large `N`. This repairs the conditional direct no-go **in the house reading**, without
+assuming `n≥5` or the assembler's `Δ<1/4`. It does not address the single-place gap in §3.
+
+## 5. The displayed budget comparison contains a numerical error
+
+The MA14.1 §4 assertion
+
+```text
+(1 − 1/n + 1/r)·log N ≥ 1.8·log N    (n ≥ 5)
+```
+
+is false. For example, at `n=5` and `r=2`, the coefficient is `1−1/5+1/2=1.3`. The valid lower
+coefficient for `n≥5` is `4/5+1/r`, not `1.8`.
+
+This error does not reverse the assembler/house no-go: the preceding upper bound on `ΔP` remains much
+smaller than the required lower bound. It does invalidate the displayed `1.8` comparison and the
+unqualified statement that the gap is universally about `1.4·log N`.
+
+## 6. The summary's proximity statements are stronger than the proofs
+
+Using only a nonzero integral row sum, the MA14.1 §3 bounds imply
+
+```latex
+\operatorname{house}(e)
+ \gtrsim N^{-1/2}(\log N)^{-1},
+```
+
+rather than the opening claim `house(e) ≳ 1`. Correspondingly, §§3–4 yield only
+
+```latex
+P\leq H+\frac12\log N+O(\log\log N).
+```
+
+They do not prove a constant-order improvement `P≤H−O(1)`. The assembler argument in §5 proves
+`house(e)≥1` and `P≤H`, also without a constant-order improvement. Numerical observations that the
+computed lower bounds are near or above one are not a general proof of the stronger asymptotic claim.
+
+## 7. Corrected status and required qualification
+
+The defensible status table is:
+
+```text
+Branch-2 perturbation and proximity certificate
+├── current assembler, global house reading       closed (analytic no-go)
+├── direct non-assembler, global house reading    conditional no-go; proof repaired in MA14.2 §4
+│                                                 and still subject to row-sum nonvanishing
+└── generic selected-place local estimate         not closed by MA14.1
+```
+
+Thus MA14.1's blanket `closed`/`dead` classification and its statement that the direct non-assembler
+route is closed merely under the row-sum condition must be narrowed. Recording "the per-place reading"
+as a qualifier is not enough while the text asserts that §§3–4 cover that reading; they do not. Other
+encodings and routes remain outside this audit, as they were outside MA14.1.
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation-only audit. No production module,
+trusted import list, or platform catalogue was changed.

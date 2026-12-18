@@ -9,3 +9,33 @@ rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
 [[lean_lib]]
 name = "ATG"
 roots = ["atg_type_ii", "ma4_root_degree", "ma10_bridge", "ma11_uniform_threshold"]
+
+[[lean_lib]]
+name = "Lib"
+srcDir = "GRH/src"
+globs = ["Lib.+"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[lean_lib]]
+name = "New"
+srcDir = "GRH/src"
+globs = ["New.+"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[lean_lib]]
+name = "Main"
+srcDir = "GRH/src"
+roots = ["Statements", "Main"]
+moreLeanArgs = ["--tstack=400000"]
+
+[[lean_lib]]
+name = "Challenge"
+srcDir = "GRH"
+moreLeanArgs = ["--tstack=400000"]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+pp.unicode.fun = true
+maxHeartbeats = 4000000

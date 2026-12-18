@@ -3,7 +3,7 @@
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
     "updated": "2026-12-18",
-    "source": "ATG.md (MA1–MA11.2.1, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean",
+    "source": "ATG.md (MA1–MA11.2.9, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b5_reduced_locus.lean",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
@@ -16,9 +16,9 @@
     "id": "root",
     "label": "Close RawTypeIILittleO via ATG",
     "status": "pending",
-    "milestone": "MA1–MA11.2.1 · M258–M281",
+    "milestone": "MA1–MA11.2.9 · M258–M281",
     "evidence": "Target · currently blocked",
-    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut is what MA2 closes; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 separates the verified algebraic grid obstruction (MA11-B1) from pending/routine source instantiation (B2), open cheap-locus containment (B3), conditional character growth/composition (B4), and open specialized-variant scope (B5). The actual character application remains open.",
+    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2 and B4, and open B3b–B3d and B5b; MA11.2.2 formalizes the MA11-B2 transfer core and MA11-B4 conditional composition; MA11.2.3–2.7 split MA11-B5 into verified B5a reduced-locus probe/heights and pending B5b Goldbach-compatible application (B5b1–B5b4). The actual character application remains open; no unconditional disproof or Type-II estimate is claimed.",
     "tags": [
       "target",
       "blocked"
@@ -109,9 +109,9 @@
                 "id": "uniformity",
                 "label": "Uniform thresholds / character format as N varies",
                 "status": "pending",
-                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1 · MA11.2.3",
-                "evidence": "Split: MA11-A dead; B1 verified; B2/B3/B4/B5 pending/conditional",
-                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation is pending/routine; MA11-B3 actual cheap-locus containment is open; MA11-B4 character house growth inputs are valid but composition is conditional on B2 and B3; MA11-B5 is partially resolved: MA11.2.3 kernel-verifies an exact normalized integral single-pair criterion and a θ≥1 far no-go, while bridge-compatible Goldbach variants remain open. The actual character-application and general/specialized uniformity claims remain open; MA11-A current compression-step threshold stays dead and the corrected budget limb remains only conditional.",
+                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9",
+                "evidence": "Split: MA11-A dead; B1/B3a/B4/B5a verified; B2/B3b–B3d/B5b pending or unstarted",
+                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation has a verified forward-transfer core (MA11.2.2) but stays pending on exact library linkage; MA11-B3 is split in MA11.2.8–9 with B3a verified against the real library definitions, including smoke tests and the negative-price refutation, while B3b–B3d remain unstarted; MA11-B4 growth inputs and conditional composition are verified, conditional on B3 containment; MA11-B5 is split in MA11.2.6–7 with B5a verified (normalized reduced-locus probe, fixed-per-atom height, θ≥1 no-go) and B5b1–B5b4 pending. The actual character application and general/specialized uniformity claims remain open; MA11-A current compression-step threshold stays dead and the corrected budget limb remains conditional.",
                 "tags": [
                   "split",
                   "pending",
@@ -136,9 +136,9 @@
                     "id": "ma11b-general-uniformity",
                     "label": "MA11-B1–B5 — revised MA11-B split",
                     "status": "pending",
-                    "milestone": "MA11.2 · MA11.2.1 · MA11.2.3",
-                    "evidence": "B1 kernel-verified; B2/B3/B4/B5 pending or conditional",
-                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation is mostly bookkeeping and pending; MA11-B3 containment is open; MA11-B4 growth inputs are valid with composition conditional on B2/B3; MA11-B5 is partially resolved by MA11.2.3: normalized integral single-pair assembly is exact and kernel-verified, with a θ≥1 far no-go; Goldbach bridge compatibility and a useful uniform budget remain open.",
+                    "milestone": "MA11.2 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9",
+                    "evidence": "B1/B3a verified; B2/B4 conditional; B3b–B3d/B5b unstarted or pending",
+                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation is mostly bookkeeping with a verified transfer core (MA11.2.2) but exact library linkage pending; MA11-B3 is split in MA11.2.8–9: B3a is verified against the real library definitions with the negative-price refutation, while B3b–B3d remain unstarted; MA11-B4 growth and conditional composition are verified, conditional on B3; MA11-B5 is split in MA11.2.6–7 into verified B5a and pending B5b1–B5b4. No unconditional character-assembler disproof is claimed.",
                     "tags": [
                       "split",
                       "pending",
@@ -177,15 +177,76 @@
                         "id": "ma11-b3-containment",
                         "label": "MA11-B3 — actual cheap-locus containment",
                         "status": "unstarted",
-                        "milestone": "MA11.2.1 §3",
-                        "evidence": "Open / currently missing",
-                        "summary": "The library's TP L T p requires ∀ε>0 eventually ShortSupply (L.pow n) (tpow T n) ((p+ε)n) (εn): exact wire-network representations with cost and short-sum budgets, depending on the layout and lifted tensor. By contrast tensorSupply in ma11b_grid_threshold.lean only counts scalar entry values {∏_k a(i_k)}. Small scalar supply does not by itself supply the required summands or indicator tensors. Unproved assertions: geometric grids are cheap at every positive price; their price is width·log(Wn+1)/n; integer boxes are cheap exactly when the displayed inequality holds; the character cheap locus contains a house-sized geometric grid. The sign of w−g also needs explicit treatment; growing g(N) can make the proposed grid hypothesis fail unless ruled out.",
+                        "milestone": "MA11.2.1 §3 · MA11.2.8 · MA11.2.9",
+                        "evidence": "Split: B3a verified (library toolchain); B3b–B3d unstarted · off-path",
+                        "summary": "B3 is split into exact instance/smoke tests, finite-n wire construction, conjugate/lift/asymptotic propagation, and conditional character composition. MA11.2.9 closes B3a against the real TP/ShortSupply definitions: the exact B3Instance is specified, algebraic house/integrality/conjugate facts are proved, zero and singleton smoke tests pass, and the naive containment is refuted when w−g < 0. No ShortSupply witness for a nonconstant grid atom, no containment at a nonnegative price, and no Type-II estimate are supplied. B3b–B3d remain unstarted and off-path under the amended instance 0 ≤ w−g, W ≤ B, and a priced lift.",
                         "tags": [
-                          "open",
+                          "split",
                           "TP gap",
-                          "central missing step"
+                          "central missing step",
+                          "off-path audit"
                         ],
-                        "offPath": true
+                        "offPath": true,
+                        "children": [
+                          {
+                            "id": "ma11-b3a-exact-instance",
+                            "label": "MA11-B3a — exact instance and smoke tests",
+                            "status": "verified",
+                            "milestone": "MA11.2.8 · MA11.2.9",
+                            "evidence": "Library-toolchain Lean · ma11b3a_smoke.lean (57 decls, 0 sorry, v4.34.1)",
+                            "summary": "B3Instance bundles the source Multiplicity.lift hypotheses verbatim and adds the geometric-grid width W; cheapBase, cheapDir, geomGrid, and containment are the actual library definitions. The algebraic half is closed (geomGrid_integral, geomGrid_house, geomGrid_conj, containment_iff'). Smoke tests: zero atom is integral, house-bounded, and cheap at every price after entry/Laurent lift (atom_zero, atom_zero_laurent, cheapDir_nonempty, zero_mem_cheapBase); singleton tests atom_one_iff, atom_one_iff_idLift, atom_one_iff_laurent; exists_ne_zero_tp_zero. Negative-price refutation: wires_cost_nonneg, not_supply_of_neg, eq_zero_of_shortSupply_of_neg, eq_zero_of_tp_of_neg, tp_neg_iff; source hypotheses do not force 0 ≤ w−g, and toyInstance_neg plus toyInstance_not_containment refute the naive containment when w−g < 0; not_geomGrid_cheap_of_neg / _laurent. posInstance shows the amended instance is non-vacuous. Checked with the openai/math Lean v4.34.1 toolchain; no port v4.36.0 artifact is claimed.",
+                            "tags": [
+                              "library toolchain",
+                              "verified",
+                              "smoke tests",
+                              "negative-price refutation",
+                              "off-path"
+                            ],
+                            "offPath": true
+                          },
+                          {
+                            "id": "ma11-b3b-finite-grid-construction",
+                            "label": "MA11-B3b — finite-n geometric-grid wire construction",
+                            "status": "unstarted",
+                            "milestone": "MA11.2.8 · MA11.2.9",
+                            "evidence": "Open positive-or-negative experiment; scalar tensorSupply bounds are insufficient",
+                            "summary": "For one geometric-grid atom at the canonical embedding with identity lift, under the amended instance (0 ≤ w−g, W ≤ B, priced lift), seek explicit finite-n ShortSupply witnesses: a wire network, its cost bound, the exact W.layout.Res representation, and the short-sum cardinality bound. With those side conditions the B3b target is exactly the displayed price statement ∀a∈geomGrid, TP L (E.act (fun i => (a i : ℂ))) (w−g) at the canonical embedding. A first nonconstant test is a=(1,2) on a two-letter format. No proof is known; explicit witnesses or a layout-specific counterexample would resolve it. Scalar tensorSupply bounds remain insufficient.",
+                            "tags": [
+                              "open experiment",
+                              "ShortSupply",
+                              "wire networks"
+                            ],
+                            "offPath": true
+                          },
+                          {
+                            "id": "ma11-b3c-conjugates-lifts-limit",
+                            "label": "MA11-B3c — conjugates, lifts, and the TP limit",
+                            "status": "unstarted",
+                            "milestone": "MA11.2.8 · MA11.2.9",
+                            "evidence": "Conditional on finite-n B3b constructions",
+                            "summary": "Conditional on B3b, propagate explicit finite-n constructions through every required conjugate and entry/Laurent lift, then derive the TP statement ∀ε>0, eventually ShortSupply at ((p+ε)n, εn). The conjugate step for grid atoms is closed in B3a (geomGrid_conj): the all-conjugates condition reduces to a single condition. B3c keeps only lift compatibilities and the quantitative TP limit; no inference from scalar supply or finitely many n is claimed.",
+                            "tags": [
+                              "conditional",
+                              "all conjugates",
+                              "asymptotic TP"
+                            ],
+                            "offPath": true
+                          },
+                          {
+                            "id": "ma11-b3d-character-composition",
+                            "label": "MA11-B3d — growing character grids and B4 composition",
+                            "status": "unstarted",
+                            "milestone": "MA11.2.8 · MA11.2.9",
+                            "evidence": "Conditional on B3a–B3c",
+                            "summary": "Conditional on B3a–B3c, choose growing house and grid parameters for the character format under the amended instance, verify actual cheap-locus containment at the selected prices, and only then compose with the verified conditional MA11-B4 growth statements. This is a conditional application node, not evidence for an unconditional character-assembler disproof or a uniform-threshold theorem.",
+                            "tags": [
+                              "conditional",
+                              "character format",
+                              "B4 composition"
+                            ],
+                            "offPath": true
+                          }
+                        ]
                       },
                       {
                         "id": "ma11-b4-growth",
@@ -204,13 +265,94 @@
                         "id": "ma11-b5-variants",
                         "label": "MA11-B5 — specialized, reduced-locus, or copy-dependent variants",
                         "status": "pending",
-                        "milestone": "MA11.2.1 §5 · MA11.2.3",
-                        "evidence": "ma11b5_reduced_locus.lean · exact normalized single-pair criterion verified; Goldbach compatibility open",
-                        "summary": "MA11.2.3 gives an explicit minimal-polynomial power probe on a normalized reduced locus. For integral qbar atoms and any prescribed order R>0, target-nonvanishing plus vanishing below R exists at some copy number iff the base differs from the target. If θ·deg(q)<1, the explicit degree R·deg(q) probe satisfies PairVanishes at rate θ. A separate line-polynomial argument excludes a nonzero far pair with θ≥1. These results escape the grid theorem locally and can supply the algebraic inputs to PairVanishes.far, but the constructed probe is not MA10's signProbe: Goldbach readout compatibility, a fixed R-independent height rate, TP-cheapness, the proximity budget, and uniform N,r control remain open. Thus B5 is partially established, not globally proved or disproved.",
+                        "milestone": "MA11.2.1 §5 · MA11.2.3–MA11.2.7",
+                        "evidence": "Split in MA11.2.6: B5a verified; B5b pending",
+                        "summary": "B5 is split between a proved local algebraic construction and its unproved Goldbach application. B5a verifies the normalized integral single-pair criterion, explicit copy-dependent vanishing rate, fixed-per-atom exponential height, and the θ≥1 far no-go. B5b asks for one probe that additionally carries the Goldbach readout and the required TP, proximity, atom-uniform height, and N,r-uniformity inputs. The parent remains pending and on-path.",
                         "tags": [
-                          "partially resolved",
-                          "formalized",
+                          "split",
                           "specialized variants"
+                        ],
+                        "children": [
+                          {
+                            "id": "ma11-b5a-normalized-reduced-locus",
+                            "label": "MA11-B5a — normalized single-pair / reduced-locus probe",
+                            "status": "verified",
+                            "milestone": "MA11.2.3 · MA11.2.5 · MA11.2.6",
+                            "evidence": "ma11b5_reduced_locus.lean · lake build ATG · 0 sorry",
+                            "summary": "Kernel-verified positive construction. For normalized integral qbar atoms and any R>0, target-nonvanishing plus vanishing below R exists at some copy number iff a≠Y. The explicit q^R probe satisfies PairVanishes when θ·deg(q^R)<R; θ·deg(q)<1 suffices at every R>0. Its coefficients are bounded by coeffMass(q)^R, giving the fixed rate F(q)=log(coeffMass q)/deg(q), independent of R. The general θ≥1 far no-go is also verified. This is a local separator theorem, not an all-cheap-atoms assembler or a Goldbach readout theorem.",
+                            "tags": [
+                              "formalized",
+                              "positive construction",
+                              "fixed-per-atom height"
+                            ]
+                          },
+                          {
+                            "id": "ma11-b5b-goldbach-compatible",
+                            "label": "MA11-B5b — Goldbach-compatible specialized assembler",
+                            "status": "pending",
+                            "milestone": "MA11.2.1 §5 · MA11.2.3 · MA11.2.6–MA11.2.7",
+                            "evidence": "Refined in MA11.2.7: product-probe algebra and normalization, then admissibility/budget, then uniform assembly",
+                            "summary": "B5b is refined into four node-sized tasks. B5b1 tests the exact algebra of a product of MA10's signProbe with a B5a separator on a fresh coordinate. B5b2 proves its readout nondegeneracy, target normalization, and height contribution. B5b3 combines that candidate with selected-atom admissibility and the fixed-N norm budget, explicitly depending on MA11-B3 for TP rather than duplicating it. B5b4 conditionally assembles a controlled fixed-N family into the asymptotic conclusion. No product-probe success or Type-II estimate is claimed yet.",
+                            "tags": [
+                              "split",
+                              "bridge compatibility",
+                              "uniform budget"
+                            ],
+                            "children": [
+                              {
+                                "id": "ma11-b5b1-product-probe-algebra",
+                                "label": "MA11-B5b1 — product-probe algebra",
+                                "status": "pending",
+                                "milestone": "MA11.2.7",
+                                "evidence": "Concrete candidate: signProbe form G times a B5a separator H on a fresh coordinate",
+                                "summary": "Define the ordered tensor-product probe representing F=G·H, where G is the MA10 signProbe form and H is the normalized B5a polynomial separator. Prove the exact split coefficients of F along an affine line, especially readout F₁=G₁H(0)+G(0)H₁, and show that H's order-R vanishing gives the required reduced-locus vanishing of F. This is fixed-N algebra with no TP or asymptotic hypothesis. The candidate is identified but not yet proved or formalized.",
+                                "tags": [
+                                  "next concrete task",
+                                  "product probe",
+                                  "algebra"
+                                ]
+                              },
+                              {
+                                "id": "ma11-b5b2-product-nondegeneracy",
+                                "label": "MA11-B5b2 — product nondegeneracy and normalization",
+                                "status": "pending",
+                                "milestone": "MA11.2.7",
+                                "evidence": "Open normalization and coefficient-height computation for the B5b1 candidate",
+                                "summary": "Choose the fresh-coordinate legs so H₁=0 on the Goldbach line, prove H(0)≠0 and F(Y)≠0, and evaluate the resulting readout normalization exactly. Compute the product coefficient height from signProbe height zero and B5a's F(q)=log(coeffMass q)/deg(q). Track every power of H(0) and normalization divisor so that an apparent saving cannot be erased silently. This is the arithmetic companion to B5b1, not an analytic success claim.",
+                                "tags": [
+                                  "nondegeneracy",
+                                  "normalization",
+                                  "coefficient height"
+                                ]
+                              },
+                              {
+                                "id": "ma11-b5b3-admissibility-fixed-budget",
+                                "label": "MA11-B5b3 — selected-atom admissibility and fixed-N budget",
+                                "status": "pending",
+                                "milestone": "MA11.2.7",
+                                "evidence": "Conditional on B5b1/B5b2; TP admissibility references MA11-B3",
+                                "summary": "For the explicit product candidate, supply qbar integrality, IsTarget representation, all-conjugate lifted TP for the selected perturbed atoms, proximity e, and the norm-step parameters. Test D+F+4+H < (θ'−θ)P and compute the actual bound on the normalized Goldbach readout. MA11-B3 remains the general TP-containment obligation; this node only instantiates the selected candidate. The likely decisive test is whether separator normalization leaves any genuine gain.",
+                                "tags": [
+                                  "conditional",
+                                  "TP dependency",
+                                  "fixed-N budget"
+                                ]
+                              },
+                              {
+                                "id": "ma11-b5b4-uniform-assembly",
+                                "label": "MA11-B5b4 — uniform asymptotic assembly",
+                                "status": "pending",
+                                "milestone": "MA11.2.7",
+                                "evidence": "Conditional on a controlled family of fixed-N B5b3 packages",
+                                "summary": "Assuming fixed-N packages with controlled thresholds, height, price, proximity, and readout normalization, formulate the uniformity statement in N and any auxiliary encoding parameters, choose any required diagonal sequence, absorb the non-unit reflected error, and derive the little-o conclusion. This node is a precise conditional assembly task; it does not supply the missing fixed-N packages or interchange limits without hypotheses.",
+                                "tags": [
+                                  "conditional",
+                                  "uniformity",
+                                  "diagonal assembly"
+                                ]
+                              }
+                            ]
+                          }
                         ]
                       }
                     ]

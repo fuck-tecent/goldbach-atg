@@ -25,6 +25,9 @@
     --unstarted: #64748b;
     --unstarted-bg: #f1f5f9;
     --unstarted-border: #cbd5e1;
+    --offpath: #6d28d9;
+    --offpath-bg: #f1ebfd;
+    --offpath-border: #d8c7f5;
     --shadow: 0 1px 2px rgba(15, 23, 42, .06), 0 3px 10px rgba(15, 23, 42, .04);
   }
   * { box-sizing: border-box; }
@@ -64,7 +67,7 @@
   }
   .stats {
     display: grid;
-    grid-template-columns: repeat(5, minmax(110px, 1fr));
+    grid-template-columns: repeat(6, minmax(100px, 1fr));
     gap: 12px;
     margin-bottom: 14px;
   }
@@ -81,6 +84,7 @@
   .stat.pending .num { color: var(--pending); }
   .stat.verified .num { color: var(--verified); }
   .stat.unstarted .num { color: var(--unstarted); }
+  .stat.offpath .num { color: var(--offpath); }
 
   .toolbar {
     background: var(--panel);
@@ -122,6 +126,7 @@
   .filter-btn.pending.active { background: var(--pending); border-color: var(--pending); }
   .filter-btn.verified.active { background: var(--verified); border-color: var(--verified); }
   .filter-btn.unstarted.active { background: var(--unstarted); border-color: var(--unstarted); }
+  .filter-btn.offpath.active { background: var(--offpath); border-color: var(--offpath); }
   .actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
   #fileInput { display: none; }
 
@@ -251,6 +256,7 @@
   .badge.pending { color: var(--pending); background: var(--pending-bg); border-color: var(--pending-border); }
   .badge.verified { color: var(--verified); background: var(--verified-bg); border-color: var(--verified-border); }
   .badge.unstarted { color: var(--unstarted); background: var(--unstarted-bg); border-color: var(--unstarted-border); }
+  .badge.offpath { color: var(--offpath); background: var(--offpath-bg); border-color: var(--offpath-border); }
   .node-title { font-weight: 650; font-size: 14px; }
   .milestone-tag {
     font-size: 11px;
@@ -365,6 +371,7 @@
       <button class="filter-btn pending" data-status="pending">Pending</button>
       <button class="filter-btn verified" data-status="verified">Verified</button>
       <button class="filter-btn unstarted" data-status="unstarted">Unstarted</button>
+      <button class="filter-btn offpath" data-status="offpath">Off-path</button>
     </div>
     <div class="actions">
       <button class="action-btn" id="expandAll">Expand all</button>
@@ -441,10 +448,11 @@
   }
 
   function countStatuses(node) {
-    const counts = { total: 0, dead: 0, pending: 0, verified: 0, unstarted: 0 };
+    const counts = { total: 0, dead: 0, pending: 0, verified: 0, unstarted: 0, offpath: 0 };
     walk(node, n => {
       counts.total += 1;
       if (n.status in counts) counts[n.status] += 1;
+      if (n.offPath) counts.offpath += 1;
     });
     return counts;
   }
@@ -473,7 +481,8 @@
       `<div class="stat dead"><div class="num">${c.dead}</div><div class="lbl">Dead</div></div>`,
       `<div class="stat pending"><div class="num">${c.pending}</div><div class="lbl">Pending</div></div>`,
       `<div class="stat verified"><div class="num">${c.verified}</div><div class="lbl">Verified</div></div>`,
-      `<div class="stat unstarted"><div class="num">${c.unstarted}</div><div class="lbl">Unstarted</div></div>`
+      `<div class="stat unstarted"><div class="num">${c.unstarted}</div><div class="lbl">Unstarted</div></div>`,
+      `<div class="stat offpath"><div class="num">${c.offpath}</div><div class="lbl">Off-path</div></div>`
     ].join("");
   }
 
@@ -483,7 +492,8 @@
       ["dead", "Dead", help.dead || "Closed or insufficient."],
       ["pending", "Pending", help.pending || "Open or partial."],
       ["verified", "Verified", help.verified || "Checked component."],
-      ["unstarted", "Unstarted", help.unstarted || "Open, with no substantive work yet."]
+      ["unstarted", "Unstarted", help.unstarted || "Open, with no substantive work yet."],
+      ["offpath", "Off-path", help.offPath || "Not on the logical path to the conclusion; audit, constraint, or no-go."]
     ].map(([status, label, text]) =>
       `<div class="item"><span class="dot ${status}"></span><strong>${esc(label)}:</strong> ${esc(text)}</div>`
     ).join("");
@@ -493,13 +503,14 @@
     if (!q) return true;
     const hay = [
       node.id, node.label, node.summary, node.milestone, node.evidence,
-      ...(node.tags || [])
+      ...(node.tags || []), node.offPath ? "off-path" : ""
     ].join(" ").toLowerCase();
     return hay.includes(q);
   }
 
   function filterNode(node, q, status) {
-    const selfMatch = (status === "all" || node.status === status) && nodeMatches(node, q);
+    const statusOk = status === "all" || (status === "offpath" ? Boolean(node.offPath) : node.status === status);
+    const selfMatch = statusOk && nodeMatches(node, q);
     const children = (node.children || [])
       .map(child => filterNode(child, q, status))
       .filter(Boolean);
@@ -525,6 +536,7 @@
       <div class="card status-${esc(status)} ${selected ? "selected" : ""} ${contextOnly ? "context-only" : ""}" data-select="${esc(node.id)}">
         <div class="card-head">
           <span class="badge ${esc(status)}">${esc(status)}</span>
+          ${node.offPath ? `<span class="badge offpath">off-path</span>` : ""}
           <span class="node-title">${esc(node.label)}</span>
           ${node.milestone ? `<span class="milestone-tag">${esc(node.milestone)}</span>` : ""}
         </div>
@@ -587,6 +599,7 @@
     els.detail.innerHTML = `
       <div class="d-status-row">
         <span class="badge ${esc(status)}">${esc(status)}</span>
+        ${node.offPath ? `<span class="badge offpath">off-path</span>` : ""}
         ${node.milestone ? `<span class="milestone-tag">${esc(node.milestone)}</span>` : ""}
       </div>
       <h2>${esc(node.label)}</h2>

@@ -8,7 +8,8 @@
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
       "verified": "Kernel-checked Lean result or source-checked library component (a component, not necessarily a solved route).",
-      "unstarted": "Open, with no substantive work yet; untried."
+      "unstarted": "Open, with no substantive work yet; untried.",
+      "offPath": "Orthogonal flag: not on the logical path to the Type-II conclusion. Audits, no-gos, constraints, numerics, or withdrawn claims — they prune strategies or sanity-check candidates but cannot themselves be steps of the positive proof. Status (verified/pending/unstarted/dead) is tracked independently."
     }
   },
   "root": {
@@ -101,15 +102,16 @@
                 "tags": [
                   "correction",
                   "shortcut-only"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "uniformity",
                 "label": "Uniform thresholds / character format as N varies",
                 "status": "pending",
-                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1",
+                "milestone": "MA2 §6 · ATG.block §6 · MA11.2.1 · MA11.2.3",
                 "evidence": "Split: MA11-A dead; B1 verified; B2/B3/B4/B5 pending/conditional",
-                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation is pending/routine; MA11-B3 actual cheap-locus containment is open; MA11-B4 character house growth inputs are valid but composition is conditional on B2 and B3; MA11-B5 specialized/reduced-locus/copy-dependent variants are open. The actual character-application and general/specialized uniformity claims remain open; MA11-A current compression-step threshold stays dead and the corrected budget limb remains only conditional.",
+                "summary": "MA11.2.1 supersedes MA11.2's application-level disproof. The conditional grid theorem MA11-B1 is valid and kernel-verified, but scalar tensorSupply bounds do not imply the library's layout-dependent TP predicate. MA11-B2 exact source instantiation is pending/routine; MA11-B3 actual cheap-locus containment is open; MA11-B4 character house growth inputs are valid but composition is conditional on B2 and B3; MA11-B5 is partially resolved: MA11.2.3 kernel-verifies an exact normalized integral single-pair criterion and a θ≥1 far no-go, while bridge-compatible Goldbach variants remain open. The actual character-application and general/specialized uniformity claims remain open; MA11-A current compression-step threshold stays dead and the corrected budget limb remains only conditional.",
                 "tags": [
                   "split",
                   "pending",
@@ -127,15 +129,16 @@
                       "K-port",
                       "threshold lower bound",
                       "dead shortcut"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma11b-general-uniformity",
                     "label": "MA11-B1–B5 — revised MA11-B split",
                     "status": "pending",
-                    "milestone": "MA11.2 · MA11.2.1",
+                    "milestone": "MA11.2 · MA11.2.1 · MA11.2.3",
                     "evidence": "B1 kernel-verified; B2/B3/B4/B5 pending or conditional",
-                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation is mostly bookkeeping and pending; MA11-B3 containment is open; MA11-B4 growth inputs are valid with composition conditional on B2/B3; MA11-B5 specialized/reduced-locus/copy-dependent variants remain open.",
+                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation is mostly bookkeeping and pending; MA11-B3 containment is open; MA11-B4 growth inputs are valid with composition conditional on B2/B3; MA11-B5 is partially resolved by MA11.2.3: normalized integral single-pair assembly is exact and kernel-verified, with a θ≥1 far no-go; Goldbach bridge compatibility and a useful uniform budget remain open.",
                     "tags": [
                       "split",
                       "pending",
@@ -153,7 +156,8 @@
                           "K-port",
                           "verified",
                           "grid obstruction"
-                        ]
+                        ],
+                        "offPath": true
                       },
                       {
                         "id": "ma11-b2-instantiation",
@@ -166,7 +170,8 @@
                           "pending",
                           "bookkeeping",
                           "source instantiation"
-                        ]
+                        ],
+                        "offPath": true
                       },
                       {
                         "id": "ma11-b3-containment",
@@ -179,7 +184,8 @@
                           "open",
                           "TP gap",
                           "central missing step"
-                        ]
+                        ],
+                        "offPath": true
                       },
                       {
                         "id": "ma11-b4-growth",
@@ -191,17 +197,19 @@
                         "tags": [
                           "formalized",
                           "conditional"
-                        ]
+                        ],
+                        "offPath": true
                       },
                       {
                         "id": "ma11-b5-variants",
                         "label": "MA11-B5 — specialized, reduced-locus, or copy-dependent variants",
-                        "status": "unstarted",
-                        "milestone": "MA11.2.1 §5",
-                        "evidence": "Open / pending",
-                        "summary": "MA11-B1 does not exclude a specialized theorem that requires vanishing only on selected Goldbach atoms or on a reduced grid-free cheap locus; changes the house or price structure, including separate base/direction bounds without the additional growth argument; or allows house and price parameters to depend on the copy number. A variant retaining order-zero vanishing on the same growing grids inherits the obstruction. Variants without that hypothesis remain outside it. PairVanishes.far needs only one appropriate pair, so a finite prescribed-pair theorem can feed it; MA11.2's initial universal claim that such variants give no separation is withdrawn.",
+                        "status": "pending",
+                        "milestone": "MA11.2.1 §5 · MA11.2.3",
+                        "evidence": "ma11b5_reduced_locus.lean · exact normalized single-pair criterion verified; Goldbach compatibility open",
+                        "summary": "MA11.2.3 gives an explicit minimal-polynomial power probe on a normalized reduced locus. For integral qbar atoms and any prescribed order R>0, target-nonvanishing plus vanishing below R exists at some copy number iff the base differs from the target. If θ·deg(q)<1, the explicit degree R·deg(q) probe satisfies PairVanishes at rate θ. A separate line-polynomial argument excludes a nonzero far pair with θ≥1. These results escape the grid theorem locally and can supply the algebraic inputs to PairVanishes.far, but the constructed probe is not MA10's signProbe: Goldbach readout compatibility, a fixed R-independent height rate, TP-cheapness, the proximity budget, and uniform N,r control remain open. Thus B5 is partially established, not globally proved or disproved.",
                         "tags": [
-                          "open",
+                          "partially resolved",
+                          "formalized",
                           "specialized variants"
                         ]
                       }
@@ -218,7 +226,8 @@
                       "conditional",
                       "budget obstruction",
                       "corrected"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma11-withdrawn",
@@ -230,7 +239,8 @@
                     "tags": [
                       "withdrawn",
                       "correction"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma11-scope",
@@ -242,7 +252,8 @@
                     "tags": [
                       "scope",
                       "caveat"
-                    ]
+                    ],
+                    "offPath": true
                   }
                 ]
               },
@@ -278,7 +289,8 @@
                 "tags": [
                   "withdrawn",
                   "correction"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "ma8-perturbation-epsilon",
@@ -290,7 +302,8 @@
                 "tags": [
                   "formalized",
                   "conditional"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "ma8-integrality",
@@ -314,7 +327,8 @@
                 "tags": [
                   "conditional",
                   "numerical"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "ma9",
@@ -339,7 +353,8 @@
                     "tags": [
                       "exact identity",
                       "brute-force check"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma9-order-cap",
@@ -351,7 +366,8 @@
                     "tags": [
                       "order cap",
                       "exact formula"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma9-branch-a",
@@ -364,7 +380,8 @@
                       "dead branch",
                       "framework inert",
                       "conditional"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma9-branch-b",
@@ -376,7 +393,8 @@
                     "tags": [
                       "dead branch",
                       "budget obstruction"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma9-nonvanishing",
@@ -388,7 +406,8 @@
                     "tags": [
                       "obstruction",
                       "no Goldbach info"
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "ma9-scope",
@@ -400,9 +419,11 @@
                     "tags": [
                       "scope",
                       "caveat"
-                    ]
+                    ],
+                    "offPath": true
                   }
-                ]
+                ],
+                "offPath": true
               }
             ]
           },
@@ -427,7 +448,8 @@
                 "summary": "Coordinates contain logarithms from Λ; no algebraic-integrality proof exists.",
                 "tags": [
                   "dead encoding"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "prime-power-decomp",
@@ -520,7 +542,8 @@
                 "summary": "Individual GRH character bounds and absolute reflected-prime summation lose signed cancellation and are too large; sparse mean-square input does not give uniform Type II.",
                 "tags": [
                   "dead shortcut"
-                ]
+                ],
+                "offPath": true
               }
             ]
           },
@@ -544,7 +567,8 @@
                 "summary": "Large negative-identity incidence blocks appear and Vandermonde blocks are full rank; no per-prime gain.",
                 "tags": [
                   "obstruction"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "perturbation-divisibility",
@@ -555,7 +579,8 @@
                 "summary": "The permutation/divisibility mechanism of the full perturbation family does not by itself supply a usable signed gain.",
                 "tags": [
                   "obstruction"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "single-extra-coordinate",
@@ -566,7 +591,8 @@
                 "summary": "No saving is obtained from the pure single-extra-coordinate normalization.",
                 "tags": [
                   "no saving"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "absolute-reflected-primes",
@@ -577,7 +603,8 @@
                 "summary": "Absolute summation is unconditionally too large and loses the signed correlation.",
                 "tags": [
                   "obstruction"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "individual-grh-bounds",
@@ -588,7 +615,8 @@
                 "summary": "Individual GRH character bounds do not determine the shared-character correlation.",
                 "tags": [
                   "obstruction"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "log-independence",
@@ -599,9 +627,11 @@
                 "summary": "Logarithmic algebraic independence is not currently available for the required objects.",
                 "tags": [
                   "open"
-                ]
+                ],
+                "offPath": true
               }
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "root-degree",
@@ -660,7 +690,8 @@
                 "summary": "A non-Archimedean estimate pushes |A_r|_∞ up, not down; the product-formula route is closed for this purpose.",
                 "tags": [
                   "no-go"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "ma5-budget",
@@ -683,7 +714,8 @@
                 "summary": "Degree-one eligibility and assembler constraints force n>4; the naive n=2 gain is impossible.",
                 "tags": [
                   "no-go"
-                ]
+                ],
+                "offPath": true
               },
               {
                 "id": "factor-test",
@@ -719,7 +751,8 @@
                           "K-port"
                         ]
                       }
-                    ]
+                    ],
+                    "offPath": true
                   },
                   {
                     "id": "branch2",
@@ -1083,7 +1116,8 @@
             "summary": "Unconditional kernel-checked upper bound C_n ≤ √2·n·log q (the √2 is kernel-checked; the numeral I∞=(√2−1)/2 is not).",
             "tags": [
               "K-OAI"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "mirror-lower",
@@ -1094,7 +1128,8 @@
             "summary": "n log q·(I∞−5/T) ≤ C_n; same n log q scale as the upper bound.",
             "tags": [
               "K-OAI"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "mirror-verdict",
@@ -1105,7 +1140,8 @@
             "summary": "No independent o(N) arithmetic degree law is obtained from the matched n log q bounds.",
             "tags": [
               "insufficient"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "mirror-goldbach-tensor",
@@ -1117,9 +1153,11 @@
             "tags": [
               "open component",
               "route closed"
-            ]
+            ],
+            "offPath": true
           }
-        ]
+        ],
+        "offPath": true
       },
       {
         "id": "earlier-dead",
@@ -1139,7 +1177,8 @@
             "summary": "Same-entry gain/budget conflict (M270), and the exact pointwise gain proposition is false at N=24 (M271).",
             "tags": [
               "dead construction"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "m270",
@@ -1148,7 +1187,8 @@
             "summary": "p^r divides nonzero A forces r log p ≤ log|A|; incompatible with the smaller δN Archimedean budget when δ<e. Also stated as rate_abs_log in the library.",
             "tags": [
               "no-go"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "m271",
@@ -1157,7 +1197,8 @@
             "summary": "False at N=24: |rawTypeII 24| ≈ 0.9609 > 3/4 while fixedTypeIIHeight 24 ≈ 0.6533 < 3/4.",
             "tags": [
               "counterexample"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "m259",
@@ -1166,7 +1207,8 @@
             "summary": "Vandermonde blocks full rank; r_c∈{0,1} both occur so no per-prime gain; K_N^(root)≍N, K_N^(fibre)≍N log N; single-copy log rank O(log N).",
             "tags": [
               "no-go"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "m276",
@@ -1175,7 +1217,8 @@
             "summary": "Gain + bridge + o(N) degree budget is equivalent to RawTypeIILittleO; a circular reformulation, not a route.",
             "tags": [
               "circular"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "m278",
@@ -1187,7 +1230,8 @@
             "tags": [
               "Lean 4.36",
               "K-port"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "m279",
@@ -1196,7 +1240,8 @@
             "summary": "Local rank/degree fields do not imply gain; the fixed-residue determinant is 2^e with e=mn+1=Θ(N) and log-size Θ(N).",
             "tags": [
               "no-go"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "m281",
@@ -1205,7 +1250,8 @@
             "summary": "BombieriTypeIIGain with structural degree is exactly |rawTypeII N| ≤ goldbachStructuralDegree N·2: an O(N^{4/5}) power saving, strictly stronger than o(N).",
             "tags": [
               "too strong"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "l1-tropical",
@@ -1214,7 +1260,8 @@
             "summary": "Known obstruction/counterexamples remain; Tropical is upper-bound only and tropical signed height gain fails (M263).",
             "tags": [
               "no-go"
-            ]
+            ],
+            "offPath": true
           },
           {
             "id": "robust-price",
@@ -1224,9 +1271,11 @@
             "summary": "RobustPrice requires u·h < v·g; it is a qualitative non-existence and not a Goldbach bridge. Copy.Barrier/Sharp/Coordinate and VolumeBound have no instances.",
             "tags": [
               "no-go"
-            ]
+            ],
+            "offPath": true
           }
-        ]
+        ],
+        "offPath": true
       }
     ]
   }

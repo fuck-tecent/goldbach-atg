@@ -2956,6 +2956,10 @@ This is a conditional family statement, not yet a disproof for the actual charac
 
 ## 5. Lemma MA11-B5 — specialized, reduced-locus, or copy-dependent variants
 
+> **Status update (MA11.2.3):** the normalized integral single-pair fragment is now proved exactly
+> in `ma11b5_reduced_locus.lean`, together with a general `θ≥1` no-go. The bridge-compatible
+> Goldbach application and a useful uniform budget remain open; see the final milestone below.
+
 **Status: open / pending.**
 
 MA11-B1 does not exclude a specialized theorem that:
@@ -3043,5 +3047,182 @@ Newly `verified` (Lean in this repository): MA8 §3 conditional `n=2` perturbati
 MA11-B4 growth/conditional composition (`ma11b2_b4.lean`). MA11-B2 stays `pending` with its
 verified transfer core recorded. MA11-B1 remains verified; MA11-A and the withdrawn MA11/MA11.2
 headlines remain dead.
+
+No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.3 — MA11-B5: an exact normalized single-pair criterion, with Goldbach compatibility still open
+
+**Milestone type:** explicit reduced-locus construction and two no-go boundaries, kernel-checked in
+`ma11b5_reduced_locus.lean` (namespace `B1B1Port.MA11B5`, no `sorry`). This partially resolves
+MA11-B5: a normalized integral single-pair variant is proved exactly, while a bridge-compatible
+Goldbach assembler with a useful uniform budget remains open. No Type-II estimate is claimed.
+
+## 1. An explicit probe on a reduced locus
+
+Let `u` be a normalized unit coordinate, and assume
+
+```text
+Y(u) = 1,   a(u) = 1,   b(u) = 0.
+```
+
+Fix another coordinate `k`, and suppose `q ∈ ℤ[X]` satisfies
+
+```text
+q(a(k)) = 0,   q(Y(k)) ≠ 0.
+```
+
+For a positive integer `R`, put `p=q^R` and `n=deg p`. For each `m≤n`, use the single prefix word
+with `k` in its first `m` positions and `u` in the remaining positions. Putting the coefficient
+`p_m` on that word defines an integral probe `polynomialProbe u k p`. Homogeneity is essential:
+the unit coordinate is what represents the lower-degree terms of `p`.
+
+The exact identity, formalized as `splitDot_polynomialProbe_eq_coeff`, is
+
+```latex
+\operatorname{splitDot}(f,j,a,b)
+  = [t^j]\,p(a(k)+t\,b(k)).
+```
+
+At the target, `polynomialProbe_target` gives `splitDot f 0 Y 0 = p(Y(k))`, which is nonzero.
+Since `q(a(k))=0`, the polynomial `q(a(k)+t b(k))` has zero constant term. Hence its `R`-th power
+is divisible by `t^R`, and `polynomialProbe_pow_coeff_eq_zero` proves
+
+```text
+splitDot f j a b = 0     for every j < R.
+```
+
+The construction works for every normalized direction `b`, not just one direction. In particular,
+a base separator also supplies the whole direction family `(b+t·e)` occurring in
+`norm_splitDot_step`, provided that family has the same normalized unit coordinate.
+
+## 2. Copy-dependent rate and minimal-polynomial separation
+
+`polynomialProbe_pow_pairVanishes` upgrades the coefficient vanishing to `PairVanishes f θ a b`
+whenever
+
+```text
+θ · deg(q^R) < R.
+```
+
+Over `ℤ`, `deg(q^R)=R·deg q`. Thus, for every `R>0`, a single fixed rate satisfying
+
+```text
+θ · deg q < 1
+```
+
+works at copy number `n=R·deg q`; this is
+`polynomialProbe_pow_pairVanishes_of_degree`. The algebraic degree and the copy number are explicit,
+rather than hidden in an eventual threshold.
+
+For an algebraic integer `α` and an integer `y` with `α≠y`, the minimal polynomial `minpoly ℤ α`
+annihilates `α` but cannot vanish at `y`. Otherwise the corresponding minimal polynomial over `ℚ`
+would have the rational root `y`, forcing `α=y`. This is formalized as
+`minpoly_int_aeval_ne_zero`. Consequently `exists_integral_singlePair_probe` constructs the probe
+directly over the source assembler's `qbar`, using only integrality and separation in one coordinate.
+The canonical map `qbar → ℂ` is used only for transfer and is injective.
+
+The main theorem `exists_probe_below_order_iff_ne_target` packages the exact criterion. For every
+prescribed order `R>0`, normalized integral atoms satisfy
+
+```text
+(∃ n f, splitDot f 0 Y 0 ≠ 0 ∧ ∀ j<R, splitDot f j a b = 0)
+  ↔ a ≠ Y.
+```
+
+The reverse direction chooses a coordinate on which `a` and `Y` differ and applies the minimal
+polynomial construction. The forward direction is just order-zero vanishing: if `a=Y`, then
+`splitDot f 0 a b` is independent of `b` and equals the target value. Thus the target itself is an
+unavoidable exceptional atom, also recorded separately as `not_pairVanishes_at_target`.
+
+This proves that the grid obstruction really can be escaped by a finite, grid-free locus. It does
+not assert interpolation for non-normalized or non-algebraic atoms; those hypotheses cannot simply
+be discarded.
+
+## 3. A general no-go for rates `θ ≥ 1`
+
+For any probe, define its line polynomial by
+
+```latex
+Q_{f,a,b}(t)=\sum_i f(i)\prod_r(a(i_r)+t\,b(i_r)).
+```
+
+Its degree-`j` coefficient is `splitDot f j a b` (`lineForm_coeff`). If `b=Y-a` and `θ≥1`, then
+`PairVanishes` kills every coefficient through degree `n`; higher coefficients vanish automatically.
+Therefore `Q` is identically zero, and evaluation at `t=1` gives
+
+```text
+splitDot f 0 Y 0 = 0.
+```
+
+This is `splitDot_target_eq_zero_of_pairVanishes_far_of_one_le`. Hence no specialized or
+copy-dependent `far` assembler with nonzero target can use an effective rate `θ≥1`. This boundary
+is independent of the grid theorem and of all price and house hypotheses.
+
+## 4. What this feeds, and what it does not
+
+For the `PairVanishes.far` direction `b=Y-a`, the normalized conditions at `u` are automatic from
+`Y(u)=a(u)=1`. The construction therefore supplies its vanishing and target-nonvanishing inputs.
+At positive copy number, `exists_coefficient_height` also shows that some exponential coefficient
+bound `|f(i)|≤exp(Fn)` exists. This is only a separate bound for each constructed probe: no fixed,
+`R`-independent height constant is claimed by that lemma. The alphabet bound, target bound,
+`D+F+4+H<θP`, and any quantitative conclusion still have to be supplied.
+
+Most importantly, the new `f` is **not** the prescribed `signProbe` from MA10. The construction
+controls target evaluation and local vanishing but does not prove the Goldbach readout identity
+
+```text
+splitDot f 1 (bridgeA U N) (bridgeB N)
+  = n(n−1)·φ(N)·unitTypeIIAt U N.
+```
+
+Replacing the readout probe by an arbitrary interpolant would trivialize the bridge obligation and
+is not a proof of a Type-II estimate. A useful remaining B5 theorem must combine, for the *same*
+probe, the reduced-locus vanishing, a nontrivial Goldbach readout, controlled coefficient height,
+and the proximity/uniformity budget. MA9's prescribed-support order cap and the MA6/MA7 padding
+constraints are unaffected.
+
+**Resulting status:** the normalized integral single-pair fragment is **verified**; the unrestricted
+all-cheap-locus claim is not revived; the bridge-compatible specialized/copy-dependent Goldbach
+assembler is **pending**, not proved or disproved. MA11-B3 is untouched.
+
+## 5. Verification and scope
+
+`ma11b5_reduced_locus.lean` compiles under Lean 4.36.0 / Mathlib `fc4f59e577feb1a4956671bc04ac18aaaf8cd842`,
+and `lake build ATG` succeeds. The printed declarations use only
+`[propext, Classical.choice, Quot.sound]`. Nothing here proves or disproves `T_II(N)=o(N)`, constructs
+`TP`-cheapness witnesses, or closes the principal-character, target-representation, or uniform
+`N,r` obligations. No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA11.2.4 — the off-path viewer flag
+
+**Milestone type:** path-tree convention change. No mathematics, no Lean, and no status change.
+
+`ATG.html`/`ATG.json` add an **orthogonal** `offPath` flag, rendered as a second badge beside the
+status badge, with its own filter, stat, and legend entry. It marks nodes that are **not on the
+logical path to the Type-II conclusion**: audits, no-gos, constraints, fixed-`N` numerics, and
+withdrawn claims. They prune strategies or sanity-check candidates, but cannot themselves be steps
+of the positive proof. Status (`verified`/`pending`/`unstarted`/`dead`) is tracked independently:
+MA11-B1 is verified *and* off-path; MA11-B3 is unstarted *and* off-path; MA11.1 §3 is pending *and*
+off-path.
+
+Flagged (47 nodes): the MA3 obstruction audit subtree (including the logarithmic-independence
+shortcut), the MA9 prescribed-support subtree, MA11-A, the MA11-B1–B4 audit pieces, the MA11.1 §3
+budget limb and scope nodes, the withdrawn MA11/MA8 §2 claims, MA8 §3–§4 (conditional constraint
+and numerics), the dead representation/summation/finite-place/naive-`n=2`/Branch-1 leaves, the
+prescribed-support shortcut correction, the closed Mirror subtree, and the M258–M281 dead-model
+subtree.
+
+**Explicit exceptions (on-path).** MA11-B5 and its parent container are *not* off-path: MA11.2.3's
+normalized reduced-locus polynomial probe is a positive construction candidate (exact single-pair
+criterion, kernel-checked), with Goldbach readout compatibility, height rate, TP-cheapness,
+proximity budget, and uniform control still open. The secondary routes (Pressure/Sector, Fan,
+FrobRead, Primes/Digit) remain on-path as alternative positive routes, and the uniformity
+obligation itself is on-path — only its MA11-B audit is off-path. The required hard core
+(Goldbach-atom TP-cheapness, probe compatibility, multiplicity-supplied gain, quantitative passage)
+is on-path throughout.
 
 No production module, trusted import list, or platform catalogue was changed.

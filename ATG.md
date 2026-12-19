@@ -4463,6 +4463,12 @@ L4 would supply admissible atoms but no Goldbach estimate.
 
 ## 5. L4 — full line vanishing and degree/rate eligibility
 
+> **Status update (MA14.3):** L4 is closed positively, but only through a degenerate base atom:
+> the perturbation `e(q)=α_q`, `e(p)=1`, `e(1)=δ≠1` makes `a−e` vanish on both root coordinates, so
+> the whole line-vanishing family holds for every `M`, `N`, `r` and `δ`, and the eligibility bullets
+> hold at `n=5`, `θ=1/5`, `θ'=11/50`. The node is verified, but it does not unblock L3 (the direction
+> atoms stay nonconstant root atoms) or L5 (the proximity it forces is `O(1)`); see MA14.3.
+
 **Status: pending; on-path.**
 
 For the **same probe and legs used by L1's readout**, prove the complete local vanishing package:
@@ -4745,6 +4751,12 @@ Root-degree pair-supported local admissibility and fixed-N budget   pending, on-
 └── L5  strict gain and normalized fixed-N readout bound            pending, conditional/on-path
 ```
 
+> **Status update (MA14.3):** the L4 line of this classification is superseded. L4 is verified as a
+> node (positive construction, kernel-checked against the real library), but only with a degenerate
+> base atom and with an `O(1)` proximity, so the conclusion of this milestone — that the joint
+> L2+L5 budget is unreachable — is unchanged. The "L4 and L5 stay formally open" bullet below
+> should be read with that replacement. The L2 line is separately narrowed by MA14.2.
+
 * **L2 is closed as a proximity certificate.** The literal size package remains satisfiable, but only
   vacuously; every L4-compatible perturbation has `P ≤ H − O(1)` in the house reading.
 * **Both perturbation branches of this candidate are now closed for the fixed-`N` budget**: Branch 1
@@ -4947,6 +4959,15 @@ Branch-2 perturbation and proximity certificate
 └── generic selected-place local estimate         not closed by MA14.1
 ```
 
+> **Status update (MA14.4–MA14.5):** the useful generic selected-place estimate is settled by two
+> complementary results. Condition (III) gives `A_r=Σ_q C_q ε_q` at the selected place, so a readout that
+> is not already target-small supplies its own proximity bound. This bypasses `A₀`, row-sum nonvanishing,
+> and the house/place gap, and proves the fixed-`r` raw-exponent no-go and a uniform-in-`r`
+> normalized-target no-go. The stronger uniform-in-`r` raw no-go is nevertheless **false**: MA14.5 gives
+> an exact fixed-`N` perturbation family with `max_i|e_i|=Θ(r^(−1/2))`, hence `P=½log r+O(1)` and
+> eventually negative raw exponent. Its `r²`-normalized bound still grows, exactly as MA14.4 predicts.
+> MA14.1's stronger unconditional proximity bounds are not restored.
+
 Thus MA14.1's blanket `closed`/`dead` classification and its statement that the direct non-assembler
 route is closed merely under the row-sum condition must be narrowed. Recording "the per-place reading"
 as a qualifier is not enough while the text asserts that §§3–4 cover that reading; they do not. Other
@@ -4954,3 +4975,894 @@ encodings and routes remain outside this audit, as they were outside MA14.1.
 
 `ATG.json`/`ATG.html` are not synchronized by this documentation-only audit. No production module,
 trusted import list, or platform catalogue was changed.
+
+---
+
+# MA14.3 — L4: full line vanishing and degree/rate eligibility, closed positively (degenerate base atom)
+
+**Milestone type:** paper-level construction with an independent exact symbolic check (`sympy`,
+recomputed from the definitions of `splitPower`/`splitDot`), an exact evaluation on the actual
+Goldbach incidence matrix, and a kernel-checked proof of the vanishing statement against the real
+library definitions (`openai/math`, Lean `v4.34.1`). No Type-II estimate is claimed. This milestone
+supersedes the `pending` status of MA14 §5 (L4) and the L4 line of the MA14.1 §7 classification.
+
+MA14.1 closed L2 as a proximity certificate and MA14.2 narrowed that closure; both treat L4 as
+formally open. As a node in its own right, L4 is **not** open: its four deliverables are
+simultaneously satisfiable in closed form, for every incidence matrix `M`, every `N`, every `r` and
+every Branch-2 value of `δ`, with no arithmetic input at all. The construction is the Branch-2
+analogue of MA6 §2's padding probe. MA6 pads the unit coordinate (Branch 1) and obtains vanishing to
+order `n-3`; padding the two root coordinates instead yields exactly the surviving Branch-2 order
+`R=1`.
+
+The closure is positive but degenerate, and it changes nothing about the route: the base atom `a−e`
+becomes the unit atom, and the proximity the construction forces is `O(1)`, far below what L5 needs.
+L3 and L5 are untouched.
+
+## 1. The construction
+
+The scope is the ordered pair-supported `f=M` root-degree candidate of MA14 §1, in Branch 2, exactly
+as in MA14.1: `I = Q ⊕ P ⊕ {1}`, `a(q)=α_q=q^(1/r)−1`, `a(p)=a(1)=1`, `b(q)=b(1)=0`,
+`b(p)=β_p=p^(1/r)−1`, `f=M_qp` on each of the `n(n−1)` ordered tuples carrying one `q`, one `p` and
+`n−2` unit coordinates, and `e(q)=ε_q`, `e(p)=η_p`, `e(1)=δ≠1`, with `U=1−δ≠0` and `C=n(n−1)`.
+
+Set
+
+```text
+e(q) = ε_q = α_q,        e(p) = η_p = 1,        e(1) = δ ≠ 1.
+```
+
+Then `(a−e)(q) = (a−e)(p) = 0` and `(a−e)(1) = U`. On each supported ordered tuple the split-power
+polynomial at `(a−e, b+t·e)` is
+
+```text
+G_(q,p,t)(z) = (z·t·α_q)·(z·(β_p+t))·(U+z·t·δ)^(n−2)
+             = z²·t·α_q·(β_p+t)·(U+z·t·δ)^(n−2),
+```
+
+which is divisible by `z²`. Therefore
+
+```text
+splitDot f j (a−e) (b+t·e) = 0        for j = 0, 1 and every scalar t,
+```
+
+i.e. `PairVanishes f θ' (a−e) (b+t·e)` holds for every `t` whenever `1 ≤ θ'n < 2`. This is exactly the
+`hvan` hypothesis of `norm_splitDot_step` (`Dual/SplitPowerLocal.lean`), and it holds unconditionally,
+so in particular in the `P>0` branch. The identity is algebraic: it holds over every commutative ring,
+hence at every place at once, which makes the closure independent of the per-place/house distinction
+raised in MA14.2 §3.
+
+In the MA14.1 §2 notation the three exact `R=1` conditions collapse termwise:
+
+```text
+(I)   Σ M_qp (α_q − ε_q)(1 − η_p) = 0            (every factor α_q − ε_q = 0)
+(II)  Σ M_qp [ε_q(1−η_p) + (α_q−ε_q)η_p] = 0      (every term has a zero factor)
+(III) Σ M_qp β_p (α_q − ε_q) = 0                  (every factor α_q − ε_q = 0)
+```
+
+and the MA14.1 §2 bilinear identity `A₀ = Σ M_qp ε_q η_p` becomes `A₀ = Σ M_qp α_q`, which is the
+definition of `A₀`. No row-sum, nonvanishing or other arithmetic property of `M` is used.
+
+## 2. Degree-one eligibility, positive gain, and the assembler restrictions
+
+```text
+n = 5,        θ = 1/5,        θ' = 11/50
+```
+
+gives simultaneously
+
+* degree-one eligibility `1 ≤ θn = 1`, the `hj` hypothesis of `norm_splitDot_step` at the degree-one
+  readout `j=1`;
+* positive gain `Δ = θ'−θ = 1/50 > 0`;
+* the assembler's numerical restrictions `n > 4` and `θ' < 1/4` (MA5 §2), together with the window
+  `0 ≤ θ ≤ θ' ≤ 1/2`;
+* the surviving order `R = ⌊θ'n⌋ = 1`, since `θ'n = 11/10 ∈ [1,2)`.
+
+MA5 §2's rate inequality `2dθ'+400√θ' ≤ g/2 ≤ d/2` is satisfiable for this `θ'` by taking `d` large
+(`d ≳ 3·10³`), which is the same content as MA5 §2's deduction `θ' < 1/4`.
+
+## 3. The order is exactly `R=1`, and the MA3 factor test passes
+
+The construction does not contradict MA7's exclusion of `R≥2`; it realizes the surviving order
+exactly. The next coefficient is
+
+```text
+J₂(a−e, b+t·e) = C·U^(n−2)·t·(A_r + t·A₀),
+```
+
+which is not identically zero in `t` when `A_r ≠ 0`. The MA3 Lemma-2 divisibility test passes with
+
+```text
+h₀(u) = C·A₀·(1+uδ)^(n−2)·(1+u)²,        h₁(u) = C·A_r·(1+uδ)^(n−2)·(1+u),
+```
+
+so `(1+u)² | h₀` and `(1+u) | h₁`, as required at `R=1`, and `(1+u)` occurs exactly once in `h₁`
+when `A_r ≠ 0` and `δ ≠ 1`.
+
+## 4. The proximity this construction forces, and why L5 stays open
+
+For this explicit `e`, `e = a` on `Q ⊕ P`, so the size package is computable rather than estimated.
+Since `house(α_q) ≤ q^(1/r)+1`, the literal MA14 §3 size package holds with `H = log(N^(1/r)+1)` and
+
+```latex
+P\;\le\;\log\frac{N^{1/r}+1}{q_{\max}^{1/r}+1}\;>\;0,
+```
+
+because `q_max < N` in the model. The same `P` works at every embedding, since `|σ(e_i)| ≤ house(e_i)`;
+the identity-embedding reading is slightly better, `P ≤ log((N^(1/r)+1)/(q_max^(1/r)−1))`. So the
+`P>0` branch of `hvan` is nonempty and the vanishing family is genuinely active.
+
+```text
+   N     r   |Q|   |P|      A_r         A₀      P ≤ (house)   P ≤ (identity)
+   200    2     8    12    −437.40     −42.14       0.84          1.20
+  1000    2    12    27   −3288.53    −132.24       1.24          1.48
+  2000    2    21    64  −14756.80    −421.48       1.39          1.58
+```
+
+That proximity is `O(1)`, so L5's strict raw-gain test fails by a wide margin: at `n=5` with
+`θ ≥ 1/5` and `θ' < 1/4` one has `Δ < 1/20`, hence `Δ·P < 0.07` at `N=2000`, while the format term
+alone is `D ≥ log(card I) ≥ log N − log log N − O(1) ≈ 5.6`. The Archimedean exponent
+`E = D+F+4+H−ΔP` stays positive and `norm_splitDot_step` is vacuous for this data. This is consistent
+with MA14.1's no-go and with MA14.2's narrowing of it; no claim is made here about the proximity of a
+general L4-compatible perturbation.
+
+## 5. Verification
+
+* **Kernel-checked against the real library.** `ma14_l4.lean` (this repository) imports
+  `OAI.NumberTheory.Transcendence.Tensor.Dual.SplitPowerLocal` and is checked with the library's own
+  toolchain, exactly as `ma11b3b_rank_cut.lean` is in MA11.2.12:
+
+  ```text
+  cd ~/github.com/openai/math/lean
+  lake env lean ~/github.com/fuck-tencent/goldbach-atg/ma14_l4.lean      # EXIT=0, no sorry
+  ```
+
+  It proves `pairVanishes_of_two_zeros` (if the base atom vanishes at two distinct coordinates of
+  every tuple in the support of `f`, then `PairVanishes f θ a b` for every `θ` with `θ·n < 2`),
+  `pairVanishes_root_perturbation` (the scoped model), and the packaged statement `MA14_L4`:
+
+  ```lean
+  ∃ n θ θ' a b e, 1 ≤ θ * n ∧ 0 < θ' - θ ∧ 4 < n ∧ θ' < 1/4 ∧ 0 ≤ θ ∧ θ' ≤ 1/2
+    ∧ 1 ≤ θ' * n ∧ θ' * n < 2 ∧
+    ∀ t, PairVanishes (ordPairWeight M) θ' (a - e) (b + t • e)
+  ```
+
+  for arbitrary `M : Q → P → ℤ`, arbitrary `α`, `β`, `δ` and any commutative ring `K`. The three
+  declarations depend only on `propext`, `Classical.choice` and `Quot.sound`. Like
+  `ma11b3b_rank_cut.lean`, the file must **not** be added to the port's `lakefile.toml` roots.
+
+* **Exact symbolic check.** `verify_l4.py` recomputes `splitPower`/`splitDot` from their definitions
+  over all ordered support tuples with a fully symbolic `M` (`n = 2…7`), and `gen_n_check.py` checks
+  the general-`n` closed forms. The degenerate specialization gives `J₀ = J₁ = 0` identically in
+  `t`, `J₂ = C·U^(n−2)·t·(A_r + t·A₀)`, and the displayed `h₀`, `h₁` factorizations.
+
+* **Exact evaluation on the actual incidence matrix.** `check_real_matrix.py` (with `incidence.py`,
+  the MA14.1 §6 construction copied into the repository) rebuilds `M` from the MA3 §1 formula and
+  evaluates the construction in exact radical arithmetic at `N = 200, 1000, 2000`, `r = 2`, `n = 5`:
+  `J₀ = J₁ = 0` exactly, `J₂` matches the displayed formula, and `A_r ≠ 0` throughout.
+
+## 6. Scope: what this does and does not close
+
+* **L4 is verified.** The full line-vanishing family and the degree/rate eligibility hold for the
+  scoped candidate, in closed form, with no arithmetic input, and the vanishing part is
+  kernel-checked against the library's own definitions.
+* **The base atom is degenerate.** `a−e` is `0` on `Q ⊕ P` and `U` on the unit coordinate, i.e. the
+  unit atom. L3 is therefore not bypassed: the direction atoms `b+t·e = (tα_q, β_p+t, tδ)` are
+  nonconstant root atoms, so the open `root-tp-cheap` obligation still governs the assembler route,
+  and no `TP` statement for the base atom at the required price is supplied here.
+* **A nondegenerate L4 is a different question.** In `u_q = α_q − ε_q = (a−e)(q)` and
+  `v_p = 1 − η_p = (a−e)(p)` the exact `R=1` conditions (I)–(III) become
+
+  ```latex
+  u\cdot B=0,\qquad u\cdot m+v\cdot d=0,\qquad u^{\mathsf T}Mv=0,
+  ```
+
+  with `B = Mβ`, `m = M·1` (the row sums) and `d = Mᵀα`: two linear equations and one bilinear
+  equation. The degenerate solution is `u=v=0`; nondegenerate solutions exist numerically (MA14.1 §6)
+  and under mild rank hypotheses, but a general proof for the actual `M` needs an arithmetic
+  nonvanishing input of the kind MA14.1 §7 already flags. This milestone does not claim a
+  nondegenerate L4.
+* **Correction to MA14.1 §1.** Its statement that the four size inequalities are satisfiable with
+  `P>0` "only vacuously … cannot serve L4" is too strong: the perturbation above satisfies them with
+  `P>0`, keeps `A_r ≠ 0`, and does serve L4. The no-go conclusion of MA14.1 is unaffected.
+* **Not touched.** L1, L2 (MA14.1, narrowed by MA14.2), L3, L5, and MA11.2.11 §4's uniform assembly.
+  No Type-II estimate, no compatible-probe existence, no selected-atom `TP`, and no uniform little-`o`
+  conclusion is claimed.
+
+## 7. Resulting status
+
+```text
+Root-degree pair-supported local admissibility and fixed-N budget   pending, on-path
+├── L1  algebraic atoms, houses, and exact readout                  verified (scoped), on-path
+├── L2  Branch-2 perturbation and proximity certificate             closed (MA14.1); scope narrowed (MA14.2)
+├── L3  target and selected-atom TP admissibility                   unstarted, conditional/on-path
+├── L4  full line vanishing and degree/rate eligibility             verified (positive; degenerate base atom)
+└── L5  strict gain and normalized fixed-N readout bound            pending, conditional/on-path
+```
+
+## 8. Files
+
+`ma14_l4.lean` (kernel-checked vanishing statement, checked under `openai/math` `v4.34.1`),
+`verify_l4.py` and `gen_n_check.py` (symbolic identities from the definitions), `check_real_matrix.py`
+and `incidence.py` (exact evaluation on the actual incidence matrix; `incidence.py` is the MA14.1 §6
+construction, copied here so the check runs inside the repository). All five live in this repository
+next to the other `ma*.lean` milestone files.
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation-only update; the node
+`ma14-l4-line-vanishing-degree-rate` should become `verified` for the ordered pair-supported `f=M`
+root-degree candidate, with the degenerate base atom and the `O(1)` proximity recorded as scope
+qualifiers. No production module, trusted import list, or platform catalogue was changed.
+
+<!--
+Independent L4 review, 2026-12-19:
+
+Verdict: the positive L4 closure is mathematically sound for the scoped ordered pair-supported
+root-degree model, exactly with the stated degenerate-base-atom qualification. On every supported
+tuple, (a-e) vanishes at the distinct Q and P coordinates, so the split-power polynomial has a z^2
+factor and J0=J1=0 termwise for every t. At n=5, theta=1/5, theta'=11/50, PairVanishes requires
+precisely these two degrees; theta*n=1, theta'*n=11/10, and theta'-theta=1/50>0. The assembler rate
+is also simultaneously satisfiable: d=g=h=4000 gives 2d*theta'+400*sqrt(theta') <= 1960 < 2000=g/2.
+Degeneracy does not invalidate the literal L4 node, which imposes no nondegeneracy or L5 budget
+condition. A nondegenerate or budget-useful L4 remains unproved, and L3 remains open.
+
+Verification performed: ma14_l4.lean compiled successfully against the real openai/math definitions
+under Lean 4.34.1, with no sorry and only propext, Classical.choice, and Quot.sound reported as
+axioms. verify_l4.py, gen_n_check.py, and check_real_matrix.py also passed their displayed checks.
+The assembler rate and MA3 factor test are paper/symbolic checks, not declarations in ma14_l4.lean.
+The new rootA/rootB/ordPairWeight model matches the older L1 definitions by inspection, but no
+kernel-checked equality currently links the two implementations; this is an integration gap, not a
+flaw in the vanishing argument.
+
+Minor documentation qualifications: in section 4, the size bound for e should explicitly choose
+delta=0, as check_real_matrix.py does, or separately bound delta, since e(1)=delta. Also a-e is
+(1-delta) times the unit atom and is literally the unit atom when delta=0. Neither point affects
+the L4 vanishing, degree, gain, or rate conclusions.
+-->
+
+---
+
+# MA14.4 — L2c: the selected-place no-go follows from the readout equation
+
+**Milestone type:** paper-level proof with a kernel-checked algebraic budget core. No new repository Lean
+declaration, numerical claim, or Type-II estimate is introduced. This supersedes the open status of
+MA14.2 §§3 and 7 for the intended useful local estimate.
+It does not restore MA14.1's stronger unconditional proximity bounds.
+
+The missing selected-place lower bound for `A₀` is unnecessary. Condition (III) also expresses the
+readout `A_r` itself through the perturbation. At any one Archimedean place, a nontrivially large readout
+therefore bounds the permitted proximity. If the readout is already small, there is nothing for the local
+estimate to prove. This dichotomy closes L2c without row-sum nonvanishing, a house bound on `e`, or the
+assembler's numerical restrictions. It turns MA5.3's numerical `ρ=|A_r|/Σ_q|C_q|` test into an
+analytic argument: strong cancellation in `ρ` matters only when the readout is already target-small.
+
+## 1. Statement
+
+Fix `ε>0`. There is an `N₀=N₀(ε)` such that, for every even `N≥N₀`, every finite `r≥1`, every
+positive-gain ordered pair-supported Branch-2 perturbation satisfying the `R=1` line-vanishing
+conditions, and every Archimedean embedding `σ`, the following dichotomy holds.
+
+* Either
+  ```latex
+  |\sigma(A_r)|\leq \frac{\varepsilon N}{r^2},
+  ```
+  so the desired finite-`r` readout bound is already true; or
+* the exponent `E_loc=D+F+4+H−ΔP` of `norm_splitDot_step` satisfies
+  ```latex
+  nE_{\mathrm{loc}}>\log\!\left(\frac{C\varepsilon N}{r^2}\right),
+  \qquad C=n(n-1).
+  ```
+  Since `splitDot f 1 a b=C·A_r`, the theorem's upper bound is then strictly larger than the upper bound
+  needed to conclude `|σ(A_r)|≤εN/r²`.
+
+The second inequality is uniform in `r`, `n`, the place, and the perturbation. In particular, for fixed
+`r` and `ε`, and all sufficiently large `N`, the nontrivial branch also has `E_loc>0`, because
+`CεN/r²>1`. Thus the original fixed-`r` raw-exponent no-go is recovered at a single place.
+
+## 2. The readout gives a one-place proximity bound
+
+Suppress `σ` in the notation and put
+
+```latex
+C_q=\sum_p M_{qp}\beta_p,\qquad S_M=\sum_{q,p}|M_{qp}|.
+```
+
+Condition (III), namely `Σ M_qp β_p(α_q−ε_q)=0`, is exactly
+
+```latex
+A_r=\sum_q C_q\varepsilon_q.
+```
+
+At the selected place, `|β_p|≤p^(1/r)+1≤e^H` for the standard
+`H=log(N^(1/r)+1)`. Hence `Σ_q |C_q|≤e^H S_M`. If `L=log|A_r|` (the zero-readout case is trivial), the
+size hypothesis `max_q |ε_q|≤e^(H−P)` gives
+
+```latex
+L\leq \log S_M+2H-P,
+\qquad\text{or equivalently}\qquad
+P\leq \log S_M+2H-L.
+```
+
+This is a bound at the same place as `norm_splitDot_step`. No conjugate maximum and no lower bound on
+`|σ(A₀)|` occurs.
+
+Define the logarithmic target
+
+```latex
+T=\log N-2\log r+\log\varepsilon .
+```
+
+In the nontrivial branch `L>T`, the preceding inequality improves to
+
+```latex
+P<P_0:=\log S_M+2H-T.                                                (1)
+```
+
+## 3. Compare the local exponent with the normalized target
+
+Nonzero `A_r` in Branch 2 forces `R=1`, exactly as in MA14.1 §2. Degree-one eligibility and `θ'n<2`
+therefore give
+
+```latex
+0<\lambda:=n\Delta=n(\theta'-\theta)<1.                               (2)
+```
+
+This uses neither `n>4` nor the assembler's `Δ<1/4`. Write `X=D+F+4+H`. By (1),
+
+```latex
+nE_{\mathrm{loc}}=nX-\lambda P
+>nX-\lambda P_0=:B.                                                   (3)
+```
+
+The required estimate for the unnormalised ordered-support readout `C·A_r` would be
+`nE_loc≤T+log C`. But direct expansion gives the exact identity
+
+```latex
+\begin{aligned}
+B-(T+\log C)
+={}&(n-2\lambda)H+n(D+F+4)\\
+&-\lambda\log S_M-(1-\lambda)T-\log C .
+\end{aligned}                                                         (4)
+```
+
+The two existing format and mass estimates are all that remain:
+
+```latex
+D\geq \log N-\log\log N-O(1),
+\qquad
+S_M\leq \frac N2(1+\log N)^2.
+```
+
+Write `D≥log N−d_N`, where `d_N=log log N+O(1)`, and
+`log S_M≤log N+κ_N`, where `κ_N=2log(1+log N)`. Since `r≥1`, one also has
+`T≤log N+|log ε|`. Moreover `n≥2`, `0<λ<1`, `H≥0`, `F≥0`, and `log C≤n`. Substitution into (4)
+and cancellation of the `λ·log N` terms yield
+
+```latex
+\begin{aligned}
+B-(T+\log C)
+\geq{}&(n-1)\log N-n d_N+3n\\
+&-\kappa_N-|\log\varepsilon|.
+\end{aligned}                                                         (5)
+```
+
+For large `N`, the right side is affine increasing in `n`, since its coefficient is
+`log N−d_N+3>0`. Its minimum at `n=2` is
+`log N−2d_N+6−κ_N−|log ε|`, which tends to infinity. This proves positivity uniformly in `n≥2`
+and `r`, and hence proves the second branch of the statement. Combining (3) with `B>T+log C` gives
+precisely
+
+```latex
+\exp(nE_{\mathrm{loc}})>\frac{C\varepsilon N}{r^2}.
+```
+
+For fixed `r,ε`, the right side is eventually greater than `1`, so `E_loc>0` as well.
+
+## 4. What this closes, and what it does not
+
+* **L2c is closed for the intended useful estimate.** A selected embedding with a very small
+  `|σ(A₀)|` cannot evade the argument: if `|σ(A_r)|` is large, condition (III) itself forces the
+  perturbation not to be too small; if `|σ(A_r)|` is small, the readout is already done.
+* **No arithmetic input is needed.** Row-sum nonvanishing, `A₀≠0`, and all-conjugate lower bounds are
+  bypassed. The argument also allows nonintegral and nonalgebraic perturbation entries in a normed-field
+  instance, as long as the displayed line-vanishing identities hold.
+* **The stronger proximity claims are not restored.** This is a no-go for a useful local readout bound,
+  not a new proof of MA14.1's unconditional `P≤H+O(log N)` proximity bound for every L4-compatible
+  perturbation. For extraordinarily large `r`, raw positivity of `E_loc` is in fact false: MA14.5
+  constructs a fixed-`N` family with `E_loc→−∞`. The present argument still proves uniformly that the
+  estimate cannot reach the normalized target.
+* **Theorem boundary.** The scoped L4 package includes the line identities independently, including at
+  `P=0`. If one starts only from the abstract hypotheses of `norm_splitDot_step`, `P=0` supplies no
+  `hvan`, but then `E_loc=X` and the same format lower bound already rules out the target. The positive
+  gain used in (3) is part of the stated L4 scope; allowing the degenerate `λ=0` only changes `>B` to
+  `=B` and does not alter the conclusion.
+* **The rest of the route is unchanged.** L3's atom/`TP` obligations remain open. MA14.3's positive but
+  degenerate L4 construction remains valid and is consistent with this no-go. No Type-II estimate,
+  uniform diagonal argument, or `T^×=o(N)` claim follows.
+
+The budget identities and their weakening in (3)–(5) were checked symbolically in
+`/tmp/opencode/ma14l2c/verify_budget.py`. The exact identity (4) and the real-variable weakening (5)
+were also kernel-checked in `/tmp/opencode/ma14l2c/budget.lean` under Lean 4.36.0, with no `sorry` and
+only `propext`, `Classical.choice`, and `Quot.sound` reported as axioms. The readout deduction, the
+format and mass inputs, and the final asymptotic positivity remain paper-level; there is no numerical
+component to this milestone.
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation-only update. The node
+`ma14-l2-per-place` should become closed/dead for the ordered pair-supported candidate's useful
+single-place local estimate, with the fixed-`r` raw-exponent conclusion and the uniform-in-`r`
+normalized-target conclusion recorded separately. No production module, trusted import list, or
+platform catalogue was changed.
+
+---
+
+# MA14.5 — sharpness: an exact selected-place perturbation with negative raw exponent
+
+**Milestone type:** exact algebraic construction with an independent high-precision check. This is a
+counterexample to the uniform-in-`r` selected-place/raw-budget no-go, not to MA14.4's normalized-target
+no-go and not to the house or assembler no-go. No Type-II estimate is claimed.
+
+MA14.4 leaves open whether the raw exponent can become negative when `N` is fixed and `r` grows. It can.
+For the actual `N=200` Goldbach incidence matrix, at the identity embedding, there is an exact Branch-2
+family satisfying (I)–(III), with `δ=0`, every row sum nonzero, `A_r≠0`, and
+
+```latex
+\max_i|e_i|=\Theta(r^{-1/2}),
+\qquad
+P=\tfrac12\log r+O(1).
+```
+
+Consequently any fixed positive gain gives `E_loc→−∞`. Nevertheless `nΔ<1` forces the subsequent
+`r²`-normalized upper bound to grow like a positive power of `r`, so the useful normalized obstruction
+is exactly as sharp as MA14.4 states.
+
+## 1. An equivalent three-equation form
+
+For arbitrary finite matrix data, put
+
+```latex
+m=M\mathbf1,\qquad c=M\beta,\qquad d=M^{\mathsf T}\alpha,
+\qquad A_0=m\cdot\alpha,\qquad A_r=\alpha^{\mathsf T}M\beta .
+```
+
+The vanishing conditions are equivalent to
+
+```latex
+c\cdot\varepsilon=A_r,\qquad
+\varepsilon^{\mathsf T}M\eta=A_0,\qquad
+d\cdot\eta+m\cdot\varepsilon=2A_0.                                      (1)
+```
+
+Indeed, the first equation is (III), the second is the bilinear identity from (I)+(II), and the third is
+(I) after using that bilinear identity. Then
+`(II)=m·ε+d·η−2εᵀMη=0`, so all three original conditions hold.
+
+## 2. The exact `O(r^(−1/2))` family
+
+Let `λ=1/r` and `s=√λ`. Choose three row indices `R` and define `x`, supported on `R`, by
+
+```latex
+x_R=m_R\times(c_R/\lambda).
+```
+
+Thus `m·x=c·x=0` exactly. Choose two rows for which the limiting system below is nonsingular, and let
+`z`, supported there, solve
+
+```latex
+(c/\lambda)\cdot z=A_r/\lambda^2,
+\qquad
+m\cdot z=2A_0/\lambda .
+```
+
+Define `ε=sx+λz`. Next put
+
+```latex
+W=x^{\mathsf T}M+s\,z^{\mathsf T}M.
+```
+
+Choose two columns for which the limiting system below is nonsingular, and let `y`, supported there,
+solve
+
+```latex
+Wy=A_0/\lambda,
+\qquad
+(d/\lambda)\cdot y=0.
+```
+
+Finally set `η=sy` and `δ=0`. Direct substitution gives
+
+```latex
+c\cdot\varepsilon=A_r,\qquad
+m\cdot\varepsilon=2A_0,\qquad
+\varepsilon^{\mathsf T}M\eta=A_0,\qquad
+d\cdot\eta=0,
+```
+
+so (1), and hence (I)–(III), hold exactly. There is no approximation in the perturbation itself.
+
+To bound the coefficients, write `a_q=log q` and `b_p=log p`, and define
+
+```latex
+B=Mb,\qquad G=M^{\mathsf T}a,\qquad
+\ell=m\cdot a,\qquad Q_*=a^{\mathsf T}Mb .
+```
+
+Then `c/λ→B`, `d/λ→G`, `A_0/λ→ℓ`, and `A_r/λ²→Q_*`. Also `x→x_0`, where
+`x_{0,R}=m_R×B_R`, and `W→w_0=x_0ᵀM`. It suffices to verify:
+
+1. `w_0≠0`, which also gives `x_0≠0`;
+2. `ℓ≠0`.
+
+Indeed, `x_0≠0` makes `m_R` and `B_R` independent, so some two-row minor defining `z` is nonzero.
+For `y`, observe
+
+```latex
+w_0\cdot\mathbf1=x_0\cdot m=0,
+\qquad
+G\cdot\mathbf1=\ell\ne0.
+```
+
+If `w_0` were a scalar multiple of `G`, the first two facts would force `w_0=0`. Thus `w_0` and `G` are
+independent and some two-column minor is nonzero. Continuity now makes fixed minors uniformly
+nonsingular for all sufficiently large `r`, and `x,y,z=O(1)`. Therefore `ε,η=O(s)`.
+
+The reverse order follows from the bilinear identity:
+
+```latex
+|A_0|\leq S_M\,\max_i|e_i|^2,
+\qquad A_0\sim\lambda\ell .
+```
+
+Hence the construction actually has size `Θ(r^(−1/2))` at the identity place.
+
+## 3. Exact certificate on the actual `N=200` matrix
+
+For the literal MA3 §1 matrix at `N=200`, computed with the correct Möbius values, the row sums at
+`q=3,7,11,13,17,23,29,31` are
+
+```text
+(-13, -4, -2, -1, -1, -1, -1, -1).
+```
+
+All nonzero matrix entries are negative. Thus every row sum is nonzero, `ℓ<0`, and `A_r<0` at the identity
+embedding for every finite `r`, since `α_q,β_p>0`.
+
+Take `R` to be the rows indexed by `q=3,7,11`. The component of `w_0` at `p=107` is exactly
+
+```latex
+\begin{aligned}
+(w_0)_{107}={}&-4\log101+2\log109+2\log137\\
+&+2\log151+2\log179-4\log167 .
+\end{aligned}
+```
+
+If this vanished, exponentiation would give
+
+```latex
+109\cdot137\cdot151\cdot179=101^2\cdot167^2,
+```
+
+contrary to unique factorization. Hence `w_0≠0`, and both nondegeneracy conditions in §2 hold. This is an
+exact certificate for the actual matrix, not a floating-point determinant test.
+
+For comparison, `S_M=24`, `Σm_q=−24`, and `Σm_q²=194`. The MA14.1 house estimate therefore gives
+`house(e)≥770^(1/4)/√24>1`, uniformly in `r`, while the selected-place size constructed above tends to
+zero. There is no contradiction: the selected-place size does not control the other conjugates.
+
+## 4. Raw gain and the normalized obstruction
+
+With the standard `H=log(200^(1/r)+1)`, choose `P` by `e^(H−P)=max_i|e_i|`. Then
+
+```latex
+P=H-\log\max_i|e_i|=\tfrac12\log r+O(1).
+```
+
+For example, the eligible parameters `n=5`, `θ=1/5`, `θ'=11/50` have `Δ=1/50`, so
+
+```latex
+E_{\mathrm{loc}}=D+F+4+H-\Delta P
+=O(1)-\frac1{100}\log r\longrightarrow-\infty .
+```
+
+Thus strict raw gain and a negative raw exponent really are possible at a selected place. But for any
+fixed `n,Δ` in this family,
+
+```latex
+r^2\exp(nE_{\mathrm{loc}})
+=\Theta\!\left(r^{\,2-n\Delta/2}\right).
+```
+
+Since `nΔ<1`, the exponent is greater than `3/2`; at `n=5,Δ=1/50` it is `1.95`. The root-limit
+normalization therefore overwhelms the raw saving. This is precisely the normalized no-go proved in
+MA14.4, and it prevents any Type-II conclusion from this construction.
+
+## 5. Verification and resulting status
+
+The identities in §§1–2 are exact algebra. The script
+`/tmp/opencode/ma14l2c/check_construction_correct.py` independently rebuilds the literal matrix using
+`/tmp/opencode/ma14l2c/incidence_correct.py`, checks the Möbius values, evaluates the construction at
+100-digit precision, and verifies both the rearranged and original (I)–(III) residuals at the working
+precision floor.
+
+The repository's `incidence.py` is deliberately not used here: at the time of checking, its primality
+sieve uses stride `p²` and it returns `μ(6)=−1` instead of `+1`. The independent scratch implementation
+checks every Möbius value through `N` against `sympy`. Earlier numerical tables produced by the faulty
+script should therefore be recomputed; neither MA14.4's proof nor the exact identities above depends on
+those tables.
+
+Representative corrected-matrix values are:
+
+```text
+    r          max_i |e_i|       P              A_r
+  10^4         0.345314594      1.75671       −2.05979·10^(−6)
+  10^6         0.0194271291     4.63423       −2.05907·10^(−10)
+  10^8         0.00199344414    6.91104       −2.05907·10^(−14)
+```
+
+The final L2c verdict is therefore two-sided:
+
+```text
+Generic selected-place local estimate
+├── fixed-r, sufficiently large N raw no-go              proved (MA14.4)
+├── fixed-N, uniform-r raw no-go                         false (this exact family)
+└── useful normalized target unless already true         no-go, uniform in r (MA14.4)
+```
+
+This does not refute the house/assembler obstruction, prove row-sum nonvanishing in general, supply
+`TP`, or establish a Type-II estimate. `ATG.json`/`ATG.html` are not synchronized by this
+documentation-only update; `ma14-l2-per-place` should record the raw-positive construction and the
+normalized-target no-go separately rather than marking the whole selected-place question simply dead.
+No production module, trusted import list, or platform catalogue was changed.
+
+---
+
+# MA14.6 — row-sum nonvanishing: the recorded strong form is false, and the input is void
+
+**Milestone type:** exhaustive recomputation of the MA3 §1 incidence matrix with a correct Möbius
+function (two independent implementations, every even `N ≤ 400000`), plus a paper-level corollary of
+MA14.4's readout identity. No new Lean declaration, no kernel-checked statement, and no Type-II
+estimate is claimed. This supersedes the row-sum line of MA14.1 §7 and MA14.2 §7, and the sentence
+"Every row sum is still nonzero" in the independent MA14.4/MA14.5 review.
+
+## 1. The recorded statement is false
+
+The recorded input is `m_q = Σ_p M_qp ≢ 0` for every support row `q`. With the correct Möbius
+values it fails from `N = 3128` on. At `N = 3128`, where `U = ⌊3128^{1/5}⌋ = 5`, the support has 30
+rows, and the rows `q = 29, 31, 71, 101, 103` have row sum `0`.
+
+For `U = 5` the only squarefree divisors `≤ U` are `1, 2, 3, 5`, so `a_m = −1 + [2|m] + [3|m] +
+[5|m]`. Take `q = 71`. Since `71² > N/2`, only `ν = 1` is possible, and the admissible range is
+`5 < m < 3128/142`, i.e. `m ∈ {6, …, 22}`. The values with `a_m ≠ 0` are:
+
+```text
+    m     a_m    N − 71m   factorisation
+    6     +1      2702     2·7·193
+    7     −1      2631     3·877
+   10     +1      2418     2·3·13·31
+   11     −1      2347     prime
+   12     +1      2276     2²·569
+   13     −1      2205     3²·5·7²
+   15     +1      2063     prime
+   17     −1      1921     17·113
+   18     +1      1850     2·5²·37
+   19     −1      1779     3·593
+   20     +1      1708     2²·7·61
+```
+
+(`m = 8, 9, 14, 16, 21, 22` have `a_m = 0`.) Only `m = 11` and `m = 15` give an admissible prime
+power, namely `3128 = 11·71 + 2347` and `3128 = 15·71 + 2063`, with `2347, 2063 ∤ 3128 = 2³·17·23`.
+Hence `m_71 = a_11 + a_15 = −1 + 1 = 0`. The other vanishing rows are
+
+```text
+q = 29 :  11·29 + 53²,  15·29 + 2693,  29·29 + 2287,  45·29 + 1823   (a = −1, +1, −1, +1)
+q = 31 :  15·31 + 2663, 19·31 + 2539, 45·31 + 1733, 49·31 + 1609    (a = +1, −1, +1, −1)
+q = 101:  11·101 + 2017, 15·101 + 1613                              (a = −1, +1)
+q = 103:  13·103 + 1789, 15·103 + 1583                              (a = −1, +1)
+```
+
+For every even `N < 3128` no row sum vanishes.
+
+The cause is the faulty sieve already documented in the MA14.4/MA14.5 review: the repository's
+`incidence.py` marks composites only as multiples of prime squares, so squarefree composites are
+treated as primes. The MA14.1 §6 statement "at every tested even `N` no row sum vanishes … this
+also holds under the alternative convention `a_m = μ(m)`" is therefore an artifact. The review's
+corrected values at `N = 200, 1000, 2000` do have no zero rows, because the first zero row is at
+`N = 3128`; its sentence "Every row sum is still nonzero" is true only on that sample.
+
+Exhaustive statistics, standard convention `a_m = Σ_{d|m, d>U} μ(d)`, every even `N` with
+`4 ≤ N ≤ 400000`:
+
+```text
+support rows (total over all N)                          133 840 587
+rows with m_q = 0                                         16 510 389  (12.34%)
+rows with exactly one contribution                        47 922 500  (35.81%)
+first even N with a zero row                                    3128
+even N (nonempty support) with all rows zero                  none
+even N with empty support                     4,6,8,10,12,14,16,18,24,30,36,42,48,60,90,210
+even N (nonempty support) with no all-negative row            none
+even N (nonempty support) with no single-term row   56,108,156,228,280,770
+even N (nonempty support) with Σ_q m_q = 0        37 values, first 161846
+share of rows with m_q > 0 (N ≤ 100000)                      13.6%
+```
+
+Under the alternative convention `a_m = μ(m)` the first zero row is at `N = 244`, 13.14% of the
+rows vanish, no even `N ≤ 400000` has all rows zero, and the same 16 values of `N` have empty
+support.
+
+## 2. The input is void
+
+MA14.1 §3–§4 consumes `A₀ ≠ 0`, and `A₀ = 0 ⟺ m_q = 0` for every `q`, so the statement actually
+needed was the weak form "some row sum is nonzero". MA14.4 §2 shows that even this is unnecessary:
+condition (III) is exactly `A_r = Σ_q C_q ε_q`, with `C_q = Σ_p M_qp β_p`. Read in the all-conjugate
+(house) setting, for every embedding `τ`,
+
+```latex
+|\tau(A_r)|\le\Bigl(\sum_q|\tau(C_q)|\Bigr)\max_q|\tau(\varepsilon_q)|,
+\qquad
+\sum_q|\tau(C_q)|\le\sum_{q,p}|M_{qp}|\,(p^{1/r}+1)\le S_M e^H ,
+```
+
+and therefore
+
+```latex
+\operatorname{house}(e)\ \ge\ \operatorname{house}(\varepsilon)
+\ \ge\ \frac{\operatorname{house}(A_r)}{S_M e^H}
+\ \ge\ \frac{1}{S_M e^H},
+```
+
+because `A_r = Σ_{q,p} M_qp α_q β_p` is a nonzero algebraic integer, so `house(A_r) ≥ 1`. The size
+package `house(e_i) ≤ e^{H−P}` gives
+
+```latex
+P\ \le\ 2H+\log S_M
+\ \le\ \Bigl(1+\frac2r\Bigr)\log N+2\log(1+\log N)+O(1),
+```
+
+and with the standing `D ≥ log N − log log N − O(1)` and `Δ < 1/2` (MA14.2 §4),
+
+```latex
+E=D+F+4+H-\Delta P
+\ \ge\ \Bigl(1+\frac1r-\Delta\Bigl(1+\frac2r\Bigr)\Bigr)\log N-O(\log\log N)
+\ \ge\ \tfrac12\log N-O(\log\log N)\ >\ 0 .
+```
+
+The direct non-assembler route in the house reading is therefore closed unconditionally. This bound
+is weaker than MA14.1 §3's conditional `house(e) ≳ N^{-1/2}(log N)^{-1}` and than MA14.1 §5's
+`house(e) ≥ 1` (assembler, where `e` is an algebraic integer), but it uses no arithmetic input
+beyond the standing target nonvanishing `A_r ≠ 0`. It is MA14.4's inequality (1) with
+`L = log|A_r|` replaced by `0` under the house reading.
+
+## 3. The weak form: what is true, and the exact open statement
+
+The weak form holds for every even `N ≤ 400000` with nonempty support, in both weight conventions.
+
+**Lemma (top window).** Let `m* = min{m > U : a_m ≠ 0 and gcd(m,N) = 1}`. If `q` is a prime with
+`q > U`, `N/(2(m*+1)) < q < N/(2m*)`, `q² ≥ N/(2(U+1))`, and `N − m*·q` prime, then row `q` has
+exactly one contribution and `m_q = a_m* ≠ 0`.
+
+*Proof.* A contribution to row `q` needs `m q^ν < N/2`. The third condition excludes `ν ≥ 2`. For
+`ν = 1`, `q > N/(2(m*+1))` forces `m < N/(2q) < m*+1`, hence `m ≤ m*`. Every `m < m*` with
+`a_m ≠ 0` has `gcd(m,N) > 1`; then `N − m q^ν` is divisible by `gcd(m,N)`, so it cannot be a prime
+power `p^β` with `(p,N) = 1`. The value `m = m*` contributes exactly once. ∎
+
+Thus the weak form follows from the two-linear-forms statement
+
+> **(S)** For every sufficiently large even `N`, the interval `(N/(2(m*+1)), N/(2m*))` contains a
+> prime `q` such that `N − m*·q` is prime.
+
+With `m* = U + O(1)` (`m* − U ≤ 12` for every even `N ≤ 400000`) this is `N = m*·q + p` with
+`q ≍ N^{4/5}/2` in an interval of length `≍ N^{3/5}` and `p ∈ (N/2, N/2 + N/(2(m*+1)))`, i.e. a
+binary Goldbach problem with a prescribed multiplier `m* ≍ N^{1/5}`. Numerically (S) holds for
+every even `N` with `170182 < N ≤ 400000`; there are 1176 failures below that, and the mean number
+of admissible `q` grows from `3.5` (`N < 50000`) to `20.3` (`350000 ≤ N ≤ 400000`).
+
+This statement is no longer an input to the route; it is recorded because it is the correct
+content of the node after the refutation in §1.
+
+## 4. Resulting status
+
+```text
+Row-sum nonvanishing (ma14-l2-rowsum-nonvanishing)
+├── recorded strong form (every support row nonzero)   refuted (first at N = 3128; 12.3% of rows vanish)
+├── weak form (some row sum nonzero)                   verified for every even N ≤ 400000; open in general
+└── role as an input for L2b / L2c                     void (MA14.4 identity; house corollary in §2)
+```
+
+## 5. Verification and scope
+
+The matrix was rebuilt twice independently (one implementation enumerating `m` then the prime
+power `n = q^ν`, one enumerating `n` then `m` with vectorised lookups), and a third brute-force
+implementation was used at `N = 3128`; all agree on every `N` compared (`200, 1000, 2000, 3128,
+20000, 50000, 100000`). The certificate in §1 is checkable by hand. The `t⁰`-coefficient of `J₁`
+was recomputed from the definitions of `splitPower`/`splitDot` symbolically and equals
+`C·U^{n−2}·Σ_q C_q(α_q − ε_q)`, so (III) is necessary for every L4-compatible perturbation,
+independently of `η`, `δ`, and the row sums. Nothing here is kernel-checked.
+
+MA14.3's identities hold for every matrix `M` and are unaffected. The numerical tables of MA14.1 §6
+and MA14.3 §4 remain the faulty ones, as the review already notes. No production module, trusted
+import list, or platform catalogue was changed.
+
+## 6. Files
+
+Scratch scripts outside the repository, in `/tmp/opencode/rowsum/`: `rowsum_check.py` and
+`brute.py` (reference and brute-force matrices), `scan.py` and `pscan.py` (exhaustive row-sum
+scans), `stats.py`, `rowsign.py`, `parity.py`, `window2.py` (sign, parity, and top-window
+statistics), `check_III.py` (symbolic `J₁` coefficient). The repository's `incidence.py` still
+contains the faulty sieve and is not used by this milestone.
+
+`ATG.json`/`ATG.html` are not synchronized by this documentation-only update; the node
+`ma14-l2-rowsum-nonvanishing` should become dead for the recorded strong form, with the weak form
+and the void-input status of §2 recorded as scope qualifiers.
+
+<!--
+Independent MA14.4 / MA14.5 review, 2026-12-19:
+
+Verdict: both milestones are mathematically correct as written. MA14.4's budget chain (1)-(5) is an
+exact identity followed by a valid uniform weakening, and MA14.5's O(r^(-1/2)) family satisfies
+(I)-(III) exactly, with the claimed size, certificate, and normalization behaviour. Neither changes
+any statement about Type-II estimates.
+
+MA14.4. The exponent form matches the library: `norm_splitDot_step` (`Dual/SplitPowerLocal.lean:98`)
+gives `‖splitDot f j a b‖ ≤ exp((c(D+F+4)+H-(θ'-θ)P)·n)` with `c=1` at an Archimedean place, and its
+hypothesis `hj : j ≤ θ·n` is exactly the degree-one eligibility used for `j=1`. Recomputing
+`splitPower`/`splitDot` from their definitions gives `splitDot f 1 a b = C·A_r` and
+`(III) ⟺ A_r = Σ_q C_q ε_q`. The implications (1) ⇒ `P < P₀`, then (3) with `0 < λ = nΔ < 1`, then
+the identity (4) and the weakening (5), are all correct; the minimum of (5) over `n ≥ 2` is
+`log N - 2d_N + 6 - κ_N - |log ε|`, which tends to infinity uniformly in `n` and `r`. The side remark
+that nonzero `A_r` forces `R=1` remains valid with `η` free, because
+`h₁(u) = J₁(a+ue,b) = C(1+uδ)^(n-2)(A_r+uB)` is independent of `η` (the `z¹` coefficient picks up
+only `β_p`), so MA3 Lemma 2 still gives `(1+u)^R ∣ h₁`. The `P=0` boundary remark is also correct.
+
+MA14.5. The three-equation form of §1 is equivalent to (I)-(III): `(I)+(II) = A₀ - εᵀMη`,
+`(III) = A_r - c·ε`, and `(I) = A₀ - d·η - m·ε + εᵀMη`, which becomes `2A₀ - d·η - m·ε` once the
+bilinear identity is used. In §2 the vector `x` is the cross product `m_R × (c_R/λ)` on the three
+chosen rows, so `m·x = c·x = 0` identically; `ε = sx + λz` and `η = sy` then give `c·ε = A_r`,
+`m·ε = 2A₀`, `εᵀMη = λWy = A₀` (this step uses `s² = λ`), and `d·η = 0`. An exact rational check on
+random data confirms all four identities and the original (I)-(III). The limiting/minor argument,
+the reverse bound `|A₀| ≤ S_M·max_i|e_i|²` with `A₀ ~ λℓ`, and the house remark
+`770^(1/4)/√24 = 1.0765 > 1` are correct.
+
+Certificate. Rebuilding `M` from the MA3 §1 formula independently (`sympy` `mobius`/`isprime`, no
+shared code) gives `Q = {3,7,11,13,17,23,29,31}`,
+`P = {101,107,109,113,131,137,149,151,167,173,179,191}`, row sums `(-13,-4,-2,-1,-1,-1,-1,-1)`,
+`S_M = 24`, `Σm_q = -24`, `Σm_q² = 194`, all nonzero entries negative, and
+`(w₀)_107 = -4log101 + 2log109 + 2log137 + 2log151 + 2log179 - 4log167` exactly, with
+`109·137·151·179 ≠ 101²·167²`; `ℓ = -42.196` and `Q_* = aᵀMb = -205.9066`. The displayed table is
+reproduced: `max_i|e_i| = 0.345314594`, `P = 1.75671`, `A_r = -2.05979·10^(-6)` at `r = 10^4`;
+`0.0194271291`, `4.63423`, `-2.05907·10^(-10)` at `r = 10^6`; `0.00199344414`, `6.91104`,
+`-2.05907·10^(-14)` at `r = 10^8`, with the (I)-(III) residuals at the working precision floor.
+
+Consistency with the theorem. The MA14.5 family satisfies every hypothesis of `norm_splitDot_step` at
+the identity place (`0 ≤ P`, the size package by the choice of `P`, `hvan` from (I)-(III) at `n = 5`,
+`θ' = 11/50`). There is no contradiction with the lemma: `C|A_r| ~ 4118·r^(-2)` decays much faster
+than its output `exp(nE_loc) ~ r^(-nΔ/2)`, so the raw exponent can be negative while the bound stays
+true and useless.
+
+Minor qualifications. (1) MA14.4 §1 should list the size package (`‖e_i‖ ≤ e^(H-P)`, `0 ≤ P`) and
+the eligibility `1 ≤ θn` among the hypotheses, and "the `R=1` line-vanishing conditions" should be
+read as including `1 ≤ θ'n < 2`. (2) In MA14.5 §2, `x_R = m_R × (c_R/λ)` must be read as the cross
+product of the two 3-vectors on the three chosen rows; with scalar multiplication the claim
+`m·x = c·x = 0` is false. (3) The constructed entries are non-integral (divisions by `λ` and by the
+minors, and `√λ`), so the example refutes only the direct non-assembler per-place reading:
+`Atom`/`IsIntegral` fails and MA14.1 §5's unconditional `P ≤ H` is untouched, as the milestone
+already says. (4) "Every row sum is nonzero" is with `Q` taken as the row support; the formula also
+allows `q = 2, 5, 19`, which have no entries at `N = 200`.
+
+The Möbius bug is real and reaches further than MA14.5 states. The repository's `incidence.py`
+returns `μ(6) = -1` instead of `+1` (13 of the first 50 values are wrong), so the tables in MA14.1 §6
+(`S_M = 28, 58, 159`; `|P| = 27, 64` at `N = 1000, 2000`) and MA14.3 §4
+(`A_r = -437.40, -3288.53, -14756.80`; `A₀ = -42.14, -132.24, -421.48`) are the faulty values.
+Corrected at `N = 200, 1000, 2000`: `S_M = 24, 32, 81`; `|P| = 12, 21, 52`;
+`A_r(r=2) = -408.48, -1997.20, -8723.79`; `A₀ = -39.21, -80.20, -246.70`. Every row sum is still
+nonzero and `q_max` is unchanged, so the conclusions of MA14.1 and MA14.3 are unaffected, but those
+tables should be recomputed.
+
+Verification performed: `verify_budget.py`; `budget.lean` re-run under Lean 4.36.0 (no `sorry`, axioms
+`propext`, `Classical.choice`, `Quot.sound`); and the scripts listed below.
+
+Scripts (persistent copies in this repository, directory `ma14l2c/`): `verify_budget.py` (MA14.4
+identity (4) and weakening (5)), `independent_check.py` (MA14.4 readout identity, (III), the
+`J₀`/`J₁`/`h₁` closed forms, and (4)-(5) on 2·10^5 random admissible samples), `incidence_correct.py`
+(correct Möbius values and incidence matrix), `check_construction_correct.py` (MA14.5 construction at
+100 digits), `independent_check_145.py` (independent rebuild of the `N = 200` matrix, exact `w₀`
+certificate, 60-digit construction), `exact_145.py` (exact rational check of MA14.5 §§1-2),
+`faulty_vs_correct.py` (effect of the `incidence.py` Möbius bug). The originals remain in
+`/tmp/opencode/ma14l2c/`, which MA14.4 and MA14.5 cite.
+-->

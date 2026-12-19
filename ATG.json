@@ -3,7 +3,7 @@
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
     "updated": "2026-12-19",
-    "source": "ATG.md (MA1–MA14.3, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py, ATG-probes-v2.tex, ATG-probes-v2.pdf",
+    "source": "ATG.md (MA1–MA14.5, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py (flagged faulty by MA14.5: Möbius sieve stride p² gives μ(6)=−1), ATG-probes-v2.tex, ATG-probes-v2.pdf; MA14.4/MA14.5 scratch checks verify_budget.py, budget.lean, check_construction_correct.py, incidence_correct.py",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
@@ -17,9 +17,9 @@
     "id": "root",
     "label": "Close RawTypeIILittleO via ATG",
     "status": "pending",
-    "milestone": "MA1–MA14.3 · M258–M281",
+    "milestone": "MA1–MA14.5 · M258–M281",
     "evidence": "Target · currently blocked",
-    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and B5b; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. MA12 paper-closes B5b1/B5b2 for the changed-legs product and proves a signed lower bound plus an unconditional repeated-character normalized-budget no-go; MA13 refutes B5b3/B5b4 for the explicit product candidate (transcendental principal coordinate; fixed-N budget >> 1), leaving the MA4 root-degree encoding as the surviving selected-atom route. MA14 splits the remaining Goldbach local admissibility and fixed-N budget into route-scoped L1–L5 for that root-degree candidate (L1 verified/scoped; L2/L4/L5 pending; L3 unstarted/conditional), with uniform assembly kept separate. MA14.1 closes the Branch-2 gain in the all-conjugate house reading (assembler unconditional; direct conditional on row-sum m_q≢0); MA14.2 narrows this: the generic single-place norm_splitDot_step reading is NOT closed (house(A₀) vs |σ(A₀)| gap), and corrects a budget-coefficient typo and overstated proximity bounds. The root-degree pair-supported route is dead in the house reading; its per-place reading and other encodings survive. No Type-II estimate is claimed. MA14.3 positively verifies L4 for the ordered pair-supported f=M root-degree candidate via a degenerate base atom: PairVanishes f θ' (a−e) (b+t·e) holds for every t when 1≤θ'n<2, with n=5, θ=1/5, θ'=11/50, positive gain, and R=1 exactly; the base atom a−e is the unit atom and the forced proximity is O(1), so L5 remains open and the L2→L5 budget no-go is unchanged.",
+    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and B5b; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. MA12 paper-closes B5b1/B5b2 for the changed-legs product and proves a signed lower bound plus an unconditional repeated-character normalized-budget no-go; MA13 refutes B5b3/B5b4 for the explicit product candidate (transcendental principal coordinate; fixed-N budget >> 1), leaving the MA4 root-degree encoding as the surviving selected-atom route. MA14 splits the remaining Goldbach local admissibility and fixed-N budget into route-scoped L1–L5 for that root-degree candidate (L1 verified/scoped; L2/L4/L5 pending; L3 unstarted/conditional), with uniform assembly kept separate. MA14.1 closes the Branch-2 gain in the all-conjugate house reading (assembler unconditional; direct conditional on row-sum m_q≢0); MA14.2 narrows this: the generic single-place norm_splitDot_step reading was NOT closed by MA14.1 (house(A₀) vs |σ(A₀)| gap), and corrects a budget-coefficient typo and overstated proximity bounds. The root-degree pair-supported route is dead in the house reading; other encodings remain outside this closure. No Type-II estimate is claimed. MA14.3 positively verifies L4 for the ordered pair-supported f=M root-degree candidate via a degenerate base atom: PairVanishes f θ' (a−e) (b+t·e) holds for every t when 1≤θ'n<2, with n=5, θ=1/5, θ'=11/50, positive gain, and R=1 exactly; the base atom a−e is the unit atom and the forced proximity is O(1), so L5's budget fails for this construction. MA14.4 closes the intended useful single-place local estimate (L2c) via the readout equation: either |σ(A_r)|≤εN/r² already or nE_loc>log(CεN/r²) uniformly in r; it bypasses row-sum nonvanishing, A₀≠0, and all-conjugate house bounds, recovers the fixed-r large-N raw-exponent no-go, and proves a uniform-in-r normalized-target no-go (stronger proximity bounds not restored). MA14.5 gives an exact fixed-N selected-place family for the actual N=200 matrix with δ=0, all row sums nonzero, max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), and E_loc→−∞, refuting a uniform-in-r raw no-go; nevertheless nΔ<1 forces r²exp(nE_loc)=Θ(r^(2−nΔ/2))>r^(3/2), exactly as MA14.4 predicts. The L2c verdict is two-sided, not simply dead; L3/TP remains unstarted and no little-o or Type-II estimate follows.",
     "tags": [
       "target",
       "blocked"
@@ -31,7 +31,7 @@
         "status": "pending",
         "milestone": "MA1 §3.1 · MA2–MA11.1",
         "evidence": "Best fit · K-OAI components + port Lean",
-        "summary": "Closest library match: split-power probe with norm_splitDot_step, Multiplicity.assemblyStep, and PairVanishes.far. The generic mechanism is verified. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1 (A=B, A₀=E₀=0) and leaves its size budget open. Corrected MA8 keeps only a conditional fixed n=2 character bound. MA8.1 clarifies that MA2 only closes the shortcut prescribing support on the generic assembler's output; probe compatibility and a specialized assembly theorem remain pending. MA9 shows that a prescribed two-equal-character support probe either has vanishing order capped at 2 with norm_splitDot_step strictly weaker than a direct triangle inequality, or requires e(u)=1 with impossible ε ≳ 10⁹–10²⁴.",
+        "summary": "Closest library match: split-power probe with norm_splitDot_step, Multiplicity.assemblyStep, and PairVanishes.far. The generic mechanism is verified. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1 (A=B, A₀=E₀=0) and leaves its size budget open. Corrected MA8 keeps only a conditional fixed n=2 character bound. MA8.1 clarifies that MA2 only closes the shortcut prescribing support on the generic assembler's output; probe compatibility and a specialized assembly theorem remain pending. MA9 shows that a prescribed two-equal-character support probe either has vanishing order capped at 2 with norm_splitDot_step strictly weaker than a direct triangle inequality, or requires e(u)=1 with impossible ε ≳ 10⁹–10²⁴. MA14.4–MA14.5 later settle the useful root-degree single-place local estimate as a normalized-target no-go, with an exact fixed-N raw-positive counterexample (two-sided verdict).",
         "tags": [
           "primary route"
         ],
@@ -145,7 +145,7 @@
                     "status": "pending",
                     "milestone": "MA11.2 · MA11.2.1 · MA11.2.3 · MA11.2.5 · MA11.2.6 · MA11.2.7 · MA11.2.8 · MA11.2.9 · MA11.2.12 · MA11.2.13 · MA12 · MA13",
                     "evidence": "B1/B3a verified; B3b1/B5b3/B5b4 dead; B3b2/B3c/B3d open; B2/B4/B5b1/B5b2 paper-verified or pending",
-                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation has a verified transfer core (MA11.2.2) with exact library linkage pending; MA11-B3 is split in MA11.2.8–9: B3a is verified against the real library definitions with the negative-price refutation; MA11.2.12–13 split B3b: B3b1 (copied posInstance wire-layout package) is dead by the rank-cut refutation, while B3b2 (other nonconstant/growing instances) remains open; B3c/B3d are blocked only for posInstance and remain open/unstarted otherwise, not independently refuted. MA11-B4 conditional growth/composition is verified but has no known nondegenerate growing instance; MA11-B5 is split into verified B5a and B5b; B5b1/B5b2 are paper-verified by MA12, and B5b3/B5b4 are dead for the explicit product candidate by MA13 (root-degree route remains open).",
+                    "summary": "MA11.2's grid theorem is kernel-verified (MA11-B1), but its application-level disproof is superseded by MA11.2.1: scalar tensorSupply bounds do not supply the layout-dependent TP witnesses needed for actual cheap-locus containment. MA11-B2 exact source instantiation has a verified transfer core (MA11.2.2) with exact library linkage pending; MA11-B3 is split in MA11.2.8–9: B3a is verified against the real library definitions with the negative-price refutation; MA11.2.12–13 split B3b: B3b1 (copied posInstance wire-layout package) is dead by the rank-cut refutation, while B3b2 (other nonconstant/growing instances) remains open; B3c/B3d are blocked only for posInstance and remain open/unstarted otherwise, not independently refuted. MA11-B4 conditional growth/composition is verified but has no known nondegenerate growing instance; MA11-B5 is split into verified B5a and B5b; B5b1/B5b2 are paper-verified by MA12, and B5b3/B5b4 are dead for the explicit product candidate by MA13 (the root-degree route's useful local estimate was later closed as a no-go by MA14.4–MA14.5, with a raw-positive fixed-N counterexample).",
                     "tags": [
                       "split",
                       "pending",
@@ -343,7 +343,7 @@
                             "status": "pending",
                             "milestone": "MA11.2.1 §5 · MA11.2.3 · MA11.2.6–MA11.2.7 · MA12 · MA13 · MA14",
                             "evidence": "B5b1/B5b2 paper-verified; B5b3/B5b4 dead for explicit product candidate; other variants pending",
-                            "summary": "B5b1/B5b2 are paper-closed (audited, ATG-probes-v2) for the explicit changed-legs product, but MA12 §4 + MA13 close B5b3/B5b4 negatively for that candidate: literal character legs are never qbar-valued (transcendental principal coordinate) and the repeated-character family has no normalized gain. The B5b product route is dead for the literal legs; the general Goldbach-compatible specialized assembler remains open — the MA4 root-degree repair (left open by MA13 and split into L1–L5 in MA14) and other algebraic encodings are not covered by either no-go.",
+                            "summary": "B5b1/B5b2 are paper-closed (audited, ATG-probes-v2) for the explicit changed-legs product, but MA12 §4 + MA13 close B5b3/B5b4 negatively for that candidate: literal character legs are never qbar-valued (transcendental principal coordinate) and the repeated-character family has no normalized gain. The B5b product route is dead for the literal legs; the general Goldbach-compatible specialized assembler remains open — the MA4 root-degree repair (left open by MA13 and split into L1–L5 in MA14) and other algebraic encodings are not covered by either no-go. MA14.4–MA14.5 later close the useful local readout bound for the ordered pair-supported root-degree candidate (two-sided: raw-positive fixed-N family vs uniform-r normalized-target no-go).",
                             "tags": [
                               "split",
                               "bridge compatibility",
@@ -547,9 +547,9 @@
                 "id": "exact-zero-to-quant",
                 "label": "Quantitative use of exact vanishing",
                 "status": "pending",
-                "milestone": "MA2 §6 · MA11.2.11 · MA14",
-                "evidence": "Split: two verified library mechanisms; Goldbach local package and uniform assembly open",
-                "summary": "Exact PairVanishes does not directly imply o(N). norm_splitDot_step and PairVanishes.far are distinct verified alternatives: the former gives a conditional local magnitude bound, the latter root separation. MA14 splits the remaining Goldbach-local admissibility/fixed-N budget into route-scoped L1–L5 for the ordered pair-supported f=M root-degree candidate; uniform little-o assembly stays separate. MA14.3 positively verifies L4 for the root-degree candidate, but only with a degenerate base atom and O(1) proximity.",
+                "milestone": "MA2 §6 · MA11.2.11 · MA14 · MA14.4 · MA14.5",
+                "evidence": "Split: two verified library mechanisms; Goldbach local package: L1/L4 verified, L2c/L5 useful-bound no-gos, L3 unstarted; uniform assembly open",
+                "summary": "Exact PairVanishes does not directly imply o(N). norm_splitDot_step and PairVanishes.far are distinct verified alternatives: the former gives a conditional local magnitude bound, the latter root separation. MA14 splits the remaining Goldbach-local admissibility/fixed-N budget into route-scoped L1–L5 for the ordered pair-supported f=M root-degree candidate; uniform little-o assembly stays separate. MA14.3 positively verifies L4 for the root-degree candidate, but only with a degenerate base atom and O(1) proximity. MA14.4 closes the intended useful single-place local estimate via the readout dichotomy (fixed-r large-N raw-exponent no-go and uniform-in-r normalized-target no-go), and MA14.5 adds an exact fixed-N raw-positive selected-place family (max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), E_loc→−∞) whose r²-normalized bound still grows because nΔ<1; the selected-place verdict is two-sided.",
                 "tags": [
                   "split",
                   "quantitative passage",
@@ -588,14 +588,15 @@
                     "id": "exact-zero-goldbach-local",
                     "label": "Root-degree pair-supported local admissibility and fixed-N budget",
                     "status": "pending",
-                    "milestone": "MA11.2.11 §3 · MA14 · MA14.1 · MA14.2 · MA14.3",
-                    "evidence": "Route-scoped split: L1 verified (scoped); L4 verified (degenerate base atom); L2 scope-narrowed; L3 unstarted/conditional; L5 pending",
-                    "summary": "MA14 splits the former aggregate for the ordered pair-supported f=M root-degree candidate of MA4–MA7 (the route left open by MA13; literal-character product candidate dead; non-pair-supported probes and other algebraic encodings outside this split). Fixed-N means fixed finite encoding parameters; no diagonal or N-uniformity is included. norm_splitDot_step itself requires format/height/entry/hvan/degree eligibility, not Atom/IsTarget/TP; those enter only when the selected-atom assembler supplies vanishing. Status after MA14.1–MA14.3: L1 verified (scoped); L2 closed for current assembler global-house reading, conditional no-go for direct global-house proof, generic selected-place reading open (MA14.2); L3 unstarted/conditional (root-tp-cheap open); L4 verified positively only with degenerate base atom and O(1) proximity; L5 remains pending and fails for this L4 construction. L2/L4 may be jointly constructed but are checked separately; existing root-degree nodes root-atoms, root-bridge-limit, ma5-budget, branch2, root-tp-cheap are cross-referenced rather than duplicated.",
+                    "milestone": "MA11.2.11 §3 · MA14 · MA14.1 · MA14.2 · MA14.3 · MA14.4 · MA14.5",
+                    "evidence": "Route-scoped split: L1 verified (scoped); L4 verified (degenerate); L2/L5 useful-bound no-gos (L2c two-sided: raw-positive fixed-N family vs uniform-r normalized-target no-go); L3 unstarted/conditional; row-sum open but bypassed by L2c",
+                    "summary": "MA14 splits the former aggregate for the ordered pair-supported f=M root-degree candidate of MA4–MA7 (the route left open by MA13; literal-character product candidate dead; non-pair-supported probes and other algebraic encodings outside this split). Fixed-N means fixed finite encoding parameters; no diagonal or N-uniformity is included. norm_splitDot_step itself requires format/height/entry/hvan/degree eligibility, not Atom/IsTarget/TP; those enter only when the selected-atom assembler supplies vanishing. Status after MA14.1–MA14.5: L1 verified (scoped); L2a closed unconditionally and L2b conditional no-go in the global house reading; L2c useful single-place estimate closed by MA14.4's readout dichotomy — fixed-r large-N raw-exponent no-go and uniform-in-r normalized-target no-go — while MA14.5 gives an exact fixed-N raw-positive family (max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), E_loc→−∞) whose r²-normalized bound grows as r^(2−nΔ/2)>r^(3/2) since nΔ<1; row-sum nonvanishing remains an open arithmetic input for L2b but is bypassed by MA14.4; L3 unstarted/conditional (root-tp-cheap open); L4 verified positively only with degenerate base atom and O(1) proximity; L5 useful normalized fixed-N readout bound closed as a no-go by MA14.4, with MA14.5 sharpness. L2/L4 may be jointly constructed but are checked separately; existing root-degree nodes root-atoms, root-bridge-limit, ma5-budget, branch2, root-tp-cheap are cross-referenced rather than duplicated.",
                     "tags": [
                       "pending",
                       "on-path",
                       "route-scoped",
-                      "MA14"
+                      "MA14",
+                      "MA14.4–MA14.5"
                     ],
                     "children": [
                       {
@@ -614,16 +615,18 @@
                       },
                       {
                         "id": "ma14-l2-perturbation-proximity",
-                        "label": "L2 — Branch-2 perturbation and proximity certificate",
-                        "status": "pending",
-                        "milestone": "MA14 §3 · MA14.1 · MA14.2 §7",
-                        "evidence": "House reading closed (MA14.1, narrowed by MA14.2); per-place reading open",
-                        "summary": "Branch-2 perturbation/proximity certificate, scope-dependent per MA14.2: (a) current assembler + global house CLOSED unconditionally (nonzero algebraic integer e ⟹ house(e)≥1 ⟹ P≤H ⟹ positive exponent); (b) direct + global house conditional no-go (repaired MA14.2 §4, needs row-sum m_q≢0); (c) generic single-place norm_splitDot_step NOT closed — MA14.1 bounded house(A₀)=max_τ|τ(A₀)|, not |σ(A₀)| at the selected embedding. The literal size package is satisfiable only vacuously (forces A_r=0). Per-place closure needs a new selected-place lower bound for A₀. MA14.3's positive L4 construction does not reopen L2: its base atom is degenerate and its O(1) proximity cannot satisfy L5, consistent with the MA14.1/MA14.2 budget no-go.",
+                        "label": "L2 — Branch-2 perturbation and proximity certificate (all useful readings closed)",
+                        "status": "dead",
+                        "milestone": "MA14 §3 · MA14.1 · MA14.2 §7 · MA14.3 · MA14.4 · MA14.5",
+                        "evidence": "All useful readings closed/no-go: L2a unconditionally; L2b conditional on row-sum; L2c two-sided (fixed-r large-N raw no-go, uniform-in-r normalized-target no-go; fixed-N raw-positive counterexample); MA14.3 degenerate L4 satisfies literal P>0 package but not useful budget",
+                        "summary": "Branch-2 perturbation/proximity certificate, scope-dependent per MA14.2 and MA14.4–MA14.5: (a) current assembler + global house CLOSED unconditionally (nonzero algebraic integer e ⟹ house(e)≥1 ⟹ P≤H ⟹ positive exponent); (b) direct + global house conditional no-go (repaired MA14.2 §4, needs row-sum m_q≢0); (c) generic single-place norm_splitDot_step: MA14.2 showed MA14.1's house(A₀) does not bound |σ(A₀)| at the selected embedding, but MA14.4 closes the intended useful estimate via the readout equation A_r=Σ_q C_q ε_q at the selected place without any selected-place lower bound or row-sum input. The literal size package is satisfiable with P>0 by MA14.3's degenerate L4 perturbation (correction to MA14.1's vacuity claim), but does not give a useful budget. MA14.4 gives the dichotomy |σ(A_r)|≤εN/r² already, or nE_loc>log(CεN/r²) uniformly in r, so norm_splitDot_step cannot reach the normalized target; fixed r and large N gives E_loc>0. MA14.5 builds an exact fixed-N family (N=200 actual matrix, δ=0, all row sums nonzero) with max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), E_loc→−∞, so fixed-N uniform-r raw no-go is FALSE, while r²exp(nE_loc)=Θ(r^(2−nΔ/2))>r^(3/2) as nΔ<1. Thus all L2 readings are closed/no-go for a useful certificate; the selected-place question remains two-sided, not simply dead in its raw-exponent aspect.",
                         "tags": [
-                          "pending",
-                          "on-path"
+                          "dead",
+                          "no-go",
+                          "scope-dependent",
+                          "MA14.4–MA14.5"
                         ],
-                        "difficulty": 0.8,
+                        "difficulty": 0.0,
                         "children": [
                           {
                             "id": "ma14-l2-house-assembler",
@@ -644,7 +647,7 @@
                             "label": "L2b — direct non-assembler + global house reading (conditional no-go)",
                             "status": "dead",
                             "milestone": "MA14.1 §3–4 · MA14.2 §4",
-                            "summary": "Conditional no-go, repaired in MA14.2 §4 without the assembler-only n≥5/Δ<1/4 restrictions: R=1 forces Δn<1, n≥2 gives Δ<1/2, so ΔP≤(1/4+1/(2r))log N and E≥(3/4+1/(2r))log N>0. Still subject to row-sum nonvanishing m_q≢0. House reading only.",
+                            "summary": "Conditional no-go, repaired in MA14.2 §4 without the assembler-only n≥5/Δ<1/4 restrictions: R=1 forces Δn<1, n≥2 gives Δ<1/2, so ΔP≤(1/4+1/(2r))log N and E≥(3/4+1/(2r))log N>0. Still subject to row-sum nonvanishing m_q≢0. House reading only. MA14.4 bypasses the row-sum input for the separate L2c useful-estimate no-go.",
                             "evidence": "MA14.2 §4 repair; conditional on m_q≢0",
                             "tags": [
                               "no-go",
@@ -656,41 +659,48 @@
                           },
                           {
                             "id": "ma14-l2-per-place",
-                            "label": "L2c — generic single-place local estimate (OPEN)",
-                            "status": "pending",
-                            "milestone": "MA14.2 §3 · §7",
-                            "summary": "NOT closed by MA14.1. norm_splitDot_step is per-place (max_i|σ(e_i)|≤e^{H−P} at one embedding); MA14.1 lower-bounded house(A₀), not |σ(A₀)| at the selected place. A nonzero algebraic number can be small at one embedding and large at another. Needs a new selected-place lower bound for A₀, or a different argument.",
-                            "evidence": "Open gap identified by MA14.2 §3",
+                            "label": "L2c — generic single-place local estimate (closed: normalized-target no-go; raw-positive family)",
+                            "status": "dead",
+                            "milestone": "MA14.2 §3 · §7 · MA14.4 · MA14.5",
+                            "summary": "Closed for the intended useful single-place local estimate, with a two-sided verdict. MA14.4: condition (III) gives A_r=Σ_q C_q ε_q at the selected place, so if |σ(A_r)| is not already ≤εN/r², then P≤log S_M+2H−T with T=log N−2log r+log ε and nE_loc=n(D+F+4+H−ΔP)>log(CεN/r²) uniformly in r, n≥2, and the perturbation (using nΔ=λ<1 plus format/mass bounds); hence norm_splitDot_step's upper bound cannot reach the normalized target, and for fixed r and large N the nontrivial branch has E_loc>0. No row-sum nonvanishing, A₀≠0, or all-conjugate house bound is needed; MA14.1's stronger unconditional proximity bounds are not restored. MA14.5 sharpness: for the actual N=200 Goldbach matrix (corrected Möbius values; every row sum nonzero, A_r≠0, δ=0) there is an exact Branch-2 family satisfying (I)–(III) with max_i|e_i|=Θ(r^(−1/2)) and P=½log r+O(1), so fixed positive gain gives E_loc→−∞; this refutes any uniform-in-r raw-exponent no-go, but nΔ<1 forces r²exp(nE_loc)=Θ(r^(2−nΔ/2)) with exponent >3/2 (1.95 at n=5, Δ=1/50), exactly as MA14.4 predicts. Verdict: fixed-r large-N raw-exponent no-go PROVED; fixed-N uniform-r raw no-go FALSE; useful normalized target unless already true NO-GO uniform in r. Two-sided, not simply dead as a raw-exponent question.",
+                            "evidence": "MA14.4 readout dichotomy (paper proof + kernel-checked budget core); MA14.5 exact N=200 fixed-N family/high-precision check; fixed-r large-N raw no-go, uniform-in-r normalized-target no-go, uniform-in-r raw no-go FALSE",
                             "tags": [
-                              "open",
+                              "closed",
+                              "normalized-target no-go",
+                              "raw-positive counterexample",
+                              "two-sided",
                               "per-place",
-                              "gap"
+                              "MA14.4–MA14.5"
                             ],
-                            "difficulty": 0.8
+                            "difficulty": 0.0,
+                            "offPath": true
                           },
                           {
                             "id": "ma14-l2-rowsum-nonvanishing",
                             "label": "Row-sum nonvanishing m_q = Σ_p M_qp ≢ 0 (open arithmetic input)",
                             "status": "pending",
-                            "milestone": "MA14.1 §7 · MA14.2 §7",
-                            "summary": "The one genuinely open arithmetic input for the direct house no-go. Verified numerically for every even N≤50000 in both a_m conventions; a general proof is a Goldbach-type nonvanishing statement (for the largest row q it reduces to primality of N−(U+1)q in a short interval). Not supplied.",
-                            "evidence": "Numerical ≤50000; general proof open",
+                            "milestone": "MA14.1 §7 · MA14.2 §7 · MA14.4",
+                            "summary": "The one genuinely open arithmetic input for the direct house no-go. Verified numerically for every even N≤50000 in both a_m conventions; a general proof is a Goldbach-type nonvanishing statement (for the largest row q it reduces to primality of N−(U+1)q in a short interval). Not supplied. MA14.4 bypasses this input for the useful L2c no-go (no row-sum nonvanishing is needed); it remains open only for making L2b's conditional direct global-house no-go unconditional.",
+                            "evidence": "Numerical ≤50000; general proof open; bypassed by MA14.4 for L2c",
                             "tags": [
                               "open",
                               "arithmetic",
-                              "Goldbach-type"
+                              "Goldbach-type",
+                              "conditional-input"
                             ],
-                            "difficulty": 1.0
+                            "difficulty": 1.0,
+                            "offPath": true
                           }
-                        ]
+                        ],
+                        "offPath": true
                       },
                       {
                         "id": "ma14-l3-target-tp-admissibility",
                         "label": "L3 — target representation and selected-atom TP admissibility",
                         "status": "unstarted",
-                        "milestone": "MA14 §4",
+                        "milestone": "MA14 §4 · MA14.4",
                         "evidence": "Unstarted complete Goldbach package; conditional/on-path for the assembler implementation",
-                        "summary": "Once L2 fixes the selected configurations, supply the actual integral target and IsTarget representation; format/house/price hypotheses for selected base/direction atoms; all-conjugate and lifted TP for every selected and perturbed-line atom; auxiliary layout/lift/price/evaluation parameters for a fixed-N instance (uniformity outside). Integrality/house bounds from L1 do not imply TP; zero-atom cheapness is irrelevant for nonconstant root atoms. Cross-references root-tp-cheap rather than duplicating it; does not assume refuted posInstance or general grid containment. A direct non-assembler proof of L4 could bypass L3.",
+                        "summary": "Once L2 fixes the selected configurations, supply the actual integral target and IsTarget representation; format/house/price hypotheses for selected base/direction atoms; all-conjugate and lifted TP for every selected and perturbed-line atom; auxiliary layout/lift/price/evaluation parameters for a fixed-N instance (uniformity outside). Integrality/house bounds from L1 do not imply TP; zero-atom cheapness is irrelevant for nonconstant root atoms. Cross-references root-tp-cheap rather than duplicating it; does not assume refuted posInstance or general grid containment. A direct non-assembler proof of L4 could bypass L3. MA14.4 does not close this node: L3's atom/TP obligations remain open.",
                         "tags": [
                           "unstarted",
                           "conditional/on-path",
@@ -702,33 +712,36 @@
                         "id": "ma14-l4-line-vanishing-degree",
                         "label": "L4 — full line vanishing and degree/rate eligibility (degenerate base atom)",
                         "status": "verified",
-                        "milestone": "MA14 §5 · MA14.1 §2 · MA14.2 · MA14.3",
-                        "evidence": "Verified positive (degenerate base atom) · ma14_l4.lean checked under openai/math v4.34.1 (0 sorry); symbolic/numerical checks verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py",
-                        "summary": "MA14.3 positively closes L4 as a node for the ordered pair-supported f=M root-degree candidate in Branch 2, with the explicit degenerate base atom. Construction: e(q)=α_q, e(p)=1, e(1)=δ≠1, so a−e vanishes on Q and P and equals U=1−δ on the unit coordinate; on each supported tuple the split-power polynomial is z²·t·α_q·(β_p+t)·(U+z·t·δ)^(n−2), hence splitDot f j (a−e) (b+t·e)=0 for j=0,1 and every t, i.e. PairVanishes f θ' (a−e) (b+t·e) for all t whenever 1≤θ'n<2. Degree/rate choice n=5, θ=1/5, θ'=11/50 satisfies 1≤θn=1, Δ=1/50>0, n>4, θ'<1/4, 0≤θ≤θ'≤1/2, and R=⌊θ'n⌋=1 exactly; J₂=C·U^(n−2)·t·(A_r+tA₀) is nonzero when A_r≠0; the MA3 factor test h₀=C·A₀(1+uδ)^(n−2)(1+u)², h₁=C·A_r(1+uδ)^(n−2)(1+u) passes. Vanishing is kernel-checked in ma14_l4.lean against the real openai/math SplitPowerLocal definitions (Lean v4.34.1; file must NOT be added to the port lakefile roots); exact symbolic/numerical checks in verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py. Scope qualifiers: the base atom a−e is the unit atom (degenerate), the forced proximity is O(1), and L5's strict raw-gain test fails by a wide margin; L3/root-tp-cheap remains open for direction atoms, nondegenerate L4 remains unproved, and L5 stays open/unreachable from this construction.",
+                        "milestone": "MA14 §5 · MA14.1 §2 · MA14.2 · MA14.3 · MA14.5",
+                        "evidence": "Verified positive (degenerate base atom) · ma14_l4.lean checked under openai/math v4.34.1 (0 sorry); exact symbolic checks verify_l4.py, gen_n_check.py; MA14.5 flags repository incidence.py/check_real_matrix.py numerical Möbius bug (μ(6)=−1), so affected tables must be recomputed and are not used for the algebraic L4 conclusion",
+                        "summary": "MA14.3 positively closes L4 as a node for the ordered pair-supported f=M root-degree candidate in Branch 2, with the explicit degenerate base atom. Construction: e(q)=α_q, e(p)=1, e(1)=δ≠1, so a−e vanishes on Q and P and equals U=1−δ on the unit coordinate; on each supported tuple the split-power polynomial is z²·t·α_q·(β_p+t)·(U+z·t·δ)^(n−2), hence splitDot f j (a−e) (b+t·e)=0 for j=0,1 and every t, i.e. PairVanishes f θ' (a−e) (b+t·e) for all t whenever 1≤θ'n<2. Degree/rate choice n=5, θ=1/5, θ'=11/50 satisfies 1≤θn=1, Δ=1/50>0, n>4, θ'<1/4, 0≤θ≤θ'≤1/2, and R=⌊θ'n⌋=1 exactly; J₂=C·U^(n−2)·t·(A_r+tA₀) is nonzero when A_r≠0; the MA3 factor test h₀=C·A₀(1+uδ)^(n−2)(1+u)², h₁=C·A_r(1+uδ)^(n−2)(1+u) passes. Vanishing is kernel-checked in ma14_l4.lean against the real openai/math SplitPowerLocal definitions (Lean v4.34.1; file must NOT be added to the port lakefile roots); exact symbolic checks are in verify_l4.py and gen_n_check.py. MA14.5 flags the repository incidence.py Möbius sieve (stride p² giving μ(6)=−1), so numerical matrix tables from check_real_matrix.py/incidence.py must be recomputed and are not depended on by the kernel/symbolic L4 closure. Scope qualifiers: the base atom a−e is the unit atom (degenerate), the forced proximity is O(1), and L5's strict raw-gain test fails by a wide margin; L3/root-tp-cheap remains open for direction atoms, nondegenerate L4 remains unproved, and L5 stays open/unreachable from this construction.",
                         "tags": [
                           "verified",
                           "positive closure (degenerate)",
                           "library toolchain",
                           "off-budget",
-                          "MA14.3"
+                          "MA14.3",
+                          "MA14.5 note"
                         ],
                         "difficulty": 0.4,
                         "offPath": false
                       },
                       {
                         "id": "ma14-l5-strict-gain-budget",
-                        "label": "L5 — strict gain and normalized fixed-N readout bound",
-                        "status": "pending",
-                        "milestone": "MA14 §6 · MA14.1 §4 · MA14.2 §4–6 · MA14.3 §4–7",
-                        "evidence": "House reading: gain fails for every L4-compatible e; per-place reading open",
-                        "summary": "MA14.3 verifies L4 using a degenerate base atom whose forced proximity is O(1) (at n=5, Δ<1/20 gives ΔP<0.07 at N=2000 while format D≈5.6); therefore the strict raw-gain test D+F+4+H<ΔP fails for this construction, consistent with MA14.1/MA14.2. In the global house reading the strict-gain test fails for every perturbation that can pass L4 (MA14.1; repaired MA14.2 §4): ΔP≤(1/4+1/(2r))log N vs the required proximity floor, E>0. MA14.2 corrects the budget coefficient (4/5+1/r, not 1.8) and proximity bounds (P≤H+½log N+O(log log N), not P≤H−O(1)). The generic per-place reading is NOT closed. L5 remains pending, conditional on components used from L1–L4; its output would be a conditional local magnitude bound, not a little-o theorem.",
+                        "label": "L5 — strict gain and normalized fixed-N readout bound (normalized-target no-go; raw-positive family)",
+                        "status": "dead",
+                        "milestone": "MA14 §6 · MA14.1 §4 · MA14.2 §4–6 · MA14.3 §4–7 · MA14.4 · MA14.5",
+                        "evidence": "MA14.4 uniform-in-r normalized-target no-go (paper + kernel-checked budget core); MA14.5 exact raw-positive fixed-N family with r²-normalized obstruction Θ(r^(2−nΔ/2)); global house reading gain fails; no useful L5 package",
+                        "summary": "L5's useful normalized fixed-N readout bound is closed as a no-go by MA14.4–MA14.5. MA14.3's degenerate L4 base atom forces O(1) proximity (at n=5, Δ<1/20 gives ΔP<0.07 at N=2000 vs format D≈5.6), failing strict raw gain. In the global house reading MA14.1/MA14.2 show the strict-gain test fails for every L4-compatible perturbation: ΔP≤(1/4+1/(2r))log N vs the required proximity floor; corrected coefficient 4/5+1/r and proximity bound P≤H+½log N+O(log log N). MA14.4 closes the generic single-place useful bound uniformly in r: either |σ(A_r)|≤εN/r² already or nE_loc>log(CεN/r²), so norm_splitDot_step cannot reach the normalized target; for fixed r and large N the nontrivial branch has E_loc>0. MA14.5 supplies an exact fixed-N raw-positive family on the actual N=200 matrix (δ=0, nonzero row sums, max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1)) with E_loc→−∞ for any fixed positive gain, so strict raw gain is possible but insufficient: nΔ<1 forces r²exp(nE_loc)=Θ(r^(2−nΔ/2)) with exponent >3/2 (1.95 at n=5, Δ=1/50), matching MA14.4's normalized obstruction. Verdict: fixed-r large-N raw-exponent no-go proved; fixed-N uniform-r raw no-go false; useful normalized target unless already true no-go uniform in r. Output remains not a little-o theorem.",
                         "tags": [
-                          "pending",
+                          "dead",
+                          "normalized-target no-go",
+                          "raw-positive counterexample",
                           "conditional",
-                          "on-path",
-                          "MA14.1–MA14.3"
+                          "MA14.4–MA14.5"
                         ],
-                        "difficulty": 1.3
+                        "difficulty": 0.0,
+                        "offPath": true
                       }
                     ],
                     "difficulty": 1.2
@@ -737,9 +750,9 @@
                     "id": "exact-zero-uniform-assembly",
                     "label": "Uniform little-o assembly",
                     "status": "pending",
-                    "milestone": "MA11.2.11 §4 · MA14 §7",
-                    "evidence": "Open",
-                    "summary": "MA14 §7 scope update: the normalization n(n−1)φ(N) belongs to the character bridge, not every encoding. For the root-degree route this node must combine an L5 family with the root-approximation error, MA5 uniform two-variable/diagonal criterion, controlled thresholds, the exact finite-r readout normalization including r² and any ordered-support factor, absorption of the nonunit reflected error R_N, and the final ∀ε>0 quantifier order. Existing root-uniform-diagonal is part of this continuation; no fixed-N local bound discharges it. Uniformity in N and auxiliary parameters, diagonal choices, and little-o conclusion remain open.",
+                    "milestone": "MA11.2.11 §4 · MA14 §7 · MA14.4 · MA14.5",
+                    "evidence": "Open; root-degree L5 useful input closed as no-go by MA14.4–MA14.5",
+                    "summary": "MA14 §7 scope update: the normalization n(n−1)φ(N) belongs to the character bridge, not every encoding. For the root-degree route this node would have to combine an L5 family with the root-approximation error, MA5 uniform two-variable/diagonal criterion, controlled thresholds, the exact finite-r readout normalization including r² and any ordered-support factor, absorption of the nonunit reflected error R_N, and the final ∀ε>0 quantifier order; however MA14.4–MA14.5 close the useful L5 normalized bound for the ordered pair-supported candidate (two-sided raw-positive fixed-N family vs uniform-r normalized-target no-go), so no useful L5 input survives from that route. Existing root-uniform-diagonal is part of this continuation; no fixed-N local bound discharges it. Uniformity in N and auxiliary parameters, diagonal choices, and little-o conclusion remain open for other encodings/routes.",
                     "tags": [
                       "open",
                       "uniformity",
@@ -1137,9 +1150,9 @@
             "id": "root-degree",
             "label": "Root-degree encoding (pair-supported f=M)",
             "status": "pending",
-            "milestone": "MA4–MA7 (corrected) · MA13–MA14",
-            "evidence": "Lean MA4–MA6 · corrected/audited MA7",
-            "summary": "Root atoms and the exact r²A_r→T^× limit work. Branch 1 is closed analytically by MA6, and Branch 2 R≥2 is impossible for A≠0. Corrected MA7 reopens Branch 2 at R=1: full vanishing gives A=B and A₀=E₀=0 with no condition forcing A=0; an abstract nonzero-target algebraic example exists. The pair-supported f=M root-degree bridge is therefore NOT closed; MA13 leaves it as the surviving selected-atom route after the literal-character product candidate is refuted. MA14 splits its local admissibility and fixed-N budget into L1–L5 under exact-zero-goldbach-local, referencing the existing root-degree nodes. MA14.1–MA14.3 further close/narrow the fixed-N local budget: L4 is positively verified via a degenerate base atom with O(1) proximity, while L5 stays open and L2's generic per-place reading remains open.",
+            "milestone": "MA4–MA7 (corrected) · MA13–MA14 · MA14.4 · MA14.5",
+            "evidence": "Lean MA4–MA6 · corrected/audited MA7 · MA14.4–MA14.5 useful local-budget no-gos",
+            "summary": "Root atoms and the exact r²A_r→T^× limit work. Branch 1 is closed analytically by MA6, and Branch 2 R≥2 is impossible for A≠0. Corrected MA7 reopens Branch 2 at R=1: full vanishing gives A=B and A₀=E₀=0 with no condition forcing A=0; an abstract nonzero-target algebraic example exists. The pair-supported f=M root-degree bridge is therefore NOT closed; MA13 leaves it as the surviving selected-atom route after the literal-character product candidate is refuted. MA14 splits its local admissibility and fixed-N budget into L1–L5 under exact-zero-goldbach-local, referencing the existing root-degree nodes. MA14.1–MA14.3 further close/narrow the fixed-N local budget: L4 is positively verified via a degenerate base atom with O(1) proximity, while L5's budget fails for that construction. MA14.4–MA14.5 close the useful generic per-place local estimate: MA14.4 proves a uniform-in-r normalized-target no-go via the readout equation (and a fixed-r large-N raw-exponent no-go), while MA14.5 gives an exact fixed-N raw-positive family (max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), E_loc→−∞) whose r²-normalized bound still grows as r^(2−nΔ/2)>r^(3/2); the selected-place question is two-sided, and L3/TP remains unstarted.",
             "tags": [
               "closed encoding",
               "dead end"
@@ -1266,9 +1279,9 @@
                     "id": "branch2",
                     "label": "Branch 2 (e(1)≠1, R=1 package) — reopened",
                     "status": "pending",
-                    "milestone": "MA5.3 · MA7 (corrected) · MA14.1 · MA14.2",
-                    "evidence": "House reading closed (assembler unconditional, direct conditional); per-place open",
-                    "summary": "Branch 2 (e(1)≠1), R=1 forced for nonzero A_r. MA14.1/MA14.2: closed in the global house reading — assembler unconditionally, direct conditional on row-sum m_q≢0. The generic single-place reading is NOT closed (house(A₀) vs |σ(A₀)| gap). MA7's abstract counterexample used m_q=0 and is not evidence for the actual Goldbach M. Other encodings unaffected.",
+                    "milestone": "MA5.3 · MA7 (corrected) · MA14.1 · MA14.2 · MA14.4 · MA14.5",
+                    "evidence": "Global house reading closed (assembler unconditional, direct conditional); useful single-place estimate closed (MA14.4 normalized-target no-go, MA14.5 raw-positive fixed-N counterexample)",
+                    "summary": "Branch 2 (e(1)≠1), R=1 forced for nonzero A_r. MA14.1/MA14.2: closed in the global house reading — assembler unconditionally, direct conditional on row-sum m_q≢0; the generic single-place reading was not closed by the house argument (house(A₀) vs |σ(A₀)| gap). MA14.4 closes the intended useful single-place estimate via the readout dichotomy without row-sum or house input: either |σ(A_r)|≤εN/r² already or nE_loc>log(CεN/r²) uniformly in r; fixed r and large N gives E_loc>0. MA14.5 gives an exact fixed-N family for the actual N=200 matrix with δ=0, nonzero row sums, max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), E_loc→−∞, refuting a uniform-in-r raw no-go; nΔ<1 forces r²exp(nE_loc)=Θ(r^(2−nΔ/2))>r^(3/2). The selected-place question is two-sided, not simply dead. MA7's abstract counterexample used m_q=0 and is not evidence for the actual Goldbach M. Other encodings unaffected.",
                     "tags": [
                       "reopened",
                       "pending budget"

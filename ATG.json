@@ -2,8 +2,8 @@
   "meta": {
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
-    "updated": "2026-12-19",
-    "source": "ATG.md (MA1–MA16, incl. MA2.1–MA2.2, MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma2_house.lean, ma2_target_proximity.lean, ma2_target_proximity.py, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py (flagged faulty by MA14.5: Möbius sieve stride p² gives μ(6)=−1), ATG-probes-v2.tex, ATG-probes-v2.pdf; MA14.4/MA14.5 scratch checks verify_budget.py, budget.lean, check_construction_correct.py, incidence_correct.py; MA14.6 scratch checks rowsum_check.py, brute.py, scan.py, pscan.py, stats.py, rowsign.py, window2.py, check_III.py, ma15_character_hvan.lean, ma15_character_check.py, ma15_character_numeric.py, ma15_domination_check.py, ma16_probe_compatibility.lean, ma16_probe_check.py",
+    "updated": "2026-12-22",
+    "source": "ATG.md (MA1–MA16, incl. MA2.1–MA2.2, MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma2_house.lean, ma2_target_proximity.lean, ma2_target_proximity.py, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py (flagged faulty by MA14.5: Möbius sieve stride p² gives μ(6)=−1), ATG-probes-v2.tex, ATG-probes-v2.pdf; MA14.4/MA14.5 scratch checks verify_budget.py, budget.lean, check_construction_correct.py, incidence_correct.py; MA14.6 scratch checks rowsum_check.py, brute.py, scan.py, pscan.py, stats.py, rowsign.py, window2.py, check_III.py, ma15_character_hvan.lean, ma15_character_check.py, ma15_character_numeric.py, ma15_domination_check.py, ma16_probe_compatibility.lean, ma16_probe_check.py; MA18 audit of the external construction ATG-bridge.tex / ATG-bridge.pdf (ATG.md MA18), with its kernel-checked core ma18_bridge_audit.lean and the kernel-checked §05 no-go ma18_nogo.lean",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
@@ -58,7 +58,8 @@
                 "tags": [
                   "K-OAI"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 4
               },
               {
                 "id": "pairvanishes-far",
@@ -70,7 +71,8 @@
                 "tags": [
                   "K-OAI"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 5
               },
               {
                 "id": "assembler",
@@ -83,7 +85,8 @@
                   "K-OAI",
                   "generic"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 6
               },
               {
                 "id": "bilinear-bridge",
@@ -96,7 +99,8 @@
                   "bridge",
                   "verified"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 7
               },
               {
                 "id": "prescribed-support",
@@ -110,7 +114,8 @@
                   "shortcut-only"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 8
               },
               {
                 "id": "uniformity",
@@ -138,7 +143,8 @@
                       "dead shortcut"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 10
                   },
                   {
                     "id": "ma11b-general-uniformity",
@@ -166,7 +172,8 @@
                           "grid obstruction"
                         ],
                         "offPath": true,
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 12
                       },
                       {
                         "id": "ma11-b2-instantiation",
@@ -181,7 +188,8 @@
                           "source instantiation"
                         ],
                         "offPath": true,
-                        "difficulty": 0.2
+                        "difficulty": 0.2,
+                        "itemId": 13
                       },
                       {
                         "id": "ma11-b3-containment",
@@ -213,7 +221,8 @@
                               "off-path"
                             ],
                             "offPath": true,
-                            "difficulty": 0.0
+                            "difficulty": 0.0,
+                            "itemId": 15
                           },
                           {
                             "id": "ma11-b3b-finite-grid-construction",
@@ -245,7 +254,8 @@
                                   "off-path"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 17
                               },
                               {
                                 "id": "ma11-b3b2-other-instances",
@@ -260,10 +270,12 @@
                                   "nonconstant/growing instances"
                                 ],
                                 "offPath": true,
-                                "difficulty": 1.0
+                                "difficulty": 1.0,
+                                "itemId": 18
                               }
                             ],
-                            "difficulty": 1.0
+                            "difficulty": 1.0,
+                            "itemId": 16
                           },
                           {
                             "id": "ma11-b3c-conjugates-lifts-limit",
@@ -278,7 +290,8 @@
                               "off-path"
                             ],
                             "offPath": true,
-                            "difficulty": 1.0
+                            "difficulty": 1.0,
+                            "itemId": 19
                           },
                           {
                             "id": "ma11-b3d-character-composition",
@@ -293,10 +306,12 @@
                               "off-path"
                             ],
                             "offPath": true,
-                            "difficulty": 1.0
+                            "difficulty": 1.0,
+                            "itemId": 20
                           }
                         ],
-                        "difficulty": 1.0
+                        "difficulty": 1.0,
+                        "itemId": 14
                       },
                       {
                         "id": "ma11-b4-growth",
@@ -310,7 +325,8 @@
                           "conditional"
                         ],
                         "offPath": true,
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 21
                       },
                       {
                         "id": "ma11-b5-variants",
@@ -336,7 +352,8 @@
                               "positive construction",
                               "fixed-per-atom height"
                             ],
-                            "difficulty": 0.0
+                            "difficulty": 0.0,
+                            "itemId": 23
                           },
                           {
                             "id": "ma11-b5b-goldbach-compatible",
@@ -364,7 +381,8 @@
                                   "algebra"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 25
                               },
                               {
                                 "id": "ma11-b5b2-product-nondegeneracy",
@@ -380,7 +398,8 @@
                                   "coefficient height"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 26
                               },
                               {
                                 "id": "ma11-b5b3-admissibility-fixed-budget",
@@ -395,7 +414,8 @@
                                   "fixed-N budget"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 27
                               },
                               {
                                 "id": "ma11-b5b4-uniform-assembly",
@@ -410,7 +430,8 @@
                                   "diagonal assembly"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 28
                               },
                               {
                                 "id": "ma12-repeated-character-no-go",
@@ -426,16 +447,20 @@
                                   "off-path"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 29
                               }
                             ],
-                            "difficulty": 1.5
+                            "difficulty": 1.5,
+                            "itemId": 24
                           }
                         ],
-                        "difficulty": 1.4
+                        "difficulty": 1.4,
+                        "itemId": 22
                       }
                     ],
-                    "difficulty": 1.3
+                    "difficulty": 1.3,
+                    "itemId": 11
                   },
                   {
                     "id": "ma11-budget",
@@ -450,7 +475,8 @@
                       "corrected"
                     ],
                     "offPath": true,
-                    "difficulty": 0.15
+                    "difficulty": 0.15,
+                    "itemId": 30
                   },
                   {
                     "id": "ma11-withdrawn",
@@ -464,7 +490,8 @@
                       "correction"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 31
                   },
                   {
                     "id": "ma11-scope",
@@ -478,10 +505,12 @@
                       "caveat"
                     ],
                     "offPath": true,
-                    "difficulty": 0.1
+                    "difficulty": 0.1,
+                    "itemId": 32
                   }
                 ],
-                "difficulty": 1.5
+                "difficulty": 1.5,
+                "itemId": 9
               },
               {
                 "id": "principal-character",
@@ -509,7 +538,8 @@
                       "verified",
                       "on-path"
                     ],
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 34
                   },
                   {
                     "id": "principal-character-house",
@@ -524,7 +554,8 @@
                       "house growth",
                       "on-path"
                     ],
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 35
                   },
                   {
                     "id": "principal-character-grh",
@@ -539,10 +570,12 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.5
+                    "difficulty": 0.5,
+                    "itemId": 36
                   }
                 ],
-                "difficulty": 0.5
+                "difficulty": 0.5,
+                "itemId": 33
               },
               {
                 "id": "exact-zero-to-quant",
@@ -569,7 +602,8 @@
                       "norm estimate",
                       "on-path"
                     ],
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 38
                   },
                   {
                     "id": "exact-zero-root-separation",
@@ -583,7 +617,8 @@
                       "separation",
                       "on-path"
                     ],
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 39
                   },
                   {
                     "id": "exact-zero-goldbach-local",
@@ -614,7 +649,8 @@
                           "on-path",
                           "cross-ref root-degree"
                         ],
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 41
                       },
                       {
                         "id": "ma14-l2-perturbation-proximity",
@@ -643,7 +679,8 @@
                               "house-reading"
                             ],
                             "difficulty": 0.0,
-                            "offPath": true
+                            "offPath": true,
+                            "itemId": 43
                           },
                           {
                             "id": "ma14-l2-house-direct",
@@ -659,7 +696,8 @@
                               "MA14.6"
                             ],
                             "difficulty": 0.0,
-                            "offPath": true
+                            "offPath": true,
+                            "itemId": 44
                           },
                           {
                             "id": "ma14-l2-per-place",
@@ -677,7 +715,8 @@
                               "MA14.4–MA14.5"
                             ],
                             "difficulty": 0.0,
-                            "offPath": true
+                            "offPath": true,
+                            "itemId": 45
                           },
                           {
                             "id": "ma14-l2-rowsum-nonvanishing",
@@ -707,7 +746,8 @@
                                   "off-path"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 47
                               },
                               {
                                 "id": "ma14-l2-rowsum-weak",
@@ -724,7 +764,8 @@
                                   "off-path"
                                 ],
                                 "offPath": true,
-                                "difficulty": 1.0
+                                "difficulty": 1.0,
+                                "itemId": 48
                               },
                               {
                                 "id": "ma14-l2-rowsum-input-void",
@@ -740,14 +781,17 @@
                                   "off-path"
                                 ],
                                 "offPath": true,
-                                "difficulty": 0.0
+                                "difficulty": 0.0,
+                                "itemId": 49
                               }
                             ],
                             "difficulty": 0.0,
-                            "offPath": true
+                            "offPath": true,
+                            "itemId": 46
                           }
                         ],
-                        "offPath": true
+                        "offPath": true,
+                        "itemId": 42
                       },
                       {
                         "id": "ma14-l3-target-tp-admissibility",
@@ -764,7 +808,8 @@
                           "off-path"
                         ],
                         "offPath": true,
-                        "difficulty": 1.0
+                        "difficulty": 1.0,
+                        "itemId": 50
                       },
                       {
                         "id": "ma14-l4-line-vanishing-degree",
@@ -782,7 +827,8 @@
                           "MA14.5 note"
                         ],
                         "difficulty": 0.4,
-                        "offPath": false
+                        "offPath": false,
+                        "itemId": 51
                       },
                       {
                         "id": "ma14-l5-strict-gain-budget",
@@ -799,10 +845,12 @@
                           "MA14.4–MA14.6"
                         ],
                         "difficulty": 0.0,
-                        "offPath": true
+                        "offPath": true,
+                        "itemId": 52
                       }
                     ],
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 40
                   },
                   {
                     "id": "exact-zero-uniform-assembly",
@@ -816,10 +864,12 @@
                       "uniformity",
                       "on-path"
                     ],
-                    "difficulty": 0.8
+                    "difficulty": 0.8,
+                    "itemId": 53
                   }
                 ],
-                "difficulty": 1.3
+                "difficulty": 1.3,
+                "itemId": 37
               },
               {
                 "id": "ma8-format-cost",
@@ -833,7 +883,8 @@
                   "correction"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 54
               },
               {
                 "id": "ma8-perturbation-epsilon",
@@ -847,7 +898,8 @@
                   "conditional"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 55
               },
               {
                 "id": "ma8-integrality",
@@ -860,7 +912,8 @@
                   "open",
                   "integrality"
                 ],
-                "difficulty": 0.7
+                "difficulty": 0.7,
+                "itemId": 56
               },
               {
                 "id": "ma8-numerics",
@@ -874,7 +927,8 @@
                   "numerical"
                 ],
                 "offPath": true,
-                "difficulty": 0.1
+                "difficulty": 0.1,
+                "itemId": 57
               },
               {
                 "id": "ma9",
@@ -901,7 +955,8 @@
                       "brute-force check"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 59
                   },
                   {
                     "id": "ma9-order-cap",
@@ -915,7 +970,8 @@
                       "exact formula"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 60
                   },
                   {
                     "id": "ma9-branch-a",
@@ -930,7 +986,8 @@
                       "conditional"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 61
                   },
                   {
                     "id": "ma9-branch-b",
@@ -944,7 +1001,8 @@
                       "budget obstruction"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 62
                   },
                   {
                     "id": "ma9-nonvanishing",
@@ -958,7 +1016,8 @@
                       "no Goldbach info"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 63
                   },
                   {
                     "id": "ma9-scope",
@@ -972,14 +1031,17 @@
                       "caveat"
                     ],
                     "offPath": true,
-                    "difficulty": 0.1
+                    "difficulty": 0.1,
+                    "itemId": 64
                   }
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 58
               }
             ],
-            "difficulty": 1.8
+            "difficulty": 1.8,
+            "itemId": 3
           },
           {
             "id": "character-atoms",
@@ -1004,7 +1066,8 @@
                   "dead encoding"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 66
               },
               {
                 "id": "prime-power-decomp",
@@ -1017,7 +1080,8 @@
                   "formalized",
                   "repair"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 67
               },
               {
                 "id": "house-bounds",
@@ -1033,7 +1097,8 @@
                   "MA2.1"
                 ],
                 "difficulty": 0.0,
-                "offPath": false
+                "offPath": false,
+                "itemId": 68
               },
               {
                 "id": "tp-cheapness",
@@ -1046,7 +1111,8 @@
                   "open",
                   "central block"
                 ],
-                "difficulty": 1.1
+                "difficulty": 1.1,
+                "itemId": 69
               },
               {
                 "id": "target-representation",
@@ -1078,7 +1144,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 71
                   },
                   {
                     "id": "ma2-character-direction-proximity",
@@ -1094,7 +1161,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 72
                   },
                   {
                     "id": "ma2-character-base-reduction",
@@ -1111,7 +1179,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 73
                   },
                   {
                     "id": "ma2-character-base-asymptotic",
@@ -1128,7 +1197,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 74
                   },
                   {
                     "id": "ma2-target-format",
@@ -1143,7 +1213,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 75
                   },
                   {
                     "id": "ma2-root-degree-proximity-scope",
@@ -1159,11 +1230,13 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 76
                   }
                 ],
                 "difficulty": 0.0,
-                "offPath": true
+                "offPath": true,
+                "itemId": 70
               },
               {
                 "id": "rank-one-hvan",
@@ -1180,7 +1253,8 @@
                   "kernel-checked"
                 ],
                 "difficulty": 0.0,
-                "offPath": true
+                "offPath": true,
+                "itemId": 77
               },
               {
                 "id": "signed-bridge",
@@ -1196,9 +1270,10 @@
                   "off-path"
                 ],
                 "difficulty": 0.0,
-                "offPath": true
+                "offPath": true,
+                "itemId": 78
               },
-{
+              {
                 "id": "probe-compatibility",
                 "label": "Compatibility with the assembler's actual probe f",
                 "status": "dead",
@@ -1213,7 +1288,8 @@
                   "kernel-checked"
                 ],
                 "difficulty": 0.0,
-                "offPath": true
+                "offPath": true,
+                "itemId": 79
               },
               {
                 "id": "grh-shortcuts",
@@ -1226,10 +1302,12 @@
                   "dead shortcut"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 80
               }
             ],
-            "difficulty": 1.5
+            "difficulty": 1.5,
+            "itemId": 65
           },
           {
             "id": "ma3-audit",
@@ -1253,7 +1331,8 @@
                   "obstruction"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 82
               },
               {
                 "id": "perturbation-divisibility",
@@ -1266,7 +1345,8 @@
                   "obstruction"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 83
               },
               {
                 "id": "single-extra-coordinate",
@@ -1279,7 +1359,8 @@
                   "no saving"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 84
               },
               {
                 "id": "absolute-reflected-primes",
@@ -1292,7 +1373,8 @@
                   "obstruction"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 85
               },
               {
                 "id": "individual-grh-bounds",
@@ -1305,24 +1387,27 @@
                   "obstruction"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 86
               },
               {
                 "id": "log-independence",
                 "label": "Logarithmic algebraic independence shortcut",
                 "status": "unstarted",
-                "milestone": "MA3 §8",
+                "milestone": "MA3 §8 · MA18",
                 "evidence": "Not currently available",
-                "summary": "Logarithmic algebraic independence is not currently available for the required objects.",
+                "summary": "Logarithmic algebraic independence is not currently available for the required objects. MA18 records two places where this input is exactly what is missing: the exact-bridge form of Condition 3(ii), which for algebraic-integer atoms and integral f forces T^×(N) ∈ qbar (a quadratic form in logarithms of primes, beyond Baker's theorem), and the ATG-bridge.tex §06 caveat that T_M = Σ M_qp·ln q·ln p ≠ 0 is not known for an arbitrary nonzero integer matrix M.",
                 "tags": [
                   "open"
                 ],
                 "offPath": true,
-                "difficulty": 3.0
+                "difficulty": 3.0,
+                "itemId": 87
               }
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 81
           },
           {
             "id": "root-degree",
@@ -1349,7 +1434,8 @@
                   "Lean 4.36",
                   "K-port"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 89
               },
               {
                 "id": "root-bridge-limit",
@@ -1362,7 +1448,8 @@
                   "Lean 4.36",
                   "K-port"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 90
               },
               {
                 "id": "format-cost-barrier",
@@ -1390,7 +1477,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 92
                   },
                   {
                     "id": "format-cost-pair-supported-gain",
@@ -1406,7 +1494,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 93
                   },
                   {
                     "id": "format-cost-alternative-encoding",
@@ -1421,10 +1510,12 @@
                       "cross-ref open alternatives",
                       "on-path"
                     ],
-                    "difficulty": 1.2
+                    "difficulty": 1.2,
+                    "itemId": 94
                   }
                 ],
-                "difficulty": 1.2
+                "difficulty": 1.2,
+                "itemId": 91
               },
               {
                 "id": "finite-place",
@@ -1437,7 +1528,8 @@
                   "no-go"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 95
               },
               {
                 "id": "ma5-budget",
@@ -1450,7 +1542,8 @@
                   "Lean 4.36",
                   "K-port"
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 96
               },
               {
                 "id": "naive-n2-gain",
@@ -1463,7 +1556,8 @@
                   "no-go"
                 ],
                 "offPath": true,
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 97
               },
               {
                 "id": "factor-test",
@@ -1501,11 +1595,13 @@
                           "Lean 4.36",
                           "K-port"
                         ],
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 100
                       }
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 99
                   },
                   {
                     "id": "branch2",
@@ -1534,7 +1630,8 @@
                           "corrected audit",
                           "paper-level"
                         ],
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 102
                       },
                       {
                         "id": "ma7-counterexample",
@@ -1547,7 +1644,8 @@
                           "counterexample",
                           "paper-level"
                         ],
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 103
                       },
                       {
                         "id": "branch2-raw-positive-constructions",
@@ -1563,7 +1661,8 @@
                           "off-path"
                         ],
                         "offPath": true,
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 104
                       },
                       {
                         "id": "branch2-house-no-go",
@@ -1579,7 +1678,8 @@
                           "off-path"
                         ],
                         "offPath": true,
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 105
                       },
                       {
                         "id": "branch2-per-place-no-go",
@@ -1595,7 +1695,8 @@
                           "off-path"
                         ],
                         "offPath": true,
-                        "difficulty": 0.0
+                        "difficulty": 0.0,
+                        "itemId": 106
                       },
                       {
                         "id": "branch2-stronger-proximity",
@@ -1611,13 +1712,16 @@
                           "off-path"
                         ],
                         "offPath": true,
-                        "difficulty": 1.0
+                        "difficulty": 1.0,
+                        "itemId": 107
                       }
                     ],
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 101
                   }
                 ],
-                "difficulty": 0.0
+                "difficulty": 0.0,
+                "itemId": 98
               },
               {
                 "id": "root-tp-cheap",
@@ -1645,7 +1749,8 @@
                       "feasibility gate",
                       "TP"
                     ],
-                    "difficulty": 0.4
+                    "difficulty": 0.4,
+                    "itemId": 109
                   },
                   {
                     "id": "root-tp-fixed-atoms",
@@ -1660,7 +1765,8 @@
                       "all conjugates",
                       "TP"
                     ],
-                    "difficulty": 1.0
+                    "difficulty": 1.0,
+                    "itemId": 110
                   },
                   {
                     "id": "root-tp-perturbed-lifted",
@@ -1675,7 +1781,8 @@
                       "lifted TP",
                       "cross-ref ma14-l3-target-tp-admissibility"
                     ],
-                    "difficulty": 1.2
+                    "difficulty": 1.2,
+                    "itemId": 111
                   },
                   {
                     "id": "root-tp-uniform-assembler",
@@ -1691,10 +1798,12 @@
                       "cross-ref ma14-l3-target-tp-admissibility",
                       "cross-ref exact-zero-uniform-assembly"
                     ],
-                    "difficulty": 1.2
+                    "difficulty": 1.2,
+                    "itemId": 112
                   }
                 ],
-                "difficulty": 1.0
+                "difficulty": 1.0,
+                "itemId": 108
               },
               {
                 "id": "root-uniform-diagonal",
@@ -1723,7 +1832,8 @@
                       "approximation",
                       "available inputs"
                     ],
-                    "difficulty": 0.3
+                    "difficulty": 0.3,
+                    "itemId": 114
                   },
                   {
                     "id": "root-uniform-local-pair-supported",
@@ -1739,7 +1849,8 @@
                       "off-path"
                     ],
                     "offPath": true,
-                    "difficulty": 0.0
+                    "difficulty": 0.0,
+                    "itemId": 115
                   },
                   {
                     "id": "root-uniform-local-alternative",
@@ -1755,7 +1866,8 @@
                       "cross-ref open-after-ma7",
                       "on-path"
                     ],
-                    "difficulty": 1.2
+                    "difficulty": 1.2,
+                    "itemId": 116
                   },
                   {
                     "id": "root-uniform-final-assembly",
@@ -1770,13 +1882,16 @@
                       "assembly",
                       "cross-ref exact-zero-uniform-assembly"
                     ],
-                    "difficulty": 0.4
+                    "difficulty": 0.4,
+                    "itemId": 117
                   }
                 ],
-                "difficulty": 1.2
+                "difficulty": 1.2,
+                "itemId": 113
               }
             ],
-            "difficulty": 1.5
+            "difficulty": 1.5,
+            "itemId": 88
           },
           {
             "id": "open-after-ma7",
@@ -1793,13 +1908,20 @@
               {
                 "id": "non-pair-supported",
                 "label": "Non-pair-supported probe",
-                "status": "unstarted",
-                "summary": "Construct a probe whose support is not the ordered pair-supported family of MA6/MA7. Remains outside the current corrected MA7/MA8 conditional calculations.",
+                "status": "dead",
+                "milestone": "MA7 §4 (corrected) · MA8 §6 · MA18",
+                "evidence": "ATG-bridge.tex §05 (audited in ATG.md MA18) · ma18_nogo.lean (kernel-checked §05 no-go, Lean 4.36.0, 0 sorry, axioms [propext, Classical.choice, Quot.sound]: rate ⟹ θ < 1/4 ⟹ n ≥ 5; the derivative bound ‖splitDot f 1 a b‖ ≤ n·e^{n(D+F+H)−(n−3)P}; the normalized-budget substitution; and s·L/C_N → 0) · ma18_bridge_audit.lean (kernel-checked audit core: readout, vanishing orders, limit, budget/rate constants)",
+                "summary": "Closed for the limiting bridge, which is the only bridge form available to algebraic-integer atoms. ATG-bridge.tex §05 (audited in MA18) proves: on any two-site wire, for ARBITRARY support, if f satisfies Probe.annihilate for the stated cheap test with Laurent degrees zero, and |s| → ∞ with the normalized budget P ≥ K + (n−2)·ln 2 + ln(|s|/(ε·N·φ(N))), then s·L/C_N → 0. The same proof works in any entry-lift geometry with the full probe once 2(g+h) + 100·log₂ C(n,2) ≤ n·g/2, which holds for all sufficiently large n when the instance is fixed. For the single-filler (pair-supported) case the no-go needs only the order-2 vanishing along the target direction — the target clause of Condition 3, not the full probe — so it is not escaped by a specialized assembler. Two residues are recorded rather than closed: (i) the exact-bridge form (s = 1/c fixed) is not refuted here; for algebraic atoms it requires T^×(N) ∈ qbar, the unavailable input at log-independence; (ii) a non-wire entry-lift geometry with n below the displayed threshold, where the binary-direction price argument does not apply. On the wire geometry used by every construction in this tree, the node is closed.",
                 "tags": [
-                  "open"
+                  "dead",
+                  "no-go",
+                  "normalized-budget no-go",
+                  "scope",
+                  "caveat"
                 ],
-                "milestone": "MA7 §4 (corrected) · MA8 §6",
-                "difficulty": 1.5
+                "offPath": true,
+                "difficulty": 0.0,
+                "itemId": 119
               },
               {
                 "id": "different-polarization",
@@ -1810,7 +1932,8 @@
                   "open"
                 ],
                 "milestone": "MA7 §4 (corrected) · MA8 §6",
-                "difficulty": 1.5
+                "difficulty": 1.5,
+                "itemId": 120
               },
               {
                 "id": "extra-perturbations",
@@ -1821,7 +1944,8 @@
                   "open"
                 ],
                 "milestone": "MA7 §4 (corrected) · MA8 §6",
-                "difficulty": 1.5
+                "difficulty": 1.5,
+                "itemId": 121
               },
               {
                 "id": "new-vanishing",
@@ -1832,18 +1956,20 @@
                   "open"
                 ],
                 "milestone": "MA7 §4 (corrected) · MA8 §6",
-                "difficulty": 2.0
+                "difficulty": 2.0,
+                "itemId": 122
               },
               {
                 "id": "specialized-assembly",
                 "label": "Specialized assembly theorem compatible with the Goldbach bridge",
                 "status": "unstarted",
-                "milestone": "MA2 §5 · MA8.1",
-                "summary": "Prove a specialized variant of assemblyStep producing a probe with the required two-equal-character format, sign f(i)=χ(−1), and bridge support. MA8.1 keeps this path pending; MA9 shows the prescribed-support multiplicity mechanism itself is capped at order 2 or budget-impossible, without showing such a probe cannot exist. MA11.2: this is no longer a uniformity escape — any specialized assembly theorem that keeps the cheap-locus vanishing has a threshold exceeding log₂ of the house bound of the cheap locus; only a variant that vanishes on finitely many prescribed atoms avoids the obstruction, and such a variant gives no separation. MA13 does not close this general node: its refutation covers only the explicit product candidate; other algebraic encodings and probes without the Atom/TP package remain open.",
+                "milestone": "MA2 §5 · MA8.1 · MA18",
+                "summary": "Prove a specialized variant of assemblyStep producing a probe with the required two-equal-character format, sign f(i)=χ(−1), and bridge support. MA8.1 keeps this path pending; MA9 shows the prescribed-support multiplicity mechanism itself is capped at order 2 or budget-impossible, without showing such a probe cannot exist. MA11.2: this is no longer a uniformity escape — any specialized assembly theorem that keeps the cheap-locus vanishing has a threshold exceeding log₂ of the house bound of the cheap locus; only a variant that vanishes on finitely many prescribed atoms avoids the obstruction, and such a variant gives no separation. MA13 does not close this general node: its refutation covers only the explicit product candidate; other algebraic encodings and probes without the Atom/TP package remain open. MA18 scope note (ATG-bridge.tex §05): a specialized assembler does not escape the normalized-budget no-go for the single-filler bridge support, because that case needs only the order-2 vanishing along the target direction — the target clause of Condition 3 — rather than the full probe; on a wire the full-probe version covers arbitrary support. What remains is a support outside the single-filler family, or a prescribed cheap family, together with a non-wire geometry or a bridge form other than the limiting one.",
                 "tags": [
                   "open"
                 ],
-                "difficulty": 1.5
+                "difficulty": 1.5,
+                "itemId": 123
               },
               {
                 "id": "decouple-epsilon",
@@ -1856,7 +1982,8 @@
                   "open",
                   "structural requirement"
                 ],
-                "difficulty": 1.0
+                "difficulty": 1.0,
+                "itemId": 124
               },
               {
                 "id": "general-degrees",
@@ -1868,13 +1995,16 @@
                 "tags": [
                   "open"
                 ],
-                "difficulty": 0.8
+                "difficulty": 0.8,
+                "itemId": 125
               }
             ],
-            "difficulty": 1.5
+            "difficulty": 1.5,
+            "itemId": 118
           }
         ],
-        "difficulty": 2.0
+        "difficulty": 2.0,
+        "itemId": 2
       },
       {
         "id": "pressure-sector",
@@ -1897,7 +2027,8 @@
             "tags": [
               "K-OAI"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 127
           },
           {
             "id": "pressure-budget",
@@ -1909,7 +2040,8 @@
             "tags": [
               "K-OAI"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 128
           },
           {
             "id": "pressure-goldbach-bridge",
@@ -1919,10 +2051,12 @@
             "tags": [
               "open"
             ],
-            "difficulty": 1.8
+            "difficulty": 1.8,
+            "itemId": 129
           }
         ],
-        "difficulty": 1.8
+        "difficulty": 1.8,
+        "itemId": 126
       },
       {
         "id": "reflection-fan",
@@ -1946,7 +2080,8 @@
             "tags": [
               "survey [S]"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 131
           },
           {
             "id": "fan-spectral",
@@ -1958,7 +2093,8 @@
             "tags": [
               "survey [S]"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 132
           },
           {
             "id": "fan-pad",
@@ -1970,7 +2106,8 @@
             "tags": [
               "survey [S]"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 133
           },
           {
             "id": "fan-bridge",
@@ -1980,10 +2117,12 @@
             "tags": [
               "open"
             ],
-            "difficulty": 1.8
+            "difficulty": 1.8,
+            "itemId": 134
           }
         ],
-        "difficulty": 1.8
+        "difficulty": 1.8,
+        "itemId": 130
       },
       {
         "id": "reflection-frobread",
@@ -2007,7 +2146,8 @@
             "tags": [
               "survey [S]"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 136
           },
           {
             "id": "frob-cover",
@@ -2019,7 +2159,8 @@
             "tags": [
               "open"
             ],
-            "difficulty": 1.0
+            "difficulty": 1.0,
+            "itemId": 137
           },
           {
             "id": "frob-goldbach",
@@ -2029,10 +2170,12 @@
             "tags": [
               "open"
             ],
-            "difficulty": 1.8
+            "difficulty": 1.8,
+            "itemId": 138
           }
         ],
-        "difficulty": 1.8
+        "difficulty": 1.8,
+        "itemId": 135
       },
       {
         "id": "primes-digit",
@@ -2055,7 +2198,8 @@
             "tags": [
               "K-OAI"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 140
           },
           {
             "id": "saturation",
@@ -2067,7 +2211,8 @@
             "tags": [
               "K-OAI"
             ],
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 141
           },
           {
             "id": "digit-goldbach",
@@ -2077,10 +2222,12 @@
             "tags": [
               "open"
             ],
-            "difficulty": 1.8
+            "difficulty": 1.8,
+            "itemId": 142
           }
         ],
-        "difficulty": 1.8
+        "difficulty": 1.8,
+        "itemId": 139
       },
       {
         "id": "reflection-mirror",
@@ -2104,7 +2251,8 @@
               "K-OAI"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 144
           },
           {
             "id": "mirror-lower",
@@ -2117,7 +2265,8 @@
               "K-OAI"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 145
           },
           {
             "id": "mirror-verdict",
@@ -2130,7 +2279,8 @@
               "insufficient"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 146
           },
           {
             "id": "mirror-goldbach-tensor",
@@ -2144,11 +2294,13 @@
               "route closed"
             ],
             "offPath": true,
-            "difficulty": 1.5
+            "difficulty": 1.5,
+            "itemId": 147
           }
         ],
         "offPath": true,
-        "difficulty": 0.0
+        "difficulty": 0.0,
+        "itemId": 143
       },
       {
         "id": "earlier-dead",
@@ -2170,7 +2322,8 @@
               "dead construction"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 149
           },
           {
             "id": "m270",
@@ -2181,7 +2334,8 @@
               "no-go"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 150
           },
           {
             "id": "m271",
@@ -2192,7 +2346,8 @@
               "counterexample"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 151
           },
           {
             "id": "m259",
@@ -2203,7 +2358,8 @@
               "no-go"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 152
           },
           {
             "id": "m276",
@@ -2214,7 +2370,8 @@
               "circular"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 153
           },
           {
             "id": "m278",
@@ -2228,7 +2385,8 @@
               "K-port"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 154
           },
           {
             "id": "m279",
@@ -2239,7 +2397,8 @@
               "no-go"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 155
           },
           {
             "id": "m281",
@@ -2250,7 +2409,8 @@
               "too strong"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 156
           },
           {
             "id": "l1-tropical",
@@ -2261,7 +2421,8 @@
               "no-go"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 157
           },
           {
             "id": "robust-price",
@@ -2273,13 +2434,16 @@
               "no-go"
             ],
             "offPath": true,
-            "difficulty": 0.0
+            "difficulty": 0.0,
+            "itemId": 158
           }
         ],
         "offPath": true,
-        "difficulty": 0.0
+        "difficulty": 0.0,
+        "itemId": 148
       }
     ],
-    "difficulty": 3.0
+    "difficulty": 3.0,
+    "itemId": 1
   }
 }

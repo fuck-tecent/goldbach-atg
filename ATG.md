@@ -7267,6 +7267,27 @@ test available at first-order eligibility (`1 ≤ θn` with `⌊θn⌋ = 1`).
   The document's own scope is respected: it gives a counterexample to the implication in the
   limiting-bridge case and "no asymptotic bound on `rawTypeII N`".
 
+> **Status update (2026-12-22): the §05 no-go is now kernel-checked, and `ATG.json` records the
+> closure.** `ma18_nogo.lean` (Lean 4.36.0, 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`;
+> checked with `lake env lean ma18_nogo.lean`, not a lakefile root) proves
+> `rate_forces_theta_lt_quarter`, `rate_forces_n_ge_five`, `splitPower_one_eq`,
+> `norm_prod_erase_le`, `ma18_derivative_bound`
+> (`‖splitDot f 1 a b‖ ≤ n·e^{n(D+F+H)−(n−3)P}` for any probe whose support has at least `n−2`
+> fillers per word), `ma18_normalized_bound`
+> (`|s|·‖L‖/(n(n−1)φ(N)) ≤ εN/((n−1)·2^{n−2})·e^{−(n−4)P}` under the budget `(*)`), and
+> `ma18_nogo_tendsto` (`s·L/C_N → 0` along any family with `|s| → ∞` satisfying `(*)`).
+> `ma18_bridge_audit.lean` (same toolchain, 0 `sorry`) kernel-checks the audit's arithmetic and
+> algebraic core: `T^×(20) = −log 3·log 11 < −2`, `φ(20) = 8`, `33·32·φ(20) = 8448`, the 1056-word
+> bridge probe, `splitDot f 1 a_r b_r = −8448·α³²·β`, `F(a₀+tY) = −8448·t³²·(1+t)`, the vanishing
+> orders `0…30` at every cheap base, the limit `r²·splitDot/8448 → −log 3·log 11`, and
+> `63³¹ > 2¹³²`. Two clauses above are superseded by this. The "no formalization of the
+> construction" clause: what remains paper-level is the framework-facing part — the actual rank of
+> `S`, the compression identity `VᵀM(x)V = 2x_u I₆₃`, the house and integrality checks, the full
+> `Probe.annihilate` clause, and (as a hypothesis of the no-go) the §04 filler consequence
+> `a₀ u = 0`. The "not re-synchronized" clause: `ATG.json` now records `non-pair-supported` as
+> `dead` with this evidence, `specialized-assembly` and `log-independence` carry the MA18 scope
+> notes, and `meta.updated` reads `2026-12-22`; `ATG.html` is still not re-synchronized.
+
 ## 6. Resulting status
 
 ```text

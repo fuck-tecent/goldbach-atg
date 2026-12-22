@@ -552,11 +552,18 @@
     (node.children || []).forEach(child => walk(child, fn, (depth || 0) + 1, node));
   }
 
+  function nodeKey(node) {
+    if (!node) return "";
+    if (node.itemId !== undefined && node.itemId !== null) return String(node.itemId);
+    return node.id !== undefined && node.id !== null ? String(node.id) : "";
+  }
+
   function findNode(node, id) {
     if (!node) return null;
-    if (node.id === id) return node;
+    const target = String(id);
+    if (nodeKey(node) === target) return node;
     for (const child of node.children || []) {
-      const found = findNode(child, id);
+      const found = findNode(child, target);
       if (found) return found;
     }
     return null;
@@ -576,7 +583,7 @@
     expanded = new Set();
     if (!DATA) return;
     walk(DATA.root, (node, depth) => {
-      if ((node.children || []).length && depth <= 1) expanded.add(node.id);
+      if ((node.children || []).length && depth <= 1) expanded.add(nodeKey(node));
     });
   }
 
@@ -617,7 +624,7 @@
   function nodeMatches(node, q) {
     if (!q) return true;
     const hay = [
-      node.id, node.label, node.summary, node.milestone, node.evidence,
+      node.itemId, node.id, node.label, node.summary, node.milestone, node.evidence,
       ...(node.tags || []), node.offPath ? "off-path" : ""
     ].join(" ").toLowerCase();
     return hay.includes(q);
@@ -636,19 +643,20 @@
   }
 
   function renderCard(node, depth) {
+    const key = nodeKey(node);
     const hasChildren = (node.children || []).length > 0;
-    const isOpen = activeFiltering ? true : expanded.has(node.id);
-    const selected = node.id === selectedId;
+    const isOpen = activeFiltering ? true : expanded.has(key);
+    const selected = key === selectedId;
     const contextOnly = activeFiltering && node._selfMatch === false;
     const status = node.status || "pending";
     const tags = (node.tags || []).slice(0, 4).map(t => `<span class="tag">${esc(t)}</span>`).join("");
 
     const caret = hasChildren
-      ? `<button class="caret ${isOpen ? "" : "collapsed"}" data-toggle="${esc(node.id)}" aria-label="Toggle children" title="Toggle children">▾</button>`
+      ? `<button class="caret ${isOpen ? "" : "collapsed"}" data-toggle="${esc(key)}" aria-label="Toggle children" title="Toggle children">▾</button>`
       : `<span class="caret leaf">▾</span>`;
 
     const card = `
-      <div class="card status-${esc(status)} ${selected ? "selected" : ""} ${contextOnly ? "context-only" : ""}" data-select="${esc(node.id)}">
+      <div class="card status-${esc(status)} ${selected ? "selected" : ""} ${contextOnly ? "context-only" : ""}" data-select="${esc(key)}">
         <div class="card-head">
           <span class="badge ${esc(status)}">${esc(status)}</span>
           ${node.offPath ? `<span class="badge offpath">off-path</span>` : ""}
@@ -665,7 +673,7 @@
       ? `<div class="node-children">${(node.children || []).map(c => renderCard(c, depth + 1)).join("")}</div>`
       : "";
 
-    return `<div class="node" data-node="${esc(node.id)}">
+    return `<div class="node" data-node="${esc(key)}" data-id="${esc(node.id)}">
       <div class="node-head">${caret}${card}</div>
       ${childrenHtml}
     </div>`;
@@ -691,7 +699,7 @@
   function renderDetail() {
     if (!DATA) return;
     const node = findNode(DATA.root, selectedId) || DATA.root;
-    selectedId = node.id;
+    selectedId = nodeKey(node);
     const help = (DATA.meta && DATA.meta.statusHelp) || {};
     const status = node.status || "pending";
     const children = node.children || [];
@@ -703,7 +711,7 @@
           <ul class="child-list">
             ${children.map(c => `
               <li>
-                <button data-select="${esc(c.id)}">
+                <button data-select="${esc(nodeKey(c))}">
                   <span class="dot ${esc(c.status)}"></span>
                   <span>${esc(c.label)}</span>
                 </button>
@@ -723,6 +731,7 @@
       <div class="hint">${esc(help[status] || "")}</div>
       ${node.summary ? `<div class="d-block"><div class="d-label">Summary</div><div class="d-text">${esc(node.summary)}</div></div>` : ""}
       ${node.evidence ? `<div class="d-block"><div class="d-label">Evidence</div><div class="d-mono">${esc(node.evidence)}</div></div>` : ""}
+      ${node.itemId !== undefined ? `<div class="d-block"><div class="d-label">Item ID</div><div class="d-mono">${esc(node.itemId)}</div></div>` : ""}
       ${node.id ? `<div class="d-block"><div class="d-label">Node ID</div><div class="d-mono">${esc(node.id)}</div></div>` : ""}
       ${typeof node.difficulty === "number" ? `<div class="d-block"><div class="d-label">Difficulty (remaining effort)</div><div class="d-text"><strong>${node.difficulty}</strong> <span class="hint">— calibrated: TP-cheapness of root atoms = 1; 0 = closed. Rough planning estimate, not additive across coupled nodes.</span></div></div>` : ""}
       ${tags ? `<div class="d-block"><div class="d-label">Tags</div><div class="tag-row">${tags}</div></div>` : ""}
@@ -739,25 +748,26 @@
   }
 
   function selectNode(id, scrollToNode) {
-    selectedId = id;
+    selectedId = String(id);
     renderTree();
     renderDetail();
     if (scrollToNode) {
-      const target = els.tree.querySelector(`[data-node="${CSS.escape(id)}"] > .node-head .card`);
+      const target = els.tree.querySelector(`[data-node="${CSS.escape(String(id))}"] > .node-head .card`);
       if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
     }
   }
 
   function toggleNode(id) {
-    if (expanded.has(id)) expanded.delete(id);
-    else expanded.add(id);
+    const key = String(id);
+    if (expanded.has(key)) expanded.delete(key);
+    else expanded.add(key);
     renderTree();
   }
 
   function expandAll() {
     expanded = new Set();
     walk(DATA.root, node => {
-      if ((node.children || []).length) expanded.add(node.id);
+      if ((node.children || []).length) expanded.add(nodeKey(node));
     });
     renderTree();
   }
@@ -788,12 +798,13 @@
       const ancestors = [];
       (function findPath(node, targetId, path) {
         if (!node) return false;
-        if (node.id === targetId) { ancestors.push(...path); return true; }
+        const key = nodeKey(node);
+        if (key === targetId) { ancestors.push(...path); return true; }
         for (const child of node.children || []) {
-          if (findPath(child, targetId, path.concat(node.id))) return true;
+          if (findPath(child, targetId, path.concat(key))) return true;
         }
         return false;
-      })(DATA.root, id, []);
+      })(DATA.root, String(id), []);
       ancestors.forEach(a => expanded.add(a));
       selectNode(id, true);
     }
@@ -854,7 +865,7 @@
       els.loadError.innerHTML = "";
       els.layout.style.display = "";
       initDefaultExpanded();
-      if (!findNode(DATA.root, selectedId)) selectedId = DATA.root.id || "root";
+      if (!findNode(DATA.root, selectedId)) selectedId = nodeKey(DATA.root);
       renderAll();
     } catch (err) {
       showLoadError("Rendering failed: " + err.message);

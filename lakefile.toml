@@ -46,5 +46,12 @@ maxHeartbeats = 4000000
 name = "ERH"
 srcDir = "ERH/src"
 roots = ["OAI.NumberTheory.ExtendedRiemannHypothesis.Main"]
-globs = ["OAI.NumberTheory.ExtendedRiemannHypothesis.+", "OAI.NumberTheory.Transcendence.+", "OAI.Probability.Perceptron.+", "OAI.LinearAlgebra.SpectralBooks.+", "OAI.Analysis.AffineBernstein.+"]
+globs = ["OAI.NumberTheory.ExtendedRiemannHypothesis.+", "OAI.Probability.Perceptron.+", "OAI.LinearAlgebra.SpectralBooks.+", "OAI.Analysis.AffineBernstein.+"]
 moreLeanArgs = ["-DautoImplicit=false", "-DmaxHeartbeats=20000000"]
+
+[[lean_lib]]
+name = "Transcendence"
+srcDir = "Transcendence/src"
+roots = ["OAI.NumberTheory.Transcendence.Basic"]
+globs = ["OAI.+"]
+moreLeanArgs = ["-DautoImplicit=false", "-DmaxHeartbeats=20000000", "-M", "64000"]

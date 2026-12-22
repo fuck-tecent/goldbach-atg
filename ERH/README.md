@@ -10,10 +10,12 @@ dependencies needed to build its main theorems.
 - `src/OAI/NumberTheory/ExtendedRiemannHypothesis/`: the ERH development and
   its main results (`Main.lean`: Dedekind zeta critical line, Riemann
   hypothesis, Hecke and Artin L-functions).
-- `src/OAI/NumberTheory/Transcendence/`, `src/OAI/Probability/Perceptron/`,
-  `src/OAI/LinearAlgebra/SpectralBooks/`, and
-  `src/OAI/Analysis/AffineBernstein/`: the copied transitive OAI dependency
-  closure used by ERH.
+- `src/OAI/Probability/Perceptron/`, `src/OAI/LinearAlgebra/SpectralBooks/`,
+  and `src/OAI/Analysis/AffineBernstein/`: copied transitive OAI dependencies
+  used by ERH.
+- The `OAI.NumberTheory.Transcendence` dependency closure now lives in the
+  top-level `Transcendence/` directory and its Lean 4.36.0 port is built by
+  the `Transcendence` Lake target.
 - The Lake library target `ERH` is defined in the repository root
   `lakefile.toml` with `srcDir = "ERH/src"` and options
   `-DautoImplicit=false`, `-DmaxHeartbeats=20000000`.

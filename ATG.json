@@ -3,7 +3,7 @@
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
     "updated": "2026-12-19",
-    "source": "ATG.md (MA1–MA14.6, incl. MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py (flagged faulty by MA14.5: Möbius sieve stride p² gives μ(6)=−1), ATG-probes-v2.tex, ATG-probes-v2.pdf; MA14.4/MA14.5 scratch checks verify_budget.py, budget.lean, check_construction_correct.py, incidence_correct.py; MA14.6 scratch checks rowsum_check.py, brute.py, scan.py, pscan.py, stats.py, rowsign.py, window2.py, check_III.py",
+    "source": "ATG.md (MA1–MA16, incl. MA2.1–MA2.2, MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma2_house.lean, ma2_target_proximity.lean, ma2_target_proximity.py, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py (flagged faulty by MA14.5: Möbius sieve stride p² gives μ(6)=−1), ATG-probes-v2.tex, ATG-probes-v2.pdf; MA14.4/MA14.5 scratch checks verify_budget.py, budget.lean, check_construction_correct.py, incidence_correct.py; MA14.6 scratch checks rowsum_check.py, brute.py, scan.py, pscan.py, stats.py, rowsign.py, window2.py, check_III.py, ma15_character_hvan.lean, ma15_character_check.py, ma15_character_numeric.py, ma15_domination_check.py, ma16_probe_compatibility.lean, ma16_probe_check.py",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
@@ -11,15 +11,16 @@
       "unstarted": "Open, with no substantive work yet; untried.",
       "offPath": "Orthogonal flag: not on the logical path to the Type-II conclusion. Audits, no-gos, constraints, numerics, or withdrawn claims — they prune strategies or sanity-check candidates but cannot themselves be steps of the positive proof. Status (verified/pending/unstarted/dead) is tracked independently."
     },
+    "statusHelpDocument": "ATG.md — Status and verification legend (top of file)",
     "difficultyHelp": "Estimated REMAINING effort to resolve the node (rough planning heuristic, not a measurement). Closed nodes (verified/dead) = 0. Calibrated so 'All-conjugates TP-cheapness of root atoms' = 1.0. Scale anchors: ~0.1 routine formalization/bookkeeping of understood math; ~0.4-0.6 moderate construction/estimate; 1.0 hard unstarted synthetic construction (the reference); ~1.2-1.5 harder analytic core / decisive gain; ~2-3 breakthrough-level or fundamental open problem. Difficulty is not additive across coupled nodes; containers reflect the whole sub-route. Off-path nodes are scored but not prioritized."
   },
   "root": {
     "id": "root",
     "label": "Close RawTypeIILittleO via ATG",
     "status": "pending",
-    "milestone": "MA1–MA14.6 · M258–M281",
+    "milestone": "MA1–MA14.6 (incl. MA2.1–MA2.2) · M258–M281",
     "evidence": "Target · currently blocked",
-    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and B5b; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. MA12 paper-closes B5b1/B5b2 for the changed-legs product and proves a signed lower bound plus an unconditional repeated-character normalized-budget no-go; MA13 refutes B5b3/B5b4 for the explicit product candidate (transcendental principal coordinate; fixed-N budget >> 1), leaving the MA4 root-degree encoding as the surviving selected-atom route. MA14 splits the remaining Goldbach local admissibility and fixed-N budget into route-scoped L1–L5 for that root-degree candidate (L1 verified/scoped; L2/L4/L5 pending; L3 unstarted/conditional), with uniform assembly kept separate. MA14.1 closes the Branch-2 gain in the all-conjugate house reading (assembler unconditional; direct conditional on row-sum m_q≢0); MA14.2 narrows this: the generic single-place norm_splitDot_step reading was NOT closed by MA14.1 (house(A₀) vs |σ(A₀)| gap), and corrects a budget-coefficient typo and overstated proximity bounds. The root-degree pair-supported route is dead in the house reading; other encodings remain outside this closure. No Type-II estimate is claimed. MA14.3 positively verifies L4 for the ordered pair-supported f=M root-degree candidate via a degenerate base atom: PairVanishes f θ' (a−e) (b+t·e) holds for every t when 1≤θ'n<2, with n=5, θ=1/5, θ'=11/50, positive gain, and R=1 exactly; the base atom a−e is the unit atom and the forced proximity is O(1), so L5's budget fails for this construction. MA14.4 closes the intended useful single-place local estimate (L2c) via the readout equation: either |σ(A_r)|≤εN/r² already or nE_loc>log(CεN/r²) uniformly in r; it bypasses row-sum nonvanishing, A₀≠0, and all-conjugate house bounds, recovers the fixed-r large-N raw-exponent no-go, and proves a uniform-in-r normalized-target no-go (stronger proximity bounds not restored). MA14.5 gives an exact fixed-N selected-place family for the actual N=200 matrix with δ=0, all row sums nonzero, max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), and E_loc→−∞, refuting a uniform-in-r raw no-go; nevertheless nΔ<1 forces r²exp(nE_loc)=Θ(r^(2−nΔ/2))>r^(3/2), exactly as MA14.4 predicts. The L2c verdict is two-sided, not simply dead. MA14.6 refutes the strong every-row row-sum assertion at N=3128 (with exhaustive statistics through N=400000), while keeping the weak some-row form open only as off-path arithmetic; the same readout identity gives house(e)≥1/(S_M e^H), hence P≤2H+log S_M and an unconditional direct global-house no-go. The useful pair-supported local package is therefore closed, and L3/TP or weak row-sum arithmetic cannot revive it. Genuinely different encodings and mechanisms remain outside this closure; no little-o or Type-II estimate follows.",
+    "summary": "Prove |rawTypeII N| ≤ εN via a signed bilinear ATG gain/budget certificate. The generic split-power machinery is verified, but the Goldbach-specific joint atom + probe construction is still open. Corrected MA7 reopens the pair-supported f=M root-degree Branch 2 at R=1; corrected MA8 withdraws the character-candidate closure; MA8.1 clarifies the prescribed-support shortcut; MA9 caps prescribed-support vanishing at order 2; MA10 kernel-checks the sign-normalized bridge and refutes MA1 §5's literal rawTypeII form; MA11.1 splits compression vs general uniformity; MA11.2.1 and MA11.2.8–9 split the grid obstruction into verified B1/B3a pieces, pending B2, and open B3b–B3d/B5b; MA11.2.2 formalizes B2/B4; MA11.2.3–2.7 split B5 into verified B5a and B5b; MA11.2.10 formalizes the exact principal-character contribution; MA11.2.11 splits quantitative exact vanishing; MA11.2.12–13 split B3b: the copied posInstance wire-layout package (B3b1) is dead by a kernel-verified rank-cut refutation, while other nonconstant/growing instances (B3b2) remain open and B3c/B3d are blocked only for posInstance. MA12 paper-closes B5b1/B5b2 for the changed-legs product and proves a signed lower bound plus an unconditional repeated-character normalized-budget no-go; MA13 refutes B5b3/B5b4 for the explicit product candidate (transcendental principal coordinate; fixed-N budget >> 1), leaving the MA4 root-degree encoding as the surviving selected-atom route. MA14 splits the remaining Goldbach local admissibility and fixed-N budget into route-scoped L1–L5 for that root-degree candidate (L1 verified/scoped; L2/L4/L5 pending; L3 unstarted/conditional), with uniform assembly kept separate. MA14.1 closes the Branch-2 gain in the all-conjugate house reading (assembler unconditional; direct conditional on row-sum m_q≢0); MA14.2 narrows this: the generic single-place norm_splitDot_step reading was NOT closed by MA14.1 (house(A₀) vs |σ(A₀)| gap), and corrects a budget-coefficient typo and overstated proximity bounds. The root-degree pair-supported route is dead in the house reading; other encodings remain outside this closure. No Type-II estimate is claimed. MA14.3 positively verifies L4 for the ordered pair-supported f=M root-degree candidate via a degenerate base atom: PairVanishes f θ' (a−e) (b+t·e) holds for every t when 1≤θ'n<2, with n=5, θ=1/5, θ'=11/50, positive gain, and R=1 exactly; the base atom a−e is the unit atom and the forced proximity is O(1), so L5's budget fails for this construction. MA14.4 closes the intended useful single-place local estimate (L2c) via the readout equation: either |σ(A_r)|≤εN/r² already or nE_loc>log(CεN/r²) uniformly in r; it bypasses row-sum nonvanishing, A₀≠0, and all-conjugate house bounds, recovers the fixed-r large-N raw-exponent no-go, and proves a uniform-in-r normalized-target no-go (stronger proximity bounds not restored). MA14.5 gives an exact fixed-N selected-place family for the actual N=200 matrix with δ=0, all row sums nonzero, max_i|e_i|=Θ(r^(−1/2)), P=½log r+O(1), and E_loc→−∞, refuting a uniform-in-r raw no-go; nevertheless nΔ<1 forces r²exp(nE_loc)=Θ(r^(2−nΔ/2))>r^(3/2), exactly as MA14.4 predicts. The L2c verdict is two-sided, not simply dead. MA14.6 refutes the strong every-row row-sum assertion at N=3128 (with exhaustive statistics through N=400000), while keeping the weak some-row form open only as off-path arithmetic; the same readout identity gives house(e)≥1/(S_M e^H), hence P≤2H+log S_M and an unconditional direct global-house no-go. The useful pair-supported local package is therefore closed, and L3/TP or weak row-sum arithmetic cannot revive it. Genuinely different encodings and mechanisms remain outside this closure; no little-o or Type-II estimate follows. MA2.1 kernel-checks the uniform all-conjugate house bounds for the MA2 §3 prime-power character format (house-bounds verified; TP-cheapness untouched), and records the paper-level Baker/linear-forms refutation of the literal logarithmic weighted atom as a house-bearing atom. MA2.2 is split into a generic verified squeeze, a scoped exact character-direction proximity no-go under the current assembler's θ≤1/2 and raw Y−a hosting, independent principal-base reduction/numerics/asymptotics, a verified but vacuous IsTarget construction, and a corrected root-degree scope note. The exact prime-power decomposition and its house bounds are not refuted; TP/cheapness, probe compatibility, and root-degree L3/TP remain open; signed bridge and rank-one hvan are closed.",
     "tags": [
       "target",
       "blocked"
@@ -752,9 +753,9 @@
                         "id": "ma14-l3-target-tp-admissibility",
                         "label": "L3 — target representation and selected-atom TP admissibility (open but route-moot)",
                         "status": "unstarted",
-                        "milestone": "MA14 §4 · MA14.4–MA14.6",
+                        "milestone": "MA14 §4 · MA14.4 · MA2.2 §6",
                         "evidence": "Unstarted admissibility package; cannot revive the pair-supported normalized no-go; reusable only by an alternative mechanism",
-                        "summary": "Supply the actual integral target and IsTarget representation, format/house/price hypotheses, all-conjugate lifted TP for selected and perturbed-line atoms, and auxiliary layout/lift/evaluation parameters. Integrality and houses do not imply TP, and MA14.3's degenerate base leaves nonconstant direction atoms. The split root-tp-cheap node now separates T0–T3. For the existing pair-supported f=M norm route, proving L3 would not change MA14.4's normalized no-go or MA14.6's house no-go, so L3 is off-path for that purpose; it may become relevant only to a genuinely different probe or PairVanishes.far mechanism.",
+                        "summary": "Supply the actual integral target and IsTarget representation, format/house/price hypotheses, all-conjugate lifted TP for selected and perturbed-line atoms, and auxiliary layout/lift/evaluation parameters. Integrality and houses do not imply TP, and MA14.3's degenerate base leaves nonconstant direction atoms. The split root-tp-cheap node now separates T0–T3. For the existing pair-supported f=M norm route, proving L3 would not change MA14.4's normalized no-go or MA14.6's house no-go, so L3 is off-path for that purpose; it may become relevant only to a genuinely different probe or PairVanishes.far mechanism. MA2.2 §6 adds a paper-level remark only: the general proximity squeeze also constrains the root-degree branch (closeness to the 0 target would require r > 2·e^8·(card I)^2·N^(1/r)·log N); L3 remains unstarted and untouched.",
                         "tags": [
                           "unstarted",
                           "route-moot",
@@ -984,9 +985,9 @@
             "id": "character-atoms",
             "label": "Character-atom model (MA2)",
             "status": "pending",
-            "milestone": "MA2",
-            "evidence": "Paper-level integrality repair; cheapness open",
-            "summary": "Construct a finite integral prime-power character format and atoms carrying the signed shared-character correlation, with uniform house and all-conjugates TP bounds.",
+            "milestone": "MA2 · MA2.1 · MA2.2",
+            "evidence": "MA2.1 house bounds verified for MA2 §3 format; MA2.2 target proximity dead; TP/cheapness and bridge/probe obligations open",
+            "summary": "Construct a finite integral prime-power character format and atoms carrying the signed shared-character correlation, with uniform house and all-conjugates TP bounds. MA2.1 closes the uniform all-conjugates house-bounds node for the MA2 §3 format (ma2_house.lean); TP-cheapness is untouched and remains open. MA2.2 closes the wire/triple IsTarget target-proximity obligation negatively for the character atom (target-representation dead): the format half is satisfiable but vacuous, while the PairVanishes.far proximity cannot be supplied (direction leg no-go unconditionally; principal base coordinate refuted). The signed bridge and rank-one hvan are closed; probe compatibility remains open.",
             "tags": [
               "open",
               "central block"
@@ -996,9 +997,9 @@
                 "id": "literal-atom",
                 "label": "Literal (Dχ, conj Pχ) as algebraic-integer atoms",
                 "status": "dead",
-                "milestone": "MA2 §2",
+                "milestone": "MA2 §2 · MA2.1 §3",
                 "evidence": "Obstruction",
-                "summary": "Coordinates contain logarithms from Λ; no algebraic-integrality proof exists.",
+                "summary": "Coordinates contain logarithms from Λ; no algebraic-integrality proof exists. MA2.1 §3 sharpens this at paper level: Q-linear independence of logs of distinct primes and Baker's theorem show D_χ/P_χ are either 0 or transcendental, so no accidental algebraic cancellation to a house-bearing atom occurs.",
                 "tags": [
                   "dead encoding"
                 ],
@@ -1009,9 +1010,9 @@
                 "id": "prime-power-decomp",
                 "label": "Exact prime-power decomposition Aχ(r), Bχ(s)",
                 "status": "verified",
-                "milestone": "MA2 §3",
+                "milestone": "MA2 §3 · MA2.1",
                 "evidence": "ma2_prime_power.lean · EXIT=0 · 0 sorry",
-                "summary": "Formalized in ma2_prime_power.lean: exact recovery Dchi = sum Lambda(r) Achi(r), Pchi = sum Lambda(s) Bchi(s), bilinear expansion, componentwise-vanishing transfer, and integrality of Achi/Bchi (roots of unity). Does not resolve aggregate qbar integrality (MA8 sec.5) or house/TP bounds.",
+                "summary": "Formalized in ma2_prime_power.lean: exact recovery Dchi = sum Lambda(r) Achi(r), Pchi = sum Lambda(s) Bchi(s), bilinear expansion, componentwise-vanishing transfer, and integrality of Achi/Bchi (roots of unity). MA2.1 now supplies the uniform all-conjugates house bounds for these unweighted components and the MA2 §3 format (house-bounds verified), and notes the split-format identity; TP bounds remain open, and the literal logarithmic weighted atom is refuted as a house-bearing atom by Baker's theorem (paper-level).",
                 "tags": [
                   "formalized",
                   "repair"
@@ -1020,23 +1021,27 @@
               },
               {
                 "id": "house-bounds",
-                "label": "Uniform all-conjugates house bounds",
-                "status": "pending",
-                "milestone": "MA2 §4",
-                "evidence": "[P/O]",
-                "summary": "Crude polynomial-in-N bounds look plausible after normalization, but the uniform all-conjugates house estimate for the proposed format is unproved.",
+                "label": "Uniform all-conjugates house bounds (MA2 §3 format)",
+                "status": "verified",
+                "milestone": "MA2 §4 · MA2.1",
+                "evidence": "ma2_house.lean · Lean 4.36.0 EXIT=0 · 0 sorry · axioms propext, Classical.choice, Quot.sound",
+                "summary": "MA2.1 kernel-checks the MA2 §4 house bounds for the unweighted MA2 §3 prime-power components, uniformly in χ, N, U, r, s, and every embedding σ: ‖σ(A_χ(r))‖≤Σ_{m≤N}|a_m|≤N(N+1)/2≤N² and ‖σ(B_χ(s))‖=‖σ(conj B_χ(s))‖≤1, with the bound packaged in ma11b2_b4.lean's IntegralAtom/AllConjugateHouse/SourceCheap vocabulary at B=2·log₂N for base, direction, and joint char atoms. The split-format base atom satisfies AllConjugateHouse 0 and sums back to A_χ(r). The literal MA1 §5 logarithmic weighted atom (D_χ, P_χ) is not a house-bearing atom: Baker/Q-linear independence of prime logarithms rules out accidental algebraic cancellation except 0 (paper-level). TP-cheapness is untouched and remains open; format cardinality is a paper-level remark; no assembler or Type-II conclusion is claimed.",
                 "tags": [
-                  "open"
+                  "verified",
+                  "kernel-checked",
+                  "house-bounds",
+                  "MA2.1"
                 ],
-                "difficulty": 0.4
+                "difficulty": 0.0,
+                "offPath": false
               },
               {
                 "id": "tp-cheapness",
                 "label": "All-conjugates TP-cheapness at w−g and w+d",
                 "status": "unstarted",
-                "milestone": "MA2 §4",
-                "evidence": "Open",
-                "summary": "TP is an asymptotic exact tensor-supply condition, not a magnitude estimate. GRH bounds on |Pχ| do not imply TP-cheapness for every conjugate.",
+                "milestone": "MA2 §4 · MA2.1",
+                "evidence": "Open; house sibling closed in MA2.1 (ma2_house.lean)",
+                "summary": "TP is an asymptotic exact tensor-supply condition, not a magnitude estimate. GRH bounds on |Pχ| do not imply TP-cheapness for every conjugate. MA2.1 closes only the house-bound sibling and explicitly leaves TP-cheapness untouched; it remains open.",
                 "tags": [
                   "open",
                   "central block"
@@ -1045,54 +1050,170 @@
               },
               {
                 "id": "target-representation",
-                "label": "Wire/triple IsTarget format and proximity",
-                "status": "pending",
-                "milestone": "MA2 §6",
-                "evidence": "Open",
-                "summary": "Supply a wire/triple-generated IsTarget representation and closeness to the integral target for PairVanishes.far or norm_splitDot_step.",
+                "label": "Wire/triple IsTarget format and proximity — split; exact character-direction proximity refuted",
+                "status": "dead",
+                "milestone": "MA2 §6 · MA2.2A–E",
+                "evidence": "Split: generic squeeze verified; exact direction proximity dead under the current assembler; base reduction, numerics, asymptotics, format, and root scope recorded separately",
+                "summary": "MA2.2 is scoped to the exact MA2 §3 character direction leg under the current assembler's θ≤1/2 and the raw Y−a PairVanishes.far hosting. The IsTarget half is satisfiable but vacuous. The exact prime-power decomposition, integrality, recovery identities, MA10 bridge, and MA2.1 house bounds are not refuted. The parent closes only the additional proximity application; it makes no claim about arbitrary specialized rates, every possible atom/target mechanism, TP-cheapness, probe compatibility, or Type II.",
                 "tags": [
-                  "open"
+                  "split",
+                  "dead",
+                  "scoped no-go",
+                  "proximity",
+                  "MA2.2",
+                  "off-path"
                 ],
-                "difficulty": 0.5
+                "children": [
+                  {
+                    "id": "ma2-target-proximity-squeeze",
+                    "label": "MA2.2A — generic numerical proximity squeeze",
+                    "status": "verified",
+                    "milestone": "MA2.2A",
+                    "evidence": "ma2_target_proximity.lean · Proximity.squeeze / lt_half / int_coord · Lean 4.36.0 · 0 sorry",
+                    "summary": "Under card I≤e^D, the coefficient and target bounds, nonvanishing on Y, 0≤P, D+F+4+H<θP, θ≤1/2, and the additional closeness ‖Y−a‖≤e^{H−P}, nonvanishing gives F,H≥0 and the budget gives P>2(D+F+4+H). Hence ‖Y−a‖<e^{-H}(card I)^{-2}e^{-2F-8}≤e^{-8}<1/2. A rational-integer atom coordinate must equal the target value. The vanishing hypothesis is not used, so this is a budget-plus-closeness contradiction, not a refutation of PairVanishes by itself. General signed-lift conclusions apply only at nonzero-sign coordinates.",
+                    "tags": [
+                      "verified",
+                      "kernel-checked",
+                      "squeeze",
+                      "off-path"
+                    ],
+                    "offPath": true,
+                    "difficulty": 0.0
+                  },
+                  {
+                    "id": "ma2-character-direction-proximity",
+                    "label": "MA2.2B — exact character-direction proximity no-go",
+                    "status": "dead",
+                    "milestone": "MA2.2B",
+                    "evidence": "norm_star_Bchi_eq_one · charDirAtom_no_proximity · charDirAtom_no_far_package · literalDirLeg_no_proximity",
+                    "summary": "For the exact raw direction Y−a, the squeeze forces norm <1/2 in every coordinate. The repaired MA2 §3 coordinate conj B_χ(s) is a root of unity at a unit index and has norm 1. The literal leg has ‖conj P_{χ₀}‖≥log(N/2)>1/2 for even N≥4. Therefore no package satisfying the additional closeness can host these direction legs under the current assembler's θ≤1/2. This says nothing against the decomposition or against PairVanishes.far without the closeness hypothesis.",
+                    "tags": [
+                      "dead",
+                      "kernel-checked no-go",
+                      "direction leg",
+                      "off-path"
+                    ],
+                    "offPath": true,
+                    "difficulty": 0.0
+                  },
+                  {
+                    "id": "ma2-character-base-reduction",
+                    "label": "MA2.2C.1–C.2 — principal-base reduction and numerical refutation",
+                    "status": "verified",
+                    "milestone": "MA2.2C.1–C.2",
+                    "evidence": "Achi_principal_exists_intCast · charBaseAtom_proximity_principal(_lift) · ma2_target_proximity.py",
+                    "summary": "The principal-character coordinate A_{χ₀}(r) is a rational integer and equals S(ceil(N/(2r))) for (r,N)=1, while it vanishes for (r,N)>1. Identity-lift proximity forces it into {0,1}; a general signed lift forces {0,±1} only at coordinates read with nonzero sign, so full-format coverage is an explicit hypothesis. The numerical tables through 2·10^6 reproduce the stated violations, with first failures N=20 for {0,1} and N=32 for {0,±1}, and the stated exception lists through N=2000.",
+                    "tags": [
+                      "verified",
+                      "kernel-checked reduction",
+                      "numerical",
+                      "lift coverage",
+                      "off-path"
+                    ],
+                    "offPath": true,
+                    "difficulty": 0.0
+                  },
+                  {
+                    "id": "ma2-character-base-asymptotic",
+                    "label": "MA2.2C.3 — asymptotic principal-base obstruction",
+                    "status": "verified",
+                    "milestone": "MA2.2C.3",
+                    "evidence": "Paper-level five-prime construction using PNT and Ingham; open intervals make coprimality immediate",
+                    "summary": "Choose five primes near U^{1/4} with p₁p₂p₃p₄>U≥p₃p₄p₅ and p_i∤N, and set m=p₁⋯p₅. Then a_m=5−1=4. Ingham supplies primes in the open intervals (N/(2(m+1)),N/(2m)) and (N/(2m),N/(2(m−1))). The strict quotient bounds give ceilings m+1 and m and show that neither prime divides N; the pairs (m,r₁) and (m−1,r₂) put both primes in the format. Thus S(m+1)−S(m)=4, impossible for a {0,±1}-valued walk. This is paper-level, not Lean-verified, and is independent supporting evidence rather than an input to the direction-leg no-go.",
+                    "tags": [
+                      "verified",
+                      "paper-level",
+                      "PNT",
+                      "Ingham",
+                      "off-path"
+                    ],
+                    "offPath": true,
+                    "difficulty": 0.0
+                  },
+                  {
+                    "id": "ma2-target-format",
+                    "label": "MA2.2D — IsTarget format is satisfiable and vacuous",
+                    "status": "verified",
+                    "milestone": "MA2.2D",
+                    "evidence": "exists_isTarget_lift · Lean 4.36.0 · 0 sorry",
+                    "summary": "Any target with a coordinate equal to 1 is realized as a wire target by an entry lift at price dist s t·bits I. The construction uses a constant-row lift, so it carries no Goldbach content and illustrates why nonzero-sign coverage must be assumed separately for base-coordinate conclusions. The identity-lift side remark gives φ(N)+1=∏|A_k|^{c_k} with c_k∈{2,3} and |supp Y|=∏|A_k|, hence φ(N)+1 must be powerful.",
+                    "tags": [
+                      "verified",
+                      "vacuous format",
+                      "off-path"
+                    ],
+                    "offPath": true,
+                    "difficulty": 0.0
+                  },
+                  {
+                    "id": "ma2-root-degree-proximity-scope",
+                    "label": "MA2.2E — corrected root-degree proximity scope",
+                    "status": "verified",
+                    "milestone": "MA2.2E",
+                    "evidence": "Scope correction only; no root-degree no-go and no change to L3 or root-tp-cheap",
+                    "summary": "In PairVanishes.far, H bounds the integral target Y, not the root atom, so a zero target permits H=0. For norm_splitDot_step with cheap base identified with the integral target, the standard root house H=log(N^(1/r)+1) satisfies H≤log 2+(log N)/r and H≥(log N)/r. The estimate q^(1/r)−1≤(log q)/r is false; for r≥log N the valid upper bound is 2(log q)/r. With F≥0, the squeeze gives |a(q)|<N^{-1/r}(card I)^{-2}e^{-8}, so the displayed condition r>2e^8(card I)²N^{1/r}log N is sufficient for the upper estimate 2(log N)/r to meet the bound, not a necessary threshold or a no-go.",
+                    "tags": [
+                      "verified",
+                      "scope correction",
+                      "root-degree",
+                      "off-path"
+                    ],
+                    "offPath": true,
+                    "difficulty": 0.0
+                  }
+                ],
+                "difficulty": 0.0,
+                "offPath": true
               },
               {
                 "id": "rank-one-hvan",
                 "label": "Full rank-one perturbation-family vanishing at θ'",
-                "status": "pending",
-                "milestone": "MA2 §6 · ATG.block §2",
-                "evidence": "Open (pair-supported probes closed)",
-                "summary": "hvan must hold on (a−e, b+t·e) for all t, not only at (a,b). The pair-supported root probes fail; a different probe remains open.",
+                "status": "dead",
+                "milestone": "MA2 §6 · ATG.block §2 · MA15",
+                "evidence": "ma15_character_hvan.lean (kernel-checked vs openai/math v4.34.1, 0 sorry) · ma15_character_check.py (symbolic from the definitions; includes the rigidity kernel) · ma15_domination_check.py (exact rational) · ma15_character_numeric.py is a display only, not an input to the verdict",
+                "summary": "No bridge-carrying probe of the character model can use the full perturbation-family vanishing at theta' as a source of gain. Rigidity: a probe carrying the sign-normalized bridge as an identity in the data is the prescribed MA1 §5/MA10 sign probe plus one invisible term w·x(u)^n (paper-level, symbolic kernel check). Branches (kernel-checked against the library): e(u)=1 gives automatic vanishing to order n-3 but ||e||>=1 forces P<=H; e(u)!=1 with 1<=theta'n forces the readout to be the linear form n(n-1)·sum chi(-1)·eps(chi)·conj(P_chi), i.e. the hypothesis already implies the desired estimate by a triangle inequality; e(u)!=1 with 2<=theta'n forces the readout to vanish. Model-independently, norm_splitDot_step is dominated by the direct expansion at the cheap atom by a factor >= 2e^{4n}/(n·6^{n-1}). No numerical input enters the verdict: the rigidity is an algebraic identity, the branches are kernel-checked for all data, and the domination is an inequality; the N=200,1000 evaluation of D_chi, P_chi is a display only. Scope: prime-power polarization, multi-padding formats and data-tuned probes are outside; see MA15 §6.",
                 "tags": [
-                  "open",
-                  "central block"
+                  "closed",
+                  "no-go",
+                  "character model",
+                  "off-path",
+                  "kernel-checked"
                 ],
-                "difficulty": 0.6
+                "difficulty": 0.0,
+                "offPath": true
               },
               {
                 "id": "signed-bridge",
                 "label": "Shared-character polarization / signed bridge",
-                "status": "pending",
+                "status": "dead",
                 "milestone": "MA2 §5–6",
-                "evidence": "Open",
+                "evidence": "Closed/no-go",
                 "summary": "Align a mixed-degree splitDot f j a b with the signed shared-character Type-II sum, including the shared index and χ(−1) factor.",
                 "tags": [
-                  "open",
-                  "bridge"
+                  "dead",
+                  "no-go",
+                  "bridge",
+                  "off-path"
                 ],
-                "difficulty": 0.5
+                "difficulty": 0.0,
+                "offPath": true
               },
-              {
+{
                 "id": "probe-compatibility",
                 "label": "Compatibility with the assembler's actual probe f",
-                "status": "pending",
-                "milestone": "MA2 §5 · MA8.1",
-                "evidence": "Open",
-                "summary": "Constructing an atom and a probe separately is insufficient; they must be compatible instances of one assembly. MA8.1 keeps this path open: prove the assembler's actual probe is compatible with the sign-normalized character bridge (or use the specialized assembly theorem path). MA9 does not close this obligation.",
+                "status": "dead",
+                "milestone": "MA2 §5 · MA8.1 · MA16",
+                "evidence": "ma16_probe_compatibility.lean (kernel-checked vs the library, Lean 4.36.0, 0 sorry) · ma16_probe_check.py (symbolic from the definitions; arithmetic on the actual data)",
+                "summary": "Closed negatively, and not an independent obligation. (1) The assembler's output is existential, so the only well-posed reading is: does some functional with the assembler's specification (height, splitDot f 0 Y Y ≠ 0, PairVanishes f θ a' b' on every cheap atom pair) also carry the bridge splitDot f 1 a b = c·n(n−1)·φ(N)·T^×(N) with c ≠ 0? (2) For ANY functional f (no hypothesis on its form, no rigidity, no format-prescription), the assembler's own cheap-locus vanishing at the cheap pair (a−e, b) gives |splitDot f 1 a b| ≤ n(n−1)·2^(n−2)·e^(n(D+F+H)−P) (Theorem MA16-A, kernel-checked), hence with the bridge |T^×(N)| ≤ 2^(n−2)·e^(n(D+F+H)−P)/φ(N). Compatibility plus proximity therefore IS the Type-II estimate, by a two-line expansion at the cheap atom; norm_splitDot_step is not needed and, applied to the assembler's actual output (θ' = θ), has gain 0. The node reduces to the proximity/tp-cheapness obligation, not a probe obligation. (3) With the framework's gain budget P ≥ n(D+F+4+H) the package is empty at N = 20 (T^×(20) = −log 3·log 11 < −2, kernel-checked) and at every tested N (violation factor 6.3e4 at N = 20 growing to 2.7e12 at N = 50000). (4) The obstruction is form-independent, so a probe from a specialized assembly theorem is subject to it as long as it annihilates the cheap pair. (5) Same-legs reading (the bridge's own legs are the cheap pair) is refuted for every N with T^×(N) ≠ 0; the format-prescribed reading gives the MA15 readout identity from the single cheap pair (t = 0), with no perturbation family. Scope: in a contradiction argument the incompatibility would be a success step only if the package were derived from the negation of the estimate — it is not; the bridge is an unproved encoding claim. The kernel-checked refutation is at fixed N = 20; one N does not refute the asymptotic ∀ε∃N₀∀N form, but the package is required at every N in range and fails at every tested N. No Type-II estimate is claimed; tp-cheapness, uniformity, integrality and the principal-character main term are untouched.",
                 "tags": [
-                  "open",
-                  "central block"
+                  "closed",
+                  "no-go",
+                  "character model",
+                  "off-path",
+                  "kernel-checked"
                 ],
-                "difficulty": 0.7
+                "difficulty": 0.0,
+                "offPath": true
               },
               {
                 "id": "grh-shortcuts",
@@ -1502,9 +1623,9 @@
                 "id": "root-tp-cheap",
                 "label": "All-conjugates TP-cheapness of root atoms — split",
                 "status": "unstarted",
-                "milestone": "MA4 §4 · MA5 §8 · MA14 §4 · MA14.4–MA14.6",
+                "milestone": "MA4 §4 · MA5 §8 · MA2.2 §6",
                 "evidence": "Genuinely open admissibility problem; no positive TP witness; not route-reviving for the existing pair-supported norm estimate",
-                "summary": "Integrality and house bounds do not imply TP. The work is split to avoid treating a fixed-atom theorem, lifted perturbed-line admissibility, and a uniform assembler package as one problem. T0 is a feasibility gate before a larger proof attempt. T1–T3 remain relevant only to a mechanism that can use root-atom admissibility, such as a genuinely different probe or PairVanishes.far construction; proving them would not reverse MA14.4's normalized no-go for pair-supported f=M.",
+                "summary": "Integrality and house bounds do not imply TP. The work is split to avoid treating a fixed-atom theorem, lifted perturbed-line admissibility, and a uniform assembler package as one problem. T0 is a feasibility gate before a larger proof attempt. T1–T3 remain relevant only to a mechanism that can use root-atom admissibility, such as a genuinely different probe or PairVanishes.far construction; proving them would not reverse MA14.4's normalized no-go for pair-supported f=M. MA2.2 §6 notes a paper-level proximity-squeeze constraint on the root-degree branch; TP-cheapness itself remains open and untouched.",
                 "tags": [
                   "split",
                   "open",

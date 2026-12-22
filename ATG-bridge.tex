@@ -1,0 +1,252 @@
+% Compile with XeLaTeX. This is a mathematical proof, independent of a Lean installation.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=23mm,top=23mm,bottom=23mm,headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\usepackage{fontspec,amsmath,amssymb,mathtools,booktabs,xcolor,fancyhdr}
+\IfFontExistsTF{Lato}{\setsansfont{Lato}}{\setsansfont{Latin Modern Sans}}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={A limiting bridge for the ATG tensor conditions},pdfsubject={Explicit signed wire construction and the effect of normalization}}
+\definecolor{ink}{HTML}{172D41}
+\definecolor{accent}{HTML}{006C66}
+\definecolor{muted}{HTML}{526675}
+\definecolor{pale}{HTML}{EBF5F3}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink}ATG \enspace /\enspace Tensor price}
+\fancyhead[R]{\sffamily\small\color{muted}Limiting bridges}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}Mathematical proof \quad$\cdot$\quad In the notation of ATG.constructions.md}
+\fancyfoot[R]{\sffamily\small\bfseries\color{accent}\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 0.5pt}
+\renewcommand{\arraystretch}{1.14}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\sectiontop}[2]{\phantomsection\pdfbookmark[1]{#2}{page#1}%
+  {\sffamily\bfseries\small\color{accent}#1\par}\vspace{1pt}%
+  {\sffamily\bfseries\color{ink}\fontsize{21}{24}\selectfont #2\par}\vspace{2pt}}
+\newcommand{\shead}[1]{\par\addvspace{6pt}{\sffamily\bfseries\large\color{accent}#1\par}\nobreak}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\code}[1]{\texttt{\small #1}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\TP}{\operatorname{TP}}
+\newcommand{\sd}{\operatorname{splitDot}}
+\newcommand{\spow}{\operatorname{splitPower}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\Tx}{T^{\times}}
+\newcommand{\ph}{\varphi}
+\newcommand{\e}{\mathrm e}
+\newcommand{\Pmin}{P_{\min}}
+\newcommand{\idx}{\boldsymbol i}
+\newcommand{\norminf}[1]{\left\lVert #1\right\rVert_\infty}
+\linespread{1.065}
+\begin{document}
+\color{ink}
+\raggedbottom
+\sectiontop{01 \quad RESULT AND PARAMETERS}{A limiting bridge for the ATG tensor conditions}
+
+\callout{\textbf{All five conditions in \S5 hold as written.} The example has a nonzero cheap base, a positive base price allowance, a nonzero arithmetic limit and a probe satisfying the full annihilation test. The budget controls the unscaled readout. Accounting for the limit's multiplier in that same estimate forces a zero limit for the prescribed support.}
+
+For $N=20$ the cutoff is $U=1$. The restrictions $m,k>1$, $mk<10$ and $(20-mk,20)=1$ leave only $(m,k)=(3,3)$, since both factors must be odd. Thus $a_3=\mu(3)=-1$ and
+\[
+   \ph(20)=8,\qquad \Tx(20)=-\ln 3\,\ln 11 .
+\]
+Write $C=n(n-1)\ph(20)=8448$. We use the limiting alternative in Condition 3 with $c=1$, in the convention
+\[
+  \lim_{r\to\infty}\frac{r^2}{C}\,\sd(f,1,a_r,b_r)=\Tx(20).
+\]
+Here $r$ runs through positive integers. The lift uses opposite signs above and below the diagonal so every cheap base must have a zero filler. Taking a $32$nd root then spreads one prime factor over the $31$ fillers and the remaining base slot.
+
+\shead{The tuple}
+Take $I=(u,q,p,z)$ in this order, $A=\{1,\ldots,128\}$ and $X=A\times A$. The layout $L$ is the wire from $(0,0)$ to $(100,0)$. Let $S_{ij}=1$ for $i<j$, $S_{ij}=-1$ for $i>j$ and $S_{ii}=0$. For $x\in\CC^I$ set
+\[
+ M(x)=E.\mathrm{act}(x)=\diag(\underbrace{x_u,\ldots,x_u}_{126},x_q,x_p)+x_z S ,
+ \qquad Y=(1,1,1,0).
+\]
+The diagonal reads the indicated letters with sign $+1$. Each off-diagonal entry reads $z$ with sign $S_{ij}$. Every position has a nonzero sign and every letter is read. In particular $M(Y)=I_{128}$ is the wire target. Use
+\[
+   w=700,\quad h=g=d=600,\quad B=100,\quad \theta=1/8,\quad n=33 .
+\]
+Put $\alpha_r=(3^{1/r}-1)^{1/32}$ and $\beta_r=11^{1/r}-1$, taking positive real roots. Define
+\[
+   a_0=(0,0,1,0),\qquad a_r=(\alpha_r,\alpha_r,1,0),\qquad b_r=(0,0,\beta_r,0).
+\]
+Give $f$ value $-8$ on each word with one $q$, one $p$ and $31$ copies of $u$, and zero elsewhere. The coefficient $-8$ is the arithmetic weight $-1$ times $\ph(20)$. Use natural logs for
+\[
+ D=\ln 4,\qquad F=\frac{\ln 8}{33},\qquad H=100\ln 2,\qquad P_r=H-\ln\alpha_r .
+\]
+
+\textbf{Explicit threshold.} For $\varepsilon=1/10$ every $r\ge 2^{105473}$ satisfies Condition 5. Yet $|\Tx(20)|>2=\varepsilon N$, since $3>\e$ and $11>\e^2$. The example therefore disproves the claimed implication from the five written conditions to the arithmetic estimate. It gives no asymptotic bound on $\mathrm{rawTypeII}\,N$.
+
+\newpage
+\sectiontop{02 \quad GEOMETRY}{Exact prices and the cheap base locus}
+
+\shead{Price of a nonzero two-site matrix}
+On a wire of length $\ell>0$, including its powers grouped by site, a rank-$R$ matrix has price $\ell\log_2 R$. For the upper bound, a rank factorization is a local restriction of the equality wire on $R$ labels. Applying it independently to each copy gives exact supplies at this rate.
+
+For the converse, take any exact supply of a nonzero matrix $V$. Project sites onto the line through the endpoints, with endpoint coordinates $0$ and $\ell$. For almost every cut $t\in(0,\ell)$, fix one common label for each wire crossing the cut. The equality tensors identify its endpoint labels. The pure restriction kernel factors by site, so all remaining sums separate into a left function times a right function. Hence
+\[
+ \log_2\rank V\le \sum_{e\text{ crossing }t}\log_2 |A_e|.
+\]
+Integrating in $t$ gives $\ell\log_2\rank V\le\mathrm{cost}$, because each projected interval has length at most its wire length. For a \code{ShortSupply} in the definition of $\TP$ at price $p$, rank subadditivity and multiplicativity under Kronecker powers give
+\[
+ R^k\le 2^{\eta k}\,2^{(p+\eta)k/\ell}
+\]
+for all sufficiently large $k$ and every $\eta>0$. Taking logs, dividing by $k$ and sending $\eta$ to zero proves the lower bound. Zero is cheap at every price. This proof allows auxiliary sites anywhere in the plane.
+
+\shead{The signed off-diagonal entries exclude low rank}
+Here $w-g=100$, so a cheap matrix has rank at most $2$. If $x_z\ne 0$, then
+\[
+ 2\rank M(x)\ \ge\ \rank\big(M(x)-M(x)^{\mathsf T}\big)=\rank S\ \ge\ 64 .
+\]
+Indeed the difference between rows $2j-1$ and $2j$ of $S$ is $e_{2j-1}^{\mathsf T}+e_{2j}^{\mathsf T}$ for $1\le j\le64$. These vectors have disjoint supports. Thus $x_z=0$ at a cheap point. A nonzero $x_u$ then gives rank at least $126$. Conversely, when both vanish the remaining diagonal has rank at most $2$. The entire cheap base locus is
+\[
+ \mathcal A=\{(0,s,t,0):s,t\text{ algebraic integers of house at most }2^{100}\}.
+\]
+The same rank calculation applies in every embedding. The locus misses every full product grid of side at least two. Its containing plane has $u=0$, while $Y_u=1$. The probe on page 3 separates the whole plane from $Y$, including the required derivatives.
+
+\shead{Instance checks}
+The nonzero matrices $M(a_0),M(b_r),M(a_r)$ have ranks $1,1,128$ and prices $0,0,700$ in every embedding. Thus $a_0\in\mathcal A$ and $a_r\notin\mathcal A$. Every matrix costs at most $700$, giving both the direction bound $w+d=1300$ and the universal bound $w+h=1300$. The width is at most $100$ by \code{width\_pair}. The rate test is
+$2d\theta+400\sqrt\theta=150+100\sqrt2<300=g/2$.
+Also $0<g=d=h$, $d\ge1$, $0<\theta<1/2$ and $|I|=4,\ |X|=2^{14}\le2^B$.
+
+\newpage
+\sectiontop{03 \quad WITNESS}{The probe, the limit and the budget}
+
+\shead{Atoms and vanishing}
+The monic integer polynomials $(X^{32}+1)^r-3$ and $(X+1)^r-11$ annihilate $\alpha_r$ and $\beta_r$. Every conjugate satisfies $|\sigma\alpha_r|^{32}\le 1+3^{1/r}\le4$ and $|\sigma\beta_r|\le1+11^{1/r}\le12$. This proves the required house and integrality bounds.
+
+Write $\Ff(x)=\sum_{\idx} f(\idx)\prod_k x_{i_k}$, so $\sd(f,j,x,v)=[t^j]\Ff(x+tv)$. Counting the ordered positions of $q,p$ gives
+\[
+ \Ff(x)=-C\,x_u^{31}x_q x_p,\qquad \Ff(Y)=-C\ne0 .
+\]
+For any cheap $x=(0,s,t,0)$ and any complex direction $v$, the polynomial $\Ff(x+\lambda v)$ is divisible by $\lambda^{31}$. At the designated base, $\Ff(a_0+\lambda Y)=-C\lambda^{32}(1+\lambda)$. In particular orders $0,1,2$ vanish, as do all orders through $\lfloor\theta n\rfloor=4$. This includes the full perturbation family. The height is $8=\e^{Fn}$, well below $2^{10^6 Bh n/g}$.
+
+\shead{The stronger tensor test}
+Give the lift Laurent degrees zero. For $1\le j\le63$ form $d_j=e_{2j-1}-e_{2j}$ and let $V$ have these columns. Then $V^{\mathsf T}M(x)V=2x_u I_{63}$. The skew part vanishes on each diagonal pairing, and between distinct pairs all four entries of $S$ have the same sign. The last two diagonal entries extract $x_q,x_p$ separately.
+
+For any array $Z$ on words, fix a supported word $\idx$. Apply the indicated left and right compressions in its slots to the letterwise lift of $Z$. By linearity on the word basis the result is
+\[
+    2^{31}Z(\idx)\, I_{63^{31}} .
+\]
+A tensor passing \code{cheapTest} has grouped matrix rank at most $2^{n(w-g/2)/100}=16^{33}$. Compression cannot increase rank and $63^{31}>16^{33}$, so $Z(\idx)=0$. This proves the full \code{Probe.annihilate} clause, even without symmetry or height restrictions on $Z$.
+
+\shead{The arithmetic limit}
+Only the $p$ coordinate varies in direction $b_r$. Consequently
+\[
+ L_r=\sd(f,1,a_r,b_r)=-C\alpha_r^{32}\beta_r
+     =-C(3^{1/r}-1)(11^{1/r}-1),\qquad
+ \lim_{r\to\infty}r^2 L_r/C=-\ln 3\,\ln 11 .
+\]
+Each $L_r$ is an algebraic integer. For the alternative convention $\Tx(20)=\lim r^2 L_r$ with no prefactor, replace $\beta_r$ by $11^{1/(Cr)}-1$. All price, house and proximity checks are unchanged.
+
+\shead{The written budget}
+The proximity is exactly $\norminf{a_r-a_0}=\alpha_r=\e^{H-P_r}$. Concavity gives $\alpha_r^{32}\le2/r$, so $P_r\ge H+(\ln r-\ln2)/32$. The required minimum at $\varepsilon=1/10$ is
+\[
+ \Pmin=(33\cdot102+3+31-4)\ln 2=3396\ln 2 .
+\]
+Hence $r\ge2^{1+32(3396-100)}$ suffices. Since $P_r=H+\tfrac1{32}\ln r+O(1)$, even using vanishing through order $30$ and readout order $1$ in \code{norm\_splitDot\_step} gives a scaled upper bound growing like $r^{2-29/32}$. The decay argument in \S5(3)(iii) does not apply.
+
+\newpage
+\sectiontop{04 \quad OBSTRUCTION}{What changes under normalization}
+
+Fix an even $N\ge4$ and $\varepsilon>0$. Write $L=\sd(f,1,a,b)$, $C_N=n(n-1)\ph(N)$ and $K=n(D+F+H)$. Given $1\le\theta n$, the cheap-pair test kills $\sd(f,1,a_0,b)$. A telescoping expansion in the other $n-1$ slots yields the bound in \S5,
+\[
+  \frac{|L|}{C_N}\le\frac{2^{n-2}\e^{K-P}}{\ph(N)} .
+\]
+Indeed there are at most $\e^{nD}$ words and $n(n-1)$ choices of direction and difference slots. The difference costs $\e^{H-P}$, the direction costs $\e^H$, and every remaining slot costs at most $2\e^H$. The house assumption on $a_0$ even permits dropping the factor $2^{n-2}$.
+
+To certify $|sL/C_N|\le\varepsilon N$ using the displayed bound itself, its right side must be multiplied by $|s|$. For nonzero $s$ this gives exactly
+\[
+ \boxed{\quad P\ \ge\ K+(n-2)\ln 2+\ln\frac{|s|}{\varepsilon N\ph(N)} .\quad} \tag{*}
+\]
+An exact bridge uses $s=1/c$. A limiting bridge with $r^2 L/C_N\to c\Tx(N)$ uses $s=r^2/c$. This is a sufficient budget for that estimate. Other ways of estimating $L$ can require different budgets.
+
+\shead{Why the target test applies already at first-order eligibility}
+Consider an injective entry lift in \S5, with $1\le\theta n$. Every raw target entry has absolute value at most one, and the lifted target has price at most $w$ by the target constructors. For a cheap base and $j=1,2$, the lifted split power is a sum of $\binom nj$ products, each of price at most $n(w-g)+jg$. By \code{TP.sum} its price is at most
+\[
+     n(w-g)+jg+100\log_2\binom nj\ \le\ n(w-g/2).
+\]
+In fact, from $1\le\theta n$ and the rate condition,
+\[
+  ng/2\ge 2dn\theta+400n\sqrt\theta\ge 2g+400\sqrt n,
+  \qquad 100\log_2\binom nj\le 200\log_2 n\le400\sqrt n .
+\]
+Order zero is immediate. Each split power is symmetric, integral and bounded in every embedding by $\binom nj2^{Bn}\le 2^{(B+1)n}$. This verifies all tests for the full probe, and the target clause of Condition 3 also imposes these zeros directly. This step uses the entry lift, or constant Laurent degrees zero.
+
+\shead{Consequence for the filler}
+Suppose $\Ff(x)=x_u^{n-2}R(x)$ with $R$ homogeneous quadratic and $\Ff(Y)\ne0$. If $a_{0,u}\ne0$, the factor $(a_{0,u}+tY_u)^{n-2}$ is invertible modulo $t^3$. Vanishing through order two forces $R(a_0+tY)=0\bmod t^3$. Its quadratic coefficient is $R(Y)$, a contradiction. Thus every cheap base has $a_{0,u}=0$.
+
+\newpage
+\sectiontop{05 \quad CONSEQUENCES}{When a nonzero limit is impossible}
+
+\callout{\textbf{Theorem.} Fix $N$ and $\varepsilon>0$. For entry-lift instances with $1\le\theta n$ and the single-filler bridge support, if $|s|\to\infty$ and the normalized budget $(*)$ holds, then $sL/C_N\to0$. The parameters, atoms and probes may vary along the family.}
+
+\textbf{Proof.} The rate condition and $g\le d$ give $\theta<1/4$, hence $n\ge5$. By page 4, $|a_u|\le\e^{H-P}$. Every term in the derivative contains at least $n-3$ undifferentiated fillers, even if $b_u\ne0$. Bounding each of the other slots by $\e^H$ yields
+\[
+  |L|\le n\e^{K-(n-3)P},\qquad
+  \frac{|sL|}{C_N}
+  \le \frac{\varepsilon N}{(n-1)2^{n-2}}\,\e^{-(n-4)P}.
+\]
+Here $P\to\infty$ by $(*)$ because $D,F,H\ge0$ and $|s|\to\infty$. The right side tends to zero uniformly in $n\ge5$. If $b_u=0$, one more filler survives. \hfill$\square$
+
+\shead{On a wire the full probe gives more}
+On any two-site wire, the theorem holds for \emph{arbitrary support} if $f$ satisfies \code{Probe.annihilate} for the stated cheap test with degrees zero. Every lifted direction costs at most $w$. Page 4 therefore applies with $Y$ replaced by any raw vector $v$ whose entries are zero or one. At $a_0$, both
+\[
+ D\Ff(a_0)[v]=0,\qquad D^2\Ff(a_0)[v,v]=0
+\]
+hold. Taking the standard basis vectors and the sums of two distinct basis vectors kills the entire gradient and Hessian by polarization. This argument uses tests beyond the target-only clause when $\lfloor\theta n\rfloor=1$.
+
+Set $e=a-a_0$. The terms of degree zero and one in $e$ in $D\Ff(a_0+e)[b]$ are consequently zero. Each remaining term has at least two errors. Counting at most $2^{n-1}$ choices of error slots per directional slot, for $P\ge0$ one gets
+\[
+ |L|\le n\,2^{n-1}\e^{K-2P},\qquad
+ \frac{|sL|}{C_N}\le\frac{2\varepsilon N}{n-1}\e^{-P}\ \longrightarrow\ 0 .
+\]
+
+This proof also works in any entry-lift geometry with the full probe whenever
+\[
+  2(g+h)+100\log_2\binom n2\le ng/2 .
+\]
+Indeed, replacing the two target slots by arbitrary binary directions costs at most $2h$ extra by the universal price hypothesis. This inequality holds for sufficiently large $n$ when the instance is fixed. It is unnecessary on a wire.
+
+\shead{How much proximity can a filler tolerate?}
+For fixed format, degree and height bounds, if $b_u=0$ and $r^2 L/C_N$ tends to a nonzero value, then $|L|=O(\e^{-(n-2)P})$ implies $P\le(2/(n-2))\ln r+O(1)$. In the example on page 1 we also have $|a_q|\le\e^{H-P}$ and $|b_p|=O(1/r)$. These give the sharper $P\le(\ln r)/32+O(1)$, attained by that example. The extra $2\ln r$ in $(*)$ is incompatible with both rates.
+
+\newpage
+\sectiontop{06 \quad EXTENSION}{Separate prime coordinates for general sums}
+
+The same construction works for every nonzero finite integer matrix $M=(M_{qp})$ on two labelled prime sets $Q,P_{\rm pr}$, with the two copies kept disjoint. It realizes
+\[
+   T_M=\sum_{q,p}M_{qp}\ln q\,\ln p .
+\]
+For the arithmetic sum, group the terms of $\Tx(N)$ with $k=q^i$ and $N-mk=p^j$ for $i,j\ge1$. Add their weights $a_m$ into $M_{qp}$. All remaining terms have a zero von Mangoldt factor. This uses the coefficients of the sum and requires no knowledge of its value.
+
+\shead{A target that avoids cancellation}
+Set $J=|Q|+|P_{\rm pr}|\ge2$, $m=64J^2$ and $I=\{u,z\}\sqcup Q\sqcup P_{\rm pr}$. Choose signs $\eta_q,\xi_p$ with $\sum M_{qp}\eta_q\xi_p\ne0$, for example the first such assignment in lexicographic order. They exist because the average square of this sum over independent signs is $\sum M_{qp}^2>0$.
+
+On the length-$100$ wire of alphabet size $m$, keep the same skew off-diagonal rule. Use $m-J$ copies of $x_u$ and one copy each of $\eta_q x_q,\xi_p x_p$ on the diagonal. Set $Y_u=1,\ Y_z=0,\ Y_q=\eta_q,\ Y_p=\xi_p$. Keep $n=33,\ \theta=1/8$ and take
+\[
+ w=100\log_2 m,\qquad g=d=h=100\log_2(64J).
+\]
+The rate test follows from $g\ge600$. The base rank threshold is $J$. A nonzero $z$ forces rank at least $m/4>J$, and with $z=0$ a nonzero $u$ gives rank at least $m-J>J$. Thus exactly the plane $u=z=0$ is cheap within the atom bounds.
+
+Use $f=\ph(N)M_{qp}$ on each corresponding bridge word and zero elsewhere. Then $\Ff(Y)=C_N\sum M_{qp}\eta_q\xi_p\ne0$. Vanishing through order $30$ holds on the whole plane. Page 3 still gives full annihilation since the $u$ compression has size $\lfloor(m-J)/2\rfloor\ge31J^2$ and $(31J^2)^{31}>(8J^{3/2})^{33}$, the latter right side being the cheap-test rank cap. The signed $q,p$ extractions contribute only a nonzero sign.
+
+\shead{A common filler independent of the primes}
+Set $s_r=\lceil r^{1/32}\rceil$ and let $k_r$ be the least positive integer with $(1+1/s_r)^{k_r}\ge2$. Take $a_0$ to be one on the $p$ letters and zero elsewhere. Change only
+\[
+ (a_r)_u=2^{1/k_r}-1,\qquad (a_r)_q=q^{1/s_r}-1 ,
+ \qquad (b_r)_p=p^{1/r}-1
+\]
+with $b_r$ zero elsewhere. Then $s_r(a_r)_u\to1$ since $k_r/s_r\to\ln2$. Also $s_r(a_r)_q\to\ln q$, $r(b_r)_p\to\ln p$ and $r/s_r^{32}\to1$. Therefore $r^2 L_r/C_N\to T_M$.
+
+Let $R$ be the largest prime label and $A_f=\ph(N)\max|M_{qp}|$. Take
+\[
+ B=\max(100,\lceil\log_2\max(m^2,R+1,A_f)\rceil),\quad D=\ln|I|,\quad F=(\ln A_f)/33,\quad H=B\ln 2 .
+\]
+The atoms are integral with house at most $R+1$. Concavity gives $\norminf{a_r-a_0}\le (R-1)r^{-1/32}$, so $P_r=H+\tfrac1{32}\ln r-\ln(R-1)$ eventually meets the written budget for each fixed $\varepsilon>0$. The normalization issue persists for this entire family.
+\end{document}

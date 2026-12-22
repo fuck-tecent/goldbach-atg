@@ -1,3 +1,14 @@
+# Status and verification legend
+
+* **Dead:** Closed analytically, refuted, or shown insufficient for the stated encoding.
+* **Pending:** Work in progress or partially established; not yet proved or disproved.
+* **Verified:** Kernel-checked or source-checked library result, or an explicitly identified
+  independently audited paper result. This is a component verdict, not necessarily a solved route;
+  paper evidence is never implied to be Lean-verified.
+* **Unstarted:** Open, with no substantive work yet; untried.
+
+---
+
 # MA1 — ATG path consolidation
 
 **Milestone type:** survey and consolidation. No new Lean declarations in the port. No Type-II
@@ -386,6 +397,11 @@ canonical complex embedding also does not cover arbitrary conjugate character te
 Thus the natural first arithmetic target is an **integral prime-power character atom with uniform
 all-conjugates house and TP bounds**. Its construction remains open.
 
+> **Status update (MA2.1):** the *house* half of this target is now proved for the MA2 §3 format
+> (`ma2_house.lean`, kernel-checked): `house(A_χ(r)) ≤ N(N+1)/2 ≤ N²` and `house(B_χ(s)) ≤ 1` for
+> every embedding, i.e. `B = 2·log₂ N` in the `AllConjugateHouse` form of `ma11b2_b4.lean`. The
+> `TP` half is unchanged and remains open; see MA2.1.
+
 ## 5. `PairVanishes` is not automatically the shared-character correlation
 
 For an atom pair `(a,b)`, consider
@@ -446,6 +462,15 @@ Even after house and TP-cheapness, the following remain:
    `t=0`, not directly an `o(N)` bound at `t=1`. It must be used through a legitimate separation,
    product-formula, or contradiction argument.
 
+> **Status update (MA2.2):** the current-assembler raw `PairVanishes.far` proximity in obligation 2
+> is **refuted for the exact MA2 §3 character direction leg**. The `IsTarget` half is satisfiable
+> and vacuous (`exists_isTarget_lift`). The closeness `‖Y i − a i‖ ≤ e^{H−P}` together with
+> `D+F+4+H < θ·P` and `θ ≤ 1/2` forces covered atom coordinates to be within
+> `e^{−8}·(card I)^{−2} < 1/2` of `{0,1}` (or `{0,±1}` at nonzero-sign coordinates). The direction
+> coordinate `conj B_χ(s)` has norm `1`, and the principal-character base coordinate `A_{χ₀}(r)` is
+> a rational integer that is outside `{0,1}` for some prime power of the format. The exact
+> prime-power decomposition itself is unaffected; see the split in MA2.2.
+
 The original full-rank/incidence-encoding obstruction also remains: `assemblyStep` does not make
 the Goldbach tensor cheap.
 
@@ -458,14 +483,316 @@ decomposition above addresses that part.
 
 The next three concrete targets are, in order:
 
-1. define the finite integral prime-power character format and prove its house bounds;
-2. prove uniform all-conjugates TP-cheapness and target proximity;
+1. define the finite integral prime-power character format and prove its house bounds — **closed in
+   MA2.1** for the MA2 §3 coordinate format; the `IsTarget`/wire representation of §6 is a separate
+   node and is unchanged;
+2. prove uniform all-conjugates TP-cheapness and target proximity — the current-assembler raw
+   `PairVanishes.far` proximity is **refuted in MA2.2** for the exact character direction leg; the
+   `TP` half is unchanged and remains open;
 3. construct a compatible target/probe polarization carrying the signed shared-character
    correlation, then verify the numerical and uniformity budgets.
 
 Until targets 2 and 3 are met, `Multiplicity.assemblyStep` supplies the local mechanism but does
 not close `answer.md` step 4. No production module, trusted import list, or platform catalogue was
 changed.
+
+---
+
+# MA2.1 — uniform all-conjugates house bounds for the prime-power character format (MA2 §4 closed)
+
+**Milestone type:** Lean formalization of the MA2 §4 house estimate for the MA2 §3 prime-power
+character format, plus a paper-level scope remark on the literal weighted atom. No `TP`-cheapness,
+no assembler conclusion, and no Type-II estimate is claimed. No production module, trusted import
+list, or platform catalogue was changed.
+
+## 1. What is now kernel-checked
+
+`ma2_house.lean` (namespace `B1B1Port.MA2House`, Lean 4.36.0 with the pinned Mathlib, zero `sorry`,
+axioms `propext`, `Classical.choice`, `Quot.sound`; checked with `lake env lean ma2_house.lean`)
+proves the three claims of MA2 §4 for the unweighted components `A_χ(r)`, `B_χ(s)` and
+`conj B_χ(s)` of MA2 §3, uniformly in the character `χ`, the modulus `N`, the cutoff `U`, the
+indices `r, s`, and the embedding `σ`. The character statements carry only the minimal hypothesis
+`[NeZero N]`.
+
+**Roots of unity.** `norm_map_eq_one_of_pow_eq_one`: if `x ∈ qbar` satisfies `x^k = 1` with `k > 0`,
+then `‖σ x‖ = 1` for every `σ : qbar →+* ℂ`. Consequently `norm_map_charVal_le_one` and
+`norm_map_conjCharVal_le_one` give `‖σ(χ a)‖ ≤ 1` and `‖σ(conj χ a)‖ ≤ 1`, while
+`norm_map_char_apply_le_one` gives the same bound for every endomorphism `σ : ℂ →+* ℂ`.
+
+**House bound for the base component.** `norm_map_AchiBar_le` proves, for every `σ : qbar →+* ℂ`,
+
+```latex
+\lVert \sigma(A_\chi(r)) \rVert \;\le\;
+\sum_{\substack{(m,n)\in\mathrm{typeIIPairs}(U,N)\\ n=r}} |a_m| ,
+```
+
+whose right-hand side is independent of `χ` and `σ`. `achiFiber_sum_le` and `weightSum_le` bound it
+by `Σ_{m ≤ N} |a_m| ≤ N(N+1)/2 ≤ N²`, and `norm_map_BchiBar_le_one` and
+`norm_map_conjBchiBar_le_one` give `‖σ(B_χ(s))‖ ≤ 1` and `‖σ(conj B_χ(s))‖ ≤ 1`. The same estimate
+is also proved directly for endomorphisms of `ℂ` on the complex component of `ma2_prime_power.lean`
+(`norm_map_Achi_le`).
+
+**Framework packaging.** The bound is stated in the vocabulary of `ma11b2_b4.lean` (`IntegralAtom`,
+`AllConjugateHouse`, `SourceCheap`). With the common parameter `B = 2·log₂ N`:
+
+* `AchiAtom_allConjugateHouse_two_logb` and `charFormat_allConjugateHouse_two_logb`: the base atom
+  `r ↦ A_χ(r)` and both direction atoms `s ↦ B_χ(s)`, `s ↦ conj B_χ(s)` satisfy
+  `AllConjugateHouse B` simultaneously;
+* `charBaseAtom_allConjugateHouse` and `charDirAtom_allConjugateHouse`: the same for the joint
+  atoms indexed by `(χ, r)` and `(χ, s)`, i.e. uniformly over the whole character alphabet;
+* `AchiAtom_integralAtom`, `BchiAtom_integralAtom`, `conjBchiAtom_integralAtom`: the integrality
+  half;
+* `AchiAtom_sourceCheap` and `conjBchiAtom_sourceCheap`: with integrality and the house bound
+  discharged, `TP` is the only remaining hypothesis for a cheap leg.
+
+The `qbar` atoms are the MA2 §3 components, not a new encoding: `AchiBar_coe`, `BchiBar_coe` and
+`conjBchiBar_coe` prove that their coercions to `ℂ` are exactly `Achi`, `Bchi` and `star (Bchi …)`
+of `ma2_prime_power.lean`.
+
+**Split format.** `splitBaseAtom_allConjugateHouse` proves the third claim of MA2 §4: the split
+(signed divisor) atom, whose coordinate at index `⟨(m,n), d⟩` with `d | m`, `d > U` is
+`μ(d)·χ(m n)`, satisfies `AllConjugateHouse 0`. `AchiBar_eq_sum_splitBaseAtom` shows that the split
+coordinates sum back to `A_χ(r)`, and `card_splitIndex` records the cardinality of the larger
+format.
+
+`allConjugateHouse_mono` records that the house bound is monotone in `B`, so a larger shared
+parameter can be used freely.
+
+## 2. What the closed node does not cover
+
+* **`TP`-cheapness is untouched.** The sibling node `tp-cheapness` (all-conjugates `TP` at `w−g`
+  and `w+d`) is exactly as open as before: `TP` is an asymptotic tensor-supply condition, and no
+  part of this milestone addresses it.
+* **No assembler conclusion.** `Multiplicity.assemblyStep`, `norm_splitDot_step` and
+  `PairVanishes.far` are unchanged, and nothing about `T_II(N)` is claimed.
+* **The weights stay outside the atom.** `Λ(r) = log p` is not algebraic, so the repaired format
+  keeps the logarithmic weights outside the coordinates, exactly as in MA2 §3; the house bound is
+  per-coordinate and does not bound the weighted sums.
+* **Format cardinality.** The assembler's premise `card I ≤ 2^B` is not formalized in this file.
+  For the natural joint index type `Chars × {0,…,N}` it is satisfied at the same `B = 2·log₂ N`,
+  since `φ(N)(N+1) ≤ (N−1)(N+1) = N² − 1 < N² = 2^B` for `N > 1`; this one-line remark is
+  paper-level.
+
+## 3. The literal weighted atom is refuted as a house-bearing atom (paper-level)
+
+The node `house-bounds` can only be about the MA2 §3 format. For the literal MA1 §5 atom the
+coordinates are
+
+```latex
+D_\chi=\sum_p \log p\cdot c_p,\qquad
+c_p=\sum_{p^k}A_\chi(p^k)\in\overline{\mathbb Z},
+```
+
+and similarly for `P_χ`. The logarithms of distinct primes are `ℚ`-linearly independent, so Baker's
+theorem on linear forms in logarithms gives: if `D_χ` (or `P_χ`) is algebraic, then it is `0`.
+Hence the "accidental cancellation to an algebraic number" left open in MA8 §5 cannot occur except
+in the trivial case, and those coordinates have no house at all. This is paper-level only (Baker's
+theorem is not available in the pinned Mathlib); it is recorded in the scope note of
+`ma2_house.lean`, not formalized.
+
+## 4. Viewer sync
+
+Node `house-bounds` is `verified` with evidence `ma2_house.lean` and difficulty `0`; the sibling
+node `tp-cheapness` stays `unstarted`. `ATG.json` is synchronized with this status change and with
+the MA2.2 split below.
+
+---
+
+# MA2.2 — split: generic squeeze, character-direction no-go, base arithmetic, and vacuous format
+
+**Milestone type:** a split series consisting of a kernel-checked numerical squeeze, a scoped
+character-direction proximity no-go, a separate principal-base reduction with numerical and
+asymptotic arithmetic, and a vacuous `IsTarget` construction. The main no-go is for the exact MA2
+§3 direction leg under the current assembler's `θ ≤ 1/2` and the raw `Y−a` hosting of
+`PairVanishes.far`. No `TP`-cheapness, no assembler conclusion, and no Type-II estimate is claimed.
+No production module, trusted import list, or platform catalogue was changed.
+
+This split does **not** refute the exact prime-power decomposition `A_χ(r)`, `B_χ(s)`, its algebraic
+integrality, its exact recovery identities, or the MA2.1 house bounds. Those results are unchanged.
+The failure concerns only the additional proximity demanded by the stated `PairVanishes.far`
+application. The base arithmetic is independent supporting evidence: the main direction-leg verdict
+in part B does not depend on parts C or E.
+
+## A. Generic numerical squeeze (kernel-checked)
+
+`ma2_target_proximity.lean` (namespace `B1B1Port.MA2Target`, Lean 4.36.0 with the pinned Mathlib,
+zero `sorry`, axioms `propext`, `Classical.choice`, `Quot.sound`; checked with
+`lake env lean ma2_target_proximity.lean`) imports the library's own `IsTarget`, `EntryLift`,
+`splitPower`, `splitDot`, `PairVanishes`, and `PairVanishes.far`. Its generic component is
+independent of the character atoms.
+
+The structure `Proximity` packages the numerical hypotheses `0 < n`, `card I ≤ e^D`,
+`|f i| ≤ e^{F·n}`, `|Y i| ≤ e^H`, `splitDot f 0 Y 0 ≠ 0`, `0 ≤ P`, and
+`D+F+4+H < θ·P`, together with the current assembler's rate `θ ≤ 1/2` and the additional
+closeness `‖Y i − a i‖ ≤ e^{H−P}`. The vanishing hypothesis is deliberately omitted: the squeeze
+is a consequence of the budget and closeness, not a refutation of vanishing by itself.
+`Proximity.squeeze` and `Proximity.lt_half` prove
+
+```latex
+\lVert Y_i-a_i\rVert
+\;<\;e^{-H}\,(\operatorname{card}I)^{-2}\,e^{-2F-8}
+\;\le\;e^{-8}\;<\;\tfrac12
+\qquad\text{for every coordinate }i .
+```
+
+`Proximity.int_coord` shows that a rational-integer atom coordinate must equal the target value,
+hence be `0` or `1` for an identity-lift wire/triple target. `Proximity.norm_lt_two` gives
+`‖a‖_∞ < 2`, while `Proximity.dirLeg` and `Proximity.not_dirLeg_of_norm_ge_one` show that the raw
+direction `Y−a` has all coordinates of norm `< 1/2`. The declarations `isTarget_int_valued` and
+`isTarget_lift_int_valued` apply the library's `IsTarget.zero_or_one`: the latter gives `0` or
+`±1` only at a coordinate read with nonzero sign. Unread coordinates are not constrained.
+
+### A.1 The squeeze is the content of the proximity obligation
+
+`θ ≤ 1/2` and `D+F+4+H < θ·P` give `P > 2·(D+F+4+H)`. Nonvanishing on `Y` forces `F ≥ 0` (some
+`f i ≠ 0`) and `H ≥ 0` (some `Y i ≠ 0`), and `D ≥ log(card I)`. Hence
+
+```latex
+e^{H-P}<e^{-H-2(D+F+4)}
+\;\le\;e^{-H}\,(\operatorname{card}I)^{-2}\,e^{-2F-8}
+\;\le\;e^{-8} .
+```
+
+So the atom must be `0/1` (or `0/±1` at coordinates covered with nonzero sign) to within
+`e^{−8}·(card I)^{−2}` in every covered coordinate, and the raw direction `Y−a` must be uniformly
+smaller than `1/2`. The same arithmetic applies to `norm_splitDot_step` only when the cheap base is
+identified with the integral target (`a−e=Y`, so `e=a−Y`) and the relevant gain is at most `1/2`;
+it is not a statement about arbitrary specialized rates.
+
+## B. Exact character-direction proximity no-go (current assembler)
+
+The kernel-checked declarations `norm_star_Bchi_eq_one`, `charDirAtom_no_proximity`,
+`charDirAtom_no_far_package`, and `literalDirLeg_no_proximity` isolate the main verdict. The MA2
+§3 direction coordinate is `conj B_χ(s) = conj χ(s)`, a root of unity at every admissible unit
+index, so `‖conj B_χ(s)‖ = 1 > 1/2`. The literal leg also has
+`‖conj P_{χ₀}‖ ≥ log(N/2) > 1/2` for even `N ≥ 4`.
+
+Therefore no package **satisfying the additional closeness hypothesis** can host these exact raw
+direction legs: `PairVanishes.far` uses the direction `Y−a`, while the squeeze forces that vector
+to be uniformly smaller than `1/2`. This does not refute `PairVanishes` or `PairVanishes.far`
+without closeness, and it does not refute the prime-power decomposition. The conclusion is scoped
+to the current assembler's `θ ≤ 1/2`; it is not a theorem about arbitrary specialized rates or
+about unrelated target/separation mechanisms. The literal bound is stated as `> 1/2`, since at
+`N = 4` it is only `log 2 < 1`.
+
+## C. Principal base coordinate: reduction, numerics, and asymptotics
+
+### C.1 The reduction (kernel-checked)
+
+`Achi_principal_exists_intCast` shows that `A_{χ₀}(r)` is a rational integer. The declarations
+`charBaseAtom_proximity_principal` and `charBaseAtom_proximity_principal_lift` then force
+`A_{χ₀}(r) ∈ {0,1}` for the identity lift, or `∈ {0,±1}` at every coordinate covered with nonzero
+sign by a general entry lift. In particular, the `{0,±1}` assertion for **every** prime power of the
+format requires a lift covering all those coordinates with nonzero sign; unread coordinates are not
+constrained. For `(r,N) = 1` the port's convention gives
+
+```latex
+A_{\chi_0}(r)=S\!\left(\left\lceil\frac{N}{2r}\right\rceil\right),
+\qquad
+S(Y)=\sum_{U<m<Y,\ (m,N)=1} a_m ,
+```
+
+and `A_{χ₀}(r) = 0` for `(r,N) > 1`.
+
+### C.2 The arithmetic statement is false (numerics)
+
+`ma2_target_proximity.py` computes `A_{χ₀}(r)` for every prime power of the format with a correct
+Möbius sieve:
+
+| `N` | `U` | prime powers `r` in the format | `A_{χ₀}(r) ∉ {0,1}` | `A_{χ₀}(r) ∉ {0,±1}` | largest magnitude |
+|---|---|---|---|---|---|
+| 2000 | 4 | 57 | 36 | 25 | 37 |
+| 20000 | 7 | 225 | 164 | 144 | 233 |
+| 200000 | 11 | 1087 | 1003 | 798 | 1331 |
+| 10⁶ | 15 | 3434 | 3244 | 2726 | 4186 |
+| 2·10⁶ | 18 | 5450 | 5056 | 3733 | 6256 |
+
+(Prime powers with `(r,N) > 1` have coordinate `0` and are counted in the total.) The first failures
+are `N = 20` (`r = 3`, `A_{χ₀}(r) = −1`) for `{0,1}` and `N = 32` (`r = 3`, `A_{χ₀}(r) = −2`) for
+`{0,±1}`. For every even `N ≤ 2000` with a nonempty format, except `10, 12, 14, 16, 18, 24, 30, 36,
+42, 48, 60, 90, 210` (where every principal-character coordinate is `0`), some principal-character
+coordinate is outside `{0,1}`; for `{0,±1}` the additional exceptions are
+`20, 22, 26, 28, 40, 54, 66, 84, 120, 150`.
+
+### C.3 The arithmetic statement is false for all large `N` (paper)
+
+Choose primes `p₁ < … < p₅` near `U^{1/4}` with `p₁p₂p₃p₄ > U ≥ p₃p₄p₅` and `p_i ∤ N` (PNT), and put
+`m = p₁⋯p₅ ≍ U^{5/4} = N^{1/4}`. The divisors of `m` above `U` are exactly `m/p₁, …, m/p₅, m`, so
+
+```latex
+a_m=\sum_{d\mid m,\ d>U}\mu(d)=5\cdot 1+(-1)=4 .
+```
+
+By Ingham's theorem (a prime in `[x, x + x^{5/8}]` for large `x`), the open intervals
+`(N/(2(m+1)), N/(2m))` and `(N/(2m), N/(2(m−1)))` contain primes `r₁, r₂`. Their lengths are
+`N/(2m(m+1))` and `N/(2m(m−1))`, respectively, both asymptotic to `N/(2m²) = t/m` at
+`t ≈ N/(2m)`, which exceeds `t^{5/8}` for large `N`. Openness gives the strict inequalities
+
+```latex
+m<\frac N{2r_1}<m+1,
+\qquad
+m-1<\frac N{2r_2}<m .
+```
+
+Consequently `⌈N/(2r₁)⌉ = m+1` and `⌈N/(2r₂)⌉ = m`, and neither prime can divide `N`, since the
+quotients are nonintegral. Moreover `r₁` is in the format via the pair `(m,r₁)`, while `r₂` is in
+the format via `(m−1,r₂)`; both `r_i` exceed `U`. Then `S(m+1) − S(m) = a_m = 4`, which no walk
+confined to `{0,±1}` can absorb. A concrete instance is `U = 10⁶`,
+`m = 31·37·41·43·47 = 95041567`, `a_m = 4`, interval exponent `0.633 > 5/8`.
+
+## D. The `IsTarget` format half is satisfiable and vacuous
+
+`exists_isTarget_lift` realizes any target with a coordinate equal to `1` as a wire target by an
+entry lift, at the wire price `dist s t · bits I`. Thus the `IsTarget` representation is not the
+obstruction, and nothing in this construction constrains the Goldbach content. Its constant-row
+lift also illustrates why nonzero-sign coverage must be stated separately when the base arithmetic
+is applied to a general lift.
+
+A side remark on the identity lift: `IsTarget` tensors are products of diagonal indicators and
+`reindex` only permutes, so an `IsTarget` on the character format forces `φ(N)+1 = ∏|A_k|^{c_k}`
+with `c_k ∈ {2,3}` and `|supp Y| = ∏|A_k|`; in particular `φ(N)+1` must be powerful.
+
+## E. Scope and corrected root-degree note
+
+* **What part B closes.** The proximity cannot be supplied for the exact MA2 §3 character direction
+  leg under the current assembler's `θ ≤ 1/2` and the raw `Y−a` hosting. Part C independently
+  refutes the induced principal-base arithmetic under the stated lift coverage. Neither statement
+  refutes the prime-power decomposition or every possible atom/target mechanism.
+* **Principal character in the format.** The base-leg half uses `χ₀`, which must be in the format
+  for the bridge to be the full signed correlation (MA2 §6.5, MA11.2.10). A route that excluded `χ₀`
+  would lose the principal main term in the bridge.
+* **Correct root-degree scope.** In `PairVanishes.far`, `H` bounds the integral target `Y`, not the
+  root atom, so a zero target permits `H=0`; the root-atom house must not be inserted there. For
+  the separate `norm_splitDot_step` reading with the cheap base identified with the integral target,
+  the standard root house is `H=log(N^(1/r)+1)`, which satisfies `H≤log 2+(log N)/r` and
+  `H≥(log N)/r`. Also `q^(1/r)−1` is **not** bounded above by `(log q)/r`: since `e^x−1>x`, the
+  correct statement for `r≥log N` is `q^(1/r)−1≤2(log q)/r`. With `F≥0`, the squeeze gives
+  `|a(q)|<e^{-H}(card I)^{-2}e^{-8}≤N^{-1/r}(card I)^{-2}e^{-8}`. Hence the upper estimate
+  `2(log N)/r` meets this bound if `r>2e^8(card I)²N^{1/r}log N`. This is only a sufficient
+  condition, not a necessary threshold and not a root-degree no-go. The nodes
+  `ma14-l3-target-tp-admissibility` and `root-tp-cheap` are unchanged.
+* **Untouched siblings.** `tp-cheapness`, `signed-bridge`, `probe-compatibility` and `rank-one-hvan`
+  are exactly as open as before, as is `ma14-l3-target-tp-admissibility` in the root-degree branch.
+* **Inputs used.** The direction-leg no-go uses only the library. The base-leg reduction is
+  kernel-checked; its refutation is numerical for all tested `N` and paper-level for all large `N`,
+  using the PNT and Ingham's theorem on primes in short intervals (not available in the pinned
+  Mathlib).
+
+## F. Verification and viewer sync
+
+* `ma2_target_proximity.lean` — Lean 4.36.0 with the pinned Mathlib, zero `sorry`; the listed
+  declarations use only `propext`, `Classical.choice`, `Quot.sound`. Check with
+  `lake env lean ma2_target_proximity.lean` from the repository root.
+* `ma2_target_proximity.py` — the numerical check of part C.2; run
+  `python3 ma2_target_proximity.py 4 400 2`.
+
+In the viewer, `target-representation` is split into `ma2-target-proximity-squeeze` (A),
+`ma2-character-direction-proximity` (B), `ma2-character-base-reduction` (C.1–C.2),
+`ma2-character-base-asymptotic` (C.3), `ma2-target-format` (D), and
+`ma2-root-degree-proximity-scope` (E). The parent is dead only for the scoped character-atom
+proximity application; the exact prime-power decomposition is not a child of that negative verdict.
+The MA2.1 `house-bounds` node is separately verified with difficulty `0`, while `tp-cheapness`
+stays unstarted. `ATG.json` is synchronized with these splits.
 
 ---
 
@@ -5866,3 +6193,1090 @@ certificate, 60-digit construction), `exact_145.py` (exact rational check of MA1
 `faulty_vs_correct.py` (effect of the `incidence.py` Möbius bug). The originals remain in
 `/tmp/opencode/ma14l2c/`, which MA14.4 and MA14.5 cite.
 -->
+
+---
+
+# MA15 — the character-model full perturbation-family vanishing: no bridge-carrying probe can use it
+
+**Milestone type:** paper-level proof (probe rigidity and a model-independent domination
+statement) with a kernel-checked core (the character-model no-go, checked against the real
+library definitions under `openai/math`, Lean `v4.34.1`), an exact symbolic check recomputed from
+the definitions of `splitPower`/`splitDot`, and a numerical evaluation on the actual character
+data. No Type-II estimate is claimed. No production module, trusted import list, or platform
+catalogue was changed.
+
+This milestone answers the pending node `rank-one-hvan` (`MA2 §6 · ATG.block §2`): *"hvan must
+hold on `(a−e, b+t·e)` for all `t`, not only at `(a,b)`. The pair-supported root probes fail; a
+different probe remains open."*
+
+## 1. Verdict
+
+**The node is closed negatively in the character-atom model.** Three independent facts, in
+increasing generality:
+
+1. **Rigidity (§2).** In the character model `I = Chars ⊕ {u}`, `a(u)=1`, `b(u)=0`, a probe that
+   carries the sign-normalized bridge *as an identity in the data* is forced to be the prescribed
+   MA1 §5 / MA10 sign probe, up to one invisible term `w·x(u)^n`. **There is no "different probe"
+   carrying that bridge.** This converts MA9's conditional statement ("if a probe with the
+   prescribed two-equal-character support exists…") into an unconditional one.
+2. **Branch analysis (§3, kernel-checked).** For that probe, the full perturbation-family
+   vanishing at `θ'` forces exactly one of:
+   * `e(u)=1` (padding branch): the family vanishes automatically to order `n−3`, but
+     `‖e‖_∞ ≥ 1` forces `P ≤ H`, so `norm_splitDot_step`'s exponent stays positive;
+   * `e(u)≠1`, `1 ≤ θ'·n` (order `R=1`): the readout is **exactly** the linear form
+     `n(n−1)·Σ_χ χ(−1)·ε(χ)·conj P_χ` in the perturbation, so the hypothesis already implies the
+     desired estimate through a plain triangle inequality, and `norm_splitDot_step` is strictly
+     weaker than that inequality;
+   * `e(u)≠1`, `2 ≤ θ'·n` (order `R≥2`): the readout **vanishes**.
+3. **General domination (§5).** Model-independently, for *every* probe, *every* data satisfying
+   the size package and *every* order `R ≥ 1`, the same `hvan` hypothesis gives an elementary
+   bound that is smaller than `norm_splitDot_step`'s output by at least a factor
+   `2·e^{4n}/(n·6^{n−1}) > 1`. The library theorem is never the sharp consequence of its own
+   hypotheses; the sharp consequence is the Taylor expansion at the cheap atom.
+
+Consequently the full perturbation-family vanishing at `θ'` cannot be the source of a gain in the
+character model, and the pending "different probe" does not exist.
+
+## 2. Rigidity of the bridge probe
+
+Let `K` be an infinite field of characteristic `0`, `I = Chars ⊕ {u}`, `a(χ)=A(χ)`, `a(u)=1`,
+`b(χ)=B(χ)`, `b(u)=0`, and let `f : (Fin n → I) → ℤ` be a probe whose bridge identity
+
+```text
+splitDot f 1 (charA A) (charB B)  =  n(n−1)·Σ_χ σ(χ)·A(χ)·B(χ)        (σ(χ) = χ(−1))
+```
+
+holds **for all** `A, B : Chars → K`. Then the form `F(x) = splitDot f 0 x 0 = Σ_i f(i)·∏_k x(i_k)`
+satisfies
+
+```text
+F(x)  =  κ·x(u)^{n−2}·Σ_χ σ(χ)·x(χ)²  +  w·x(u)^n ,      κ = n(n−1)/2 ,   w = f(u,…,u) .
+```
+
+*Proof.* For a tuple `i` let `S(i) = {k : i(k) ≠ u}` and `m(i) = |S(i)|`. Because `u` is the only
+non-character coordinate, `∏_k x(i_k) = x(u)^{n−m(i)}·∏_{k∈S(i)} x(i_k)`, so
+
+```text
+F(x) = Σ_{m=0}^{n} x(u)^{n−m}·G_m(x),    G_m(x) = Σ_{i : m(i)=m} f(i)·∏_{k∈S(i)} x(i_k),
+```
+
+where `G_m` is homogeneous of degree `m` in the character variables. Since `b(u)=0` and `a(u)=1`,
+the padding factor is constant along `b`, and
+
+```text
+splitDot f 1 (charA A) (charB B)  =  Σ_m dG_m(A)(B) ,
+```
+
+where `dG_m(A)(B)` is the directional derivative, homogeneous of degree `m−1` in `A`. Replacing
+`A` by `λA` and comparing coefficients of `λ^{m−1}` (legitimate over an infinite field of
+characteristic `0`) gives `dG_m(A)(B) = 0` for `m ≠ 2`, `m ≥ 1`, and
+`dG_2(A)(B) = n(n−1)·Σ_χ σ(χ)A(χ)B(χ)`. Euler's identity `dG_m(A)(A) = m·G_m(A)` then gives
+`G_m = 0` for `m ≠ 2`, `m ≥ 1`, and `2·G_2(A) = n(n−1)·Σ_χ σ(χ)A(χ)²`. The `m = 0` part is the
+single tuple `(u,…,u)`. ∎
+
+**Scope of the hypothesis.** The bridge is required as an identity in the data, i.e. the probe is
+*format-prescribed*: its support and coefficients do not depend on the numerical values of
+`A`, `B`. This is the reading of MA1 §5 / MA10, and it is the only reading under which the bridge
+is a structural encoding rather than a numerical coincidence at one `N`. A probe tuned to the
+actual data is outside the rigidity; see §6.
+
+The rigidity is paper-level. `ma15_character_check.py` verifies it by solving the linear system
+"bridge polynomial of every probe basis element = target" over the symmetrized (permutation-class)
+probe coefficients: for `n = 2, 3, 4` and two characters the kernel is **one-dimensional**, spanned
+by the constant tuple, and the prescribed class vector solves the system.
+
+## 3. The three branches (kernel-checked)
+
+Write `c = a − e`, `L(z,s) = c(u) + s·e(u) = (1−δ) + sδ` and
+`X_χ(z,s) = c(χ) + z·B(χ) + s·ε(χ)`. For the probe of §2,
+
+```text
+F(c + z·b + s·e)  =  L^{n−2} · Q(z,s) ,      Q(z,s) = κ·Σ_χ σ(χ)·X_χ² + w·L² ,
+```
+
+and the family polynomial is `F(c + z(b+t·e)) = L(z,zt)^{n−2}·Q(z,zt)`. Hence:
+
+* **`δ ≠ 1`.** `L` is a unit in `K[[z,s]]`, so the vanishing order is the order of the
+  **quadratic** `Q`. Order `≥ 3` forces `Q ≡ 0`, i.e. `F ≡ 0` on the whole plane `c + ⟨b,e⟩`, and
+  then the readout `dF_a(b)` vanishes. Order `≥ 2` (`R = 1`) is equivalent to the three conditions
+
+  ```text
+  (i)    κ·Σ_χ σ(χ)·(A(χ)−ε(χ))² + w·(1−δ)²  = 0
+  (ii)   Σ_χ σ(χ)·(A(χ)−ε(χ))·B(χ)             = 0
+  (iii)  2κ·Σ_χ σ(χ)·(A(χ)−ε(χ))·ε(χ) + 2w(1−δ)δ = 0
+  ```
+
+  The third condition is displayed in its `(i)`-reduced form; the raw `t`-coefficient of `J₁` is
+  `2κ(1−δ)Σ_χ σ(χ)(A(χ)−ε(χ))ε(χ) + (n−2)δκΣ_χ σ(χ)(A(χ)−ε(χ))² + wn(1−δ)²δ = 0`, which is
+  equivalent to (iii) once (i) is used. Condition (ii) alone gives the **readout identity**
+
+  ```text
+  Σ_χ χ(−1)·D_χ·conj(P_χ)  =  Σ_χ χ(−1)·ε(χ)·conj(P_χ) ,
+  ```
+
+  i.e. `S_N` is a linear form in the perturbation. The triangle inequality then gives
+  `|S_N| ≤ ‖ε‖_∞·Σ_χ|P_χ|`, which is exactly the estimate the framework is supposed to produce —
+  and `norm_splitDot_step`'s bound is strictly larger (it carries the format cost `n·(D+F+4)`).
+
+* **`δ = 1`.** `L = s`, so the family polynomial is divisible by `z^{n−2}`: the family vanishes
+  automatically for every `θ'` with `θ'·n < n−2`. But `e(u)=1` forces `‖e‖_∞ ≥ 1`, so the size
+  package `‖e_i‖ ≤ e^{H−P}` gives `P ≤ H` and the exponent
+  `D+F+4+H−(θ'−θ)P ≥ D+F+4+(1−(θ'−θ))H > 0` is positive: the framework's estimate is vacuous.
+
+The declarations `character_hvan_readout`, `character_hvan_readout_zero`,
+`character_padding_vanishing`, `character_padding_proximity` and the packaged
+`MA15_character_hvan` in `ma15_character_hvan.lean` prove exactly these statements for the
+library's own `splitDot` / `PairVanishes`, for every commutative ring (respectively every field of
+characteristic `0`), every `A, B, ε, δ, w`, every `t`, and every `θ'`. They use no arithmetic
+property of the characters.
+
+## 4. Display on the actual data (not an input to the verdict)
+
+**No numerical input enters the verdict.** The rigidity of §2 is an algebraic identity, the three
+branches of §3 are kernel-checked for *all* `A, B, ε, δ, w, t, θ'`, and the domination of §5 is an
+inequality in `D, F, H, P, R, n`. The script `ma15_character_numeric.py` exists only as a display,
+for two purposes.
+
+* **It shows the obstruction is not an artefact of a degenerate parameter choice.** On the actual
+  character data (`N = 200` and `N = 1000`), the readout identity of §3 forces
+
+  ```text
+  ‖ε‖_∞  ≥  |S_N| / Σ_χ |P_χ|   =  12.48  (N=200) ,  10.82  (N=1000) ,
+  ```
+
+  so the perturbation cannot be small and `P ≤ H − log‖ε‖_∞` stays at `2.17` and `3.82`, while
+  `norm_splitDot_step` would need `P ≥ 18 … 135` for `n ∈ {2,3,5}` and `Δ ∈ {0.1, 0.5}`. The gap
+  grows with `N`.
+* **It validates the `D_χ`, `P_χ` implementation** through the bridge
+  `|S_N| = φ(N)·|T^×(N)|` (relative error `4·10^{−16}` at `N = 200`, `4·10^{−15}` at `N = 1000`).
+
+The same script records `|Σ_χ χ(−1)·conj(P_χ)²| ≠ 0` (`16108` at `N = 200`, `143921` at
+`N = 1000`), which shows that for the actual data the `R ≥ 2` branch is impossible outright. This
+is **not** used: §3 proves the stronger, unconditional statement that `R ≥ 2` forces the readout to
+vanish, and the no-go needs no information about that sum.
+
+Nothing in this section is a proof obligation of the node; deleting the script would not change
+the verdict.
+
+## 5. Why `norm_splitDot_step` is never sharp (model-independent)
+
+Let `f` be **any** probe, `a, b, e` any data with `‖a‖, ‖b‖ ≤ e^H`, `‖e‖ ≤ e^{H−P}`, `P ≥ 0`, and
+suppose the family vanishes at order `R ≥ 1`, i.e. `∀ t, PairVanishes f θ' (a−e) (b+t·e)` with
+`θ'·n ≥ R`. Writing `Φ(z,s) = F(a−e+zb+se) = Σ γ_{jm} z^j s^m`, the family condition is
+`γ_{jm} = 0` for `j+m ≤ R` (the "plane lemma": vanishing along every line through the point
+`a−e` in the plane spanned by `b` and `e` is equivalent to vanishing of all terms of total degree
+`≤ R` of the bivariate form). Hence
+
+```text
+splitDot f 1 a b  =  Σ_{m ≥ R} γ_{1m} ,
+γ_{1m} = Σ_i f(i)·Σ_{k} Σ_{T ⊆ [n]\{k}, |T|=m} b(i_k)·∏_{k'∈T} e(i_{k'})·∏_{k''∉T∪{k}} (a−e)(i_{k''}) ,
+```
+
+and therefore, with `card I ≤ e^D` and `|f(i)| ≤ e^{F n}`,
+
+```text
+|splitDot f 1 a b|  ≤  e^{n(D+F+H)} · n · 6^{n−1}/2 · e^{−RP} .
+```
+
+`norm_splitDot_step` at an Archimedean place (`c = 1`) gives `e^{n(D+F+4+H) − (θ'−θ)nP}`, and
+`(θ'−θ)n ≤ R` because `θ n ≥ 1` and `R = ⌊θ'n⌋ ≥ θ'n − 1`. The ratio of the two bounds is at least
+
+```text
+2·e^{4n} / (n·6^{n−1}) · e^{(R−(θ'−θ)n)P}  ≥  2·e^{4n}/(n·6^{n−1})  >  1 .
+```
+
+At an ultrametric place (`c = 0`) the framework's bound is `e^{nH − (θ'−θ)nP}` and the direct
+estimate is `e^{nH}·e^{−RP}` up to the same combinatorial constant, so the domination is even more
+favourable there.
+
+So the library theorem is **never** the sharp consequence of its own hypotheses: the sharp
+consequence is the elementary expansion at the cheap atom, and it is better by at least
+`e^{2.2n}/n`. In particular the `R = 1` case of this estimate is exactly the "readout is a linear
+form in the perturbation" phenomenon of MA9 §4 (character model) and of MA14.4's condition (III)
+(root model); the general statement explains both at once.
+
+`ma15_domination_check.py` checks the plane lemma in both polarities, the identity
+`splitDot f 1 a b = Σ_{m≥R} γ_{1m}` in exact rational arithmetic, the validity of the direct
+bound, and the ratio on an explicit instance (at `n = 4` the measured ratio is `20569.7`, exactly
+the predicted floor `2e^{4n}/(n·6^{n−1})`).
+
+## 6. Scope
+
+* **What is closed.** The node `rank-one-hvan` in the character-atom model: no format-prescribed
+  bridge-carrying probe can satisfy the full perturbation-family vanishing at `θ'` in a way that
+  makes `norm_splitDot_step` produce a gain.
+* **What is not claimed.** (a) The rigidity of §2 is paper-level, with the symbolic kernel
+  computation of §2 as its check; the branch analysis of §3 is kernel-checked. (b) The
+  prime-power variant of MA2 §3 (`A_χ(r)`, `B_χ(s)` with the logarithmic weights outside the atom)
+  needs the polarization of the sibling node `signed-bridge` before the same question can be
+  posed; this milestone does not address it. (c) Formats with **two or more** padding coordinates
+  admit bridge-neutral corrections (e.g. `(x_{u₁}−x_{u₂})·G`), which are invisible at the atom but
+  active on the family; their use costs coefficient height proportional to the inverse
+  perturbation size and is outside the rigidity. The character model of MA1 §5 / MA8 / MA9 / MA10
+  has exactly one padding coordinate. (d) A probe tuned to the numerical data is outside the
+  rigidity; by §5 such a probe is subject to the same domination, so it cannot improve the
+  framework's bound either. (e) `TP`-cheapness, probe compatibility, the uniform thresholds, and
+  every other node are untouched.
+* **Relation to MA9.** MA9 proved the order cap for the prescribed support *conditionally*. §2
+  removes the condition for format-prescribed bridge-carrying probes, and §3 re-derives MA9's
+  Branch A / Branch B as the `δ ≠ 1` and `δ = 1` cases of one computation, now kernel-checked.
+* **Relation to MA14.4/MA14.5.** The readout identity of §3 is the character-model instance of
+  MA14.4's condition (III); §5 shows that the mechanism is model-independent.
+
+## 7. Verification and files
+
+* `ma15_character_hvan.lean` — kernel-checked against the real library definitions
+  (`OAI.NumberTheory.Transcendence.Tensor.Dual.SplitPowerLocal`), Lean `v4.34.1`, no `sorry`,
+  axioms `[propext, Classical.choice, Quot.sound]`:
+
+  ```text
+  cd ~/github.com/openai/math/lean
+  lake env lean ~/github.com/fuck-tencent/goldbach-atg/ma15_character_hvan.lean     # EXIT=0
+  ```
+
+  Like `ma11b3b_rank_cut.lean` and `ma14_l4.lean`, the file must **not** be added to the port's
+  `lakefile.toml` roots.
+* `ma15_character_check.py` — exact symbolic check recomputing `splitPower`/`splitDot` from their
+  definitions over all tuples: the bridge, the family closed form, the three `R = 1` conditions
+  and the readout identity, the `R ≥ 2` statement, the padding branch, the rigidity kernel, and
+  the plane lemma in both polarities.
+* `ma15_character_numeric.py` — display only (§4): the actual character data `D_χ`, `P_χ`,
+  `S_N`, `Q` at `N = 200, 1000`, the forced perturbation size, and the resulting proximity gap.
+  No numerical input is used by the verdict of §1–§3 or §5.
+* `ma15_domination_check.py` — the model-independent statement of §5: plane lemma, the identity
+  `splitDot f 1 a b = Σ_{m≥R} γ_{1m}`, the direct bound, and the framework/direct ratio.
+
+All four files live in this repository next to the other `ma*.lean` / `ma*_check.py` milestone
+files.
+
+## 8. Resulting status
+
+```text
+Character-atom model (MA2)
+├── rank-one-hvan   Full rank-one perturbation-family vanishing at θ'   closed (analytic no-go)
+│                   rigidity of the bridge probe (paper + symbolic) and the three-branch
+│                   no-go (kernel-checked against the library)
+├── tp-cheapness    All-conjugates TP-cheapness at w−g and w+d           unstarted, unchanged
+├── signed-bridge   Shared-character polarization / signed bridge        pending, unchanged
+└── probe-compatibility  Compatibility with the assembler's probe        pending, unchanged
+```
+
+`ATG.json` is synchronized with this verdict: `rank-one-hvan` is `dead`, with the scope
+qualifiers of §6 recorded in its summary, `evidence` and tags; no other node changed. Following the
+tree's convention for resolved nodes, its `milestone` field now reads
+`MA2 §6 · ATG.block §2 · MA15`: the obligation was registered under `MA2 §6 · ATG.block §2`, and
+MA15 is the milestone that answers it. `ATG.html` is not regenerated by this milestone.
+
+---
+
+# MA16 — the assembler's actual probe and the bridge: the node is a proximity statement, and it is refuted
+
+**Milestone type:** a general estimate for the assembler's own cheap-locus vanishing and an exact
+arithmetic certificate at `N = 20`, both kernel-checked against the real library definitions
+(Lean 4.36.0, 0 `sorry`, axioms `[propext, Classical.choice, Quot.sound]`), plus a symbolic
+recomputation from the definitions of `splitPower`/`splitDot` and a numerical evaluation on the
+actual character data. No Type-II estimate is claimed. No production module, trusted import list,
+or platform catalogue was changed.
+
+This milestone answers the pending node `probe-compatibility` (`MA2 §5 · MA8.1`): *"prove that the
+assembler's actual probe is compatible with the sign-normalized character bridge"*.
+
+## 1. Verdict
+
+**The node is closed negatively, and it is not an independent obligation.**
+
+1. **The statement is not well-posed as literally written.** `Multiplicity.assemblyStep` is an
+   existence statement (`∀ᶠ n, ∃ f`); "the assembler's actual probe" is not a canonical object.
+   The only well-posed reading is: *does there exist a functional `f` satisfying the assembler's
+   specification — `|f i| ≤ 2^{10^6·B·(h/g)·n}`, `splitDot f 0 Y Y ≠ 0`, and
+   `PairVanishes f θ a' b'` for every atom pair `(a', b')` of prices `≤ w − g`, `≤ w + d` — which
+   also carries the bridge `splitDot f 1 a b = c·n(n−1)·φ(N)·T^×(N)` with `c ≠ 0`?*
+
+2. **In that reading the node is a proximity statement, not a probe statement (Theorem MA16-A).**
+   For *any* functional `f` — no hypothesis on its form, no rigidity, no format-prescription — the
+   assembler's own cheap-locus vanishing at the cheap pair `(a − e, b)` bounds the readout at the
+   true legs by the size of the perturbation alone:
+
+   ```text
+   splitDot f 1 (a − e) b = 0   ⟹
+   |splitDot f 1 a b| ≤ n(n−1)·2^{n−2}·e^{n(D+F+H)−P},
+   ```
+
+   and with the bridge
+
+   ```text
+   |T^×(N)| ≤ 2^{n−2}·e^{n(D+F+H)−P}/φ(N).
+   ```
+
+   So compatibility plus proximity *gives* the Type-II estimate, by a two-line expansion at the
+   cheap atom: the framework's `norm_splitDot_step` is not needed, and applied to the assembler's
+   actual output it has `θ' = θ`, hence gain `0`. The whole content of "compatibility" is the
+   existence of a cheap atom within `e^{H−P}` of the bridge leg with `P ≳ n(D+F+H) + log(1/(εφN))`
+   — the `tp-cheapness`/proximity obligation, not a probe obligation.
+
+3. **With the framework's gain budget the package is empty (Theorem MA16-B, kernel-checked).**
+   The budget `P ≥ n(D+F+4+H)` — the `PairVanishes.far` gain `D+F+4+H < θ·P` at the rate
+   `θ = 1/n`, which the assembler's rate condition `2dθ + 400√θ ≤ g/2` allows for large `n` —
+   turns the bound of (2) into `|T^×(N)| ≤ e^{−8}/φ(N)` for every `n ≥ 2`. At `N = 20`,
+   `T^×(20) = −log 3·log 11 < −2` (kernel-checked), so **no functional is at once the assembler's
+   probe and bridge-carrying**. The same failure holds at every tested `N`, with a margin growing
+   from `6.3·10⁴` at `N = 20` to `2.7·10¹²` at `N = 50000`.
+
+4. **The obstruction is independent of the form of the probe.** Theorem MA16-A uses only the
+   vanishing at the cheap pair and the bridge; MA15's rigidity is not needed. A probe produced by
+   a *specialized* assembly theorem is subject to the same obstruction as long as it annihilates
+   the cheap pair — which is the assembler's mechanism.
+
+5. **Same-legs reading (Theorem MA16-C, kernel-checked).** If the bridge's own legs are the cheap
+   pair, the assembler's vanishing gives `splitDot f 1 a b = 0`, so the bridge forces
+   `T^×(N) = 0`; at `N = 20` this is refuted.
+
+6. **Format-prescribed reading (Theorem MA16-D, kernel-checked).** With MA15's rigidity, the
+   assembler's own vanishing at the *single* cheap pair — no perturbation family — already forces
+   the readout identity `S_N = Σ_χ χ(−1)·ε(χ)·conj(P_χ)`: MA15's `character_hvan_readout` with the
+   family replaced by its `t = 0` instance.
+
+## 2. The setting, read off the library
+
+```text
+Multiplicity.lift (Dual/Spec.lean:56)          ∀ᶠ n, ∃ f : (Fin n → I) → ℤ,
+    |f i| ≤ 2^(10^6·B·(h/g)·n),
+    splitDot f 0 Y Y ≠ 0,
+    ∀ a' b', Atom … (w−g) a' → Atom … (w+d) b' → PairVanishes f θ a' b'
+
+norm_splitDot_step (Dual/SplitPowerLocal.lean:98)
+    card I ≤ e^D,  |f i| ≤ e^{F·n},  ‖a i‖ ≤ e^H,  ‖b i‖ ≤ e^H,  0 ≤ P,  ‖e i‖ ≤ e^{H−P},
+    hvan : 0 < P → ∀ t, PairVanishes f θ' (a − e) (b + t·e),
+    ‖splitDot f j a b‖ ≤ exp((c·(D+F+4) + H − (θ'−θ)·P)·n)
+
+bridge (MA10, kernel-checked)
+    splitDot f₀ 1 a b = n(n−1)·Σ_χ χ(−1)·D_χ·conj(P_χ) = n(n−1)·φ(N)·T^×(N)
+```
+
+The framework's own hypotheses put the cheap atom at `a − e`, the cheap direction at `b + t·e`,
+and the readout at `a`. Instantiating the assembler's conclusion at the cheap pair `(a − e, b)`
+gives, for `1 ≤ θ·n` (the degree-one eligibility of MA5 §2 / MA15 §5),
+
+```text
+splitDot f 1 (a − e) b = 0.
+```
+
+This is the only property of the assembler's probe used below; no symmetry, integrality, house or
+`TP` hypothesis enters the estimate, and no hypothesis on the form of `f` is made.
+
+## 3. Theorem MA16-A — the sharp consequence of the assembler's own output
+
+**Theorem MA16-A [K].** Let `I` be finite, `f : (Fin n → I) → ℤ` any functional, `a, b, e : I → ℂ`,
+and let `D, F, H, P` satisfy the size package of `norm_splitDot_step`
+(`card I ≤ e^D`, `|f i| ≤ e^{F·n}`, `‖a i‖ ≤ e^H`, `‖b i‖ ≤ e^H`, `‖e i‖ ≤ e^{H−P}`, `0 ≤ P`). Then
+for every `n ≥ 2`
+
+```text
+‖splitDot f 1 a b − splitDot f 1 (a − e) b‖ ≤ n(n−1)·2^{n−2}·e^{n(D+F+H)−P}.
+```
+
+If in addition `splitDot f 1 (a − e) b = 0` and
+`splitDot f 1 a b = c·n(n−1)·φ(N)·T^×(N)` with `c ≠ 0`, then
+
+```text
+|T^×(N)| ≤ 2^{n−2}·e^{n(D+F+H)−P}/φ(N).
+```
+
+*Proof.* `splitPower n 1 a b i = Σ_k b(i_k)·∏_{k'≠k} a(i_{k'})`, so the difference of the two
+readouts is `Σ_i f(i)·Σ_k b(i_k)·(∏_{k'≠k} a(i_{k'}) − ∏_{k'≠k}(a−e)(i_{k'}))`. The telescoping
+bound `|∏_{j∈s} x_j − ∏_{j∈s} y_j| ≤ Σ_{j∈s}|x_j − y_j|·M^{|s|−1}` with `M = 2e^H` gives
+`(n−1)·e^{H−P}·(2e^H)^{n−2}` for the inner difference, and the sum over the `card I^n` words with
+`|f i| ≤ e^{F·n}` gives the stated bound. ∎
+
+**Reading.** The bound is the Taylor expansion of the readout at the cheap atom, with the *full*
+proximity exponent `P` as the gain. Three consequences:
+
+* `norm_splitDot_step` is not needed. Applied to the assembler's actual output it has `θ' = θ`
+  (the assembler supplies no perturbation family), so its gain `(θ'−θ)·P` is `0` and its bound
+  `e^{n(D+F+4+H)}` is dominated by MA16-A once `P ≥ 4n + log(n(n−1)·2^{n−2})`. This is MA15 §5's domination
+  statement for the case the assembler actually supplies (`R = 1`, `t = 0`), with the sharper
+  constant `2^{n−2}` in place of `6^{n−1}/2`.
+* Compatibility plus proximity gives the estimate directly:
+  `|T^×(N)| ≤ ε·N` follows from
+
+  ```text
+  P ≥ n(D+F+H) + (n−2)·log 2 + log(1/(ε·φ(N)·N)).
+  ```
+
+  So the node is not an obstacle to be removed; it reduces to the proximity obligation.
+* The proximity it demands is very strong. With the assembler's own probe height
+  `F = 10^6·B·(h/g)·log 2` and `D ≥ log(φ(N)+1)`, the cheap atom must agree with the bridge leg to
+  within `e^{−(n−1)H−n(D+F)}` in every coordinate, and the assembler's own `F` makes this far
+  smaller still.
+
+Required proximity at `F = 0` (the assembler's actual `F` only increases it), from
+`ma16_probe_check.py`:
+
+| `N` | `n = 2`, `ε = 0.1` | `n = 3`, `ε = 0.1` | `n = 5`, `ε = 0.1` |
+|---|---|---|---|
+| 20 | `P ≥ 6.37`, `‖e‖ ≤ 1.8·10⁻²` | `P ≥ 11.63`, `‖e‖ ≤ 9.5·10⁻⁵` | `P ≥ 22.16`, `‖e‖ ≤ 2.5·10⁻⁹` |
+| 100 | `P ≥ 9.00`, `‖e‖ ≤ 5.4·10⁻³` | `P ≥ 17.19`, `‖e‖ ≤ 1.5·10⁻⁶` | `P ≥ 33.56`, `‖e‖ ≤ 1.2·10⁻¹³` |
+| 200 | `P ≥ 10.81`, `‖e‖ ≤ 2.2·10⁻³` | `P ≥ 20.60`, `‖e‖ ≤ 1.2·10⁻⁷` | `P ≥ 40.17`, `‖e‖ ≤ 3.9·10⁻¹⁶` |
+| 1000 | `P ≥ 13.79`, `‖e‖ ≤ 5.0·10⁻⁴` | `P ≥ 26.68`, `‖e‖ ≤ 1.3·10⁻⁹` | `P ≥ 52.45`, `‖e‖ ≤ 8.2·10⁻²¹` |
+
+## 4. Theorem MA16-B — the package is empty at `N = 20`
+
+**Theorem MA16-B [K].** Let `I` be finite, `n ≥ 2`, `f : (Fin n → I) → ℤ`, `a, b, e : I → ℂ`, and
+let `D, F, H, P, θ` satisfy the size package of `norm_splitDot_step` together with the gain budget
+`n(D+F+4+H) ≤ P`. Then the following are incompatible:
+
+```text
+(i)   PairVanishes f θ (a − e) b   with   1 ≤ θ·n        (the assembler's own output)
+(ii)  splitDot f 1 a b = c·n(n−1)·φ(20)·T^×(20),  c ≠ 0   (the bridge)
+```
+
+*Proof.* `unitTypeII_vanishing_bound_gain` gives `|T^×(20)| ≤ e^{−8}/φ(20) = e^{−8}/8`, while
+`unitTypeII_20_lt` gives `T^×(20) < −2`. ∎
+
+The arithmetic certificate is exact and small: at the cutoff `U = ⌊20^{1/5}⌋ = 1` the Type-II
+pairs are `(2,2), (2,3), (2,4), (3,2), (3,3), (4,2)`; the reflected values
+`N − mn = 16, 14, 12, 14, 12` are not coprime to `20`, so only `(3,3)` contributes and
+
+```text
+T^×(20) = a₃·Λ(3)·Λ(11) = −log 3·log 11 < −2.
+```
+
+The same failure at every tested `N` (`ma16_probe_check.py`, values of `T^×` as in MA10 §5):
+
+| `N` | `φ(N)` | `T^×(N)` | `φ(N)·\|T^×\|` | `e^{−8}/φ(N)` | violation factor |
+|---|---|---|---|---|---|
+| 20 | 8 | `−2.634357` | `21.07` | `4.19·10⁻⁵` | `6.3·10⁴` |
+| 100 | 40 | `−52.492164` | `2099.7` | `8.39·10⁻⁶` | `6.3·10⁶` |
+| 200 | 80 | `−205.906621` | `16472.5` | `4.19·10⁻⁶` | `4.9·10⁷` |
+| 1000 | 400 | `−474.264019` | `189705.6` | `8.39·10⁻⁷` | `5.7·10⁸` |
+| 2000 | 800 | `−1435.790518` | `1148632.4` | `4.19·10⁻⁷` | `3.4·10⁹` |
+| 8000 | 3200 | `−8195.431810` | `26225381.8` | `1.05·10⁻⁷` | `7.8·10¹⁰` |
+| 20000 | 8000 | `−13618.905570` | `108951244.6` | `4.19·10⁻⁸` | `3.2·10¹¹` |
+| 50000 | 20000 | `−45038.878779` | `900777575.6` | `1.68·10⁻⁸` | `2.7·10¹²` |
+
+## 5. Theorems MA16-C and MA16-D — the same-legs and format-prescribed readings
+
+**Theorem MA16-C [K] (same legs).** If the bridge's own legs are the cheap pair, i.e.
+`PairVanishes f θ a b` with `1 ≤ θ·n`, then `splitDot f 1 a b = 0`. With the bridge at `N = 20`
+this forces `T^×(20) = 0`, contradicting `T^×(20) < −2`. More generally the same-legs reading is
+refuted for every `N` with `T^×(N) ≠ 0`.
+
+**Theorem MA16-D [K] (format-prescribed).** In the character model
+`I = Chars ⊕ {u}`, `a(χ) = A(χ)`, `a(u) = 1`, `b(χ) = B(χ)`, `b(u) = 0`, `e(χ) = ε(χ)`,
+`e(u) = δ`, and for the sign probe `f₀` of MA1 §5 / MA10 with the invisible `w`-term of MA15 §2:
+if `PairVanishes f₀ θ (a − e) b` with `1 ≤ θ·n` and `δ ≠ 1`, then
+
+```text
+splitDot f₀ 1 a b = n(n−1)·Σ_χ σ(χ)·ε(χ)·B(χ).
+```
+
+Thus the assembler's own vanishing at the single cheap pair already forces the readout identity
+of MA9 §4 / MA15 §3; the perturbation family of `rank-one-hvan` is not needed. In the character
+instantiation this reads `S_N = Σ_χ χ(−1)·ε(χ)·conj(P_χ)`, hence
+`‖ε‖_∞ ≥ |S_N|/Σ_χ|P_χ| ≥ |T^×(N)|/max_χ|P_χ|` — the forced perturbation of MA15 §4, which at
+`N = 200, 1000` is `12.48` and `10.82`.
+
+## 6. Scope
+
+* **What is closed.** The node `probe-compatibility` in the only reading in which the framework
+  produces an estimate: for every `n ≥ 2`, no functional can simultaneously annihilate the cheap
+  pair `(a − e, b)` (the assembler's own output) and carry the bridge, in a package with the size
+  hypotheses of `norm_splitDot_step` and the gain budget `P ≥ n(D+F+4+H)`. Outside that reading —
+  the cheap atom farther than `e^{H−P}` from the bridge leg — the framework's own estimate has no
+  gain, so the node has no content there.
+* **The node is not an independent obligation.** In the data-tuned reading (no format-prescription)
+  the node reduces to the proximity obligation: compatibility plus
+  `P ≥ n(D+F+H) + log(1/(εφN))` gives `|T^×(N)| ≤ εN` by Theorem MA16-A, with no use of the
+  framework's `hvan` family. What remains open is `tp-cheapness` (does a cheap atom exist at all,
+  and how close to the bridge leg?), not the probe.
+* **Form-independence.** Theorems MA16-A and MA16-B make no assumption on the form of `f`. They
+  therefore also apply to a probe produced by a specialized assembly theorem, as long as that
+  probe annihilates the cheap pair. The `specialized-assembly` path is not closed by this
+  milestone as a construction problem, but any probe it produces is subject to the same
+  obstruction.
+* **Contradiction-argument caveat (MA8 §4).** In a proof by contradiction the incompatibility of a
+  package would be the desired success step only if the package were derived from the negation of
+  the estimate. It is not: the bridge is an unproved encoding claim about the probe, independent of
+  the size of `T^×`. What is refuted is the encoding claim itself.
+* **Fixed-`N` versus asymptotic.** The kernel-checked refutation is at `N = 20`. The framework's
+  target has the quantifier order `∀ε ∃N₀ ∀N ≥ N₀`, and a single `N` does not refute that form;
+  but the package is required at every `N` in range, and the same failure holds at every tested `N`
+  with a margin growing with `N`. No lower bound on `|T^×(N)|` for all large `N` is claimed.
+* **What is not claimed.** No statement about `tp-cheapness`, the uniform thresholds, the
+  integrality question of MA8 §5, the principal-character main term, or the root-degree branch.
+  The `Probe` structure's nonvanishing `splitDot f 0 Y Y ≠ 0` is not used, and the target `Y` plays
+  no role. `norm_splitDot_step` itself is not re-derived.
+* **Relation to MA15.** MA16-A is MA15 §5's direct expansion with `R = 1` and `t = 0`, i.e. for
+  what the assembler actually supplies, with the sharper constant `2^{n−2}`; MA16-D is MA15's
+  `character_hvan_readout` with the family replaced by its `t = 0` instance. MA15's rigidity is
+  not needed for MA16-A, MA16-B or MA16-C.
+
+## 7. Verification and files
+
+* `ma16_probe_compatibility.lean` — kernel-checked against the real library definitions
+  (`OAI.NumberTheory.Transcendence.Tensor.Dual.SplitPower` / `SplitPowerLocal`), the port's
+  `ma10_bridge.lean` (`unitTypeII`, `cutU`) and `ma15_character_hvan.lean` (the character model),
+  Lean `v4.36.0` with the pinned Mathlib, no `sorry`, axioms
+  `[propext, Classical.choice, Quot.sound]` for all exported statements:
+
+  ```text
+  cd ~/github.com/fuck-tencent/goldbach-atg
+  lake env lean -R . -o /tmp/opencode/ma16/ma15_character_hvan.olean ma15_character_hvan.lean
+  LEAN_PATH=/tmp/opencode/ma16:$LEAN_PATH lake env lean ma16_probe_compatibility.lean     # EXIT=0
+  ```
+
+  | declaration | content |
+  |---|---|
+  | `norm_prod_sub_prod_le` | telescoping bound for a difference of products |
+  | `splitPower_one_eq_sum` | `splitPower n 1 a b i = Σ_k b(i_k)·∏_{k'≠k} a(i_{k'})` |
+  | `norm_splitPower_one_sub_le` | the degree-one split power at `a` minus the one at `a − e` |
+  | `splitDot_one_sub_le` | **Theorem MA16-A** |
+  | `unitTypeII_vanishing_bound` | MA16-A with the bridge: `\|T^×\| ≤ 2^{n−2}·e^{n(D+F+H)−P}/φ(N)` |
+  | `unitTypeII_vanishing_bound_gain` | the same with `P ≥ n(D+F+4+H)`: `\|T^×\| ≤ e^{−8}/φ(N)` |
+  | `unitTypeII_20`, `unitTypeII_20_lt` | `T^×(20) = −log 3·log 11 < −2` |
+  | `ma16_no_go_20` | **Theorem MA16-B** |
+  | `ma16_no_go_20_same_legs` | **Theorem MA16-C** |
+  | `character_vanishing_readout` | **Theorem MA16-D** |
+  | `character_vanishing_same_legs` | the same-legs statement in the character model |
+
+* `ma16_probe_check.py` — exact symbolic checks recomputing `splitPower`/`splitDot` from their
+  definitions over all tuples (the expansion identity, the telescoping bound, the estimate on
+  size-package instances, the format-prescribed readout identity, the same-legs statement), and
+  the arithmetic part: `T^×(N)` with a correct Möbius sieve at `N = 20, 100, 200, 1000, 2000,
+  8000, 20000, 50000` (matching MA10 §5), the violation factors, and the required proximity.
+  The `D_χ`, `P_χ` evaluation reproduces MA15 §4's `12.48` (`N = 200`) and `10.82` (`N = 1000`).
+
+Both files live in this repository next to the other `ma*.lean` / `ma*_check.py` milestone files.
+Like `ma11b3b_rank_cut.lean`, `ma14_l4.lean` and `ma15_character_hvan.lean`, the Lean file must
+**not** be added to the port's `lakefile.toml` roots.
+
+## 8. Resulting status
+
+```text
+Character-atom model (MA2)
+├── rank-one-hvan         Full perturbation-family vanishing at θ'        closed (MA15)
+├── tp-cheapness          All-conjugates TP-cheapness at w−g and w+d      unstarted, unchanged
+├── signed-bridge         Shared-character polarization / signed bridge   dead, unchanged
+└── probe-compatibility   Compatibility with the assembler's probe        closed (analytic no-go)
+                          the node is the proximity obligation; with the framework's gain budget
+                          the package is empty at N = 20 (kernel-checked) and at every tested N
+```
+
+`ATG.json` is synchronized with this verdict: `probe-compatibility` is `dead`, with the scope
+qualifiers of §6 recorded in its summary, `evidence` and tags; no other node changed. Following
+the tree's convention for resolved nodes, its `milestone` field now reads `MA2 §5 · MA8.1 · MA16`:
+the obligation was registered under `MA2 §5 · MA8.1`, and MA16 is the milestone that answers it.
+`ATG.html` is not regenerated by this milestone.
+
+---
+
+# MA17 — all-conjugates `TP`-cheapness at `w−g` and `w+d`: padded injective lifts exist, the price is conjugation-invariant, and the cheap locus they create rules out a bridge-supported probe
+
+**Milestone type:** paper-level answer to an external review question (`ATG.questions.md`, answered
+by `ATG-solutions.md` / `ATG-solutions.pdf`), with an independent re-derivation of the
+load-bearing steps and two small kernel-checked inputs run outside this repository. No new Lean
+declaration in the port, and no Type-II estimate is claimed. No production module, trusted import
+list, or platform catalogue was changed.
+
+This milestone answers the **price question** of the pending node `tp-cheapness` (`MA2 §4`):
+*"all-conjugates `TP`-cheapness at `w−g` for the base atom and at `w+d` for the direction, for the
+integral prime-power character atom (and for the root-degree atom)"*. MA2.1 closed the house half
+of MA2 §4; the price half was recorded as `unstarted` through MA2.2, MA15 and MA16. It does not
+close the node as an obligation on the route to the Type-II estimate (§1.6, §9).
+
+## 1. Verdict
+
+1. **The price conditions are satisfiable, non-vacuously (§3).** On a padded single wire with an
+   *injective* lift, the root-degree atom and the prime-power atom are cheap at `w−g` in every
+   conjugate, and both directions are cheap at `w`, hence at `w+d`. Explicit parameters, exact
+   ranks and exact prices are given.
+2. **The all-conjugates half was never an extra obligation (§4).** `TP` is invariant under every
+   field automorphism of `ℂ`, so one embedding suffices for the price. Purity, every flattening
+   rank, tensor rank, zeros and the number of distinct coordinate values are invariant by the same
+   argument; only absolute values — the house bound — need a separate check.
+3. **The cheapness so obtained cannot carry the bridge (§5).** In the intended regime the
+   assembler's `Probe` interface annihilates the split powers of order `0`, `1` and `2` of every
+   cheap pair, in particular of the pair `(a, Y)` with `Y` the target direction. With a cheap base
+   whose filler coordinate is nonzero, order `2` forces `R(Y) = 0`, hence `splitDot f 0 Y Y = 0`,
+   contradicting the assembler's nonvanishing. This obstruction needs no proximity or budget
+   hypothesis and is independent of MA16's proximity obstruction.
+4. **Corrections to the question (§7).** Faithfulness must be injectivity with nonzero signs; the
+   character field is `ℚ(ζ_e)` with `e` the exponent of `(ℤ/N)^×`, not `ℚ(ζ_N)`; and the
+   "shorter multiset" constraint of the question's §5.8 needs the slack `k+1 ≤ m/2`.
+5. **What is not settled (§6).** The proximity obligation at the *actual* Goldbach point. The
+   product-formula bound and a singular-value bound at a fixed point are recorded; moving examples
+   show that thinness of the cheap locus alone gives no uniform separation.
+6. **This does not close the Type-II estimate.** A proof of `TP`-cheapness is one input of the
+   framework, not a route to `rawTypeII N = o(N)`. The assembler's conclusion still needs a cheap
+   atom within `e^{H−P}` of the bridge leg together with the gain budget — the package MA16
+   refutes at `N = 20` — and the bridge itself is unavailable: the root-degree bridge is ruled out
+   in the intended regime by §5, and the prime-power polarization node `signed-bridge` is dead
+   (MA16 §8). The node is therefore answered at the price level only, and stays open as an
+   obligation toward Type-II.
+
+## 2. Faithfulness and the price facts (Q1, Q2)
+
+**Faithfulness (Q1).** The literal base condition is vacuous: with the row constantly `i₀`, signs
+equal to the diagonal indicator and `Y ≡ 1`, the lift is `T(i₀)·I_m`, the lifted target is the
+identity, every input costs at most `w`, and any integral atom of admissible house with
+`a(i₀) = 0` costs `−∞` in every embedding. The correct non-degeneracy condition is **injectivity
+with nonzero signs**: for each raw letter `i` there must be a position `x` with `row(x) = i` and
+`|sign(x)| = 1`. Surjectivity of `row` alone overlooks zero signs, which erase the corresponding
+basis vector. For a Laurent lift the same criterion is required at each nonzero parameter, and on
+degree-zero positions to recover letters from the leading lift alone.
+
+**Prices (Q2).** Write `π_L(T) = inf{p : TP(L,T,p)}`. For a region `R` let `r_R(T)` be the matrix
+rank after grouping the data in `R` against the rest, and for a split `S | Sᶜ` of the output sites
+let `δ_S` be the smallest distance between the two sides.
+
+* **Cut bound.** A tensor supplied by a network factors through the labels of the wires crossing
+  any region, and the distance function is 1-Lipschitz, so integrating over the neighbourhoods of
+  `S` gives
+
+  ```latex
+  \pi_L(T)\ \ge\ \max_S\ \delta_S\,\log_2 r_S(T).
+  ```
+
+* **Wire.** For two distinct sites at distance `ℓ` and a nonzero matrix `M`,
+
+  ```latex
+  \pi(M)=\ell\,\log_2\operatorname{rank}(M).
+  ```
+
+  The upper bound is a rank decomposition into pure tensors plus `TP.sum` with `width_pair`.
+* **Straight chain.** With gaps `ℓ_j`, prefixes `S_j` and `W = Σ_j ℓ_j`, the least cost of a single
+  exact supply of `U` is `C(U) = Σ_j ℓ_j log₂ r_{S_j}(U)`, and
+
+  ```latex
+  \pi(T)=\inf_{k\ge1,\ T^{\otimes k}=\sum_i U_i}\ \frac{W}{k}\log_2\Bigl(\sum_i 2^{C(U_i)/W}\Bigr).
+  ```
+
+  The one-copy, one-term expression `C(T)` is always an upper bound but need not be the price: on
+  three collinear sites with local dimensions `3, 9, 3` there is a tensor with
+  `π(T) = 3 < 2·log₂ 3 = C(T)`.
+* **General layouts.** For any valid width `W` of the output support,
+
+  ```latex
+  \pi_L(T)=\inf_{k,\ T^{\otimes k}=\sum_i U_i,\ W_i\text{ supplies }U_i}
+  \frac{W}{k}\log_2\Bigl(\sum_i 2^{\mathrm{cost}(W_i)/W}\Bigr),
+  ```
+
+  so `π_L(T) < w` holds exactly when one finite block has
+  `Σ_i 2^{cost(W_i)/W} < 2^{kw/W}`. Trees give the upper bound `Σ_e ℓ_e log₂ r_e`, and a
+  decomposition into `R` pure tensors costs at most `W·log₂ R` (border rank included, by
+  `TP.of_mem_zcl`).
+* **Target.** The lifted target costs at most `w` by induction on `IsTarget` from `tp_wire` and
+  `tp_triple`; under `RobustPrice` equality holds.
+* **Directions.** On a single target wire every matrix costs at most `w`, so the direction
+  condition at `w+d` is automatic there. It is not automatic in general: on four collinear sites
+  with binary target wires (`w = 3`) there is an integral direction of price exactly `5`, while
+  `g = d = 1`, `h = 2`, `B = 100` and `θ = 10⁻⁶` satisfy every hypothesis — the direction fails at
+  `w + d = 4`.
+* **Rate.** With `g ≤ d` the rate condition forces `θ < 1/4` and
+  `d ≥ 400√θ/(1/2 − 2θ)`. The width cap `100` applies to the geometric length, not to the
+  assembler's `d`; on a wire with `d = ℓ ≤ 100` the maximal rate is `((√5 − 2)/2)² ≈ 0.013932`, so
+  a first-derivative readout needs `n ≥ 72`.
+
+## 3. Padded injective lifts (Q3)
+
+**Common parameters.** Sites `(0,0)` and `(100,0)`, an alphabet `A` of size `m`, `X = A × A`, all
+signs `+1`, and
+
+```text
+ℓ = d = g = h = 100,   θ = 1/100,   w = 100·log₂ m,
+B = max{100, ⌈log₂ max(m², |I|, N²)⌉}.
+```
+
+The rate condition reads `2dθ + 400√θ = 42 ≤ g/2 = 50`, `Width L.supp 100` holds with equality,
+and every matrix on the wire layout costs at most `w`, so `hexpensive` holds. On a wire, cheapness
+at `w − g` is exactly `rank ≤ m/2`.
+
+**Root-degree atom.** `I = Q ⊕ P ⊕ {1}` and `m = max{2(|Q|+2), |P|+1}`. Each `q ∈ Q` is read once
+on the diagonal and the unit `u` on all remaining diagonal positions; row one reads each `p ∈ P` at
+least once off the diagonal, and every other off-diagonal position reads a fixed `p₀`. The target
+is `Y_Q = Y_u = 1`, `Y_P = 0`. The lifted base is `J + diag(δ)`, where `J` is the all-ones matrix
+and `δ_q = σ(q^{1/r}) − 2` at the `q`-positions and `0` elsewhere, so
+
+```latex
+\operatorname{rank} E(\sigma\circ a)=1+\#\{q\in Q:q\neq 2^r\},
+\qquad
+\pi\bigl(E(\sigma\circ a)\bigr)=100\log_2\bigl(1+\#\{q\in Q:q\neq 2^r\}\bigr)\le w-g .
+```
+
+Here `σ(q^{1/r}) = 2` holds exactly for `q = 2^r`, because the chosen radical is positive and `2`
+is rational. The lifted direction has rank `m`, so its price is exactly `w`.
+
+**Prime-power atom.** `I = Chars(N) × {0,…,N} × {base, dir}`; the base is `A_χ(r)` on its own tag
+and `0` on the other, the direction `conj B_χ(s)` on its own tag and `0` elsewhere. With
+`S = supp(a)`, `k = |S|`, `D_b = supp(b)`, `l = |D_b|` and two distinct common zeros `z₀, z₁` (for
+instance the two tags at argument `0` for the principal character), take `m = max{2, 2k, |I|+1}`:
+each element of `S` once on the diagonal, `z₀` at all remaining diagonal positions, the `l`
+direction labels at `(j, j+1)` for `1 ≤ j ≤ l`, every still unread letter once in a free
+off-diagonal position, and `z₁` in the rest; `Y = 1` on `S ∪ {z₀}` and `0` elsewhere. Then, in
+every conjugate,
+
+```latex
+\pi(Ea)=100\log_2 k\ \le\ w-g,
+\qquad
+\pi(Eb)=100\log_2 l\ \le\ w ,
+```
+
+with a zero rank read as price `−∞`.
+
+**Where the saving comes from.** The lift's freedom is exactly this: coordinates with `Y ≠ 0` may
+be read only on the diagonal, coordinates with `Y = 0` only off it (or anywhere with sign `0`).
+The constructions make the lifted base a low-rank matrix — `J` plus a sparse diagonal correction,
+or a diagonal matrix — and the padding makes the threshold `m/2` exceed that rank.
+
+## 4. Conjugation invariance (Q5)
+
+**Transport of witnesses.** Let `τ` be a field automorphism of `ℂ`. In a `Supply` witness
+`W.layout.Res (W.tensor ℂ) L T`, apply `τ` to the scalar and to every site-local kernel. The wire
+tensor has entries `0` and `1`, which `τ` fixes; the cost, the summand count and all budget
+comparisons are real and unchanged; finite sums and products commute with `τ`. The same network
+therefore supplies `τ ∘ T` at the same cost, and the same holds for `ShortSupply`. Applying `τ⁻¹`
+gives
+
+```latex
+\mathrm{TP}(L,T,p)\quad\Longleftrightarrow\quad \mathrm{TP}(L,\tau T,p).
+```
+
+Hence one embedding suffices for the price, and purity, every flattening rank, tensor rank, zeros
+and the number of distinct coordinate values are invariant. Absolute values are not: the house
+bound remains a separate obligation.
+
+**The correct cyclotomic field.** Character values lie in `ℚ(ζ_e)`, where `e` is the exponent of
+`(ℤ/N)^×` (or `ord χ` for a single character), not necessarily in `ℚ(ζ_N)`. Modulo `10` the unit
+`3` generates a group of order `4`, a character can send it to `i`, and `i ∉ ℚ(ζ_10) = ℚ(ζ_5)`. The
+orbit is `χ ↦ χ^k`, `k ∈ (ℤ/e)^×`; a vector indexed by all characters undergoes one simultaneous
+permutation.
+
+**Radicals.** An embedding sends `α_j − 1` to `ζ_r^{k_j} α_j − 1`. For an individual prime all `r`
+choices occur (Eisenstein); for a perfect power there are fewer. Above a fixed
+`σ_b : ζ_r ↦ ζ_r^b` the orbit is characterized by `ζ_r^{k·v} = σ_b(α^v)/α^v` for every `v` with
+`α^v ∈ ℚ(ζ_r)`.
+
+**Laurent parameters.** `τ` sends the lift at `t` to the conjugate lift at `τ(t)`, so the
+*uniform* Laurent price over all `t ≠ 0` is invariant, as is evaluation at `t = 1`. A fixed
+algebraic parameter need not be: at `t = i` the matrix `[[1, tα], [1, 1]]` has rank `1` for
+`α = −i` and rank `2` for `α = i`. Site-additive degrees make all nonzero parameters equivalent by
+local scalings; for algebraic inputs, testing one transcendental parameter suffices, and
+closedness of the price sublevel extends the bound to all nonzero parameters.
+
+## 5. The cheap locus and the bridge (Q4)
+
+**(a) An exact support test.** Fix the allowed words `Ω ⊆ I^n` and `s = ⌊θn⌋`, and let `𝒱` be the
+complex span of `splitPower(n,j,a,b)|_Ω` over `a ∈ cheapBase`, `b ∈ cheapDir` and `0 ≤ j ≤ s`. A
+supported integral functional with all pair vanishings and `F(Y) ≠ 0` exists — ignoring the
+coefficient bound — exactly when `Y^{⊗n}|_Ω ∉ 𝒱`. Necessity is immediate; for sufficiency one
+solves the finite linear system over a number field, averages over its Galois group and clears
+denominators.
+
+**(b) What the padded families force.** In the root padding, with `y = 1` and `u = 1` the lifted
+matrix is `J + diag(a'(q) − 1)`, of rank at most `|Q| + 1`, so `cheapBase` contains every integral
+atom of the required house with `a'(p) = 1` for all `p ∈ P` and `a'(1) = 1`. Order-zero vanishing
+forces the sum of `f` over the words with each fixed `Q`-multiset to vanish; for a bridge-supported
+probe this is `M·1 = 0`, and at order `≥ 1` it is `M = 0`. Independently, the padded target has
+`Y_P = 0`, so `F(Y) = 0` for every bridge-supported probe even at order zero. In the prime-power
+padding, each multiset entirely in `S` has zero permutation sum; for shorter multisets one sets the
+outside coordinates to `1`, and the resulting slice is `J` plus `k` diagonal corrections, which is
+cheap only with the slack `k + 1 ≤ m/2`.
+
+**(c) The obstruction, independent of padding.** In any entry-lift instance, let `a` be a cheap
+base with `a_u ≠ 0`, and let the allowed words be one `Q` letter, one `P` letter and `n − 2`
+copies of `u`. The target `Y`, with its unread coordinates replaced by roots of unity, is an
+integral atom of house at most `1` whose lift is the lifted target, hence a cheap direction at
+`w ≤ w + d`. For a functional `f` on the bridge support, `F(z) = u^{n−2} R(z)` with `R` homogeneous
+quadratic, and
+
+```latex
+F(a+tY)=(a_u+tY_u)^{n-2}\bigl(R(a)+t\,D_YR(a)+t^2R(Y)\bigr).
+```
+
+Vanishing through order `2` gives `R(a) = 0`, then `D_YR(a) = 0`, then `a_u^{n−2}R(Y) = 0`; hence
+`R(Y) = 0` and `F(Y) = 0`, contradicting `splitDot f 0 Y Y ≠ 0`. Interpolation over the unread
+coordinates, which are free roots of unity, carries the conclusion back to the original `Y`. The
+same argument works with any homogeneous quadratic in place of the bilinear form, and with
+`F = u^{n−c}R_c` once the tested order is at least `c`. For a Laurent lift the target direction
+must qualify uniformly in the nonzero parameter; a leading-target condition alone does not give
+this.
+
+**(d) Why the tested order is at least `2`.** In the padded instances the direction costs `w`, so
+a word with `j` direction legs and `n − j` base legs costs `nw − (n − j)g`, and the `C(n,j)` words
+of the `j`-th split power cost at most `nw − (n − j)g + 100·log₂ C(n,j)` by `TP.sum_finset` with
+the width `100`. The rate condition and `d ≥ g` give `(n/2 − 2)g ≥ 400√n` in the first-derivative
+regime `θn ≥ 1`, while `100·log₂ C(n,2) ≤ 200·log₂ n`; hence the `j = 2` split power is cheap at
+`n(w − g/2)` as well, and the `Probe` interface tests orders `0`, `1` and `2` even when `θn = 1`.
+
+**(e) Order one already suffices at the root-degree base.** For `r ≥ 2` and distinct prime labels,
+orders `0` and `1` give `a_QᵀMY_P + Y_QᵀM1 = 0`. The numbers `1` and `q^{1/r} − 1` are
+`ℚ`-linearly independent, so `MY_P = 0` and the target is not separated.
+
+**(f) Boundary.** At order zero (`θ = 0`) a faithful root example with a bridge-supported
+functional exists for the pair conditions. With a *zero* filler the obstruction disappears, but
+then `F(a + tb)` vanishes to order `n − 2` at the cheap base and the first-derivative readout is
+zero.
+
+**Relation to MA15 and MA16.** MA15 kills the format-prescribed character probe through the full
+perturbation family, and MA16 reduces probe compatibility to the proximity obligation and refutes
+the package at `N = 20` under the gain budget. The obstruction of (c)–(d) is of a third kind: it
+uses only the existence of a cheap base with nonzero filler and the fact that the target direction
+is itself a cheap direction, and it needs no size or budget hypothesis.
+
+## 6. Proximity at the chosen place (Q6)
+
+**Product formula.** If `a₀` and `a_G` are both integral of house at most `2^B` and
+`e = a_G − a₀ ≠ 0`, then for each nonzero coordinate difference, with `d_i = [ℚ(e_i) : ℚ]`,
+
+```latex
+2^{-(B+1)(d_i-1)}\ \le\ |e_i|\ \le\ e^{H-P},
+\qquad
+P\ \le\ H+(B+1)(d_i-1)\ln 2 .
+```
+
+With the budget `C/Δ ≤ P` (`C = D+F+4+H`, `Δ = θ' − θ`), each such degree must be at least
+`1 + (C/Δ − H)/((B+1)·ln 2)`; a nonzero rational integral error forces `P ≤ H`. A common cyclotomic
+field bounds `d_i` by `φ(e)`; a house bound alone bounds nothing.
+
+**Directions.** The local estimate needs the vanishing through `θ'n` at `a₀` in *every* direction
+`b + t·e` covered by its hypothesis; a single admissible `b` does not imply it. On a wire all
+directions follow by interpolation in the direction coordinates, and for each `j`, `j + 1` distinct
+parameters suffice.
+
+**Fixed point.** If `a_G ∉ V_{w−g}`, closedness gives a positive distance. On the padded wire, with
+`M_G = E a_G` and `R = ⌊m/2⌋`, every admissible approximation satisfies
+
+```latex
+s_{R+1}(M_G)\ \le\ \lVert M_G-Ea_0\rVert_{\mathrm{op}}
+\ \le\ \lVert M_G-Ea_0\rVert_{\mathrm{Frob}}\ \le\ m\,e^{H-P},
+```
+
+so a positive `s_{R+1}` forces `P ≤ H + ln(m/s_{R+1})`; for `a_G = Y` this is `P ≤ H + ln m`.
+
+**Moving points.** Thinness of the cheap locus and the grid obstruction alone give no uniform
+separation. With `a_G = a₀ + (ζ_M − 1)Y` the perturbation has house at most `2` and size at most
+`2π/M` at the chosen place, while the lifted determinant is a monic polynomial in `ζ_M − 1`, so all
+sufficiently large `M` give full rank. For these moving examples the pair conditions can be met:
+with `n = km + b`, `F_n(z) = det(Ez)^k z_i^b` and `Y_i = 1` vanishes to order at least
+`k(m − R) > n/100` on the rank locus in all directions, `F_n(Y) = 1`, and the coefficients per
+representative word are at most `(m!)^k ≤ m^n`, inside the assembler's bound.
+
+**Not settled.** The question supplied no coordinates for a fixed `a_G` and no numerical budget for
+that point; nothing here decides the proximity obligation for the actual Goldbach atom.
+
+## 7. Corrections to `ATG.questions.md`
+
+The question file carries three inaccuracies; it is left unedited.
+
+1. **Faithfulness.** "The lift is faithful (`row` surjective)" is too weak: for each raw letter `i`
+   there must be a position `x` with `row(x) = i` and `|sign(x)| = 1`. Otherwise the corresponding
+   basis vector is killed by the lift.
+2. **Cyclotomic field.** The coordinates need not lie in `ℚ(ζ_N)`; see §4.
+3. **§5.8, prime-power padding.** The constraint for multisets of size `< n` needs the second slice
+   and the slack `k + 1 ≤ m/2`. Without the slack it can fail: at `m = 2k` the principal minor on
+   the `k` active positions and one spare vanishes on every cheap base but restricts on the slice
+   to `∏_{i∈S}(z_i − 1)`, which separates the target. Such sizes occur, for example, at `N = 64`,
+   `U = 2`, where the coordinates `r = 7, 9` are nonzero for all `32` characters and the recomputed
+   support size is `k = 153`.
+
+## 8. Verification and scope
+
+* **Source.** `ATG-solutions.md` / `ATG-solutions.pdf` (17 sections, paper-level; the document
+  states that it contains no Lean kernel check). The question is `ATG.questions.md`.
+* **Independently re-derived here.** The automorphism invariance of `TP` (§4); the wire price
+  formula in both directions (§2); the order-`0/1/2` expansion behind the obstruction of §5(c); the
+  order-`2` price inequality of §5(d); the root-degree rank computation of §3.
+* **Numerical checks.** Three-site example: prefix ranks `3` and `3`, entropy `1.5` on both cuts,
+  `C(T) = 2·log₂ 3 ≈ 3.1699` against the price bound `3`. `N = 64`, `U = 2`: `k = 153`, with `r = 7`
+  and `r = 9` nonzero for all `32` characters.
+* **Kernel-checked inputs already in this repository.** `ma11b3a_smoke.lean` (negative-price
+  rigidity, zero atom, singleton atom, a realizable instance with `w − g < 0`),
+  `ma11b3b_rank_cut.lean` (cut factorization and `not_tp_gridT` on the two-letter unit wire),
+  `ma2_house.lean` (the MA2.1 house bounds).
+* **Kernel-checked outside this repository.** The constant-lift trivialization and the wire upper
+  bound (a product of a site-`s` and a site-`t` function is pure; a sum of `|I|` such products
+  costs `dist s t · bits I`; every tensor on the wire layout costs at most `w`) were checked
+  against the library's own definitions in a scratch file. They are not added as files here.
+* **Not claimed.** No Type-II estimate: a proof of `TP`-cheapness cannot close the Type-II estimate
+  directly (§1.6). Nothing about the uniform thresholds or the principal character; no statement
+  about the prime-power *bridge*, whose polarization node `signed-bridge` is dead (MA16 §8); no
+  formalization of the padded constructions.
+
+## 9. Resulting status
+
+```text
+Character-atom model (MA2)
+├── house-bounds          Uniform all-conjugates house bounds             verified (MA2.1)
+├── tp-cheapness          All-conjugates TP-cheapness at w−g and w+d      price question answered (MA17);
+│                        open as an obligation toward Type-II: the cheap locus so created rules
+│                        out a bridge-supported probe, and a proof of TP-cheapness cannot close
+│                        Type-II directly
+├── signed-bridge         Shared-character polarization / signed bridge    dead, unchanged
+├── rank-one-hvan         Full perturbation-family vanishing at θ'         closed (MA15)
+└── probe-compatibility   Compatibility with the assembler's probe         closed (MA16)
+```
+
+`ATG.json` and `ATG.html` are not re-synchronized by this milestone: the node `tp-cheapness` still
+reads `unstarted` there. The status change to record is the one displayed above — the price
+question answered, the node **not** closed as a route to Type-II — with the scope qualifiers of
+§1.6, §5 and §6.
+
+---
+
+# MA18 — independent audit of `ATG-bridge.tex` / `ATG-bridge.pdf`: all five conditions hold as written, and no mathematical error was found
+
+**Milestone type:** independent paper-level mathematical audit of an external construction document.
+No new Lean declaration, kernel-checked statement, numerical claim or Type-II estimate is introduced.
+The audit re-derives the load-bearing steps from the definitions reproduced in `ATG.constructions.md`
+§2, reruns every displayed constant, and checks the document's reading of the framework against the
+library sources in this repository. `ATG-bridge.tex` and `ATG-bridge.pdf` are the same document
+(confirmed by extracting the PDF text against the source); the audit reads the source.
+
+## 1. Verdict
+
+`ATG-bridge.tex` is **sound as written**. No false computation, no false structural claim, and no gap
+affecting a conclusion was found. The central assertion holds: the tuple of §01 satisfies all five
+conditions of `ATG.constructions.md` §5 — with Condition 3 in its *limiting* form — while
+`|T^×(20)| = 2.6344 > 2 = εN`. The written conditions therefore do not imply the arithmetic estimate
+in the limiting-bridge case, and the document's account of why (§04, §05) is correct. Five
+imprecisions are recorded in §3; none of them changes a displayed inequality or a conclusion.
+
+## 2. What was checked and confirmed
+
+**Arithmetic and readout.** `U = ⌊20^{1/5}⌋ = 1`; the only surviving pair is `(m,n) = (3,3)`;
+`a_3 = μ(3) = −1`; `T^×(20) = −ln 3 · ln 11 = −2.6343572136…`; `φ(20) = 8`; `C = 33·32·8 = 8448`;
+`|T^×(20)| > 2 = εN` because `ln 3 > 1` and `ln 11 > 2`. `|supp f| = 33·32 = 1056`, and
+
+```latex
+\operatorname{splitDot}(f,1,a_r,b_r)=-8\cdot1056\cdot\alpha_r^{32}\beta_r
+   =-C\,(3^{1/r}-1)(11^{1/r}-1),
+\qquad
+\lim_{r\to\infty}\frac{r^2}{C}\operatorname{splitDot}(f,1,a_r,b_r)=-\ln 3\,\ln 11 .
+```
+
+The exponent `32` is right: `a_r` carries `α_r` on **both** `u` and `q`, so 31 fillers plus the
+`q`-slot give `α_r^{32}`. The limit was checked to 12 digits.
+
+**Condition 1 (atom).** `(X^{32}+1)^r − 3` and `(X+1)^r − 11` are monic with integer coefficients and
+annihilate `α_r`, `β_r`; every conjugate satisfies `|σα_r|^{32} ≤ 1+3^{1/r} ≤ 4` and `|σβ_r| ≤ 12`, so
+all house bounds hold against `2^B = 2^{100}`; `card I = 4`, `card X = 2^{14} ≤ 2^{100}`, `100 ≤ B`.
+
+**Condition 2 (price).** `M(Y) = I_{128}` is the wire indicator, so `IsTarget` gives price
+`100·log₂ 128 = 700 = w`. The nonzero matrices `M(a₀)`, `M(b_r)`, `M(a_r)` have ranks `1, 1, 128` and
+prices `0, 0, 700` in every embedding (`σ(α_r) ≠ 0`, since `(X^{32}+1)^r − 3` has no zero root). The
+lift is injective with nonzero signs, every matrix on the wire costs at most `700`, giving
+`w+d = w+h = 1300`, and `Width L.supp 100` holds by `width_pair`.
+
+**Hypotheses of `Multiplicity.lift`.** `0 < g = d = h = 600`, `1 ≤ d`, `0 ≤ θ = 1/8 ≤ 1/2`, and the rate
+test `2dθ + 400√θ = 150 + 100√2 = 291.4214 < 300 = g/2`; `B ≥ 100`, `card I, card X ≤ 2^B`.
+
+**Condition 3 (bridge).** `F(x) = −C x_u^{31}x_qx_p` and `F(Y) = −8448 ≠ 0`. For every cheap
+`x = (0,s,t,0)` and **every** direction `v`, `F(x+λv)` is divisible by `λ^{31}`, so orders `0…30`
+vanish in every direction — covering `⌊θn⌋ = 4`, the order-2 test along the target direction, and the
+whole perturbation family. `F(a₀+λY) = −Cλ^{32}(1+λ)` exactly. The height `8 = e^{Fn}` is below
+`2^{10^6·B·h·n/g}`.
+
+**The stronger tensor test (full `Probe.annihilate`).** `VᵀM(x)V = 2x_u I_{63}` holds exactly, with
+`VᵀV = 2I_{63}` and `VᵀSV = 0`. The compression of the letterwise lift of `Z` is
+`2^{31}Z(i)I_{63^{31}}` for `i ∈ supp f`; this was checked densely on scaled models (alphabet 8 with
+3 fillers, alphabet 4 with 3 fillers, and a signed §06 variant), and in each case only the designated
+word survives. The grouped rank cap is `2^{n(w−g/2)/100} = 2^{132} = 16^{33}`, and
+`63^{31} = 2^{185.30} > 2^{132}`.
+
+**Condition 4 (cheap locus).** `rank S = 128 ≥ 64`; `x_z ≠ 0` forces `rank M(x) ≥ 32 > 2`; `x_z = 0`
+with `x_u ≠ 0` forces `rank ≥ 126 > 2`; so the cheap base locus is exactly `{(0,s,t,0)}`. It contains
+`a₀`, excludes `a_r`, and misses every full product grid of side `≥ 2` because the `u`-fibre is `{0}`.
+The affine-subspace obstruction of `ATG.constructions.md` §5(4) needs `a_{0,u} ≠ 0` and does not apply.
+
+**Condition 5 (proximity and budget).** `‖a_r − a₀‖_∞ = α_r = e^{H−P_r}`;
+`P_min = (33·102 + 3 + 31 − 4) ln 2 = 3396 ln 2`; `α_r^{32} = 3^{1/r} − 1 ≤ 2/r` for every `r ≥ 1`;
+so `r ≥ 2^{1+32(3396−100)} = 2^{105473}` suffices.
+
+**Internal derivations.** §02's wire price formula `ℓ·log₂ rank` (cut factorization, then
+`ShortSupply` with Kronecker powers: `R^k ≤ 2^{ηk}2^{(p+η)k/ℓ}`); §03's exponent — with `θ'n = 30` and
+readout `j = 1`, `(θ'−θ)n = 29`, and `P_r = H + (1/32)ln r + O(1)`, `norm_splitDot_step` gives a
+scaled bound `≍ r^{2−29/32} = r^{1.09375}` (measured `1.09375`), so the decay argument of
+`ATG.constructions.md` §5(3)(iii) does not apply; §04's `|L|/C_N ≤ 2^{n−2}e^{K−P}/φ(N)` (telescoping,
+`n(n−1)` direction/difference pairs), the boxed `(*)`, and the price bound
+`n(w−g)+jg+100log₂C(n,j) ≤ n(w−g/2)` for `j = 1, 2`; §05's `|L| ≤ ne^{K−(n−3)P}` and
+`|sL|/C_N ≤ εN e^{−(n−4)P}/((n−1)2^{n−2}) → 0` uniformly for `n ≥ 5`, the wire version
+`|L| ≤ n2^{n−1}e^{K−2P}`, and the rates `P ≤ (2/(n−2))ln r + O(1)` and `P ≤ (ln r)/32 + O(1)`;
+§06's `(w−g)/100 = log₂ J` and `2^{(w−g/2)/100} = 8J^{3/2}` (both exact), `⌊(m−J)/2⌋ ≥ 31J²`,
+`(31J²)^{31} > (8J^{3/2})^{33}`, the four limits, and `r²L_r/C_N → T_M` (checked on a multi-entry `M`
+with signs).
+
+## 3. Imprecisions found (none affects a conclusion)
+
+1. **§04, "The house assumption on `a₀` even permits dropping the factor `2^{n−2}`."** The telescoping
+   leaves slots holding either `a` or `a₀`, so dropping the factor needs the house bound on **both**,
+   not on `a₀` alone. Both are Condition 1 hypotheses, so the displayed inequality and everything
+   downstream are unaffected; the corrected statement gives `|L| ≤ n(n−1)e^{K−P}`.
+2. **§06, "The normalization issue persists for this entire family."** This presumes `T_M ≠ 0`. For an
+   arbitrary nonzero integer matrix `M`, `Σ M_{qp} ln q · ln p ≠ 0` is not known unconditionally — it is
+   a degree-2 relation among logarithms, beyond Baker's theorem. The arithmetic instance is fine:
+   `T^×(20) = −2.6344 ≠ 0`.
+3. **§02, the price formula "including its powers grouped by site".** This is asserted in a
+   parenthetical; only the single two-site matrix case is proved. The extension is true and tight: the
+   33-fold wire indicator has grouped rank `128^{33} = 2^{231}` and price `33·700 = 23100`.
+4. **§06, the compression size `⌊(m−J)/2⌋`.** This presumes the `m−J` copies of `x_u` occupy the first
+   `m−J` diagonal positions, as in §01's layout. It is a free choice of the construction but is not
+   stated.
+5. **§03, "fix a supported word `i`".** The formula `2^{31}Z(i)I_{63^{31}}` holds for words in `supp f`
+   (one `q`, one `p`, 31 `u`, no `z`); for a word containing `z` the compression is `0` because
+   `VᵀSV = 0`, and for a different number of fillers it is `2^{#u}I_{63^{#u}}`. Only `supp f` is needed
+   for the annihilation clause, so the conclusion stands.
+
+A convention to keep in mind when comparing with the question file: the document's limit is
+`lim (r²/C)·L_r = T^×(20)`, whereas `ATG.constructions.md` §5(3)(ii) writes `T^× = lim r²·splitDot`
+with no prefactor. The document flags this and supplies the fix `β_r ↦ 11^{1/(Cr)} − 1`, which
+preserves the price, house and proximity checks.
+
+## 4. Framework reading, checked against the library in this repository
+
+The document's use of the framework matches the sources symbol for symbol:
+
+* `Transcendence/src/OAI/NumberTheory/Transcendence/Tensor/Dual/SplitPower.lean` — `splitPower`,
+  `splitDot`, `PairVanishes` as used.
+* `.../Probe.lean` — the `Probe` structure; `f` carries no symmetry requirement.
+* `.../Multiplicity.lean` — `cheapTest`, `cheap_split`, `pair_vanishes`, and `eventually_probe`, whose
+  conclusion is `Probe I Y (cheapTest L E w g) (B+1) (10^6*B*h/g)`, matching the document's height
+  remark.
+* `.../SplitPowerLocal.lean` — `norm_splitDot_step` is exactly
+  `‖splitDot f j a b‖ ≤ exp((c(D+F+4)+H−(θ'−θ)P)·n)` with
+  `hvan : 0 < P → ∀ t, PairVanishes f θ' (a−e) (b + t•e)`, so the document's use (`c = 1`,
+  `(θ'−θ)n = 29`, perturbation family) is the library's own statement.
+
+One genuine improvement over the library is worth recording: §04 charges only `g` per directional
+slot, because it pairs the cheap base with the **target** direction (price `≤ w`) rather than with a
+cheap direction at `w+d` — the library's `cheap_split` charges `2d`. That is what makes the order-2
+test available at first-order eligibility (`1 ≤ θn` with `⌊θn⌋ = 1`).
+
+## 5. Verification method and scope
+
+* **Independently re-derived here.** The readout and its limit; the wire price formula in both
+  directions, including the `ShortSupply` step; the cheap-locus rank computation; the compression
+  identity `VᵀM(x)V = 2x_u I_{63}`; the `norm_splitDot_step` exponent; the §04 budget algebra; the §05
+  theorem bounds; the §06 parameter and limit calculations.
+* **Numerical checks (scratch, not added as files).** `/tmp/opencode/check_bridge.py`,
+  `check_bridge2.py`, `check_compression2.py`: rank of `S`, the 64 row differences, the compression
+  identity on scaled models, the rank comparison, the budget constants, the rate condition, and the
+  §06 limits at `s_r = 2^k` with `r = s_r^{32}`.
+* **Cross-checked against the library.** The four files listed in §4, read directly.
+* **Not claimed.** No Type-II estimate; no statement about `rawTypeII N = o(N)`; no formalization of
+  the construction; no claim that the five conditions are unsatisfiable in the *exact*-bridge case.
+  The document's own scope is respected: it gives a counterexample to the implication in the
+  limiting-bridge case and "no asymptotic bound on `rawTypeII N`".
+
+## 6. Resulting status
+
+```text
+ATG-bridge.tex / ATG-bridge.pdf (external construction document)
+├── example satisfies Conditions 1–5 as written          verified (MA18), limiting form of Condition 3
+├── full Probe.annihilate via the 63-compression          verified (MA18), paper-level
+├── five conditions ⇒ |T^×(N)| ≤ εN                       refuted in the limiting-bridge case (MA18)
+└── exact-bridge case                                     untouched; no example either way
+```
+
+No node of the status tree in MA17 §9 changes: this milestone audits an external document and adds no
+new route. `ATG.json` and `ATG.html` are not re-synchronized by this documentation-only audit, and no
+production module, trusted import list or platform catalogue was changed.

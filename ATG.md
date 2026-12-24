@@ -7580,3 +7580,101 @@ Pressure/Sector route
 `ATG.json` gains the four nodes of §6 under `pressure-goldbach-bridge`, whose summary now records that
 the ATG Condition-1 obstruction does not apply. No production module, trusted import list or platform
 catalogue was changed.
+
+> **Status update (MA20.1):** the bare explicit `Graded` encoding and its sector support for
+> `pressure-literal-encoding` are now kernel-checked in `ma20_literal_encoding.lean`; see MA20.1.
+> The absolute value, pressure calculation, and final assembly items 160–162 are unchanged.
+
+---
+
+# MA20.1 — Item 159: explicit `Graded` array for the literal character atom and its sector support
+
+**Milestone type:** Lean formalization of the bare explicit `Graded` array and its exact sector support
+for `pressure-literal-encoding` (Item 159). The file `ma20_literal_encoding.lean` (namespace
+`B1B1Port.MA20`, Lean 4.36.0 with the pinned Mathlib and the existing `Pressure/Sector` library,
+zero `sorry`, axioms only the usual `propext`, `Classical.choice`, `Quot.sound`) is checked with
+`lake env lean ma20_literal_encoding.lean`. No new pressure bound, absolute value, rate estimate, or
+Type-II conclusion is claimed.
+
+## 1. The explicit array
+
+Let `Chars(N)` be `DirichletCharacter ℂ N` and write the literal atom index as
+
+```text
+CharAtomIdx N = Option (DirichletCharacter ℂ N) = Chars(N) ⊕ {1},
+```
+
+with `none` representing the unit coordinate `1`. In the `Graded K L X I` vocabulary of
+`Pressure/Sector/Defs.lean`, the atom index is used as the **label leg** `L` (the first index of
+`coeff`), and the two sides are separated by the two degree axes `X = Unit` and `I = Unit`:
+
+```text
+baseDeg = (Finsupp.single () 1, 0) : Deg Unit Unit,
+dirDeg  = (0, Finsupp.single () 1) : Deg Unit Unit.
+```
+
+The explicit array `literalCharArray U N : Graded ℂ (CharAtomIdx N) Unit Unit` is defined by
+
+```text
+label := ⊥,
+row   := fun _ => 0,
+tap   := fun _ => 0,
+score := 0,
+coeff l d :=
+  if d = baseDeg then bridgeA U N l
+  else if d = dirDeg then bridgeB N l
+  else 0.
+```
+
+Here `bridgeA U N` and `bridgeB N` are exactly the MA10 functions (`ma10_bridge.lean`):
+`bridgeA U N (some χ) = D_χ`, `bridgeA U N none = 1`, `bridgeB N (some χ) = conj(P_χ)`,
+and `bridgeB N none = 0`. Thus `coeff(χ, baseDeg) = D_χ`, `coeff(1, baseDeg) = 1`,
+`coeff(χ, dirDeg) = conj(P_χ)`, and `coeff(1, dirDeg) = 0`.
+
+## 2. Kernel-checked support statements
+
+The declarations in `ma20_literal_encoding.lean` prove:
+
+* `literalCharArray_base` and `literalCharArray_dir`: the two nonzero degree values of
+  `coeff` are exactly `bridgeA U N l` and `bridgeB N l`;
+* `literalCharArray_support_iff`: for every label `l` and degree `d`,
+
+  ```text
+  coeff l d ≠ 0 ↔
+    (d = baseDeg ∧ bridgeA U N l ≠ 0) ∨
+    (d = dirDeg  ∧ bridgeB N l ≠ 0);
+  ```
+
+* `literalCharArray_sector_iff`: for a sector `z : (Fin n → CharAtomIdx N) × Word n d`,
+
+  ```text
+  sector n d z ≠ 0 ↔
+    ∀ i, (z.2 i = baseDeg ∧ bridgeA U N (z.1 i) ≠ 0) ∨
+         (z.2 i = dirDeg  ∧ bridgeB N (z.1 i) ≠ 0);
+  ```
+
+* `literalCharArray_sector_apply`: the sector value is the explicit product of the selected
+  `bridgeA`/`bridgeB` entries;
+* `literalCharArray_sector_degree_sum`: every nonzero sector has
+  `d.1 () + d.2 () = n`, i.e. the row degree counts the base-side copies and the tap degree
+  counts the direction-side copies.
+
+## 3. Scope and what remains
+
+This closes the **bare encoding and sector-support** deliverable of Item 159: because `Graded`
+allows arbitrary `coeff : L → Deg X I → K` and arbitrary additive `score`, there is no
+encoding obstruction from integrality, house bounds, or transcendental coordinates. The present
+choice has trivial placements (`row = tap = 0`), trivial label view `⊥`, and zero score; it is
+the minimal explicit encoding, not a pressure calculation.
+
+Still open and untouched:
+
+* **`pressure-absolute-value` (Item 160):** choose the actual `v : AbsoluteValue ℂ ℝ` and the
+  resulting score/budget form;
+* **`pressure-literal-rate` (Item 161):** compute the sector cost, rate, and pressure for the
+  chosen pricing and score using the discharged `Laws`;
+* **`pressure-final-assembly` (Item 162):** connect a pressure bound to `rawTypeII N = o(N)`
+  through the exact MA10 bridge and the `R_N` decomposition.
+
+No ATG Condition 1, house, integrality, Type-II estimate, or pressure-bound claim is made by
+MA20.1.

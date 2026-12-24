@@ -2,8 +2,8 @@
   "meta": {
     "title": "ATG Path Trees",
     "subtitle": "Route status for closing RawTypeIILittleO via ATG",
-    "updated": "2026-12-22",
-    "source": "ATG.md (MA1–MA16, incl. MA2.1–MA2.2, MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma2_house.lean, ma2_target_proximity.lean, ma2_target_proximity.py, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py (flagged faulty by MA14.5: Möbius sieve stride p² gives μ(6)=−1), ATG-probes-v2.tex, ATG-probes-v2.pdf; MA14.4/MA14.5 scratch checks verify_budget.py, budget.lean, check_construction_correct.py, incidence_correct.py; MA14.6 scratch checks rowsum_check.py, brute.py, scan.py, pscan.py, stats.py, rowsign.py, window2.py, check_III.py, ma15_character_hvan.lean, ma15_character_check.py, ma15_character_numeric.py, ma15_domination_check.py, ma16_probe_compatibility.lean, ma16_probe_check.py; MA18 audit of the external construction ATG-bridge.tex / ATG-bridge.pdf (ATG.md MA18), with its kernel-checked core ma18_bridge_audit.lean and the kernel-checked §05 no-go ma18_nogo.lean",
+    "updated": "2026-12-23",
+    "source": "ATG.md (MA1–MA16, incl. MA2.1–MA2.2, MA8.1 and corrected MA7/MA8), ATG.block.md, atg_type_ii.lean, ma2_prime_power.lean, ma2_house.lean, ma2_target_proximity.lean, ma2_target_proximity.py, ma4_root_degree.lean, ma8_n2_budget.lean, ma10_bridge.lean, ma11_uniform_threshold.lean, ma11b_grid_threshold.lean, ma11b2_b4.lean, ma11b3a_smoke.lean, ma11b3b_rank_cut.lean, ma11b5_reduced_locus.lean, ma11b_principal.lean, ma12_product_probe.lean, ma13_b5b3_admissibility.lean, ma14_l4.lean, verify_l4.py, gen_n_check.py, check_real_matrix.py, incidence.py (flagged faulty by MA14.5: Möbius sieve stride p² gives μ(6)=−1), ATG-probes-v2.tex, ATG-probes-v2.pdf; MA14.4/MA14.5 scratch checks verify_budget.py, budget.lean, check_construction_correct.py, incidence_correct.py; MA14.6 scratch checks rowsum_check.py, brute.py, scan.py, pscan.py, stats.py, rowsign.py, window2.py, check_III.py, ma15_character_hvan.lean, ma15_character_check.py, ma15_character_numeric.py, ma15_domination_check.py, ma16_probe_compatibility.lean, ma16_probe_check.py; MA18 audit of the external construction ATG-bridge.tex / ATG-bridge.pdf (ATG.md MA18), with its kernel-checked core ma18_bridge_audit.lean and the kernel-checked §05 no-go ma18_nogo.lean; MA19 literature research on the bilinear Kloosterman route (Waldschmidt hal-00411315, Roy's Strong Six Exponentials, Bombieri-Friedlander-Iwaniec Lemma 1); MA20 source reading of ERH Pressure/Sector (Defs, Law, Proof, Comparison, Price/Defs)",
     "statusHelp": {
       "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
       "pending": "Work in progress or partially established; not yet proved or disproved.",
@@ -468,7 +468,7 @@
                     "status": "pending",
                     "milestone": "MA11.1 §3 · MA11.2.1 §6",
                     "evidence": "K-port arithmetic budget_absurd · conditional interpretation",
-                    "summary": "Proximity computations survive with hypotheses: Branch A P≤2H−log|T^×|, Branch B P≤H; Δ≤1/2 comes from the current assembler's order bound, not abstract norm_splitDot_step alone. Correct inequalities are lower bounds on R: R≥B·τ^(nΔ) (Branch A) and R≥B (Branch B or P=0). MA11's replacement of R by a smaller quantity B·max(1,τ^(nΔ)) is invalid and withdrawn, as is the universal no-target conclusion. budget_absurd proves B>C for n≥4, 0<ε≤1 under its totient hypotheses: Branch B or P=0 and Branch A with τ≥1 cannot deliver the target; Branch A with 0<τ<1 and nΔ>0 has no fixed-N contradiction. Surviving statement: conditional obstruction for the existing Archimedean estimate in the nondegenerate regime.",
+                    "summary": "Proximity computations survive with hypotheses: Branch A P≤2H−log|T^×|, Branch B P≤H; Δ≤1/2 comes from the current assembler's order bound, not abstract norm_splitDot_step alone. Correct inequalities are lower bounds on R: R≥B·τ^(nΔ) (Branch A) and R≥B (Branch B or P=0). MA11's replacement of R by a smaller quantity B·max(1,τ^(nΔ)) is invalid and withdrawn, as is the universal no-target conclusion. budget_absurd proves B>C for n≥4, 0<ε≤1 under its totient hypotheses: Branch B or P=0 and Branch A with τ≥1 cannot deliver the target; Branch A with 0<τ<1 and nΔ>0 has no fixed-N contradiction. Surviving statement: conditional obstruction for the existing Archimedean estimate in the nondegenerate regime. MA18 adds the sharp form of the budget the framework's own estimate needs. With |L| ≤ n·e^{K−(n−3)P} (single-filler support, a₀u = 0) the estimate |s|·|L|/C_N ≤ εN follows as soon as P ≥ (K + ln(|s|/(ε·N·(n−1)·φ(N))))/(n−3); on a wire with the full probe (|L| ≤ n·2^(n−1)·e^{K−2P}) as soon as P ≥ (K + (n−1)·ln 2 + ln(|s|/(ε·N·(n−1)·φ(N))))/2, where K = n(D+F+H) and C_N = n(n−1)φ(N). Both are weaker than ATG-bridge.tex's boxed (*) = K + (n−2)·ln 2 + ln(|s|/(ε·N·φ(N))), under which §05 proves s·L/C_N → 0; the written Condition-5 budget contains no |s| at all, which is what the MA18 counterexample exploits. The sharp form is a derived observation, not stated in the source document, and should be checked before use.",
                     "tags": [
                       "conditional",
                       "budget obstruction",
@@ -1395,8 +1395,8 @@
                 "label": "Logarithmic algebraic independence shortcut",
                 "status": "unstarted",
                 "milestone": "MA3 §8 · MA18",
-                "evidence": "Not currently available",
-                "summary": "Logarithmic algebraic independence is not currently available for the required objects. MA18 records two places where this input is exactly what is missing: the exact-bridge form of Condition 3(ii), which for algebraic-integer atoms and integral f forces T^×(N) ∈ qbar (a quadratic form in logarithms of primes, beyond Baker's theorem), and the ATG-bridge.tex §06 caveat that T_M = Σ M_qp·ln q·ln p ≠ 0 is not known for an arbitrary nonzero integer matrix M.",
+                "evidence": "Not currently available · state of the art: Waldschmidt, \"Variations on the six exponentials Theorem\" (hal-00411315), Conjecture 1.1 and Consequence 1.10; Roy's Strong Six Exponentials Theorem (quoted there as Theorem 2.1)",
+                "summary": "Logarithmic algebraic independence is not currently available for the required objects. MA18 records two places where this input is exactly what is missing: the exact-bridge form of Condition 3(ii), which for algebraic-integer atoms and integral f forces T^×(N) ∈ qbar (a quadratic form in logarithms of primes, beyond Baker's theorem), and the ATG-bridge.tex §06 caveat that T_M = Σ M_qp·ln q·ln p ≠ 0 is not known for an arbitrary nonzero integer matrix M. State of the art, researched 2026-12-22: the needed statement is the transcendence of a quadratic form in logarithms of algebraic numbers, and it is open. Waldschmidt (hal-00411315) poses exactly the question whether λ₁₁λ₂₂ − λ₂₁λ₁₂ is transcendental for a 2×2 matrix of logarithms of algebraic numbers with independent rows and columns, and records that it follows only from the conjecture of algebraic independence of logarithms (his Conjecture 1.1); his Consequence 1.10 states λ₁₁λ₂₂ − λ₂₁λ₁₂ ∉ L̃ under that conjecture. The sharpest unconditional result in that direction is Roy's Strong Six Exponentials Theorem: a 2×3 matrix with entries in L̃ (linear combinations with algebraic coefficients of 1 and logarithms of algebraic numbers), whose rows are linearly independent over qbar and whose columns are linearly independent over qbar, has rank 2. For the single-product case T^×(20) = −ln 3·ln 11 the question is the algebraic independence of two logarithms, which is the weak Schanuel conjecture and is not known; under Schanuel, log 2 and log 3 are algebraically independent, hence (log 2)(log 3) is transcendental. This node is therefore not a missing lemma but a famous open conjecture, and the exact-bridge route is blocked at that level rather than by a gap in the framework.",
                 "tags": [
                   "open"
                 ],
@@ -1926,37 +1926,55 @@
               {
                 "id": "different-polarization",
                 "label": "Different polarization of the character correlation",
-                "status": "unstarted",
-                "summary": "Replace the current ordered-pair / root-degree polarization while retaining the signed shared-character bridge. Remains outside the current corrected MA7/MA8 conditional calculations.",
+                "status": "dead",
+                "milestone": "MA7 §4 (corrected) · MA8 §6 · MA16 §8 · MA18",
+                "evidence": "MA16 §8 (signed-bridge dead, Baker) · ATG-bridge.tex §05 (audited in ATG.md MA18)",
+                "summary": "Replace the current ordered-pair / root-degree polarization while retaining the signed shared-character bridge. Two independent closures. (1) The polarization that turns the readout into a linear form in logarithms is already dead (MA16 §8, Baker). (2) Any polarization that retains the bridge keeps a degree-one split-power readout, and the ATG-bridge.tex §05 wire argument holds for arbitrary support, so changing which coordinates the readout pairs does not escape it: the order-1 and order-2 vanishing at a₀ come from Probe.annihilate on the cheap split powers of the cheap base and binary directions, and |L| ≤ n·2^(n−1)·e^{K−2P} follows for any support. Residue: a bridge form other than a degree-one split power (a different split-power degree or a contraction — the §05 argument is specifically about D F(a₀)[b]), which is NOT covered by §05 and is not currently a node in this tree; a non-wire geometry with 2(g+h)+100·log₂C(n,2) > n·g/2; a probe that is not the full assembler probe; or the exact-bridge form, which for algebraic atoms needs T^×(N) ∈ qbar (log-independence).",
                 "tags": [
-                  "open"
+                  "dead",
+                  "no-go",
+                  "normalized-budget no-go",
+                  "scope",
+                  "caveat"
                 ],
-                "milestone": "MA7 §4 (corrected) · MA8 §6",
-                "difficulty": 1.5,
+                "offPath": true,
+                "difficulty": 0.0,
                 "itemId": 120
               },
               {
                 "id": "extra-perturbations",
                 "label": "Perturbations on additional independent coordinates",
-                "status": "unstarted",
-                "summary": "Use more than one rank-one perturbation direction to obtain higher-order vanishing and gain. Remains outside the current corrected MA7/MA8 conditional calculations.",
+                "status": "dead",
+                "milestone": "MA7 §4 (corrected) · MA8 §6 · MA18",
+                "evidence": "ATG-bridge.tex §05 (audited in ATG.md MA18) · ma18_nogo.lean (kernel-checked estimate and budget substitution)",
+                "summary": "Use more than one rank-one perturbation direction to obtain higher-order vanishing and gain. MA18 closes this in the regime the tree uses, for the same reason as new-vanishing: the ATG-bridge.tex §05 wire argument gets its order-1 and order-2 vanishing at a₀ from Probe.annihilate applied to the cheap split powers of the cheap base and binary directions, not from the number of perturbation directions, and the resulting estimate |L| ≤ n·2^(n−1)·e^{K−2P} holds for arbitrary support. Extra perturbation directions therefore add no gain on a two-site wire with the framework's own probe, and the normalized budget still forces s·L/C_N → 0. Residue: a non-wire geometry with 2(g+h)+100·log₂C(n,2) > n·g/2, a probe that is not the full assembler probe, or the exact-bridge form.",
                 "tags": [
-                  "open"
+                  "dead",
+                  "no-go",
+                  "normalized-budget no-go",
+                  "scope",
+                  "caveat"
                 ],
-                "milestone": "MA7 §4 (corrected) · MA8 §6",
-                "difficulty": 1.5,
+                "offPath": true,
+                "difficulty": 0.0,
                 "itemId": 121
               },
               {
                 "id": "new-vanishing",
                 "label": "Genuinely different higher-order vanishing source",
-                "status": "unstarted",
-                "summary": "Find a vanishing mechanism not based on the pair-supported polynomial factorization. Remains outside the current corrected MA7/MA8 conditional calculations.",
+                "status": "dead",
+                "milestone": "MA7 §4 (corrected) · MA8 §6 · MA18",
+                "evidence": "ATG-bridge.tex §05 (audited in ATG.md MA18) · ma18_nogo.lean (kernel-checked estimate and budget substitution)",
+                "summary": "Find a vanishing mechanism not based on the pair-supported polynomial factorization. MA18 closes this in the regime the tree actually uses: the ATG-bridge.tex §05 wire argument does not use the vanishing mechanism at all. With f satisfying Probe.annihilate for the stated cheap test and Laurent degrees zero, every lifted binary direction costs at most w, so the split powers of order 1 and 2 of the cheap base and any binary direction are cheap at n(w−g/2); the probe therefore annihilates them, which kills the entire gradient and Hessian of F at a₀ by polarization. Expanding D F(a₀+e)[b] in e = a−a₀ then leaves only terms with at least two errors, giving |L| ≤ n·2^(n−1)·e^{K−2P} for ANY support, and the normalized budget turns that into s·L/C_N → 0. A different vanishing source therefore does not help on a two-site wire with the framework's own probe. Residue: a non-wire geometry with 2(g+h)+100·log₂C(n,2) > n·g/2, a probe that is not the full assembler probe (a specialized assembler annihilating only a prescribed finite family), or the exact-bridge form.",
                 "tags": [
-                  "open"
+                  "dead",
+                  "no-go",
+                  "normalized-budget no-go",
+                  "scope",
+                  "caveat"
                 ],
-                "milestone": "MA7 §4 (corrected) · MA8 §6",
-                "difficulty": 2.0,
+                "offPath": true,
+                "difficulty": 0.0,
                 "itemId": 122
               },
               {
@@ -1988,14 +2006,19 @@
               {
                 "id": "general-degrees",
                 "label": "General degrees n≥3 for the character candidate",
-                "status": "pending",
-                "milestone": "MA8 §2 · §6 (corrected)",
-                "evidence": "Open",
-                "summary": "Corrected MA8 shows format cost alone does not force n=2 because proximity gain ΔP can pay the format cost. General n≥3 character encodings remain outside the conditional n=2 calculation.",
+                "status": "dead",
+                "milestone": "MA8 §2 · §6 (corrected) · MA18",
+                "evidence": "ma18_nogo.lean (kernel-checked, Lean 4.36.0, 0 sorry): rate_forces_theta_lt_quarter, rate_forces_n_ge_five · ATG-bridge.tex §05 (audited in ATG.md MA18)",
+                "summary": "Corrected MA8 shows format cost alone does not force n=2 because proximity gain ΔP can pay the format cost, so the conditional n=2 calculation does not settle general n. MA18 settles the degree range from the other side. The rate condition 2dθ+400√θ ≤ g/2 with g ≤ d forces θ < 1/4, and a degree-one bridge readout needs 1 ≤ θ·n, so n ≥ 5 is forced by the framework's own hypotheses (kernel-checked: rate_forces_theta_lt_quarter, rate_forces_n_ge_five). That excludes n = 3 and n = 4 outright, and n ≥ 5 is exactly the range of the ATG-bridge.tex §05 no-go: for the single-filler bridge support in ANY entry-lift geometry, and for arbitrary support on a two-site wire with the full probe, a limiting bridge under the normalized budget forces s·L/C_N → 0. Residue, as for non-pair-supported: a non-filler support in a non-wire geometry with 2(g+h)+100·log₂C(n,2) > n·g/2 (small n relative to the geometry), a probe that is not the full assembler probe, or the exact-bridge form (blocked instead by log-independence).",
                 "tags": [
-                  "open"
+                  "dead",
+                  "no-go",
+                  "normalized-budget no-go",
+                  "scope",
+                  "caveat"
                 ],
-                "difficulty": 0.8,
+                "offPath": true,
+                "difficulty": 0.0,
                 "itemId": 125
               }
             ],
@@ -2047,9 +2070,60 @@
             "id": "pressure-goldbach-bridge",
             "label": "Goldbach signed-correlation bridge into Pressure/Sector",
             "status": "pending",
-            "summary": "No encoding of the shared-character Type-II correlation or its atom price/probe in this framework yet.",
+            "milestone": "MA1 §3.2 · MA20",
+            "summary": "No encoding of the shared-character Type-II correlation or its atom price/probe in this framework yet. MA20 (source reading) changes the assessment: the sector framework imposes NO integrality, house or algebraicity requirement on coefficients (a grep of Pressure/ for IsIntegral, house, IsAlgebraic returns nothing), and its budget sits on the log-valuation of multipliers via the diagonal law's score + Real.log (v u) term. So the two obstructions that closed tensor-dual are absent by construction: ATG Condition 1 (algebraic-integer atoms with house ≤ 2^B), which forces the bridge to be a limit, and the Archimedean-size budget K = n(D+F+H). The literal character atom I = Chars(N) ⊕ {1}, a(χ) = D_χ, b(χ) = conj P_χ — which fails ATG Condition 1 because its coordinates contain Λ(r) = log p — is therefore admissible, and it carries the kernel-checked EXACT bridge of MA10 (splitDot f₀ 1 a b = n(n−1)·φ(N)·T^×(N)). No limit, no multiplier, no Schanuel input for the bridge itself. Decomposed into the four nodes below.",
             "tags": [
               "open"
+            ],
+            "children": [
+              {
+                "id": "pressure-literal-encoding",
+                "label": "Encode the literal character atom as a Graded array",
+                "status": "unstarted",
+                "milestone": "MA20 §6",
+                "summary": "Encode I = Chars(N) ⊕ {1} with the MA10 coefficients as a Graded K L X I: label view, degree legs row/tap, additive score, and coeff(χ,·) = D_χ with coeff(1,·) = 1 on the base side, conj P_χ on the direction side. The sector imposes no integrality or house requirement (MA20 §3a), so the transcendental coordinates log p are admissible, and the exact MA10 bridge is available without a limit. First deliverable: the explicit Graded array and its sector support.",
+                "tags": [
+                  "open"
+                ],
+                "difficulty": 0.6,
+                "itemId": 159
+              },
+              {
+                "id": "pressure-absolute-value",
+                "label": "Choose the absolute value for the encoding",
+                "status": "unstarted",
+                "milestone": "MA20 §6",
+                "summary": "Decide which v : AbsoluteValue K ℝ the encoding uses. PlanePrice v = Price Flat.width v supports both cases (Price/Defs.lean:39 carries ultra : IsNonarchimedean v), and the budget law pays Real.log (v u), so the choice determines the score arithmetic and whether the Dwork/ArtinHasse p-adic machinery is needed. Deliverable: the choice, with the resulting score/budget form.",
+                "tags": [
+                  "open"
+                ],
+                "difficulty": 0.4,
+                "itemId": 160
+              },
+              {
+                "id": "pressure-literal-rate",
+                "label": "Sector rate and pressure of the literal encoding",
+                "status": "unstarted",
+                "milestone": "MA20 §6",
+                "summary": "Compute rate p n d = (cost + score)/n and pressure p = sup over nonzero sectors for the literal encoding, using the discharged Laws (Pressure/Sector/Proof.lean) and the verified o(N) budget half (Transform.pick/bound, Graded.count, repeat_rate). Deliverable: an explicit pressure bound, or the precise place where the calculus fails to give one.",
+                "tags": [
+                  "open"
+                ],
+                "difficulty": 1.0,
+                "itemId": 161
+              },
+              {
+                "id": "pressure-final-assembly",
+                "label": "From the pressure bound to rawTypeII N = o(N)",
+                "status": "unstarted",
+                "milestone": "MA20 §6",
+                "summary": "Connect the pressure bound of pressure-literal-rate to rawTypeII N = o(N). This connection is the real content of pressure-goldbach-bridge and is not supplied by the sector calculus alone: it needs the encoded correlation to be exactly the shared-character Type-II correlation Σ_χ χ(−1)·D_χ·conj P_χ = φ(N)·T^×(N), with rawTypeII N = T^×(N) + R_N and R_N = O_η(N^η).",
+                "tags": [
+                  "open"
+                ],
+                "difficulty": 1.5,
+                "itemId": 162
+              }
             ],
             "difficulty": 1.8,
             "itemId": 129

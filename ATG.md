@@ -7301,3 +7301,282 @@ ATG-bridge.tex / ATG-bridge.pdf (external construction document)
 No node of the status tree in MA17 §9 changes: this milestone audits an external document and adds no
 new route. `ATG.json` and `ATG.html` are not re-synchronized by this documentation-only audit, and no
 production module, trusted import list or platform catalogue was changed.
+
+---
+
+# MA19 — the bilinear Kloosterman route: a mechanism with power-saving leverage, and why the tensor-price framework is a reformulation
+
+**Milestone type:** literature research plus a derived structural observation. No new Lean declaration,
+kernel-checked statement or Type-II estimate is introduced. Two kinds of content are kept separate
+throughout: (a) **established mathematics**, cited to its source; (b) **derived observations**, computed
+here from `ATG-bridge.tex` §05 and marked as needing independent checking. Preprint claims by third
+parties are reported as such and are not relied on. Sources were located with the local `searchtool`.
+
+## 1. Verdict
+
+The bilinear Kloosterman mechanism (Deshouillers–Iwaniec, and Bombieri–Friedlander–Iwaniec's use of it)
+is a genuine alternative to the ATG tensor-price framework, and it differs from it in the one way that
+matters: it gives a **power saving for a bilinear form with arbitrary coefficients**, whereas the
+tensor-price framework's own estimate yields a budget window that is nonempty exactly when the estimate
+already holds. The parity problem is not a no-go for this mechanism (Friedlander–Iwaniec's asymptotic
+sieve broke it with a bilinear forms condition). The obstacle for our sum is therefore not conceptual:
+it is putting `rawTypeII N` into Kloosterman form with well-factorable moduli in a range where the saving
+beats the main term. That is a concrete, checkable task, and it is the recommended next step. It would
+replace the ATG framework rather than repair it, and most of the verified Lean machinery would not
+carry over.
+
+## 2. Derived observation: the tensor-price framework gives no leverage
+
+`ATG-bridge.tex` §05 gives `|L| ≤ n·e^{K−(n−3)P}` for the single-filler bridge support with `a₀u = 0`,
+where `L = splitDot f 1 a b`, `K = n(D+F+H)` and `C_N = n(n−1)φ(N)`. Solving that bound for the estimate
+we want:
+
+```latex
+\frac{|s|\,|L|}{C_N}\le\varepsilon N
+\quad\Longleftarrow\quad
+\ln s \;\le\; (n-3)P - K + \ln\!\bigl(\varepsilon N (n-1)\varphi(N)\bigr),
+```
+
+while a nonzero bridge `s·L/C_N → T^× ≠ 0` forces, from the same bound,
+
+```latex
+\ln s \;\ge\; (n-3)P - K + \ln\!\bigl(C_N|T^\times|/n\bigr) + o(1).
+```
+
+The two are compatible exactly when `|T^×| ≤ εN`. On a wire with the full probe the same computation
+with `|L| ≤ n·2^{n−1}·e^{K−2P}` gives the analogous window. So:
+
+* the framework's conditions, with the budget in the estimate's own form, **imply** the estimate;
+* the budget window is **empty whenever the estimate is false** (at `N = 20`, `ε = 1/10`: `|T^×| = 2.634 > 2`);
+* `ATG-bridge.tex`'s boxed `(*)` is `P ≥ K + (n−2)ln 2 + ln(|s|/(εNφ(N)))`, stronger by roughly a factor
+  `n−3`, so its §05 no-go uses a budget stronger than the framework's own estimate requires.
+
+This is a reformulation in the sense of MA1 §2 (M276): the construction problem is not easier than the
+estimate. It is stronger than the source document's no-go, and it is **derived here, not stated in the
+source**; it should be checked before being relied on.
+
+**Tightness, and why the example fails (same derivation, continued).** The framework's estimate is a
+triangle-inequality bound over words and slots: it ignores the signs of `f` and of the coordinates, and
+it over-counts. Write the tightness as `ρ = |L| / (n·e^{K−(n−3)P}) ≤ 1`. Combining the estimate with the
+bridge `s·L/C_N → T^×` gives `s·n·e^{K−(n−3)P}/C_N = |T^×|/ρ`, so the framework's bound on the target is
+`|T^×|/ρ`, and proving `|T^×| ≤ εN` through it requires
+
+```latex
+\rho \;\ge\; \frac{|T^\times(N)|}{\varepsilon N} .
+```
+
+An absolute bound therefore proves only what its tightness allows. This is the ATG-form of the
+observation, made in a different architecture by the Arneth preprint, that absolute estimates cannot
+prove Goldbach when signed compensation must be preserved: here there are no sectors, and the loss is
+measured by `ρ` instead. In the `ATG-bridge.tex` §01 example there is **no sign cancellation at all**:
+`f = −8` on every bridge word and `splitPower n 1 a_r b_r i = β_r α_r^{32}` is the same value for all
+1056 words, so every term is equal and same-signed. The bound is loose for other reasons: it counts
+`card(I)^n = 4^{33} ≈ 2^{66}` words against 1056, sums over `n = 33` differentiated slots against one
+active slot (`b_u = b_q = 0`), and charges `e^H = 2^{100}` per coordinate against `|a_q| = α_r` and
+`|b_p| = β_r`, both tiny. Hence `ρ → 0`, which is exactly why the example fails the sharp budget while
+satisfying the written one. The design constraint this isolates is **saturation**: a working construction
+needs `ρ` bounded below, i.e. coordinates near `e^H`, support count near `card(I)^n`, and a nearly
+cancellation-free readout. For the asymptotic goal the condition softens: if `|T^×(N)| = o(N)` then
+`|T^×(N)|/(εN) → 0`, so any family with `ρ` bounded below works for large `N` — the requirement is a
+family whose tightness does not collapse, not a tight one.
+
+## 3. Established: the exact-bridge blocker is a famous open conjecture
+
+The exact form of Condition 3(ii) needs `T^×(N) ∈ qbar`, i.e. an algebraic value for a quadratic form
+in logarithms of primes. The literature places that beyond current reach:
+
+* **Waldschmidt**, *Variations on the six exponentials Theorem* (`hal-00411315`), asks exactly whether
+  `λ₁₁λ₂₂ − λ₂₁λ₁₂` is transcendental for a `2×2` matrix of logarithms of algebraic numbers with
+  independent rows and columns, and records that it follows only from the conjecture of algebraic
+  independence of logarithms (his Conjecture 1.1; Consequence 1.10 states the determinant is not in
+  `L̃` under that conjecture).
+* The sharpest unconditional result in that direction is **Roy's Strong Six Exponentials Theorem**: a
+  `2×3` matrix with entries in `L̃` (linear combinations with algebraic coefficients of `1` and
+  logarithms of algebraic numbers), whose rows are linearly independent over `qbar` and whose columns
+  are linearly independent over `qbar`, has rank `2`. Partial results on quadratic relations among
+  logarithms exist, but not the statement needed here.
+* For the single-product case `T^×(20) = −ln 3·ln 11` the question is the algebraic independence of two
+  logarithms — the **weak Schanuel conjecture**. Under Schanuel, `log 2` and `log 3` are algebraically
+  independent, so `(log 2)(log 3)` is transcendental; unconditionally it is open.
+
+So the exact-bridge route is blocked at the level of Schanuel, not by a gap in the framework. Recorded
+in `ATG.json` at `log-independence` with these citations.
+
+## 4. Established: the bilinear Kloosterman estimate
+
+In the form used by **Bombieri–Friedlander–Iwaniec, Lemma 1**, built on Deshouillers–Iwaniec's
+Kuznetsov trace formula and spectral large sieve for Maass cusp forms (exposition in
+Iwaniec–Kowalski, Ch. 16). Let `C ≥ 2`, `M, N ≥ 1`, let `w(c)` be a signed **well-factorable** weight of
+level `C` supported on squarefree `c ≤ C`, and let `W` be smooth on `[1,2]` with bounded derivatives.
+Then for **arbitrary** complex sequences `α_m` (`m ∈ (M,2M]`) and `β_n` (`n ∈ (N,2N]`), and any `ε > 0`,
+
+```latex
+\sum_{c\ge1}\frac{w(c)}{c}\,W\!\left(\frac{c}{C}\right)
+\sum_{\substack{m,n\\(mn,c)=1}}\alpha_m\beta_n\,S(m,n;c)
+\;\ll_{\varepsilon,W}\; C^{1/2+\varepsilon}\,\|\alpha\|_2\,\|\beta\|_2 .
+```
+
+Only the `L²` norms of the coefficients enter. A bound that saves a power of the modulus for arbitrary
+coefficients is exactly the kind of leverage §2 shows the tensor-price framework lacks.
+
+## 5. Established: the parity barrier is not a no-go for this mechanism
+
+The Friedlander–Iwaniec **asymptotic sieve** broke the parity barrier by imposing a strong *bilinear
+forms condition* (their proof of primes of the form `x² + y⁴`), with Vaughan's identity as the
+combinatorial engine. "Type-II information beyond ordinary sieve distribution" is therefore precisely
+what this machinery supplies. For the Goldbach Type-II error specifically, the Kloosterman/Weil route
+gives a `√b` saving per pair `(a₁,a₂)` but needs averaging over pairs, and the published assessment of
+that approach is that it is **blocked at GL(2)** — i.e. it needs exactly the Kuznetsov/large-sieve input
+of §4. So the work is not finding a saving; it is obtaining the Kloosterman form in a usable range.
+
+## 6. The concrete task
+
+Write `rawTypeII N` in Kloosterman form and test it against the hypotheses of the §4 estimate:
+well-factorable moduli, coprimality `(mn,c) = 1`, the modulus range `C`, and the `L²` norms of the
+coefficients. Either the hypotheses hold and the estimate yields a power saving, or the computation
+identifies exactly where the range fails. Both outcomes are information the tensor-price route cannot
+provide. A preprint programme (Borros Arneth, *PIHR-Goldbach-XXXVII*, Zenodo 23362277) claims a
+reduction of the signed Type-II operator to packets `Σ_A α_A Σ_k γ_k e_p(aA k̄)` by Poisson summation;
+that claim is **unverified preprint material** and should not be used as an input.
+
+## 7. Verification method and scope
+
+* **Sources.** Waldschmidt `hal-00411315` (Conjecture 1.1, Consequence 1.10, and Roy's theorem quoted as
+  Theorem 2.1); Bombieri–Friedlander–Iwaniec Lemma 1 as restated in the literature with the
+  Deshouillers–Iwaniec spectral input; Friedlander–Iwaniec on the asymptotic sieve and the parity
+  barrier; the Deshouillers–Iwaniec 1982 paper as the source of the large sieve inequalities.
+* **Derived here.** The sharp-budget calculation of §2, and the compatibility condition `|T^×| ≤ εN`.
+* **Not relied on.** The Arneth preprint series (Zenodo), reported for context only.
+* **Not claimed.** No Type-II estimate; no proof that the Kloosterman form of `rawTypeII N` satisfies
+  the §4 hypotheses; no statement that the ATG framework is formally inconsistent — only that its
+  estimate gives no leverage in the sense of §2.
+
+## 8. Resulting status
+
+```text
+Mechanism choice for the Type-II sum
+├── tensor-price / probe framework (ATG)     reformulation: budget window ⇔ the estimate (MA19 §2, derived)
+├── exact bridge                             blocked by Schanuel-level transcendence (MA19 §3)
+├── bilinear Kloosterman (DI / BFI)          established power-saving mechanism; open task is the
+│                                            Kloosterman form of rawTypeII N (MA19 §4–§6)
+└── parity problem                           not a no-go for the Kloosterman mechanism (MA19 §5)
+```
+
+`ATG.json` is not restructured by this milestone: the Kloosterman route is not yet a node there. The
+`log-independence` node now carries the citations of §3. No production module, trusted import list or
+platform catalogue was changed.
+
+---
+
+# MA20 — `Pressure/Sector` read from the source: the two obstructions that closed tensor-dual are absent by construction, and the literal character atom is admissible
+
+**Milestone type:** source-level reading of the `Pressure/Sector` framework in this repository. No new
+Lean declaration, kernel-checked statement or Type-II estimate is introduced; the sector calculus was
+already discharged, and this milestone only reads it. The conclusion is a change of emphasis: the most
+promising open route is `pressure-goldbach-bridge`, and the reason is structural rather than numerical.
+
+## 1. Verdict
+
+`Pressure/Sector` does not share the two obstructions that closed the tensor-price (`Tensor.Dual`)
+route of MA18–MA19. Its coefficients are **arbitrary field elements**, with no integrality, house or
+algebraicity requirement anywhere in the development, and its budget sits on the **log-valuation of
+multipliers** rather than on the Archimedean size of the output. Consequently the **literal character
+atom** — the one whose coordinates contain `Λ(r) = log p`, which fails ATG Condition 1 outright — is
+admissible there, and that atom is exactly the one carrying the **kernel-checked exact bridge** of MA10.
+No limit, no multiplier and no Schanuel-level transcendence input is needed for the bridge itself. The
+remaining work is an encoding and a pressure bound, and it is decomposed into four new nodes in
+`ATG.json`.
+
+## 2. What the sector is
+
+`ERH/src/OAI/NumberTheory/ExtendedRiemannHypothesis/Pressure/Sector/Defs.lean`:
+
+* a graded array is `Graded K L X I` with `label : View Plane L`, `row : X → Plane`, `tap : I → Plane`,
+  `score : Deg X I →+ ℝ` and `coeff : L → Deg X I → K`;
+* `PlanePrice v = Price Flat.width v` (`Price/Defs.lean:68`) for a **general** `v : AbsoluteValue K ℝ`,
+  so both the Archimedean and the non-Archimedean case are in scope (`Price/Defs.lean:39` carries
+  `ultra : IsNonarchimedean v`);
+* `rate p n d = (cost p n d + score d)/n` and `pressure p = ⨆` over `n > 0` and degree words `d` with
+  nonzero sector of that rate.
+
+The sector calculus `Laws` (`prod`, `finite`, `reindex`, `label`, `face`, `diagonal`, `kernel`,
+`kernel_copy`, `convex`, `translate`, `wire`) is **discharged** in `Pressure/Sector/Proof.lean`. The
+`Tag/Dwork.lean` and `Tag/ArtinHasse.lean` files confirm the p-adic content (Dwork slope `(p−1)/p²`,
+Artin–Hasse exponential).
+
+## 3. The two obstructions are absent
+
+**(a) No coefficient arithmeticity.** A grep of the whole `Pressure/` tree for `IsIntegral`, `house` and
+`IsAlgebraic` returns nothing. `coeff` is an arbitrary element of `K`. ATG Condition 1 — algebraic-integer
+coordinates with house `≤ 2^B`, which forces `splitDot f 1 a b` to be an algebraic integer and therefore
+forces the bridge to be a limit — has no analogue here.
+
+**(b) Budget on the valuation.** The `diagonal` law (`Sector/Law.lean`) charges
+`b.score e + Real.log (v (u (r e))) ≤ a.score (r e) + η`: the score pays the **log-valuation of the
+multiplier**, not the Archimedean size of the coefficients. This is the mechanism MA1 §3.2 already
+credited with escaping M270's same-entry obstruction. The budget half (`Transform.pick`, `Transform.bound`,
+`Graded.count`, `repeat_rate`) is verified and gives an `o(N)` cost.
+
+## 4. Consequence: the literal character atom is a candidate
+
+`ATG.constructions.md` §3 records that the literal atom `I = Chars(N) ⊕ {1}`, `a(χ) = D_χ`,
+`b(χ) = conj P_χ`, `a(1) = 1`, `b(1) = 0` has **no house at all**, because `D_χ = Σ_r Λ(r)A_χ(r)`
+contains `Λ(r) = log p`, which is transcendental; by Baker's theorem its coordinates are algebraic only
+when they vanish. That is precisely why it fails ATG Condition 1 and why the ATG bridge had to be a
+limit. In `Pressure/Sector` no such requirement exists, so the same atom is available, and with it the
+**exact** identity of MA10 (`ma10_bridge.lean`, kernel-checked):
+
+```latex
+\operatorname{splitDot}(f_0,1,a,b)=n(n-1)\,\varphi(N)\,T^\times(N).
+```
+
+So the two routes differ at the bridge itself: tensor-dual needs a limit of algebraic readouts (and
+MA19 §2 shows its budget window then collapses onto the estimate), while the sector framework can in
+principle use an exact algebraic-encoding-free readout.
+
+## 5. Correction of the MA19 hypothesis
+
+MA19 §1's suggested reason to read this sector was the ultrametric cost constant `c = 0` of
+`SplitPowerLocal` (`ArchCost`). That constant belongs to the `Tensor.Dual` framework, not to
+`Pressure/Sector`; the sector's advantage is not that constant but the two structural facts of §3. The
+prediction was directionally right (the valuation side matters) and wrong in mechanism.
+
+## 6. Decomposition of the remaining task
+
+Four nodes are added under `pressure-goldbach-bridge` in `ATG.json`:
+
+1. **`pressure-literal-encoding`** — encode `I = Chars(N) ⊕ {1}` with the MA10 coefficients as a
+   `Graded` array: label view, degree legs, score, and `coeff(χ,·) = D_χ`, `coeff(1,·) = 1` on the base
+   side, `conj P_χ` on the direction side.
+2. **`pressure-absolute-value`** — decide which `v` the encoding needs: the sector supports both, and
+   the budget law pays `Real.log (v u)`, so the choice determines the score arithmetic.
+3. **`pressure-literal-rate`** — compute the sector rate and pressure of that encoding using the
+   discharged `Laws`, in particular the `o(N)` budget half.
+4. **`pressure-final-assembly`** — connect the resulting pressure bound to `rawTypeII N = o(N)`;
+   this connection is the node's real content and is not supplied by the calculus alone.
+
+## 7. Verification method and scope
+
+* **Read directly.** `Pressure/Sector/Defs.lean` (the `Graded` structure, `cost`, `rate`, `pressure`),
+  `Pressure/Sector/Law.lean` (the `Laws` fields and the `Real.log (v u)` budget term),
+  `Pressure/Sector/Proof.lean` (the discharged calculus), `Pressure/Sector/Comparison.lean`
+  (`Transform.pick`), `Price/Defs.lean` (`PlanePrice`, `ultra`), and the `Tag/Dwork.lean` header.
+* **Grep evidence.** No `IsIntegral`, `house` or `IsAlgebraic` anywhere under `Pressure/`.
+* **Bridge input.** MA10 (`ma10_bridge.lean`) is kernel-checked and unchanged.
+* **Not claimed.** No encoding is constructed here; no pressure bound is computed; no statement that a
+  pressure bound yields `rawTypeII N = o(N)`; no Type-II estimate. The sector is large and only the
+  files listed above were read.
+
+## 8. Resulting status
+
+```text
+Pressure/Sector route
+├── laws + o(N) budget half          verified (unchanged, K-OAI)
+├── coefficient arithmeticity        not required by the framework (MA20 §3a)
+├── literal character atom           admissible; exact MA10 bridge available (MA20 §4)
+└── pressure-goldbach-bridge         pending, decomposed into four nodes (MA20 §6)
+```
+
+`ATG.json` gains the four nodes of §6 under `pressure-goldbach-bridge`, whose summary now records that
+the ATG Condition-1 obstruction does not apply. No production module, trusted import list or platform
+catalogue was changed.

@@ -7493,9 +7493,10 @@ remaining work is an encoding and a pressure bound, and it is decomposed into fo
 
 * a graded array is `Graded K L X I` with `label : View Plane L`, `row : X → Plane`, `tap : I → Plane`,
   `score : Deg X I →+ ℝ` and `coeff : L → Deg X I → K`;
-* `PlanePrice v = Price Flat.width v` (`Price/Defs.lean:68`) for a **general** `v : AbsoluteValue K ℝ`,
-  so both the Archimedean and the non-Archimedean case are in scope (`Price/Defs.lean:39` carries
-  `ultra : IsNonarchimedean v`);
+* `PlanePrice v = Price Flat.width v` (`Price/Defs.lean:68`), where `Price` extends `FlexPrice`
+  and `FlexPrice` carries the field `ultra : IsNonarchimedean v` (`Price/Defs.lean:39`), so **only
+  nonarchimedean `v` is admissible**; the Archimedean case is not in scope. *(This corrects the
+  first reading of this bullet; see MA20.2 §1.)*
 * `rate p n d = (cost p n d + score d)/n` and `pressure p = ⨆` over `n > 0` and degree words `d` with
   nonzero sector of that rate.
 
@@ -7548,8 +7549,9 @@ Four nodes are added under `pressure-goldbach-bridge` in `ATG.json`:
 1. **`pressure-literal-encoding`** — encode `I = Chars(N) ⊕ {1}` with the MA10 coefficients as a
    `Graded` array: label view, degree legs, score, and `coeff(χ,·) = D_χ`, `coeff(1,·) = 1` on the base
    side, `conj P_χ` on the direction side.
-2. **`pressure-absolute-value`** — decide which `v` the encoding needs: the sector supports both, and
-   the budget law pays `Real.log (v u)`, so the choice determines the score arithmetic.
+2. **`pressure-absolute-value`** — decide which `v` the encoding needs: only nonarchimedean `v` is
+   admissible (`FlexPrice.ultra`), and the budget law pays `Real.log (v u)`, so the choice determines
+   the score arithmetic. **Closed in MA20.2** with `v = trivAV ℂ`.
 3. **`pressure-literal-rate`** — compute the sector rate and pressure of that encoding using the
    discharged `Laws`, in particular the `o(N)` budget half.
 4. **`pressure-final-assembly`** — connect the resulting pressure bound to `rawTypeII N = o(N)`;
@@ -7667,10 +7669,10 @@ encoding obstruction from integrality, house bounds, or transcendental coordinat
 choice has trivial placements (`row = tap = 0`), trivial label view `⊥`, and zero score; it is
 the minimal explicit encoding, not a pressure calculation.
 
-Still open and untouched:
+Still open at the time of MA20.1:
 
 * **`pressure-absolute-value` (Item 160):** choose the actual `v : AbsoluteValue ℂ ℝ` and the
-  resulting score/budget form;
+  resulting score/budget form — **closed in MA20.2**;
 * **`pressure-literal-rate` (Item 161):** compute the sector cost, rate, and pressure for the
   chosen pricing and score using the discharged `Laws`;
 * **`pressure-final-assembly` (Item 162):** connect a pressure bound to `rawTypeII N = o(N)`
@@ -7678,3 +7680,90 @@ Still open and untouched:
 
 No ATG Condition 1, house, integrality, Type-II estimate, or pressure-bound claim is made by
 MA20.1.
+
+---
+
+# MA20.2 — Item 160: the absolute value is `trivAV ℂ`, and the resulting score/budget form
+
+**Milestone type:** Lean formalization of the absolute-value choice and of the score/budget form it
+induces, for `pressure-absolute-value` (Item 160). The file `ma20_literal_valuation.lean`
+(namespace `B1B1Port.MA20`, Lean 4.36.0 with the pinned Mathlib and the existing `Pressure/Sector`
+library, zero `sorry`, axioms only the usual `propext`, `Classical.choice`, `Quot.sound`) is checked
+with `lake env lean`. No concrete price, no pressure bound, no rate estimate, and no Type-II
+conclusion is claimed.
+
+**Verification.** The two MA20 modules are not `ATG` library roots, and `lake build` cannot build
+them because both the `Transcendence` and the `ERH` library glob `OAI.+`, so Lake resolves
+`OAI.NumberTheory.ExtendedRiemannHypothesis.*` to the wrong source tree. The reproducible check is
+
+```text
+lake env lean -o .lake/build/lib/lean/ma20_literal_encoding.olean ma20_literal_encoding.lean
+lake env lean ma20_literal_valuation.lean
+```
+
+both exiting 0 with empty output.
+
+## 1. Correction of the premise: only nonarchimedean `v` is admissible
+
+MA20 §2 and the Item 160 node summary said the sector "supports both cases". That is wrong.
+`FlexPrice` carries `ultra : IsNonarchimedean v` as a **field** (`Price/Defs.lean:39`), `Price`
+extends `FlexPrice` (`:54`), and `PlanePrice v = Price Flat.width v` (`:68`). A `PlanePrice v`
+therefore exists only for nonarchimedean `v`; the complex modulus — and any archimedean absolute
+value — admits none. The envelope construction does not change this: `Price/Envelope/Cost.lean:80,97`
+still takes `hv : IsNonarchimedean v`.
+
+## 2. The choice
+
+`literalAV : AbsoluteValue ℂ ℝ := trivAV ℂ` (`Price/Defs.lean:71`). The coefficients `D_χ` and
+`conj P_χ` are transcendental complex numbers — their coordinates contain `Λ(r) = log p` — so no
+nontrivial nonarchimedean absolute value on `ℂ` carries their arithmetic content, and the standard
+complex absolute value is archimedean. `trivAV ℂ` is also the valuation of the library's own cold
+price, `ColdPrice K extends Price Flat.width (trivAV K)` (`Price/Defs.lean:74`);
+`coldPrice_pricing_v` records `(P.pricing).v = literalAV` for `ColdPrice.pricing`
+(`Pressure/Bose/Pricing.lean:29`).
+
+## 3. The resulting score/budget form
+
+* `literalAV_isNonarchimedean`, `literalAV_eq_one_of_ne_zero`, `literalAV_log_eq_zero_of_ne_zero`:
+  every nonzero multiplier has absolute value `1`, so the valuation term `Real.log (v u)` of the
+  diagonal law is `0`.
+* `diagonal_budget_of_literalAV`: the diagonal budget hypothesis reduces to the pure score
+  inequality `b.score e ≤ a.score d + η`.
+* `kernel_multiplier_literalAV`: the kernel multiplier bound `v (φ x) ≤ 1` holds for every semiring
+  hom `φ`, so no p-adic integrality input is needed and the Dwork/Artin–Hasse machinery is not used.
+* `val_smul_literalAV`, `cost_smul_literalAV`: scaling by a nonzero scalar is free.
+* `cost_scaleCoeff_literalAV`, `rate_scaleCoeff_literalAV`, `pressure_scaleCoeff_literalAV`:
+  uniformly scaling the coefficients of a graded array leaves every sector cost, every rate, and the
+  pressure unchanged. The price sees placement only, never coefficient magnitude — which is why the
+  transcendental `log p` coordinates cost nothing.
+* `pressure_diagonal_literalAV`, `pressure_diagonal_literalAV_zero_score`,
+  `pressure_kernel_literalAV`: the discharged sector calculus (`Pressure/Sector/Proof.lean:19,37`)
+  instantiated at `PlanePrice literalAV`, with the valuation and integrality hypotheses discharged.
+
+## 4. The Item 159 literal character array
+
+* `literalCharArray_score_eq_zero`: the array carries score `0`.
+* `literalCharArray_rate_eq`: with `literalAV` and that zero score, the sector rate is the bare
+  price per copy, `rate = cost/n`.
+* `literalCharArray_cost_scaleCoeff`: scaling the array's coefficients is free.
+* `literalCharArray_diagonal_free`: any zero-score diagonal image of the array has pressure at most
+  that of the array itself — under `literalAV` the diagonal transform pays nothing.
+
+## 5. Scope and what remains
+
+This closes Item 160: the choice is made, the premise of the node is corrected, and the resulting
+score/budget form is kernel-checked. The consequence for the route is that with `v = trivAV ℂ` the
+valuation budget contributes **nothing** (`Real.log (v u) = 0` identically), so any budget must come
+from the additive score and from the cold price's placement cost.
+
+Not claimed, and left to the remaining nodes:
+
+* no concrete price `p : PlanePrice literalAV` is constructed — the library builds `ColdPrice ℂ`
+  only under hypotheses (`Price/HeightProfile.lean:120,182`);
+* **`pressure-literal-rate` (Item 161):** the sector cost, rate, and pressure of the literal
+  encoding for a chosen price and score;
+* **`pressure-final-assembly` (Item 162):** the connection to `rawTypeII N = o(N)` through the exact
+  MA10 bridge and the `R_N` decomposition.
+
+No ATG Condition 1, house, integrality, Type-II estimate, or pressure-bound claim is made by
+MA20.2.

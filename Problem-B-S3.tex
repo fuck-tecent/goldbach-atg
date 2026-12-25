@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,xcolor}
+\usepackage[a4paper,hmargin=24mm,top=24mm,bottom=23mm,headheight=15pt,headsep=11pt,footskip=28pt]{geometry}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\definecolor{ink}{HTML}{142A40}
+\definecolor{teal}{HTML}{006B68}
+\definecolor{wash}{HTML}{EFF7F6}
+\definecolor{sub}{HTML}{465C6B}
+\hypersetup{colorlinks=true,urlcolor=teal,linkcolor=teal,pdftitle={Problem B. Sparse changes to prime weights},pdfauthor={}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}PROBLEM B\quad / \quad OUTCOME S3}
+\fancyhead[R]{\sffamily\footnotesize\color{sub}UNIT-RESTRICTED TYPE-II SUM}
+\fancyfoot[L]{\sffamily\footnotesize\color{sub}Sparse changes to prime weights}
+\fancyfoot[R]{\sffamily\bfseries\footnotesize\color{teal}\thepage\ \ / \ \ 5}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\setlength{\abovedisplayskip}{6.5pt}
+\setlength{\belowdisplayskip}{6.5pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\newcommand{\hd}[1]{{\sffamily\bfseries\LARGE\color{ink}#1\par}\vspace{4pt}}
+\newcommand{\sh}[1]{\par\vspace{3pt}{\sffamily\bfseries\large\color{teal}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textbf{\color{teal}#1}\enspace}
+\newcommand{\boxtext}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{wash}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\par\endgroup}
+\newcommand{\supp}{\mathcal E}
+\newcommand{\Sp}{\mathcal S}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\ph}{\varphi}
+\newcommand{\D}{\mathcal D}
+\raggedbottom
+\linespread{1.045}
+\begin{document}
+\color{ink}
+\hd{Sparse changes to prime weights}
+\textbf{Result.} The obstruction in \S4.3 extends to arguments that use real estimates on
+the weights, including a summable error bound. The construction is unconditional.
+Hypothesis (L) is used only to compare the new class with the transport class.
+This argument does not settle (B) for the original weights.
+
+Write $\lambda_p=\log p$, set $\Lambda_u(p^k)=u_p$ for $k\ge1$ and set $\Lambda_u=0$
+elsewhere. With $U=\lfloor N^{1/5}\rfloor$ and $a_U(m)=\sum_{d\mid m,\,d>U}\mu(d)$, put
+\[
+ T_u(N)=\sum_{\substack{m,n>U,\ 2mn<N\\(N-mn,N)=1}}
+ a_U(m)\Lambda_u(n)\Lambda_u(N-mn).
+\]
+Let $B_u$ be the sum after dropping the coprimality condition. Thus
+$T_\lambda=T^\times$. All logarithms are natural, and $\log_j$ means $j$ iterations
+of the logarithm. For a concrete slowly growing function take
+\[
+ F(x)=\exp\!\sqrt{\log_4 x}\quad (x>\exp(\exp(e))),
+ \qquad F(x)=1\quad\text{otherwise}.
+\]
+\sh{Theorem 1 \enspace A single family with unbounded normalized sums}
+Fix $0<\eta\le1$, a lower cutoff $P\ge5$ and arbitrary positive integers $M_p$.
+The primes allowed to change may be restricted to any set $\Sp$ satisfying
+\begin{equation}
+ \#\{p\in\Sp:X<p\le2X\}\ \ge\ \frac{X}{\log X\sqrt{\log_3 X}}
+ \quad\text{for arbitrarily large }X.
+\end{equation}
+There are rational $c_p\in[1/2,1]$ with $c_p\equiv1\bmod M_p$ such that
+$u_p=c_p\log p$ has exceptional set $\supp=\{p:c_p\ne1\}\subseteq\Sp\cap(P,\infty)$ and
+\begin{equation}
+ 0\le 1-c_p\le\frac{\eta}{2F(p)},\qquad
+ \sum_{p\in\supp}\frac{F(p)(\log p)^2}{p}<\eta.
+\end{equation}
+Congruences of rationals require the reduced denominator to be coprime to
+the modulus. These same weights satisfy
+\begin{equation}
+ \D(u):=\sum_{k\ge2}|\Lambda_u(k)-\Lambda(k)|\,\frac{\log k}{k}<\eta^2,
+ \qquad
+ \sum_{k\le x}|\Lambda_u(k)-\Lambda(k)|=o(x/\log x).
+\end{equation}
+The latter sum is at most $\eta^2 x/\log x$ for every $x\ge2$, so these weights
+belong to the class of \S4.3. Along infinitely many even $N$ we have
+\begin{equation}
+ \boxed{\displaystyle\min\{|T_u(N)|,|B_u(N)|\}>N F(N).}
+\end{equation}
+The same $N$ also satisfy $|T_u(N)-T_\lambda(N)|>NF(N)$ and
+$|B_u(N)-B_\lambda(N)|>NF(N)$. Thus the perturbation itself has an
+unbounded effect after division by $N$.
+
+\boxtext{\lead{Key step}For many primes $s$ at one $N$, the integer $N-s$ has just one prime
+factor above $U$. The coefficient of $u_s$ then contains a large binomial
+coefficient whose sign is the same for every selected $s$.}
+\newpage
+\hd{1 \quad Counting the available factors}
+\lead{Prime estimate}Write $\theta(z;q,a)=\sum_{p\le z,\,p\equiv a\bmod q}\log p$.
+For $q\ge3$ and $(a,q)=1$, Bennett, Martin, O'Bryant and Rechnitzer [1,
+Theorem 1.2, (1.10)--(1.12)] give the following bound, with the constant
+weakened to $1/160$ throughout,
+\[
+ \left|\theta(z;q,a)-\frac{z}{\ph(q)}\right|
+ \le\frac{z}{160\log z}\qquad
+ (z\ge x_0(q)),\qquad
+ x_0(q)=
+ \begin{cases}
+ 8\cdot10^9,&q\le10^5,\\
+ \exp(0.03\sqrt q\,(\log q)^3),&q>10^5 .
+ \end{cases}
+\]
+If also $3\ph(q)\le80\log z$, subtraction at $2z$ and $z$ gives a lower
+bound $z/\ph(q)-3z/(160\log z)\ge z/(2\ph(q))$. Thus
+\begin{equation}
+ \#\{z<p\le2z:p\equiv a\bmod q\}
+ \ \ge\ \frac{z}{2\ph(q)\log(2z)}.
+\end{equation}
+Summing the two classes modulo $3$ gives $z/(2\log(2z))$ primes or more for
+$z\ge8\cdot10^9$. In particular all primes together satisfy (1).
+\sh{The modulus and the factor sizes}
+Take $X$ from (1), as large as needed. Put $L=\log X$, $R=\log_3 X$ and
+$W=F(3X)$. Choose
+\[
+ t=\lceil6\log W\rceil,\quad r=2t+1,\quad
+ y=\lfloor\sqrt{\log L}\rfloor,\quad Q=\prod_{p\le y}p .
+\]
+Then $Q$ is even, $Q\le L$ since $\log Q\le y\log y\le\log L$, and
+\begin{equation}
+ \frac Q{\ph(Q)}=\prod_{p\le y}(1-1/p)^{-1}
+ \ge\sum_{k\le y}1/k\ge\log(y+1)\ge R/2.
+\end{equation}
+The product expansion contains every reciprocal in the sum. The point of
+$Q$ is that a congruence on a prime costs a factor $\ph(Q)$, whereas restricting
+$N$ to multiples of $Q$ reduces the number of possible targets by a factor $Q$.
+
+We will use $r$ small prime factors, with their sizes chosen so that the cutoff
+$U$ separates the products of $t$ and of $t+1$ factors. Define
+\[
+ \alpha=\frac1{5(t+1)}+\frac1{20t(t+1)},\qquad
+ \beta=\frac1{5t}-\frac1{20t(t+1)},\qquad
+ h=\frac{\beta-\alpha}{r}=\frac1{10t(t+1)r}.
+\]
+Split $(\alpha,\beta]$ into $r$ intervals $(a,b]$ of length $h$. Form the set
+$\mathcal M$ of products $m$ by taking one prime from $(X^a,X^b]$ for each interval.
+There is no overcount by unique factorization.
+\sh{A reciprocal sum}
+Require $X^\alpha>\max(Q,8\cdot10^9)$ and $hL\ge2\log 2$.
+In $(X^a,X^b]$ take the disjoint intervals $(z,2z]$ for $z=2^iX^a$ with
+$0\le i<\lfloor hL/\log 2\rfloor$. Each prime in such an interval contributes
+at least $1/(2z)$ to the reciprocal sum. Apply (5) modulo $3$ to obtain
+\[
+ \sum_{X^a<p\le X^b}\frac1p
+ \ge\left\lfloor\frac{hL}{\log 2}\right\rfloor\frac1{4bL}
+ \ge\frac{h}{8b}\ge\frac1{16(t+1)r}\ge\frac1{100t^2}.
+\]
+Here $\log(2z)\le bL$, $b\le1/(5t)$ and $r=2t+1$. Multiplication gives
+\begin{equation}
+ \sum_{m\in\mathcal M}\frac1m\ \ge\ (100t^2)^{-r}.
+\end{equation}
+\newpage
+\hd{2 \quad Many large coefficients at one even integer}
+For each $s\in\Sp\cap(X,2X]$ and $m\in\mathcal M$, count primes $n$ satisfying
+\begin{equation}
+ \frac{X}{4m}<n\le\frac{X}{2m},\qquad n\equiv -s m^{-1}\pmod Q.
+\end{equation}
+All prime divisors of $ms$ exceed $Q$, so this is a reduced class. For $t\ge2$,
+$r\beta\le(2t+1)/(5t)\le1/2$, hence $m\le\sqrt X$. Require
+\[
+ \sqrt X/4\ge X^{1/3}>(3X)^{1/5},\qquad
+ L/3\ge\max\{\log(8\cdot10^9),\,0.03\sqrt L(\log L)^3\}.
+\]
+Then $z=X/(4m)\ge X^{1/3}\ge x_0(Q)$ and $3\ph(Q)\le3L\le80\log z$.
+By (5) there are at least $X/(8m\ph(Q)L)$ choices.
+\sh{Counting triples with the same sum}
+Each triple gives an even multiple $N=s+mn$ of $Q$ with $5X/4<N\le5X/2$.
+We have $mn\le X/2<s$, so $2mn<N$. Since $s$ is prime and $0<mn<s$,
+$(s,N)=1$. From (1), (7) and (8), the number of triples is at least
+\[
+ \frac{X^2}{8\ph(Q)L^2\sqrt R\,(100t^2)^r}.
+\]
+There are at most $3X/Q$ possible multiples. Thus for some $N$, by (6), the
+number of triples is at least
+\begin{equation}
+ \frac{X}{L^2}\,\frac{\sqrt R}{48(100t^2)^r}\ \ge\ \frac X{L^2}.
+\end{equation}
+For the last inequality choose $\sqrt R\ge48(100t^2)^r$. This is possible
+because $\log_4(3X)/\log_4 X\to1$, $t/\sqrt{\log R}\to6$, and
+$r\log(100t^2)/\log R\to0$. All earlier size conditions also hold eventually,
+since $L/t^3\to\infty$ and $(\log L)^3/\sqrt L\to0$.
+\sh{The exact coefficient}
+Require $L/(20t)>(\log 3)/5$. Then $t\beta<1/5$ and
+$(t+1)\alpha=1/5+1/(20t)$. Thus
+\[
+ X^{t\beta}<X^{1/5}<N^{1/5}\le (3X)^{1/5}< X^{(t+1)\alpha}.
+\]
+Since all divisors are integers, those at most $U$ are exactly the products of
+at most $t$ of the $r$ primes of $m$. In particular $m>U$, and
+\begin{equation}
+ a_U(m)=-\sum_{i=0}^t(-1)^i\binom ri=(-1)^{t+1}K,\qquad
+ K=\binom{2t}t=\prod_{i=1}^t\frac{t+i}{i}\ge 2^t\ge W^4 .
+\end{equation}
+The full divisor sum of $\mu$ vanishes since $m>1$. The partial sum
+telescopes by Pascal's identity, and $6\log2>4$ gives the final inequality.
+
+The integer $mn$ is squarefree with just one prime above $U$, namely $n$. Thus
+each $s$ occurs only once at this $N$ and the only contributing inner argument
+is $n$. When $u_n=\log n$, the coefficient of $u_s$ in either sum is exactly
+$(-1)^{t+1}K\log n$, of magnitude at least $KL/3$.
+\newpage
+\hd{3 \quad One family for infinitely many targets}
+Start with $u_p=\log p$. At step $j\ge1$, take $X$ satisfying all the preceding
+conditions, $X^{1/3}>\max(P,N_{j-1})$ with $N_0=0$, and
+\[
+ W>8192\,2^j/\eta^2,\qquad
+ D_j=\frac{\eta\,2^{-j}X}{8WL^2}\ge2.
+\]
+Such choices exist along (1) since $F(3X)\to\infty$ and
+$\log F(3X)/\log X\to0$. Put $N_j=N$ from (9). Select any
+$J=\lfloor D_j\rfloor$ of its distinct primes $s$ in (9), which is possible
+since $D_j\le X/L^2$. For these triples $n>X^{1/3}$, so all $u_n$ still equal
+$\log n$. Also $n<X<s$.
+\sh{Five choices with the same spacing}
+For each selected $s$ choose a rational $d_s\equiv0\bmod M_s$ in
+$[\eta/(20W),\eta/(10W)]$. For example, use a multiple of $M_s/(kM_s+1)$ with a positive integer $k>20W/\eta$. The step size
+is smaller than the length of the interval and the denominator is coprime to
+$M_s$. For a common $b\in\{1,2,3,4,5\}$ replace $c_s$ by $1-bd_s$ on this
+selection only.
+
+No selected prime can occur on the inner leg since $s>N/2$, or through a higher
+power since $s^2>N$. By (10), as $b$ varies each of the four quantities
+\[
+ T_u(N),\quad B_u(N),\quad T_u(N)-T_\lambda(N),\quad B_u(N)-B_\lambda(N)
+\]
+forms an arithmetic progression. The common absolute spacing equals
+$K\sum_s d_s(\log s)(\log n_s)$, where $n_s$ is the unique inner prime for $s$.
+It is at least
+\[
+ J\,\frac{\eta}{20W}\,K\,\frac{L^2}{3}
+ \ \ge\ \frac{\eta^2 2^{-j}XK}{960W^2}
+ \ \ge\ \frac{\eta^2 2^{-j}XW^2}{960}
+ \ >\ 6XW\ >\ 2NF(N).
+\]
+Here $J\ge D_j/2$. Each progression has at most one member in
+$[-NF(N),NF(N)]$. At most four choices of $b$ are therefore excluded. Fix a
+remaining one. Future steps use only primes above $N_j$ and preserve all four
+values. This proves (4) for a single family without using a bound on the non-unit sum.
+\sh{The cost of the changes}
+At this step $F(s)\le W$, $\log s\le2L$ and $s>X$, so the contribution to
+(2) is at most $4JWL^2/X\le\eta 2^{-j}/2$. Also $1-c_s\le\eta/(2W)$.
+Summing proves (2) and gives $c_p\to1$. For $p>P\ge5$ use
+$\sum_{k\ge1}k/p^k=1/(p(1-1/p)^2)<2/p$, from the geometric series. Hence
+\[
+ \D(u)=\sum_{p\in\supp}(1-c_p)(\log p)^2\sum_{k\ge1}\frac{k}{p^k}
+ \le\eta\sum_{p\in\supp}\frac{(\log p)^2}{pF(p)}<\eta^2.
+\]
+For $3\le k\le x$, $k/\log k\le x/\log x$ by differentiation. Smaller $k$
+have no error. This gives the stated uniform bound. For little-$o$, the
+normalized contribution of each fixed finite head tends to zero, and that
+of the remaining tail is bounded by the corresponding tail of $\D(u)$.
+This proves Theorem 1.\hfill$\square$
+
+\boxtext{\lead{Real and complex estimates}As one consequence, for every complex
+sequence $|b_k|\le1$, every $\Re z\ge1$ and $i=0,1$, one has
+$\left|\sum_{k\ge2}b_k(\Lambda_u(k)-\Lambda(k))(\log k)^i k^{-z}\right|<\eta^2$.
+Indeed, on the support of the difference $\log k>1$, so (3) bounds the
+absolute sum.}
+\newpage
+\hd{4 \quad The precise obstruction}
+Work on the class $\mathcal A$ of \S4.3, namely $\tfrac12\le u_p/\log p\le1$,
+$u_p/\log p\to1$ and $\sum_{k\le x}|\Lambda_u(k)-\Lambda(k)|\le2x/\log x$
+for $x\ge2$. Let $H(u)$ include all premises of a proposed uniform implication,
+with any auxiliary witnesses quantified inside $H$.
+\boxtext{\lead{Class of predicates}There exist $\eta,P,\Sp,(M_p)$ as in Theorem 1
+such that, if $H(\lambda)$ holds, it continues to hold for every $u\in\mathcal A$
+obtained from $\lambda$ by rational changes satisfying (2), supported on
+$\Sp\cap(P,\infty)$ and satisfying $c_p\equiv1\bmod M_p$.}
+\lead{Theorem 2}For any predicate in this class with $H(\lambda)$ true, both of the
+following assertions are false along the even integers.
+\[
+ \forall u\in\mathcal A,\quad H(u)\Longrightarrow T_u(N)=o(N),
+ \qquad
+ \forall u\in\mathcal A,\quad H(u)\Longrightarrow B_u(N)=o(N).
+\]
+This allows the threshold in $N$ to depend on $u$.
+
+\textit{Proof.} Apply Theorem 1 to the parameters of $H$. Its family satisfies $H$
+and violates both conclusions by (4). No price, existence assertion for prices
+or transcendence hypothesis enters this step.\hfill$\square$
+\sh{Why the extension is strict under (L)}
+Assume (L), algebraic independence of the $\log p$ over $\overline{\Q}$.
+Rescaling the independent generators by nonzero rationals is invertible on
+$\overline{\Q}(\log p:p\text{ prime})$. By the transport theorem of \S4.2
+this induces the required transport of the auxiliary witnesses. Hence every transport-invariant predicate of \S4.3 is in the
+class above. One may now also adjoin, for example, $\D(u)<\delta$ for any fixed
+$\delta>0$ by choosing $\eta^2<\delta$. The proof of (3) applies to \emph{every}
+family satisfying (2) with the prescribed cutoff.
+
+In fact the single predicate $\D(u)<\infty$ is in the new class and is not
+transport-invariant. To see this, take $c_p=1-1/(100\lceil(\log p)^2\rceil)$.
+These rational ratios tend to $1$ and are at least $99/100$. Each prime power
+contributes an error of at most $1/(100\log p)$. Split the primes at $\sqrt x$ and count the
+higher powers using at most $\log x/\log 2$ exponents per prime $p\le\sqrt x$.
+Since $\log 2>1/2$, the error for $x\ge2$ is at most
+\[
+ \frac{2\sqrt x+2x/\log x+4\sqrt x\log x}{100}
+ \le\frac{x}{5\log x}.
+\]
+Indeed $v e^{-v/2}\le 2/e<1$ and $v^2e^{-v/2}\le16/e^2<4$ for $v=\log x$.
+Thus the family is in $\mathcal A$, but the primes $p\ge3$ contribute at least
+$\sum_{p\ge3}1/(200p)=\infty$ to $\D$. Divergence follows from (6) and
+$-\log(1-1/p)\le2/p$. This proves strict inclusion.
+\par\smallskip
+\sh{What fixed data can be retained}
+The cutoff $P$ lets one retain any finite list of prime weights. The congruences
+also allow, at each prime $p$, any finite list of fixed nonarchimedean absolute
+values $v$ on $\mathbb C$ with $v(q)<1$ for some rational prime $q$ depending
+on $v$. Given positive tolerances $\epsilon_{p,v}$, include a power $q^k$
+in $M_p$ large enough that $v(q)^k v(\log p)<\epsilon_{p,v}$. Integers have
+$v$-value at most one, and those coprime to $q$ have value one by B\'ezout.
+Thus $v(u_p-\log p)<\epsilon_{p,v}$, with no transport of these fixed
+absolute values. This does not assert invariance of an entire fixed price.
+
+\textbf{Scope.} An argument requiring $e^{u_p}=p$ at every prime can still
+distinguish $\lambda$. This obstruction addresses only the stated class.
+\par\smallskip
+{\footnotesize\color{sub}
+[1] M.~A. Bennett, G.~Martin, K.~O'Bryant and A.~Rechnitzer,
+\href{https://personal.math.ubc.ca/~bennett/BeMaObRe-IJM-2018.pdf}{\emph{Explicit bounds for primes in arithmetic progressions}},
+Illinois J. Math. \textbf{62} (2018), 427--532, Theorem 1.2, p.~431.\par}
+\end{document}

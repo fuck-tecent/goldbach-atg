@@ -7553,7 +7553,8 @@ Four nodes are added under `pressure-goldbach-bridge` in `ATG.json`:
    admissible (`FlexPrice.ultra`), and the budget law pays `Real.log (v u)`, so the choice determines
    the score arithmetic. **Closed in MA20.2** with `v = trivAV ℂ`.
 3. **`pressure-literal-rate`** — compute the sector rate and pressure of that encoding using the
-   discharged `Laws`, in particular the `o(N)` budget half.
+   discharged `Laws`, in particular the `o(N)` budget half. **Closed in MA20.3**: for the bare
+   encoding and any `p : PlanePrice (trivAV ℂ)` the value is exactly `0`.
 4. **`pressure-final-assembly`** — connect the resulting pressure bound to `rawTypeII N = o(N)`;
    this connection is the node's real content and is not supplied by the calculus alone.
 
@@ -7674,7 +7675,7 @@ Still open at the time of MA20.1:
 * **`pressure-absolute-value` (Item 160):** choose the actual `v : AbsoluteValue ℂ ℝ` and the
   resulting score/budget form — **closed in MA20.2**;
 * **`pressure-literal-rate` (Item 161):** compute the sector cost, rate, and pressure for the
-  chosen pricing and score using the discharged `Laws`;
+  chosen pricing and score using the discharged `Laws` — **closed in MA20.3**;
 * **`pressure-final-assembly` (Item 162):** connect a pressure bound to `rawTypeII N = o(N)`
   through the exact MA10 bridge and the `R_N` decomposition.
 
@@ -7761,9 +7762,442 @@ Not claimed, and left to the remaining nodes:
 * no concrete price `p : PlanePrice literalAV` is constructed — the library builds `ColdPrice ℂ`
   only under hypotheses (`Price/HeightProfile.lean:120,182`);
 * **`pressure-literal-rate` (Item 161):** the sector cost, rate, and pressure of the literal
-  encoding for a chosen price and score;
+  encoding for a chosen price and score — **closed in MA20.3**;
 * **`pressure-final-assembly` (Item 162):** the connection to `rawTypeII N = o(N)` through the exact
   MA10 bridge and the `R_N` decomposition.
 
 No ATG Condition 1, house, integrality, Type-II estimate, or pressure-bound claim is made by
 MA20.2.
+
+---
+
+# MA20.3 — Item 161: the sector rate and pressure of the literal encoding are exactly `0`
+
+**Milestone type:** Lean formalization of the sector rate and pressure of the literal character
+array, for `pressure-literal-rate` (Item 161). The file `ma20_literal_rate.lean` (namespace
+`B1B1Port.MA20`, Lean 4.36.0 with the pinned Mathlib and the existing `Pressure/Sector` library,
+zero `sorry`, axioms only the usual `propext`, `Classical.choice`, `Quot.sound`) is checked with
+`lake env lean`. No concrete price and no Type-II conclusion is claimed.
+
+**Verification.** As in MA20.2, these modules are not `ATG` library roots and `lake build` cannot
+build them (the `Transcendence` and `ERH` libraries both glob `OAI.+`). The reproducible check is
+
+```text
+lake env lean -o .lake/build/lib/lean/ma20_literal_encoding.olean ma20_literal_encoding.lean
+lake env lean -o .lake/build/lib/lean/ma20_literal_valuation.olean ma20_literal_valuation.lean
+lake env lean ma20_literal_rate.lean
+```
+
+all exiting 0 with empty output.
+
+## 1. Verdict
+
+The calculus does **not** fail here. For the Item 159 literal character array (`label = ⊥`,
+`row = tap = 0`, `score = 0`) and **every** price `p : PlanePrice literalAV` of the Item 160
+valuation, every nonzero sector has cost `0` and rate `0`, and the pressure is exactly `0`. That is
+an explicit pressure value, not merely a bound.
+
+## 2. How the value is obtained
+
+* `unitSource N : Graded ℂ (CharAtomIdx N) Empty Empty` — a degree-free source with all coefficients
+  `1`.
+* `pressure_literalCharArray_le_unitSource`: the discharged `Laws.kernel_copy`
+  (`Pressure/Sector/Proof.lean`) with `φ = id`, `R = ℂ`, `f = id`, `B = ⊥`, `g = id`, `s = 0` and
+  `η = 0`. Under `literalAV` the integrality hypothesis is automatic (Item 160), the kernel is pure
+  because all data is visible at the origin, and the score comparison is trivial, so
+
+  ```text
+  (literalCharArray U N).pressure p ≤ (unitSource N).pressure p.
+  ```
+
+* `pressure_unitSource_eq`: `Laws.finite` reduces the degree-free source to the price of the
+  all-ones label tensor, and `Price.cost_atom` evaluates it — with `literalAV` a nonzero entry has
+  value `1`, so the price is `logBot 1 = 0` and the source pressure is `0`.
+* `literalCharArray_pressure_le_zero`: the literal array has pressure at most `0`.
+* `literalCharArray_rate_eq_zero`, `literalCharArray_cost_eq_zero`: `Price.cost_nonneg` gives
+  `0 ≤ cost` on every nonzero sector, and `Graded.cost_eq` writes `cost = n · rate − score`; with
+  the zero score and `rate ≤ 0` this forces `rate = 0` and `cost = 0`.
+* `literalCharArray_pressure_eq_zero`: the one-copy sector at the unit label and `baseDeg` is
+  nonzero, so `0 ≤ pressure` as well.
+
+## 3. The boundary: `0` is the floor
+
+`rate_nonneg_of_score_zero` records the general fact behind the value: under `literalAV` every
+nonzero tensor has nonnegative price (`Price.cost_nonneg`), so a zero-score array can never have a
+negative rate. The bare encoding therefore sits exactly at the borderline — the calculus gives no
+strict contraction, and none is available from this valuation with a zero score. A strict gain
+(`pressure < 0`, or an `η > 0` slack in `Transform.pressure`) requires a nonzero — negative — score,
+or a nontrivial absolute value; that is the content the assembly still has to supply.
+
+## 4. Scope and what remains
+
+Closed: the rate and pressure of the Item 159 encoding under the Item 160 valuation, for every price
+with that valuation, together with the boundary statement of §3.
+
+Not claimed:
+
+* no concrete price `p : PlanePrice literalAV` is constructed;
+* no nontrivial score or placement is chosen — the array keeps the Item 159 trivial placements, so
+  this is the pressure of the **bare** encoding;
+* **`pressure-final-assembly` (Item 162):** the connection to `rawTypeII N = o(N)` through the exact
+  MA10 bridge, which needs a strictly contracting encoding.
+
+No ATG Condition 1, house, integrality, Type-II estimate, or pressure-bound claim beyond the exact
+value above is made by MA20.3.
+
+---
+
+# MA21 — Item 162, partial: the non-unit error on paper, an arithmetic separation family, and a transport obstruction to a Galois-invariant magnitude bridge
+
+**Milestone type:** paper proof, `ma21_sector_obstruction.tex` / `ma21_sector_obstruction.pdf` (8 pages),
+written against `PROBLEM-162.md` and audited here line by line plus numeric spot-checks. **No Lean
+declaration is added, and the paper claims no local Lean verification.** No Type-II estimate is claimed.
+No production module, trusted import list or platform catalogue was changed.
+
+## 1. Verdict
+
+The paper is correct in everything it claims, with one external input made explicit and four
+imprecisions that change no conclusion (§4). For Item 162 it delivers:
+
+1. **Sub-problem A on paper, with explicit constants.** For every prime-weight family
+   `0 < w_p ≤ log p`, every integral cutoff `U ≥ 0` and every `N ≥ 2`,
+   `|R_w(N)| ≤ √(N/3)·(log N)²` and `|R_w(N)| = O_η(N^η)` with a displayed constant. At `w = log`
+   this is `|nonUnitTypeII N| = o(N)`, the piece Problem 162 needs in order to pass from `T^×` to
+   `rawTypeII`.
+2. **An arithmetic separation family (unconditional).** There is a single family
+   `w_p = c_p·log p`, `c_p ∈ ℚ ∩ [1/2,1]`, `c_p → 1`, with
+   `Σ_{k≤x}|Λ(k) − Λ_w(k)| ≤ 2x/log x` for all `x ≥ 2`, such that
+   `min{|T_w(N)|, |B_w(N)|} ≥ 2^{-32}·N` for infinitely many even `N`. The same construction gives an
+   unconditional lower bound for the *absolute* unit-restricted sum with the **original** weights
+   (inequality (7) below).
+3. **A restricted impossibility theorem (9), conditional on (L).** Under algebraic independence of
+   the prime logarithms over `ℚ̄`, one field automorphism carries the original coefficients to the new
+   ones and transports every price, so all sector costs and pressures agree. Consequently no predicate
+   on the weight class that is invariant under that transport can imply `|T_u(N)| = o(N)` or
+   `|B_u(N)| = o(N)` for all `u` in the class.
+
+This is a partial result toward the S3 reading of Problem 162. S1, S2 and unrestricted S3 remain open:
+the estimate for the von Mangoldt function itself is not proved, and arguments that use
+`exp(ℓ_p) = p`, rational approximations to logarithms, an embedding-tied price, or score bounds
+depending on the real summands are outside the obstruction.
+
+## 2. What is proved
+
+Notation (paper, page 1): for positive prime weights `w_p`, `Λ_w(p^k) = w_p` and `Λ_w = 0` elsewhere,
+`a_U(m) = Σ_{d|m, d>U} μ(d)`, and
+
+```text
+B_w(N) = Σ_{m,n>U, 2mn<N} a_U(m)·Λ_w(n)·Λ_w(N−mn) = T_w(N) + R_w(N),
+```
+
+where `T_w` restricts to `(N−mn, N) = 1`. For `w_p = log p` these are `rawTypeII`, `unitTypeII`
+(`T^×`) and `nonUnitTypeII` (`R_N`).
+
+### 2.1 The non-unit error
+
+```latex
+|R_w(N)| \le \sqrt{N/3}\,(\log N)^2,
+\qquad
+|R_w(N)| \le \frac{8\,C_{\eta/2}}{2^{\eta/2}e^2\eta^2}\,N^\eta,
+\qquad
+C_b=\prod_{q<2^{1/b}} 2q^{-b},
+```
+
+hence `|R_w(N)| ≤ εN` for `N ≥ max{2, (64/(√3 e² ε))^4}`. The proof: a contributing reflection
+`s = N − mn` is a prime power `p^j` with `p | N` and `N/2 < s < N`, so each `p | N` occurs at most
+once; with `k = N − s` the inner sum is bounded by `(2^{ω(k)}/2)·log k` (pairing the squarefree
+divisors of `m` by a fixed prime), and `2^{ω(k)} ≤ C_b k^b`.
+
+### 2.2 The separation family and the absolute lower bound
+
+Pages 3–5 are elementary. With `X = X_j = 2^{5·2^{j+15}}`, `D = X^{1/5}`, `Y = D^{1/32}`, the dyadic
+Chebyshev bound `θ(y) − θ(y/2) ≥ y/16` (`y ≥ 2^{20}`) and the squarefree-product estimate
+`(1/2) log u ≤ Π_{p≤u}(1+1/p) ≤ 16 log u` produce many squarefree `d ∈ (D/2, D]` with least prime
+factor `> h`, hence many tuples `(d, h, n, r)` with `N = dhn + r`, `dhn ≤ X/2 < r`. For each such
+tuple `a_U(dh) = −μ(d)` and `n` is the only prime-power divisor of `N − r` above `U`, so the tuple
+contributes `−μ(d)·log n·log r`; for the selected `N` at least half of these contributions have one
+common sign. A pigeonhole over `N` and a stopping argument give a set `E_j` of primes `r ∈ (X, 2X]`
+with
+
+```latex
+2^{-29}\,j\,N_j \;\le\; M_j=\sum_{r\in E_j}\log n_r\log r \;\le\; 2^{-28}\,j\,N_j ,
+```
+
+and, with the original weights and `F_U(k) = Σ_{mn=k, m,n>U} a_U(m) Λ(n)`,
+
+```latex
+\sum_{\substack{N_j/2<s<N_j\\(s,N_j)=1}} |F_U(N_j-s)|\,\Lambda(s)
+\;\ge\; M_j \;\ge\; 2^{-29}\,j\,N_j \;\ge\; 2^{-34}\,N_j\log\log N_j .
+```
+
+Changing `c_r` to `1 − t` for `r ∈ E_j` with `t ∈ {0, 1/(4j), 1/(2j)}` moves `T_w(N_j)` and
+`B_w(N_j)` by the same signed amount `±t·M_j`; one of the three choices keeps both moduli at least
+`M_j/(8j) ≥ 2^{-32} N_j`. Later blocks do not touch `N_j`, and the total `L¹` loss is at most
+`2x/log x`.
+
+### 2.3 Transport of the sector calculation and the obstruction
+
+Under (L) the field `F = ℚ̄(ℓ_p : p prime)` is a rational function field, so
+`σ(ℓ_p) = c_p ℓ_p`, `σ|ℚ̄ = id` is an automorphism of `F`, extends to `ℂ`, commutes with conjugation
+on `F`, and fixes all character values; the exact identity `Σ_χ χ(−1) D_χ conj P_χ = φ(N) T_w(N)` and
+the split-power identities therefore transform exactly. For any admissible valuation `v` and price
+`P`, `v^σ(z) = v(σ^{-1}z)` and `P^σ.val(L, T) = P.val(L, σ^{-1}∘T)` satisfy all
+`FlexPrice`/`Price`/`ColdPrice` axioms (kernel integrality from `v^σ(σ z) = v(z)`; the trivial
+valuation is fixed). With `a^σ` the array whose coefficients are transformed entrywise and all other
+data fixed,
+
+```text
+cost_{P^σ}(a^σ, n, d) = cost_P(a, n, d),      pressure_{P^σ}(a^σ) = pressure_P(a).
+```
+
+For the sign-probed `h`-copy sector of the Item 159 array (total degree `(h−1, 1)`), whose entries sum
+to `h(h−1)·φ(N)·T_u(N)`, the transported tensor differs entrywise by a multiplier read from the label
+word alone, visible at the center, of trivial absolute value `1` together with its inverse; the kernel
+inequality in both directions gives equality of the two costs at the **same** trivial-valuation price.
+
+**Theorem (9).** Assume (L). Let `H` be any predicate on the class of weights `u` with
+`1/2 ≤ u_p/ℓ_p ≤ 1`, `u_p/ℓ_p → 1` and `Σ_{k≤x}|Λ(k) − Λ_u(k)| ≤ 2x/log x`, invariant under the
+transport above (including its auxiliary witnesses: prices, kernels, purity witnesses). If `H(ℓ)`
+holds, then neither `∀u, H(u) ⟹ |T_u(N)| = o(N)` nor `∀u, H(u) ⟹ |B_u(N)| = o(N)` is true along the
+even integers; one may take `ε = 2^{-33}`.
+
+Page 8 adds two observations: the selected subsequence `T_ℓ(N_j)` (and `B_ℓ(N_j)`) is algebraically
+independent over the field generated by `ℚ̄` and the unselected prime logs (triangular substitution in
+`ℓ_{r_j}`), hence transcendental and nonzero — with no lower bound for the absolute values; and a score
+example showing that scores can encode the answer (`pressure = |T_ℓ(N)|/N − ε` at zero cost), so that a
+negative-pressure statement alone carries no arithmetic content.
+
+## 3. Verification
+
+Audited here, not by Lean:
+
+* **Estimates (3), (4) and the counting step.** Re-derived from the binomial-coefficient and
+  Euler-product arguments as written; numerically checked with zero violations for `y ≤ 3·10^6`
+  (`θ(y) ≤ 2y log 2`, and `θ(y) − θ(y/2) ≥ y/16` for `y ≥ 2^{20}`), for `u ≤ 2·10^5`
+  (`(1/2) log u ≤ S(u) ≤ 16 log u`) and for `k ≤ 2·10^5` (`2^{ω(k)} ≤ C_{1/2} k^{1/2}`).
+* **Inequality (1) and the `R_w` bound.** Brute-force check: no violation of
+  `|Σ_{mn=k, m,n>U} a_U(m) Λ_w(n)| ≤ (2^{ω(k)}/2) log k` for `k < 400`, `U ∈ {0,1,2,5}` (the bound is
+  attained); no violation of `|R_w(N)| ≤ √(N/3)(log N)²` for `N < 160` and `U ∈ {0, ⌊N^{1/5}⌋}`
+  (largest ratio `0.137`).
+* **The construction.** `a_U(dh) = −μ(d)` under `P^-(d) > h` and `d ≤ U < dh`; the only factorization
+  of `N_j − r` with both factors above `U` and a prime-power second factor is `(dh, n_r)` (checked in
+  both the `n`-containing and `n`-free cases); the pigeonhole and stopping steps; the choice of `t`;
+  and the `L¹` loss.
+* **Weighted identities.** Brute-force check of `Σ_χ χ(−1) D_χ conj P_χ = φ(N) T_w(N)` and of the
+  sign-probed sector sum `h(h−1) φ(N) T_w(N)` for `N ∈ {8,10,12,15,16,20,24}`, `U ∈ {0,1}`,
+  `h ∈ {2,3}` and random rational weights `c_p ∈ {1/2, 3/4, 1}`: zero violations.
+* **Transport.** Each price axiom under `P ↦ P^σ`, the sector/expansion commutation behind (8), the
+  fixed-price multiplier argument, and the triangular independence argument.
+* **The `N = p(p+q²)` family.** With `q ≤ U < q²` the monomial `ℓ_p ℓ_q` occurs in `R_ℓ(N)` exactly
+  once, with coefficient `−1` (the pair `(m, n) = (p, q²)` at `s = p²`), so (L) makes `R_ℓ(N)`
+  transcendental.
+* **The PDF** matches the TeX (text extracted and compared).
+
+## 4. Imprecisions found in the audit
+
+None changes a conclusion.
+
+1. **Page 2, the `log² N` step.** `Σ_{p|N} log p ≤ log N` gives `ω(N) ≤ log N / log 2`, not the
+   `ω(N) ≤ log N` used in the displayed bound. The bound as stated is nevertheless true:
+   `ω(N) ≤ log N` holds for every `N ≥ 7` (it fails only at `N = 2, 6`), and for `N ≤ 6` one checks
+   directly that `R_w(N) = 0` except `R_w(6) = w_2²` at `U = 0`.
+2. **Page 5, the increment bound.** "Each increment is at most `log² N_j`" should be
+   `log X · log(2X)`; the inequality actually used, `≤ 2^{-29} N_j`, holds with an enormous margin
+   because `N_j > X_1 = 2^{327680}`.
+3. **Page 5, the attribution of (7) to "uniqueness".** (7) needs the stronger statement that the only
+   contributing factorization of `N_j − r` is `(dh, n_r)`; it follows from the prime-power analysis of
+   page 4 (both cases checked in §3), but it is more than the tuple-uniqueness proved there.
+4. **Page 7, "before the probe".** The paragraph claims equal *sector costs* for arbitrary weights.
+   The kernel it describes acts on the degree leg, so a target sector at a fixed total degree is a sum
+   of kernel images of source sectors at all totals: what follows is equality of *pressures* (the
+   `kernel` law in both directions) and of the unrestricted tensor costs, not sector-cost equality at
+   fixed totals. The paragraph is not used by (9).
+
+## 5. Scope and what remains
+
+Closed on paper: sub-problem A of Problem 162 (`|nonUnitTypeII N| = o(N)`), and the restricted
+transport obstruction (9) under (L). Still open: S1 (the estimate), S2 (a sharp conditional reduction),
+unrestricted S3 (a no-go for the sector route as posed), and any argument that uses the arithmetic
+input the obstruction excludes. The obstruction is conditional on the external input (L) — the
+`openai/math` comparator target `algebraicIndependent_pi_primeLogs`, whose solution module is
+`MixedTate.NumericalPeriods` — and pages 2–5 do not use it. Formalizing (A) is now a concrete Lean
+target; (9) is not a Lean statement as written.
+
+## 6. Files
+
+* `ma21_sector_obstruction.tex`, `ma21_sector_obstruction.pdf` — the paper.
+* `PROBLEM-162.md` — the self-contained statement of Item 162 that the paper answers.
+* `/tmp/opencode/ma21_check.py` (scratch, not added to the repository) — the numeric spot-checks of
+  §3.
+
+---
+
+# MA22 — Item 162, Problem B, partial S3: sparse rational changes of the prime weights defeat any magnitude bridge that is stable under them
+
+**Milestone type:** paper proof, `Problem-B-S3.tex` / `Problem-B-S3.pdf` (5 pages), written against
+`PROBLEM-B.md` and audited here line by line plus numeric spot-checks. **No Lean declaration is added
+and the paper claims no local Lean verification.** No Type-II estimate is claimed. **Problem B is not
+resolved.**
+
+## 1. Verdict
+
+The paper is correct in what it claims. It strengthens the MA21 separation to a sparse, arbitrarily
+small perturbation, and it turns the resulting obstruction into an unconditional statement for a
+larger class of predicates:
+
+1. **Theorem 1 (unconditional).** For every `0 < η ≤ 1`, every cutoff `P ≥ 5`, arbitrary positive
+   integers `M_p` and every prime set `S` with
+   `#(S ∩ (X,2X]) ≥ X/(log X·√(log₃X))` for arbitrarily large `X`, there is a rational perturbation
+   `u_p = c_p·log p`, `c_p ∈ [1/2,1]`, `c_p ≡ 1 (mod M_p)`, supported on `E ⊆ S ∩ (P,∞)`, with
+   summable error `D(u) := Σ_{k≥2}|Λ_u(k) − Λ(k)|(log k)/k < η²` and
+   `Σ_{k≤x}|Λ_u(k) − Λ(k)| ≤ η²·x/log x`, such that along infinitely many even `N`
+   `min{|T_u(N)|, |B_u(N)|} > N·F(N)` for the unbounded function `F(x) = exp(√(log₄x))`, and the
+   perturbation itself moves both sums by more than `N·F(N)`.
+2. **Theorem 2 (unconditional).** For every predicate `H` on the class of MA21 §4.3 that is
+   preserved under such sparse rational changes (with parameters `η, P, S, (M_p)` chosen for `H`),
+   `H(λ)` true implies that `∀u, H(u) ⟹ T_u(N) = o(N)` and its `B_u` version are both false.
+3. **Relation to MA21.** Under (L) the new class contains the transport-invariant class of MA21
+   strictly: `D(u) < ∞` lies in the new class and is not transport-invariant.
+
+It does **not** resolve Problem B. The estimate for the original weights is untouched, the paper
+says so explicitly, and the obstruction is conditional on a stability hypothesis that is not
+automatic. The node `pressure-final-assembly` stays `pending`.
+
+## 2. What is proved
+
+### 2.1 Theorem 1 — a sparse, arbitrarily small perturbation with unbounded normalized sums
+
+With `F(x) = exp(√(log₄x))` for `x > exp(exp(e))` and `F(x) = 1` otherwise, and
+`D(u) = Σ_{k≥2}|Λ_u(k) − Λ(k)|·(log k)/k`:
+
+```latex
+0\le 1-c_p\le \frac{\eta}{2F(p)},\qquad
+\sum_{p\in E}\frac{F(p)(\log p)^2}{p}<\eta,\qquad
+\mathcal D(u)<\eta^2,\qquad
+\sum_{k\le x}\bigl|\Lambda_u(k)-\Lambda(k)\bigr|\le \eta^2\,\frac{x}{\log x}\quad(x\ge 2),
+```
+
+and, along infinitely many even `N`,
+
+```latex
+\min\{|T_u(N)|,\ |B_u(N)|\}>N\,F(N),\qquad
+|T_u(N)-T_\lambda(N)|>N\,F(N),\qquad
+|B_u(N)-B_\lambda(N)|>N\,F(N).
+```
+
+Proof structure (pages 2–4):
+
+* **Primes in a short interval in a reduced class (5).** From the cited explicit prime-number-theorem
+  bound in arithmetic progressions, with the constant weakened to `1/160`, one gets
+  `#\{z < p ≤ 2z : p ≡ a (mod q)\} ≥ z/(2φ(q)·log 2z)` whenever `3φ(q) ≤ 80 log z`.
+* **The modulus.** `Q = Π_{p≤y} p` with `y = ⌊√(log log X)⌋`, so `Q ≤ log X`,
+  `Q/φ(Q) ≥ log(y+1) ≥ (1/2)·log₃X`, and `Q` is even.
+* **The factor set.** `r = 2t+1` exponent intervals of length `h = 1/(10t(t+1)r)` partition
+  `(α, β]` with `α = 1/(5(t+1)) + 1/(20t(t+1))` and `β = 1/(5t) − 1/(20t(t+1))`; `M` is the set of
+  products of one prime from each interval, and `Σ_{m∈M} 1/m ≥ (100t²)^{−r}`.
+* **Many triples at one even target.** For `s ∈ S ∩ (X,2X]`, `m ∈ M` and primes
+  `n ∈ (X/(4m), X/(2m)]` with `n ≡ −s·m^{-1} (mod Q)`, the number `N = s + mn` is an even multiple
+  of `Q` in `(5X/4, 5X/2]` with `(s,N) = 1`. A pigeonhole over at most `3X/Q` targets gives one `N`
+  carrying at least `X/L²` triples (`L = log X`).
+* **The exact coefficient.** `X^{tβ} < X^{1/5} < N^{1/5} ≤ (3X)^{1/5} < X^{(t+1)α}`, so the divisors
+  of `m` not exceeding `U` are exactly the products of at most `t` of its `2t+1` primes, whence
+  ```latex
+  a_U(m)=-\sum_{i=0}^{t}(-1)^i\binom{2t+1}{i}=(-1)^{t+1}\binom{2t}{t},
+  \qquad \binom{2t}{t}\ge 2^t\ge W^4
+  ```
+  for `t = ⌈6 log W⌉`, `W = F(3X)`. Since `mn` is squarefree with `n` the only prime factor above
+  `U`, each selected `s` occurs exactly once at this `N` and the only contributing inner argument is
+  `n`; the coefficient of `u_s` is `(−1)^{t+1}·C(2t,t)·log n`, of one common sign.
+* **Five choices with one spacing.** With `d_s ≡ 0 (mod M_s)` in `[η/(20W), η/(10W)]` and
+  `c_s = 1 − b·d_s`, `b ∈ {1,…,5}`, each of `T_u(N)`, `B_u(N)`, `T_u(N) − T_λ(N)`,
+  `B_u(N) − B_λ(N)` is an arithmetic progression in `b` whose spacing exceeds `2N·F(N)`; at most
+  four choices are excluded. Later steps use only primes above the chosen `N` and preserve all four
+  values.
+* **The cost of the changes.** The per-step contribution to `Σ_{p∈E} F(p)(log p)²/p` is at most
+  `4JWL²/X ≤ η·2^{−j}/2`; `D(u) < η²` follows from `Σ_{k≥1} k/p^k < 2/p`, and the uniform `L¹`
+  bound from `k/log k ≤ x/log x` for `3 ≤ k ≤ x`.
+
+### 2.2 Theorem 2 — the obstruction for predicates stable under sparse rational changes
+
+Work on the class `A` of MA21 §4.3 (`1/2 ≤ u_p/log p ≤ 1`, `u_p/log p → 1`,
+`Σ_{k≤x}|Λ_u(k) − Λ(k)| ≤ 2x/log x`). Let `H(u)` collect all premises of a proposed uniform
+implication, with auxiliary witnesses quantified inside `H`. The class of predicates consists of
+those `H` for which there exist `η, P, S, (M_p)` as in Theorem 1 such that `H(λ)` implies `H(u)` for
+every `u ∈ A` obtained from `λ` by rational changes satisfying (2), supported on `S ∩ (P,∞)` and
+satisfying `c_p ≡ 1 (mod M_p)`.
+
+> **Theorem 2.** For any predicate in this class with `H(λ)` true, both
+> `∀u ∈ A, H(u) ⟹ T_u(N) = o(N)` and `∀u ∈ A, H(u) ⟹ B_u(N) = o(N)` are false along the even
+> integers; the threshold in `N` may depend on `u`.
+
+The proof applies Theorem 1 to the parameters of `H`; no price, no existence assertion for prices
+and no transcendence hypothesis enters this step.
+
+### 2.3 What fixed data can be retained
+
+The cutoff `P` retains any finite list of prime weights. The congruences retain, at each prime `p`,
+any finite list of fixed nonarchimedean absolute values `v` on `ℂ` with `v(q) < 1` for some rational
+prime `q`: including a large power `q^k` in `M_p` makes `v(u_p − log p) < ε_{p,v}` without
+transporting those absolute values. The paper explicitly does **not** assert invariance of an entire
+fixed price. Under (L), rescaling the independent generators by nonzero rationals is invertible, so
+the transport theorem of MA21 §4.2 puts every transport-invariant predicate of MA21 into the new
+class; the inclusion is strict, since `D(u) < ∞` is in the new class but the family
+`c_p = 1 − 1/(100⌈(log p)²⌉)` lies in `A` and has `D(u) = ∞`.
+
+## 3. Verification
+
+Audited here, not by Lean:
+
+* **The prime estimate and the counting chain (5)–(9):** the reduction of the cited bound to the
+  interval count, the choice of `Q` and the estimate `Q/φ(Q) ≥ log(y+1) ≥ R/2`, the reciprocal mass
+  `(100t²)^{−r}`, the triple count `X²/(8φ(Q)L²√R(100t²)^r)` and the pigeonhole with at most `3X/Q`
+  targets, including the requirement `√R ≥ 48(100t²)^r` (consistent with `t ≈ 6√(log R)` and
+  `r·log(100t²) = o(log R)`).
+* **The coefficient identity and the divisor threshold:** `a_U(m) = (−1)^{t+1}C(2t,t)` under
+  `X^{tβ} < X^{1/5} < N^{1/5} ≤ (3X)^{1/5} < X^{(t+1)α}`, and `C(2t,t) ≥ 2^t ≥ W^4`.
+* **Uniqueness:** `mn` is squarefree with `n` the only prime factor above `U`, so no other pair
+  `(m', n')` with both factors above `U` and a prime-power second factor contributes at `N − s`;
+  the selected primes cannot occur on the inner leg (`s > N/2`) or through a higher power
+  (`s² > N`).
+* **The five-choice step and the cost estimates:** the common sign of all constructed terms, the
+  spacing `K·Σ_s d_s (log s)(log n_s) ≥ η²2^{−j}XW²/960 > 6XW > 2N·F(N)`, the exclusion count, the
+  per-step cost `≤ η2^{−j}/2`, the bound `D(u) < η²`, and the uniform `L¹` bound.
+* **Theorem 2 and the strict-inclusion example.**
+* **Numeric spot-checks** (`/tmp/opencode`, scratch): the alternating-binomial identity for
+  `t < 40`; `C(2t,t) ≥ 2^t` and `≥ W^4` for `t = ⌈6 log W⌉`; monotonicity of `k/log k` for
+  `k ≥ 3`; the strict-inclusion family against `x/(5 log x)` (worst ratio `0.085`) and the growth of
+  its `D(u)` partial sums.
+* **The PDF** matches the TeX (text extracted and compared).
+
+## 4. Imprecisions found in the audit
+
+None changes a conclusion.
+
+1. **Page 4, "all `u_n` still equal `log n`".** The stated reason, `n > X^{1/3}`, does not by itself
+   exclude the primes changed at earlier steps (`s' ≤ 2X_i < 8X^{1/3}/5`). The conclusion follows
+   from the stronger bound already available in the setup, `n > z = X/(4m) ≥ √X/4`.
+2. **Page 4, "no selected prime can occur on the inner leg since `s > N/2`".** This also uses
+   `U ≥ 2`, which holds for the constructed `N`.
+3. **The cited prime bound.** The constants and the range `x₀(q)` are quoted from Bennett–Martin–
+   O'Bryant–Rechnitzer, Theorem 1.2, and were not checked against that paper. The statement actually
+   used — a lower bound for primes in `(z,2z]` in a reduced class for `q ≤ 3 log z` — is a standard
+   consequence of explicit prime-number-theorem bounds in arithmetic progressions for small moduli.
+
+## 5. Scope: why Problem B is still open
+
+* The obstruction is conditional on the **stability** of `H` under the sparse rational changes of
+  Theorem 1. That stability is a hypothesis on the proposed argument, not an automatic property.
+* Arguments that use `e^{u_p} = p` at every prime, a price that is not stable under such changes, or
+  other arithmetic input remain outside the obstruction.
+* Theorems 1 and 2 are unconditional; (L) is used only to compare the new class with the
+  transport-invariant class of MA21.
+* The estimate for the original weights `λ` is untouched. Problem B — `|T^×(N)| = o(N)` along even
+  `N` — remains open, so `pressure-final-assembly` stays `pending`; the difficulty estimate is
+  unchanged, since the obstructions narrow the admissible arguments rather than reducing the
+  remaining work.
+
+## 6. Files
+
+* `Problem-B-S3.tex`, `Problem-B-S3.pdf` — the paper.
+* `PROBLEM-B.md` — the self-contained statement of Problem B that the paper answers.
+* `ma21_sector_obstruction.tex`, `ma21_sector_obstruction.pdf` — the obstruction this one extends.

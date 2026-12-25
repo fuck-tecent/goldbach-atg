@@ -1,0 +1,269 @@
+% Compile twice with pdfLaTeX. No external figures or bibliography files.
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,microtype,geometry,fancyhdr,xcolor,hyperref}
+\geometry{left=24mm,right=24mm,top=25mm,bottom=24mm,headheight=25pt,headsep=8mm,footskip=12mm}
+\definecolor{ink}{HTML}{192C3D}
+\definecolor{sea}{HTML}{006D6A}
+\definecolor{pale}{HTML}{EAF5F3}
+\definecolor{muted}{HTML}{476275}
+\hypersetup{colorlinks=true,urlcolor=sea,linkcolor=sea,
+ pdftitle={What sector pressure can detect in the Type-II sum},
+ pdfsubject={Problem 162. A quantitative obstruction and the non-unit error}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{sea}PROBLEM 162\quad\textcolor{muted}{/}\quad MA21}
+\fancyhead[R]{\sffamily\small\color{muted}Pressure and the Type-II sum}
+\fancyfoot[L]{\sffamily\footnotesize\color{muted}NUMBER THEORY\qquad\textbar\qquad Paper proof\quad$\cdot$\quad Partial result}
+\fancyfoot[R]{\sffamily\bfseries\color{sea}\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{sea}\leaders\hrule height .65pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 0.4pt minus 0.4pt}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\newcommand{\topic}[2]{\pdfbookmark[1]{#2}{topic\thepage}%
+{\sffamily\bfseries\color{sea}\small #1\par}\vspace{1pt}%
+{\sffamily\bfseries\color{ink}\fontsize{20}{23}\selectfont #2\par}\vspace{5pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\key}[1]{\textcolor{sea}{\textbf{#1}}}
+\newcommand{\boxnote}[1]{\par\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\alg}{\overline{\mathbb Q}}
+\newcommand{\wt}{\Lambda_w}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\pr}{\operatorname{Pr}}
+\newcommand{\dd}{\mathop{\rm d}\nolimits}
+\newcommand{\qed}{\hfill\(\square\)}
+\begin{document}\color{ink}
+\topic{01\quad RESULT}{What sector pressure can detect}
+\textbf{Question.} Can a pressure comparison control the ordinary size of the signed Type-II correlation in Problem 162? The distinction is whether the argument can use the \emph{exact real values} of the prime logarithms beyond the coefficient field.
+
+\boxnote{\key{Partial result toward S3.} We give a counterexample to a magnitude bridge based only on algebraic coefficient operations and transported sector data, even with several real size bounds. We also prove sub-problem A. The counterexample changes the weights. The estimate for the von Mangoldt function remains open here, as do arguments using further arithmetic.}
+
+\sub{Notation and conclusions}
+All logarithms are natural. Set \(U=\lfloor N^{1/5}\rfloor\), \(a_U(m)=\sum_{d\mid m,\,d>U}\mu(d)\).
+For positive real prime weights \(w_p\), put \(\wt(p^k)=w_p\) for \(k\ge1\), and zero elsewhere. Write
+\[
+ B_w(N)=\sum_{\substack{m,n>U\\2mn<N}}a_U(m)\wt(n)\wt(N-mn)
+       =T_w(N)+R_w(N).
+\]
+Here \(T_w\) restricts to \((N-mn,N)=1\) and \(R_w\) is the complementary sum.
+With \(\ell_p=\log p\), the three sums for \(w=\ell\) are respectively
+\texttt{rawTypeII}, \texttt{unitTypeII} and \texttt{nonUnitTypeII}.
+
+\key{1. Uniform error.} For \(0<w_p\le\ell_p\) and \(N\ge2\), even with arbitrary integral cutoff \(U\ge0\),
+\[
+ |R_w(N)|\le\sqrt{N/3}\,(\log N)^2,\qquad |R_w(N)|=O_\eta(N^\eta)\quad(\eta>0).
+\]
+Page 2 gives the constants and the exact character identity.
+
+\key{2. Arithmetic separation.} There is a \emph{single} family \(w_p=c_p\ell_p\), with \(c_p\in\Q\cap[1/2,1]\) and \(c_p\to1\), such that
+\[
+ \sum_{k\le x}|\Lambda(k)-\wt(k)|\le 2x/\log x\quad (x\ge2),\qquad
+ \min\{|T_w(N)|,|B_w(N)|\}\ge 2^{-32}N
+\]
+for infinitely many even \(N\) in the second inequality. The same weights occur in both factors. The proof on pages 3--5 is elementary and also gives a lower bound for an absolute sum with \emph{the original weights}.
+
+\key{3. Sector comparison.} Using the prime-log independence input stated on page 6, a single field automorphism carries the original coefficients to the new ones. All sector costs and pressures agree after transporting prices. For the sign-probed tensor, even a fixed trivial-valuation price works. Pages 6--8 specify the quantifiers, the excluded bridges and the remaining gap.
+
+\newpage
+\topic{02\quad ARITHMETIC}{The non-unit error and the bridge}
+\sub{One reflected power per prime}
+Write \(\omega(k)\) for the number of distinct prime factors of \(k\). Suppose \(s=N-mn\) contributes to \(R_w\). Then \(s=p^j\) with \(p\mid N\) and \(N/2<s<N\). Two distinct powers of one prime differ by a factor at least two. Thus each \(p\mid N\) occurs at most once. Set \(k=N-s\), so \(1\le k<N/2\). The inner sum at this \(s\) satisfies
+\[
+ \left|\sum_{\substack{mn=k\\m,n>U}}a_U(m)\wt(n)\right|
+ \le \frac{2^{\omega(k)}}{2}\sum_{n\mid k}\Lambda(n)
+ =\frac{2^{\omega(k)}}2\log k . \tag{1}
+\]
+Indeed, for \(m>1\) the squarefree divisors of \(m\) split equally between the two signs of \(\mu\), by toggling any fixed prime factor. The absolute value of the sum over a subset is at most \(2^{\omega(m)-1}\), and \(m\mid k\). If \(m=1\), the weight is zero unless \(U=0\). In the latter case it is 1 and the bound still holds for \(k\ge2\). For \(k=1\) the factor \(\wt(1)\) vanishes. The divisor identity in (1) counts \(\log q\) once for each positive power of \(q\) dividing \(k\).
+
+For any \(b>0\) let \(C_b=\prod_{q<2^{1/b},\,q\ {\rm prime}}2q^{-b}\). Factoring \(k\) gives \(2^{\omega(k)}\le C_b k^b\). Since \(\sum_{p\mid N}\log p\le\log N\), summing (1) yields
+\[
+ |R_w(N)|\le \tfrac12 C_b (N/2)^b\log^2N.
+\]
+Taking \(b=1/2\) gives \(C_b=4/\sqrt6\). Taking \(b=\eta/2\) and maximizing \(t^2e^{-\eta t/2}\) for \(t\ge0\) gives
+\[
+ |R_w(N)|\le \frac{8C_{\eta/2}}{2^{\eta/2}e^2\eta^2}N^\eta .
+\]
+In particular \(|R_w(N)|\le\ep N\) for \(N\ge\max\{2,(64/(\sqrt3 e^2\ep))^4\}\), using \(\log^2N\le64N^{1/4}/e^2\). This proves A on paper.
+
+\sub{The exact identity survives the change of weights}
+Let \(D_\chi=\sum_{m,n}a_U(m)\wt(n)\chi(mn)\) over the pairs on page 1. Put \(P_\chi=\sum_{N/2<s<N}\wt(s)\chi(s)\). For \(N>1\),
+\[
+ \sum_{\chi\bmod N}\chi(-1)D_\chi\overline{P_\chi}=\varphi(N)T_w(N). \tag{2}
+\]
+Character orthogonality selects just the units with \(s\equiv-mn\bmod N\). The two ranges force \(s=N-mn\). In the sign probe of multiplicity \(h\ge2\), choose the direction position and then the other character position. These \(h(h-1)\) choices multiply (2) by \(h(h-1)\). All remaining positions carry the base unit.
+
+\newpage
+\topic{03\quad PRIME COUNTS}{Counting primes and squarefree products}
+\sub{Primes in a dyadic interval}
+Write \(\theta(y)=\sum_{p\le y}\log p\). We use
+\[
+ \theta(y)\le 2y\log 2,\qquad
+ \theta(y)-\theta(y/2)\ge y/16\quad(y\ge 2^{20}). \tag{3}
+\]
+The upper bound holds for every \(y\ge1\). Induct on integers. Primes in \((m,2m]\) divide \(\binom{2m}m\le 2^{2m}\). Primes in \((m+1,2m+1]\) divide \(\binom{2m+1}m\le 2^{2m}\), since the two central coefficients tie. Apply the induction hypothesis at \(m\) or \(m+1\), starting at 1.
+
+Put \(z=2\lfloor y/2\rfloor\). In the factorial expansion of \(\binom z{z/2}\) each prime power contributes either zero or one copy of \(\log p\). The first powers in \((z/3,z/2]\) contribute zero. Higher powers together contribute at most \(\sqrt z\log z\), by summing at most \(\log z\) per base. The central coefficient is at least \(2^z/(z+1)\), so
+\[
+ \theta(z)-\theta(z/2)\ge (z/3)\log2-\log(z+1)-\sqrt z\log z .
+\]
+For \(z\ge2^{20}\), \(\log z/\sqrt z\le20/2^{10}<1/32\) by monotonicity and \(\log(z+1)/z\le1/32\). With \(\log2>2/3\) this gives \(z/8\) or more. Now \(z\ge y/2\) and \(\lfloor y/2\rfloor=z/2\), proving (3).
+
+\sub{Squarefree numbers with no small prime factor}
+For \(u\ge2\) set \(S(u)=\prod_{p\le u}(1+1/p)\). Then
+\[
+ \tfrac12\log u\le S(u)\le16\log u. \tag{4}
+\]
+For the lower bound multiply the finite Euler product for \(\prod_{p\le u}(1-1/p)^{-1}\), which includes the harmonic sum to \(u\), by \(\prod_{p\le u}(1-p^{-2})\ge\prod_{n\ge2}(1-n^{-2})=1/2\).
+For the upper bound, weight the squarefree products \(b\) of these primes proportionally to \(1/b\). With \(m=\lfloor u\rfloor\),
+\[
+ {\bf E}\log b=\sum_{p\le u}\frac{\log p}{p+1}
+ \le\sum_{p\le u}\frac{\log p}p\le\frac{\log(m!)+\theta(m)}m\le3\log u.
+\]
+The penultimate step uses \(\lfloor m/p\rfloor\ge m/p-1\). At least half the mass has \(b\le u^6\), hence \(S(u)\le2(1+6\log u)\le16\log u\). The expectation bound remains valid for products from any subset of these primes.
+
+\boxnote{\key{How the two estimates work together.} We will choose a squarefree product \(b\) of small primes, then append one large prime in a dyadic interval. Estimate (4) supplies many choices of \(b\) by reciprocal weight. Estimate (3) makes the resulting product land just below the cutoff.}
+
+\newpage
+\topic{04\quad CONSTRUCTION}{A large contribution of one sign}
+For an integer \(j\ge1\) put \(X=X_j=2^{5\cdot 2^{j+15}}\), \(D=X^{1/5}\) and \(Y=D^{1/32}\). For each odd integer \(3\le h\le Y\) let \(\mathcal D_h\) consist of the squarefree \(d\in(D/2,D]\) whose least prime factor exceeds \(h\). We first show
+\[
+ \sum_{d\in\mathcal D_h}\frac1d\ge\frac{2^{-15}}{\log h},\qquad
+ \sum_{\substack{3\le h\le Y\\h\ {\rm odd}}}\ \sum_{d\in\mathcal D_h}\frac1{dh}\ge 2^{-17}j . \tag{5}
+\]
+Use products \(b\) of distinct primes in \((h,Y]\), including 1. Their reciprocal mass is \(S(Y)/S(h)\ge\log Y/(32\log h)\). At least half has \(b\le D^{1/4}\) since the mean of \(\log b\) is at most \(3\log D/32\). Adjoin a prime \(q\in(D/(2b),D/b]\). It is the unique largest prime in \(d=bq\), so there is no duplication. By (3) the sum of \(1/q\) in this interval is at least \(1/(16\log D)\). Combining these bounds gives
+\[
+ \sum_{d\in\mathcal D_h}\frac1d
+ \ge \frac{1}{16\log D}\frac{\log Y}{64\log h}
+ =\frac{2^{-15}}{\log h}.
+\]
+For the second assertion, the sum of \(1/(h\log h)\) over those odd \(h\) is at least \(\tfrac12\int_3^Y\dd t/(t\log t)\ge j/4\), since \(\log Y=2^{j+10}\log2\).
+
+\sub{A single nonzero term for each selected reflection}
+For every such \(h,d\) take primes
+\[
+ X/(4dh)<n\le X/(2dh),\qquad X<r\le2X,\qquad N=dhn+r .
+\]
+Here \(d,h,n,r\) are odd, so \(N\) is even. Since \(dh\le D^{33/32}\), we have
+\[
+ X<N\le5X/2,\quad d\le U<3D/2<dh,\quad
+ n>X^{127/160}/4>2\sqrt X>U .
+\]
+Also \(dhn\le X/2<r\), so \(dhn<N/2\) and the prime \(r>N/2\) is coprime to \(N\).
+
+
+Since \(h\) and \(d\) are coprime, every divisor of \(dh\) is \(ef\) with \(e\mid d,\ f\mid h\). If \(e<d\), then \(ef\le dh/P^-(d)<d\), where \(P^-\) denotes the least prime factor. If \(e=d\), only \(f=1\) stays below or at \(U\), as every other \(f\) is at least 3. Thus
+\[
+ a_U(dh)=\mu(d)\sum_{f\mid h,\,f>1}\mu(f)=-\mu(d).
+\]
+Every prime power dividing \(dh\) is at most \(D\), by squarefreeness of \(d\) and the bound on \(h\). Therefore \(n\) is the only prime power divisor of \(N-r\) above \(U\). Its contribution at that \(r\) is exactly \(-\mu(d)\log n\log r\).
+
+
+For fixed \(N,r\), \(n\) is forced. In the remaining product \(dh\) the factors of \(d\) form a prefix of the primes in decreasing order, with multiplicity. Two different prefix products differ by a factor of at least 2, so at most one lies in \((D/2,D]\). This proves uniqueness of the whole tuple.
+
+\newpage
+\topic{05\quad SEPARATION}{One family of weights for every scale}
+By (3) the sum of \(\log n\log r\) over all tuples on page 4 is at least
+\[
+ \frac{X}{8}\sum_{h,d}\frac{X}{32dh}\ \ge\ 2^{-25}j X^2.
+\]
+There are at most \(2X\) possible even \(N\). Choose one \(N_j\) with mass at least \(2^{-26}jX\), then keep one sign with at least half that mass. Since \(N_j\le 5X/2\), its mass exceeds \(2^{-29}jN_j\). By stopping when we first cross this threshold, obtain a set of distinct primes \(E_j\subset(X,2X]\) with
+\[
+ 2^{-29}jN_j\le M_j=\sum_{r\in E_j}\log n_r\log r\le 2^{-28}jN_j . \tag{6}
+\]
+Here \(n_r\) is forced by \(N_j,r\). Each increment is at most \(\log^2 N_j\le 2^{-29}N_j\) by the size of \(X_1\).
+
+\key{Consequence for the original weights.} With \(F_U(k)=\sum_{mn=k,\ m,n>U}a_U(m)\Lambda(n)\), uniqueness gives
+\[
+ \sum_{\substack{N_j/2<s<N_j\\(s,N_j)=1}} |F_{U}(N_j-s)|\,\Lambda(s)
+ \ \ge\ M_j \ \ge\ 2^{-29}jN_j,\qquad U=\lfloor N_j^{1/5}\rfloor. \tag{7}
+\]
+In fact \(\log\log N_j\le(j+18)\log 2\le 32j\), so the left side of (7) is at least \(2^{-34}N_j\log\log N_j\). Taking absolute values even \emph{after} combining all pairs at each reflection loses too much. This result needs no transcendence input.
+
+\sub{Choosing the multipliers}
+Start with \(c_p=1\). At step \(j\) change \(c_r\) for \(r\in E_j\) to \(1-t\) with \(t\) one of \(0,1/(4j),1/(2j)\). Since \(X_{j+1}=X_j^2\) and \(n_r>2\sqrt{X_j}\), no earlier change touched these \(n_r\). No \(r\in E_j\) occurs in the first weight at \(N_j\), and \(r^2>N_j\). Both \(T_w(N_j)\) and \(B_w(N_j)\) therefore change by the same signed amount \(\pm tM_j\).
+For either sum the three values are spaced by \(M_j/(4j)\). At most one can have modulus strictly below \(M_j/(8j)\). The two sums exclude at most two choices. A remaining choice gives the two lower bounds on page 1, and later steps preserve them.
+
+Finally \(c_p\to1\). Since \(\log n_r\ge\tfrac12\log N_j\), the total loss on the primes of block \(j\) is at most \(2^{-28}N_j/\log N_j\). The sum of \(X_i/\log X_i\) up to the last \(X_j\le x\) is at most \(2X_j/\log X_j\), by geometric comparison. Hence the prime loss is at most \(2^{-24}x/\log x\) for \(x\ge X_1\). Higher powers cost at most \(\sqrt{x}\log x\le x/\log x\) there. Below \(X_1\) there is no loss. \qed
+
+\newpage
+\topic{06\quad FIELD OPERATIONS}{Transporting the whole sector calculation}
+\key{External input (L).} The family \((\ell_p)_{p\ {\rm prime}}\) is algebraically independent over \(\alg\). This is the prime subfamily in the statement \texttt{algebraicIndependent\_pi\_primeLogs} [1, 2]. Pages 2--5 do not use (L).
+
+\key{Application to the family in \S1.4 of the problem.} Take a prime \(q\ge 37\), a prime \(q^4<p\le2q^4\) by (3), and \(N=p(p+q^2)\). Then \(q\le U<q^2\) since \(q^8<N<6q^8\). In \(R_\ell(N)\), the monomial \(\ell_p\ell_q\) has coefficient \(-1\). Indeed \(q\nmid N\), so only \(s=p^2\in(N/2,N)\) can supply it, with \(mn=pq^2\), \(n=q^2\) and \(a_U(p)=-1\). By (L), \(R_\ell(N)\) is transcendental, hence nonzero, for this infinite family.
+
+\sub{What is fixed and what moves}
+Identify the field \(F=\alg(\ell_p:p\ \text{prime})\) with a rational function field by (L). The rule
+\[
+ \sigma(\ell_p)=c_p\ell_p,\qquad \sigma|_{\alg}=\mathrm{id}
+\]
+is an automorphism of \(F\) because each \(c_p\) is nonzero rational, with inverse given by \(1/c_p\). It commutes with conjugation on \(F\), since the generators \(\ell_p\) and their images are real. It fixes the character values, including zero, so (2) and the split-power identities transform exactly.
+
+Extend the family to a transcendence basis of \(\CC\) over \(\alg\), fix the added elements and extend the isomorphism to the algebraic closure \(\CC\). A maximal partial extension is total by adjoining roots of minimal polynomials. Its image is algebraically closed and \(\CC\) is algebraic over it, so it is onto. We use conjugation only on \(F\).
+
+Keep real scores, sites, widths and budgets separate from the coefficient field and fixed. For any admissible \(v\) and price \(P\) over it, conditional on existence, set
+\[
+ v^\sigma(z)=v(\sigma^{-1}z),\qquad
+ P^\sigma.\mathrm{val}(L,T)=P.\mathrm{val}(L,\sigma^{-1}\circ T).
+\]
+The valuation is nonarchimedean and agrees with \(v\) on \(\alg\). The trivial valuation is fixed. The price axioms follow by applying \(\sigma^{-1}\) to every coefficient. This substitution preserves zero, products, scalar multiplication, sums and pure factorizations. Kernel integrality follows from \(v^\sigma(\sigma z)=v(z)\). Vanishing off blocks is preserved, and the real soft sum has the same arguments. The cold homogeneity axiom, when present, has unchanged sites and real scalings. Transport is bijective, by the inverse construction.
+
+\sub{All copy numbers and all degrees}
+Write \(a^\sigma\) for the array with coefficients transformed entrywise and all other data fixed. Its sector is \(\sigma\) of the original sector. View expansion commutes with this operation, since it sums coefficients on the same fibers. Consequently
+\[
+ \mathrm{cost}_{P^\sigma}(a^\sigma,n,d)=\mathrm{cost}_{P}(a,n,d),\qquad
+ \mathrm{pressure}_{P^\sigma}(a^\sigma)=\mathrm{pressure}_{P}(a). \tag{8}
+\]
+The live sectors coincide and all rates in the two suprema agree term by term.
+
+\newpage
+\topic{07\quad SCOPE}{Which magnitude bridges fail?}
+\sub{An impossibility theorem with an explicit scope}
+Assume (L). Consider weights \(u_p\) with \(1/2\le u_p/\ell_p\le1\), \(u_p/\ell_p\to1\) and \(\sum_{k\le x}|\Lambda(k)-\Lambda_u(k)|\le 2x/\log x\) for \(x\ge2\). Let \(H(u)\) be \emph{any} predicate on this class invariant under the transport on page 6, including transport of its auxiliary witnesses. Suppose \(H(\ell)\) holds. Then neither of the implications
+\[
+ \forall u,\quad H(u)\Longrightarrow |T_u(N)|=o(N),\qquad
+ \forall u,\quad H(u)\Longrightarrow |B_u(N)|=o(N) \tag{9}
+\]
+is true along the even integers. Indeed \(H(w)\) holds by (8) and invariance, whereas (6) and the choice of \(t\) disprove both conclusions. One can use \(\ep=2^{-33}\).
+
+This applies to arbitrary compositions of the stated sector laws with coefficient-field operations, zero tests, the stated algebraic character identities, and unchanged real data. Purity witnesses and kernels transport entrywise, and coefficient-valued maps transport by composing with the field isomorphisms at source and target. Every live set, finite support, score test and counting overhead is unchanged. Thus even a strict comparison with the same negative \(\eta\), if established in this class, transfers. Existential and universal quantification over prices is preserved by the bijection. A prescribed individual price need not be fixed.
+
+\sub{A fixed price for the actual sign probe}
+Fix any plane price at the trivial valuation, conditional on its existence. Take the literal \(h\)-copy sector, \(h\ge2\), of total degree \((h-1,1)\), multiplied entrywise by the prescribed sign probe on the label word. The entries sum to \(h(h-1)\varphi(N)T_u(N)\) by (2). A surviving word has two copies of one character \(\chi\) and otherwise unit labels. The direction must be at one of the two character positions. Each surviving entry equals
+\[
+ g_\chi=\chi(-1)D_\chi\overline{P_\chi}.
+\]
+The new entry is \(\sigma(g_\chi)\). Therefore the whole tensor changes by a multiplier read from the label word alone, equal to \(\sigma(g_\chi)/g_\chi\) when defined and 1 otherwise. This is visible at the center, for \emph{any} extra label information and any row and tap placements.
+
+The multiplier and its inverse have trivial absolute value 1. Applying the pure diagonal kernel in both directions proves equality of the two costs at the very same price. Explicitly, impose equality of the two input and output records at every informative site, and multiply at the center by the displayed factor. Separation makes this the diagonal, and each constraint is local. After summation, the two scalars are still simultaneously zero or nonzero. Their one-entry costs also agree.
+
+\key{Before the probe, without (L).} With the original label visible only at the center, even arbitrary positive weights give the same sector costs at this fixed price, for any common scores and placements, for even \(N\ge 2^{20}\). The two label columns are independent. Their unit entries are 1 and 0, and the principal character has \(P_\chi>0\) by (3). An invertible linear map sends one ordered column pair to the other. Its tensor power acts at the center while local equalities copy the degree word. This kernel and its inverse have entries of trivial absolute value at most 1. Price monotonicity in both directions proves the assertion.
+
+\newpage
+\topic{08\quad CONSEQUENCES}{The boundary of the obstruction}
+\sub{Independence along the selected subsequence}
+Assume (L). Select \(r_j\in E_j\) for each \(j\). In the polynomial expression for either \(T_\ell(N_j)\) or \(B_\ell(N_j)\), the variable \(\ell_{r_j}\) occurs exactly once, with coefficient
+\[
+ -\mu(d_j)\ell_{n_{r_j}}\ne0 .
+\]
+Indeed \(r_j>N_j/2\), and page 4 proves uniqueness. Later selected primes exceed \(N_j\). The prime \(n_{r_j}\) is different from every selected \(r_i\) by the scale separation on page 5. Over the field generated by \(\alg\) and all unselected prime logs, the expressions for \(j=1,\ldots,k\) therefore give an invertible triangular substitution. Solve successively for each \(\ell_{r_j}\) by subtraction and division. For each sequence separately this proves algebraic independence, in particular transcendence and nonvanishing on the selected subsequence. It gives no lower bound for the absolute values.
+
+\sub{Why the quantifier in (9) matters}
+A proof can exploit \(\exp(\ell_p)=p\), exact rational approximations to logarithms, a price tied to a specified embedding, or score bounds that depend on the real summands. Those hypotheses need not transfer. In particular, equality of the real coefficient \(u_p\) with the externally fixed number \(\log p\) is lost when \(c_p\ne1\).
+
+To see how much freedom scores allow, list the real signed summands of \(T_\ell(N)\) as \(z_i\). Use degree coordinates \(e_0,e_+,e_-\) and \(e_{i,+},e_{i,-}\), all at the origin, with a single label. Support the coefficient 1 on just
+\[
+ d_\pm=e_0+e_\pm+\sum_i e_{i,\pm}.
+\]
+Assign additive scores \(-\ep,0,0\) on the three initial coordinates and \(\pm z_i/N\) on the others. For any existing trivial-valuation plane price, the atom view gives cost zero on every live sector. Each rate is an average of the two one-copy scores, each attained at one copy. Thus pressure is \(|T_\ell(N)|/N-\ep\). A comparison from the corresponding zero-score array with shift \(-\ep/2\) would already require \(|T_\ell(N)|\le \ep N/2\) on these two degrees in the identity diagonal test. This example explains the logical gap. It supplies no arithmetic gain.
+
+\boxnote{\key{Status.} The paper proves A, (7), and the restricted obstruction (9) with the stated input. S1, S2 and unrestricted S3 remain open here. No local Lean verification of this paper is claimed.}
+
+{\small
+\key{Sources.} Problem 162, \S\S1--4, supplies the definitions. For (L), see [1] OpenAI,
+\href{https://github.com/openai/math/blob/main/lean/ComparatorChallenges/ComplexLogarithms.lean}{\textit{ComplexLogarithms}, comparator statements}, and [2] A.~Sutherland,
+\href{https://math.mit.edu/~drew/schanuel/}{\textit{Schanuel's conjecture: verification status}}, section \textit{ComplexLogarithms}, 19 December 2026. The latter identifies the solution module \texttt{MixedTate.NumericalPeriods} and records separate kernel and comparator checks. The challenge file states the targets only.\par}
+\end{document}

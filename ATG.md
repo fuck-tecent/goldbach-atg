@@ -7845,6 +7845,11 @@ Not claimed:
 No ATG Condition 1, house, integrality, Type-II estimate, or pressure-bound claim beyond the exact
 value above is made by MA20.3.
 
+> **Status update (MA21.2):** the last sentence of §3 — "requires a nonzero — negative — score, or a
+> nontrivial absolute value" — is corrected there: `ma21_floor.lean` proves that the bare array has
+> `pressure ≥ 0` for **every** absolute value and every price over it, so the absolute value alone
+> cannot produce a strict contraction on this encoding. The exact value `0` of §1 is unchanged.
+
 ---
 
 # MA21 — Item 162, partial: the non-unit error on paper, an arithmetic separation family, and a transport obstruction to a Galois-invariant magnitude bridge
@@ -8201,3 +8206,276 @@ None changes a conclusion.
 * `Problem-B-S3.tex`, `Problem-B-S3.pdf` — the paper.
 * `PROBLEM-B.md` — the self-contained statement of Problem B that the paper answers.
 * `ma21_sector_obstruction.tex`, `ma21_sector_obstruction.pdf` — the obstruction this one extends.
+
+---
+
+# MA21.1 — Item 162, sub-problem A: `|nonUnitTypeII N| = o(N)`, kernel-checked
+
+**Milestone type:** Lean formalization of sub-problem A of Item 162 (`pressure-final-assembly`),
+the deliverable that `ATG.md` MA21 §5 named as "now a concrete Lean target". The file
+`ma21_nonunit_error.lean` (namespace `B1B1Port.MA21`, Lean 4.36.0 with the pinned Mathlib, zero
+`sorry`, zero `admit`, no `native_decide`, no new `axiom`/`opaque`, axioms only the usual
+`propext`, `Classical.choice`, `Quot.sound`) is checked with `lake env lean ma21_nonunit_error.lean`.
+**Item 162 is not resolved**: no Type-II estimate is claimed, and no statement about prices or the
+sector calculus is made.
+
+## 1. Verdict
+
+Sub-problem A is now kernel-checked, in the von Mangoldt case and for an arbitrary cutoff:
+
+```text
+|nonUnitTypeIIAt U N| ≤ (2 / log 2) · √N · (log N)³        for every U and every N ≥ 2
+```
+
+hence `|nonUnitTypeII N| = o(N)` with the explicit threshold
+`N₀ = max 2 ⌈(3456 / (log 2 · ε))⁴⌉`, and — through the MA10 decomposition
+`rawTypeII N = unitTypeII N + nonUnitTypeII N` — the open estimate `RawTypeIILittleO` is
+**equivalent** to the unit-restricted estimate `|unitTypeII N| = o(N)`. After this milestone the
+whole content of Item 162 is Problem B.
+
+## 2. What is proved
+
+| declaration | content |
+|---|---|
+| `card_divisors_le_two_sqrt` | `#n.divisors ≤ 2·√n` (divisors above `⌊√n⌋` inject into those below it through `d ↦ n / d`) |
+| `abs_truncatedMoebius_le_two_sqrt` | `\|a_U(m)\| ≤ 2·√m` |
+| `card_nonUnitReflections_le` | the number of contributing reflections `s` — `N/2 < s < N`, `¬(s,N) = 1`, `Λ(s) ≠ 0` — is at most `log N / log 2` |
+| `fiber_sum_le` | for each such `s`, `Σ_{N − mn = s} \|a_U(m)\|·Λ(n)·Λ(s) ≤ Λ(s)·2·√(N − s)·log(N − s)` |
+| `abs_nonUnitTypeIIAt_le` | `\|nonUnitTypeIIAt U N\| ≤ (2/log 2)·√N·(log N)³`, every `U`, every `N ≥ 2` |
+| `abs_nonUnitTypeII_le_of_ge` | `\|nonUnitTypeII N\| ≤ ε·N` for `N ≥ max 2 ⌈(3456/(log 2·ε))⁴⌉` |
+| `nonUnitTypeII_littleO` | `∀ ε > 0, ∃ N₀, ∀ N ≥ N₀, \|nonUnitTypeII N\| ≤ ε·N` — no parity assumption |
+| `rawTypeII_littleO_iff_unitTypeII_littleO` | `RawTypeIILittleO ↔ UnitTypeIILittleO` |
+
+The proof follows page 2 of `ma21_sector_obstruction.tex`:
+
+* a contributing reflection `s = N − mn` is a prime power `p^k` with `p ∣ N` and `N/2 < s < N`
+  (`prime_dvd_of_mem_nonUnitReflections`), and two distinct powers of one prime differ by a factor
+  of at least `2`, so each prime divisor of `N` occurs at most once — the contributing reflections
+  inject into `N.primeFactors`, and `2^{ω(N)} ≤ N` gives `ω(N) ≤ log N / log 2`;
+* for each such `s` the pairs are regrouped by `N − mn = s`
+  (`Finset.sum_fiberwise_of_maps_to`); on the fibre `n ↦ n` is injective into the divisors of
+  `N − s`, `Σ_{d ∣ k} Λ(d) = log k`, and `|a_U(m)| ≤ 2√m ≤ 2√(N − s)`;
+* `√N·(log N)³ = o(N)` through `log x ≤ 12·x^{1/12}`.
+
+## 3. Relation to the paper
+
+The paper proves the same statement for every prime-weight family `0 < w_p ≤ log p` and obtains
+the sharper `|R_w(N)| ≤ √(N/3)·(log N)²` and `|R_w(N)| = O_η(N^η)` with displayed constants, using
+the sign-splitting bound `|a_U(m)| ≤ 2^{ω(m)−1}` for `m > 1` and `2^{ω(k)} ≤ C_b·k^b` with
+`C_{1/2} = 4/√6`. The formalization replaces the first by `#m.divisors ≤ 2√m` and the second by
+the divisor count itself; this costs one factor of `log N` (the reflection count is bounded by
+`log N / log 2` instead of `log N`) and the constant `2/log 2` instead of `1/√3`. Both bounds are
+`o(N)`, and only the von Mangoldt case — the one sub-problem A asks for — is formalized.
+
+## 4. Verification
+
+```text
+cd ~/github.com/fuck-tencent/goldbach-atg
+lake env lean ma21_nonunit_error.lean     # exit 0; only the eight `#print axioms` lines
+```
+
+`ma21_nonunit_error.lean` imports only `Mathlib` and `ma10_bridge` (already built as a lake
+artifact), so no `.olean` has to be rebuilt for it. `#print axioms` on all eight exported
+declarations gives `[propext, Classical.choice, Quot.sound]`.
+
+## 5. Scope and what remains
+
+Closed, kernel-checked: sub-problem A, and the reduction of the open estimate to the unit-restricted
+one. Still open, unchanged by this milestone: S1 (the estimate), S2 (a sharp conditional reduction)
+and unrestricted S3 of `PROBLEM-162.md` §0, and with them the two framework pieces (C) a strictly
+contracting comparison and (M) the magnitude bridge. The reduction also sharpens the M276 warning:
+after this file, no "gain + bridge + budget" interface can be discharged by the non-unit half —
+the remaining obligation is exactly `|T^×(N)| = o(N)`.
+
+## 6. Files
+
+* `ma21_nonunit_error.lean` — the formalization.
+* `PROBLEM-162.md` — the statement of Item 162 this answers in part.
+* `ma21_sector_obstruction.tex` / `.pdf` — the paper whose page 2 it formalizes.
+
+---
+
+# MA21.2 — Item 162: the Item 161 floor holds for every price and every absolute value, kernel-checked
+
+**Milestone type:** Lean formalization of the boundary fact `PROBLEM-162.md` §3.4 (2), which the
+repository previously only derived by hand. The file `ma21_floor.lean` (namespace `B1B1Port.MA21`,
+Lean 4.36.0 with the pinned Mathlib and the existing `Pressure/Sector` library, zero `sorry`, axioms
+only the usual `propext`, `Classical.choice`, `Quot.sound`) is checked with
+`lake env lean ma21_floor.lean`. No Type-II estimate is claimed.
+
+## 1. What is proved
+
+* **`pressure_nonneg_of_coeff_eq_one`** (general form): let `a : Graded ℂ L X I` have
+  `a.score d = 0` and `a.coeff l d = 1` for some label `l` and degree `d`. Then for **every**
+  absolute value `v` on `ℂ` and **every** `p : PlanePrice v`, `(0 : EReal) ≤ a.pressure p`.
+  The one-copy sector at `(l, d)` has value `1`; `Price.entry_le_cost` bounds its cost below by
+  `logBot (v 1) = 0`, and with zero score `Graded.le_pressure` turns this into `0 ≤ pressure`.
+* **`literalCharArray_pressure_nonneg`**: the bare Item 159 encoding has nonnegative pressure for
+  every `v` and every `p : PlanePrice v` — the unit coordinate `bridgeA U N none = 1` pins the
+  one-copy sector at `baseDeg`.
+* **`not_literalCharArray_pressure_neg`**: consequently the Item 159 encoding never has strictly
+  contracting pressure, whatever the absolute value and the price.
+
+## 2. Consequence for the route
+
+This closes `PROBLEM-162.md` §3.4 (2) and corrects the parenthetical "or a nontrivial absolute
+value" in `ATG.md` MA20.3 §3 and in the `ATG.json` summary of Item 161: on the bare array a strict
+contraction `pressure < 0` cannot be produced by the absolute value alone — for **every** `v` the
+pressure is at least `0`. A strict contraction on an encoding that keeps the unit coordinate with
+value `1` requires a negative score, or a different encoding. As in Items 160–161 the statements
+quantify over `p : PlanePrice v` and no such price is constructed in the repository, so they are
+conditional on its existence.
+
+## 3. Verification
+
+```text
+cd ~/github.com/fuck-tencent/goldbach-atg
+lake env lean -o .lake/build/lib/lean/ma20_literal_encoding.olean  ma20_literal_encoding.lean
+lake env lean ma21_floor.lean     # exit 0; only the three `#print axioms` lines
+```
+
+`ma21_floor.lean` imports `Mathlib`, `ma10_bridge`, `ma20_literal_encoding` (the Item 159 array),
+`Price.View.API` (`entry_le_cost`) and `Pressure.Sector.Rate` (`le_pressure`); the Items 160–161
+modules are not needed.
+
+## 4. Files
+
+* `ma21_floor.lean` — the formalization.
+* `ma20_literal_encoding.lean` — Item 159, whose array it instantiates.
+
+---
+
+# MA23 — Item 164: the full signed correlation as a sector quantity, kernel-checked
+
+**Milestone type:** Lean formalization of the encoding piece (E) of `pressure-final-assembly`
+(Item 162), i.e. the node `pressure-correlation-encoding` (Item 164). The file
+`ma23_corr_encoding.lean` (namespace `B1B1Port.MA23`, Lean 4.36.0 with the pinned Mathlib and the
+existing `Pressure/Sector` library, zero `sorry`, zero `admit`, no `native_decide`, no new
+`axiom`/`opaque`, axioms only the usual `propext`, `Classical.choice`, `Quot.sound`) is checked with
+`lake env lean ma23_corr_encoding.lean`. **Item 162 is not resolved**: no Type-II estimate is claimed,
+no strictly contracting comparison (Item 165) and no magnitude bridge (Item 166) is supplied.
+
+## 1. Verdict
+
+Item 164 asked for a graded array — or a transform between graded arrays — whose sector values,
+rates or pressure are (or bound) the signed correlation `Σ_χ χ(−1)·D_χ·conj P_χ = φ(N)·T^×(N)`,
+equivalently the `n`-copy split-power form
+`splitDot (signProbe (charSign N) n) 1 (bridgeA U N) (bridgeB N) = n(n−1)·φ(N)·T^×(N)`, in a form to
+which the discharged Laws apply, and for a record of whether the chosen encoding is scalable. All
+three are delivered and kernel-checked, for every `N > 1` (hence for every even `N`) and every `n`:
+
+* the `n`-copy split-power form **is** a signed sector sum of the Item 159 array
+  (`sectorSum_literalCharArray`);
+* the correlation **is** a single sector value of an explicit array obtained from the Item 159 legs
+  by the discharged `Transform` behind `Laws.kernel_copy` (`corrArray_sector`, `corrTransform`,
+  `pressure_corrArray_le`);
+* the encoding is scalable, so the scale-invariance no-go recorded for Item 167 applies to it
+  verbatim (`corrArrayOf_scaleCoeff`, `corrArray_scalable`).
+
+A structural fact falls out on the way: under the Item 160 valuation **every** zero-score array with
+trivial label view and origin placements has pressure exactly `0` (or `⊥` for the zero array),
+whatever the encoding (`pressure_literalAV_eq`). The `0` of Item 161 is therefore not a property of
+the bare encoding but of the trivial valuation, and the pressure of every encoding in this file is
+exactly `0`.
+
+## 2. What is proved
+
+| declaration | content |
+|---|---|
+| **Part 0 — the trivial-valuation floor, in general** | |
+| `cost_eq_zero_literalAV` | for an array with `label = ⊥`, `row = tap = 0` and a nonzero sector, `a.cost p n d = 0` for every `p : PlanePrice literalAV`: `Price.entry_le_cost` bounds it below by `logBot (v entry) = 0`, and the atom view at the origin bounds it above by the same number |
+| `rate_eq_zero_literalAV`, `pressure_eq_zero_literalAV` | with `score = 0`: every nonzero sector has rate `0`, and the pressure is `0` as soon as one sector is nonzero |
+| `pressure_literalAV_eq` | `a.pressure p = 0 ↔ a.coeff ≠ 0` for every zero-score array of that shape and every `p : PlanePrice literalAV` |
+| **Part 1 — the `n`-copy split-power form as a signed sector sum** | |
+| `word_sum_twoDeg` | for `c l d = A l` at `baseDeg`, `B l` at `dirDeg`, `0` elsewhere: `Σ_{w : Word n ((n−1)·baseDeg + dirDeg)} ∏_k c (i k) (w k) = splitPower n 1 A B i` — the words with nonzero product are exactly the `n` words with one `dirDeg` |
+| `sectorSum_twoDegArray` | `sectorSum (twoDegArray A B) w (splitDeg n) = splitDot w 1 A B` for every integer weight `w` on label tuples: **the split-power pairing is a sector sum** |
+| `sectorSum_literalCharArray` | for the Item 159 array and the MA10 sign probe, `sectorSum (literalCharArray U N) (signProbe (charSign N) n) (splitDeg n) = n(n−1)·φ(N)·T^×(N)` |
+| `literalCharArray_rate_splitDeg` | every nonzero `n`-copy sector at `splitDeg n` has rate `0` (Item 161 at that degree) |
+| **Part 2 — the correlation as a single sector value, through a discharged transform** | |
+| `corrArrayOf`, `corrArray` | the one-label array with coefficient `Σ_χ χ(−1)·a(χ, baseDeg)·a(χ, dirDeg)` at `corrDeg = baseDeg + dirDeg` |
+| `corrArray_coeff`, `corrArray_sector` | `(corrArray U N).coeff () corrDeg = (corrArray U N).sector 1 corrDeg z = φ(N)·T^×(N)` for the (unique) one-copy sector `z` |
+| `corrArray_sector_rawTypeII` | the same sector value is `φ(N)·(rawTypeII N − nonUnitTypeII N)` |
+| `corrArrayOf_coeff_eq_kernel` | the coefficient is the diagonal contraction of the two-copy product `a.prod a` by `corrKernel`: the label pair `(l₁, l₂)` is kept iff `l₁ = l₂`, with multiplier `χ(−1) ∈ ℤ`, at the source degree `pairDeg` |
+| `corrTransform` | the explicit `Transform` (the content of `Laws.kernel_copy`): source `a.prod a`, output `corrArrayOf N a`, kernel `corrKernel`, multiplier ring `ℤ`, copy leg `Unit`, `η = 0`, label legs contracted to `()` |
+| `pressure_corrArray_le` | for **every** nonarchimedean `v` and every `p : PlanePrice v`, `(corrArray U N).pressure p ≤ (literalCharArray U N).pressure p + (literalCharArray U N).pressure p` (`Transform.pressure` and `Laws.prod`) |
+| `corrArray_pressure_le_zero`, `corrArray_pressure_eq_zero_iff` | with the Item 160 valuation the pressure is `≤ 0`, and `= 0` exactly when `unitTypeIIAt U N ≠ 0` (it is `⊥` when the correlation vanishes) |
+| **Part 3 — scalability (the Item 167 constraint)** | |
+| `corrArrayOf_scaleCoeff` | scaling the legs by `c` scales every coefficient of the encoding by `c²` |
+| `corrArray_scalable` | for `c ≠ 0`, `(scaleCoeff (corrArray U N) c).pressure p = (corrArray U N).pressure p`, and the sector value is multiplied by `c` |
+| **Part 4 — the `n`-copy split-power form as the output of a transform** | |
+| `nCopyArray`, `wordDeg`, `nCorrArrayOf`, `nCopyKernel` | the `n`-copy tensor power of a two-degree array (labels `Fin n → L`, degrees `Deg (Fin n) (Fin n)`), the degree tuple of a word, the output array with coefficient `splitDot f 1 A B` at `corrDeg`, and the kernel that keeps exactly the degree tuples of words of total degree `splitDeg n` |
+| `nCorrArrayOf_coeff_eq_kernel`, `nCorrTransform` | the kernel identity and the explicit `Transform` |
+| `nCorrArray_sector` | `(nCorrArray U N n).sector 1 corrDeg z = n(n−1)·φ(N)·T^×(N)` |
+| `pressure_nCorrArrayOf_le`, `nCorrArray_pressure_le` | for every nonarchimedean `v` and every `p : PlanePrice v`, `(nCorrArray U N n).pressure p ≤ (nCopyArray n (literalCharArray U N)).pressure p` |
+| `nCopyArray_pressure_eq_zero`, `nCorrArray_pressure_le_zero`, `nCorrArray_pressure_eq_zero` | with the Item 160 valuation the `n`-copy source has pressure `0`, so the `n`-copy encoding has pressure `≤ 0`, and `= 0` for `n ≥ 2` whenever the correlation is nonzero |
+
+## 3. The encoding, in words
+
+The Item 159 array carries the two legs at two degree atoms: `a(χ) = D_χ` (and `a(1) = 1`) at
+`baseDeg`, `b(χ) = conj P_χ` (and `b(1) = 0`) at `dirDeg`. A sector of `n` copies at total degree
+`(n − 1)·baseDeg + dirDeg` is a product of `n` coefficients whose degrees sum to that total; its
+value is nonzero exactly when one copy sits at `dirDeg` and the other `n − 1` at `baseDeg`, and then
+it is `b(i_k)·∏_{j ≠ k} a(i_j)` for the position `k` of the direction copy. Summing over the
+`n` positions gives the first split power, and weighting the label tuple by the MA10 sign probe
+gives `splitDot (signProbe (charSign N) n) 1 (bridgeA U N) (bridgeB N) = n(n−1)·φ(N)·T^×(N)`
+(Part 1). So the `n`-copy split-power form is a signed sum of sector values of the Item 159 array.
+
+The transform form (Part 2) contracts the two label legs of the two-copy product
+`(literalCharArray U N).prod (literalCharArray U N)` along the diagonal `χ ↦ (χ, χ)` with the
+integral multiplier `χ(−1)` and the degree legs to `baseDeg ⊕ dirDeg`. The output `corrArray U N` has
+one label and one nonzero coefficient, and its one-copy sector at `corrDeg` is the correlation
+`Σ_χ χ(−1)·D_χ·conj P_χ = φ(N)·T^×(N)`. The contraction is an instance of the library's `Transform`
+with multiplier ring `ℤ` (the kernel values are `0` and `±1`), so `Transform.pressure` and
+`Transform.pick`/`bound` apply to it, and it is the same content as `Laws.kernel_copy`. Part 4 does
+the same for the `n`-copy form: the source is the `n`-copy tensor power of the Item 159 array and
+the kernel keeps exactly the degree tuples of the words of total degree `splitDeg n`.
+
+## 4. Scalability (the Item 167 constraint)
+
+The encoding normalizes nothing. Scaling the two legs by `c` scales the encoded correlation by `c²`
+(`corrArrayOf_scaleCoeff`), and scaling the encoding itself by `c ≠ 0` multiplies its sector value by
+`c` while leaving its pressure unchanged (`corrArray_scalable`). The hypothesis of the
+scale-invariance no-go recorded for Item 167 — that the encoding remains valid after uniform
+scaling — therefore holds for the encoding chosen here, and that no-go applies to it verbatim.
+
+## 5. What this does not give
+
+* The pressure is `0` for every encoding in this file, so (E) alone produces no contraction:
+  Item 165 remains open. Part 0 says more: under the Item 160 valuation no zero-score encoding of
+  this shape can produce one, so a strict gain has to come from a negative score or from a different
+  valuation — and in either case the magnitude bridge (Item 166) is still missing.
+* The sector sum of Part 1 is a *signed* sum over sectors. The pressure is a supremum over nonzero
+  sectors and cannot read it; Parts 2 and 4 are the forms in which the correlation is a single sector
+  value.
+* No price is constructed. The statements that quantify over `p : PlanePrice v` are conditional on
+  the existence of such a price (the non-vacuity caveat of `PROBLEM-162.md` §3.4 (3)).
+* `corrArray_sector_rawTypeII` uses the MA10 decomposition only; passing from `T^×` to `rawTypeII` is
+  MA21.1's `RawTypeIILittleO ↔ UnitTypeIILittleO`.
+
+## 6. Verification
+
+```text
+cd ~/github.com/fuck-tencent/goldbach-atg
+lake env lean ma23_corr_encoding.lean     # exit 0; only the 29 #print axioms lines
+python3 ma23_corr_check.py                # evidence only; all checks pass
+```
+
+`ma23_corr_encoding.lean` imports `Mathlib`, `ma10_bridge`, `ma20_literal_encoding`,
+`ma20_literal_valuation`, `ma20_literal_rate` and `Pressure.Sector.Proof` (which pulls in
+`Transform`, `Comparison` and `Product`); all of these are already built as lake artifacts, so no
+`.olean` has to be rebuilt. `#print axioms` on all 29 exported declarations gives
+`[propext, Classical.choice, Quot.sound]`.
+
+`ma23_corr_check.py` recomputes the same definitions by brute force in Python (evidence, not proof):
+the sector-sum identity for random complex two-degree data and random integer weights (`n = 0..4`);
+the MA10 bridge `Σ_χ χ(−1)·D_χ·conj P_χ = φ(N)·T^×(N)` for ten small even `N`; the diagonal kernel
+sum over all label pairs; and the sign-weighted `n`-copy sector sum against `n(n−1)·φ(N)·T^×(N)` for
+`N = 20, 40, 42` and `n = 1, 2, 3`. All checks pass.
+
+## 7. Files
+
+* `ma23_corr_encoding.lean` — the formalization.
+* `ma23_corr_check.py` — the numeric evidence.
+* `ma20_literal_encoding.lean`, `ma20_literal_valuation.lean`, `ma20_literal_rate.lean` — Items 159–161.
+* `ma10_bridge.lean` — the bridge identity that gives the sector values.
+* `PROBLEM-162.md` — §4.1 (E) is the statement this milestone answers.

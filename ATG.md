@@ -8479,3 +8479,349 @@ sum over all label pairs; and the sign-weighted `n`-copy sector sum against `n(n
 * `ma20_literal_encoding.lean`, `ma20_literal_valuation.lean`, `ma20_literal_rate.lean` — Items 159–161.
 * `ma10_bridge.lean` — the bridge identity that gives the sector values.
 * `PROBLEM-162.md` — §4.1 (E) is the statement this milestone answers.
+
+---
+
+# MA24 — Item 167: no magnitude bridge under the Item 160 valuation, kernel-checked
+
+**Milestone type:** Lean formalization of the no-go recorded for the node
+`pressure-magnitude-literal-no-go` (Item 167), i.e. sub-problem M1 of `pressure-magnitude-bridge`
+(Item 166). The file `ma24_magnitude_nogo.lean` (namespace `B1B1Port.MA24`, Lean 4.36.0 with the
+pinned Mathlib, zero `sorry`, zero `admit`, no `native_decide`, no new `axiom`/`opaque`, axioms
+only the usual `propext`, `Classical.choice`, `Quot.sound`) is checked with
+`lake env lean ma24_magnitude_nogo.lean`. **Item 162 is not resolved**: no Type-II estimate is
+claimed, no strictly contracting comparison (Item 165) and no magnitude bridge for a normalized
+encoding or a magnitude-sensitive valuation (Items 168–169) is supplied. No production module,
+trusted import list, or platform catalogue was changed.
+
+## 1. Verdict
+
+Item 167 asked for the scale-invariance no-go to be "stated and proved against the (E) interface,
+or" for "the normalization that escapes it" to be identified. Both are delivered and
+kernel-checked.
+
+* **The no-go.** Let `CorrEncodes U N` be the class of arrays whose one-copy sector at `corrDeg` is
+  a nonzero multiple of `φ(N)·T^×(U,N)` — the (E) interface delivered by MA23. The class is closed
+  under nonzero coefficient scaling, and for every price `p : PlanePrice literalAV`, every `δ > 0`,
+  every `ε` and every `(U,N)` with `N > 1` and `T^×(U,N) ≠ 0`, there is **no** statement of the form
+
+  ```text
+  for every encoding a ∈ CorrEncodes U N,   a.pressure p ≤ -δ   ⟹   ‖a.sector 1 corrDeg z₀‖ ≤ ε·N
+  ```
+
+  (`not_corrMagnitudeBridge`). The concrete instance `N = 20` uses the MA18 certificate
+  `T^×(20) < -2` (`not_corrMagnitudeBridge_20`), and `not_corrMagnitudeBridge_uniform` is the
+  resulting refutation of the uniform form of (M) over all even `N`.
+* **The premise is not vacuous.** For every `N > 1` and every `δ > 0` the class contains an encoding
+  with pressure `≤ -δ`: `corrArrayWithScore U N δ` is `corrArray U N` with the score
+  `-δ·(row degree + tap degree)`, and its pressure is exactly `-2δ` whenever the correlation is
+  nonzero (`corrArrayWithScore_pressure_eq`, `exists_corrEncodes_pressure_le`). The no-go therefore
+  does not wait for (C) to be solved.
+* **The escape.** The normalized class (`κ = 1`) contains `corrArray U N` but is not scale-closed
+  (`normalized_scaleCoeff_eq_one`), and more generally any nonempty class that fixes a coefficient
+  to `1` is not scale-closed (`not_scale_closed_of_coeff_eq_one`).
+
+## 2. What is proved
+
+| declaration | content |
+|---|---|
+| **Part 1 — the scale-invariance core** | |
+| `scaleCoeff_pressure`, `scaleCoeff_pressure_le_iff`, `scaleCoeff_pressure_le_add_iff` | `scaleCoeff a c` has the same pressure as `a` for `c ≠ 0`, so both forms of (C) — `a.pressure p ≤ -δ` and `b.pressure p ≤ a.pressure p + η` — are inherited by the scaled array |
+| `scaleCoeff_score`, `scaleCoeff_row`, `scaleCoeff_tap`, `scaleCoeff_label` | the scaling leaves every other datum of the array unchanged, so any side hypothesis reading only those data is scale-invariant as well |
+| `exists_scaleCoeff_homogeneous_gt` | for every functional `F` homogeneous of degree `n ≥ 1` in the coefficients with `F a ≠ 0`, and every `B`, some `c ≠ 0` has the same pressure and `B < ‖F (scaleCoeff a c)‖` |
+| `exists_scaleCoeff_sector_gt`, `exists_scaleCoeff_sector_gt_of_pressure_le` | the instance `F = a.sector n d z`, with and without the contraction hypothesis |
+| `sectorSum_scaleCoeff`, `sectorSum_literalCharArray_scaleCoeff` | the MA23 signed sector sum scales by `c^n` |
+| `splitPower_scale`, `splitDot_scale`, `sign_normalized_bridge_scale` | scaling both legs by `c` multiplies the `n`-copy bridge value `n(n−1)·φ(N)·T^×(U,N)` by `c^n` |
+| **Part 2 — the (E) interface** | |
+| `EncodesAt`, `encodesAt_scaleCoeff`, `EncodesAt.sector_ne_zero` | "the sector value is a nonzero multiple of `v`" is closed under nonzero scaling |
+| `CorrEncodes`, `corrValue`, `corrValue_ne_zero`, `corrValue_cutU` | the instance `v = φ(N)·T^×(U,N)` at `(1, corrDeg, corrSectorOne)`; at the canonical cutoff `v = φ(N)·(rawTypeII N − nonUnitTypeII N)` |
+| `corrArray_encodes`, `nCorrArray_encodes` | the two MA23 encodings belong to the class (`κ = 1`, and `κ = n(n−1)` for `n ≥ 2`) |
+| **Part 3 — the no-go** | |
+| `MagnitudeBridge`, `CorrMagnitudeBridge` | the statement that is refuted |
+| `not_magnitudeBridge_of_scale_closed` | no scale-closed class containing one contracting array with nonzero sector value admits a magnitude bridge, for any bound `B` |
+| `not_bounded_on_pressure_le` | the sharper form: no function of the pressure alone, bounded on the contraction region, bounds the encoded magnitude |
+| `not_bounded_of_scale_invariant` | the general principle: no property of arrays that is invariant under nonzero coefficient scaling can bound the magnitude of a nonzero sector value, so the pressure bounds of (C) may be replaced by any scale-invariant side hypotheses |
+| `not_corrMagnitudeBridge_of_contracting` | the (E)-interface instance, conditional on the existence of one contracting encoding |
+| **Part 4 — non-vacuity** | |
+| `negScore`, `withScore`, `pressure_withScore_le`, `corrArrayWithScore` | the score is a free choice of the encoding; the correlation array with the score `-δ·(row degree + tap degree)` |
+| `corrArrayWithScore_rate`, `corrArrayWithScore_pressure_le`, `corrArrayWithScore_pressure_eq` | every nonzero sector has rate `-2δ`; the pressure is exactly `-2δ` when the correlation is nonzero, hence `≤ -δ` |
+| `exists_corrEncodes_pressure_le` | for every `(U,N)` with `N > 1` and every `δ > 0` the class contains an encoding with pressure `≤ -δ` |
+| `not_corrMagnitudeBridge`, `unitTypeIIAt_20_ne_zero`, `not_corrMagnitudeBridge_20` | the unconditional no-go, and its concrete instance at `N = 20` |
+| `not_corrMagnitudeBridge_uniform` | the uniform form of (M) over all even `N` is refuted at `N = 20` |
+| `corrMagnitudeBridge_imp_estimate` | a (M)-statement whose conclusion is the estimate itself implies the estimate for every `(U,N)`: it is equivalent to it, not a bridge |
+| **Part 5 — the escape** | |
+| `CorrEncodesNormalized`, `corrArray_normalized`, `normalized_scaleCoeff_eq_one`, `not_scale_closed_of_coeff_eq_one` | the normalized class is not scale-closed; fixing a coefficient to `1` forbids scaling |
+| **Part 6 — the `n`-copy encoding** | |
+| `nCorrArrayOf_scaleCoeff`, `nCorrArray_scalable` | scaling the legs scales the coefficient by `c^n`; scaling the encoding leaves the pressure unchanged and multiplies the sector value by `c` |
+
+## 3. The statement, in words
+
+The (M)-step of the route has to convert what the calculus produces — a pressure inequality — into
+what the arithmetic needs — a bound on the magnitude of the encoded correlation. The only quantity
+the calculus attaches to an encoding is its pressure; the only quantity the arithmetic reads off it
+is the sector value (or, for the signed sector sum and the split-power form, a quantity homogeneous
+in the coefficients). Under `literalAV` the first is invariant under scaling the coefficients by
+`c ≠ 0` and the second is multiplied by `c^n`. So no statement that bounds the encoded magnitude by
+a function of the pressure can hold on a class of encodings closed under nonzero scaling: the
+scaled encodings have the same pressure and arbitrarily large encoded magnitude
+(`exists_scaleCoeff_sector_gt`). The class `CorrEncodes U N` is scale-closed because "nonzero
+multiple of `φ(N)·T^×(U,N)`" is, and it contains contracting encodings because the score is a free
+choice of the encoding; hence `not_corrMagnitudeBridge`.
+
+Two points of scope about the form of the refuted statement. First, it bounds the **encoded
+magnitude**, i.e. the sector value. A statement of the literal form "pressure `≤ -δ` implies
+`|T^×(N)| ≤ ε·N`" is not refuted by scaling, since its conclusion does not mention the encoding —
+but its hypothesis is satisfiable for every `N` and every `δ > 0` by a free score choice
+(`exists_corrEncodes_pressure_le`), so it implies the estimate for every `N`
+(`corrMagnitudeBridge_imp_estimate`) and is equivalent to it: it carries no information from the
+calculus. Second, the bridge has to be a theorem about the pressure inequality, not about one
+particular encoding: (C) asserts the existence of an encoding with `pressure ≤ -δ`, and a theorem
+that consumes only that inequality necessarily applies to every scaled copy of that encoding.
+
+## 4. Scope and what remains
+
+* **What is closed.** The node `pressure-magnitude-literal-no-go` (Item 167): under the Item 160
+  valuation no (M)-statement of the form above exists on a scale-closed class of encodings, and the
+  normalization that escapes the argument is identified. The no-go is per `N`: it holds at every
+  `N > 1` with `T^×(cutU N, N) ≠ 0`, so a version of (M) asserted only for all sufficiently large
+  even `N` is refuted at every such `N`; the repository does not formalize that infinitely many even
+  `N` have `T^×(N) ≠ 0` (the kernel-checked instance is `N = 20`, and `T^×(12) = 0` shows that the
+  condition is not automatic).
+* **What this does not give.** No contraction (Item 165) is supplied, and the witness
+  `corrArrayWithScore` is not a candidate for one: its negative score is exactly the free choice
+  that (C) would have to justify as a statement about `T^×(N)`. The no-go does not rule out a
+  magnitude bridge that (i) uses a normalized encoding (Part 5), (ii) uses an absolute value whose
+  price is not scale-blind (Item 168), or (iii) uses a second, archimedean size input or the
+  arithmetic of the coefficients rather than the pressure alone (Item 169). It says nothing about
+  whether the Type-II estimate is true.
+* **The floor from the other side.** The same invariance explains the MA20.3/MA21.2 floor: even
+  where a contraction exists, the Item 160 valuation cannot read a magnitude out of it.
+* **Non-vacuity caveat.** As in Items 160–161 and 164 the statements quantify over
+  `p : PlanePrice literalAV`; no such price is constructed in the repository, so they are
+  conditional on its existence. The library contains the ingredients (`Price/HeightProfile.lean`
+  builds a `ColdPrice ℂ` from a tight conic profile, and `Price.Height.heightObstruction` supplies
+  such a profile unconditionally) but does not export an instance.
+* **Dependencies.** `ma24_magnitude_nogo.lean` imports `Mathlib`, `ma10_bridge`,
+  `ma20_literal_encoding`, `ma20_literal_valuation`, `ma20_literal_rate`, `ma23_corr_encoding`,
+  `ma18_bridge_audit` (only for the `N = 20` certificate `T^×(20) < -2`) and
+  `Pressure/Sector/Proof`. `ma23_corr_encoding.olean` has to be built first, since the `ma*` modules
+  are not lake roots.
+
+## 5. Verification
+
+```text
+cd ~/github.com/fuck-tencent/goldbach-atg
+lake env lean -o .lake/build/lib/lean/ma23_corr_encoding.olean  ma23_corr_encoding.lean
+lake env lean ma24_magnitude_nogo.lean     # exit 0; only the 36 #print axioms lines
+```
+
+`#print axioms` on all 36 exported declarations gives `[propext, Classical.choice, Quot.sound]`. No
+numerical claim is made, so no check script is added; the only numerical input is the MA18
+certificate `unitTypeII 20 < -2`, which is already kernel-checked in `ma18_bridge_audit.lean`.
+
+## 6. Viewer sync and files
+
+In the viewer, `pressure-magnitude-literal-no-go` (Item 167) is `verified` with evidence
+`ma24_magnitude_nogo.lean` and difficulty `0`; its siblings `pressure-magnitude-sensitivity`
+(Item 168) and `pressure-magnitude-construction` (Item 169) are unchanged, as are
+`pressure-contraction` (Item 165) and `pressure-final-assembly` (Item 162). `ATG.json` is
+synchronized with these status changes.
+
+* `ma24_magnitude_nogo.lean` — the formalization.
+* `ma23_corr_encoding.lean` — the (E) interface (Item 164).
+* `ma20_literal_encoding.lean`, `ma20_literal_valuation.lean`, `ma20_literal_rate.lean` — Items
+  159–161.
+* `ma18_bridge_audit.lean` — the `N = 20` certificate.
+* `PROBLEM-162.md` — §4.1 (M) and §4.2 (sub-problem M) are the statements this milestone answers.
+
+---
+
+# MA25 — Item 168: which absolute values make the price see coefficient magnitude, kernel-checked
+
+**Milestone type:** Lean formalization of the node `pressure-magnitude-sensitivity` (Item 168), i.e.
+sub-problem M2 of `pressure-magnitude-bridge` (Item 166). The file `ma25_magnitude_sensitivity.lean`
+(namespace `B1B1Port.MA25`, Lean 4.36.0 with the pinned Mathlib and the existing `Pressure/Sector`
+library, zero `sorry`, zero `admit`, no `native_decide`, no new `axiom`/`opaque`, axioms only the
+usual `propext`, `Classical.choice`, `Quot.sound`) is checked with
+`lake env lean ma25_magnitude_sensitivity.lean`. **Item 162 is not resolved**: no Type-II estimate is
+claimed, no strictly contracting comparison (Item 165) and no magnitude bridge for a normalized
+encoding (Item 169) is supplied. No production module, trusted import list, or platform catalogue
+was changed.
+
+## 1. Verdict
+
+Item 168 asked for the determination, per candidate `v : AbsoluteValue K ℝ`, of whether
+`PlanePrice v = Price Flat.width v` has a cost that is **not** invariant under coefficient scaling —
+the usual Archimedean absolute value on `ℂ`, or a nonarchimedean `v` of the Dwork/Artin–Hasse type
+(`v q < 1` for a prime `q`) — together with its consequence for M3 and its interaction with the
+MA21.2 floor. All three are delivered and kernel-checked.
+
+* **The exact law, for every `v`.** For every field `K`, every absolute value `v`, every price
+  `p : PlanePrice v`, every array `a` and every scalar `c`,
+
+  ```text
+  cost (scaleCoeffK a c) p n d = logBot (v (c ^ n)) + cost a p n d
+  rate (scaleCoeffK a c) p n d = rate a p n d + log (v c)        (c ≠ 0, sector ≠ 0, n > 0)
+  pressure (scaleCoeffK a c) p  = pressure a p + log (v c)       (c ≠ 0)
+  ```
+
+  So the price reads coefficient magnitude **exactly** through `log v`, with weight one per copy.
+* **The determination.** A price is scale-blind **exactly** when `v` is the trivial absolute value:
+  `ScaleBlind v ↔ v = trivAV K`. The Item 160 valuation `literalAV` is therefore the unique
+  scale-blind choice, and **every** nontrivial `v` sees magnitude. The Archimedean candidate is
+  excluded structurally — `FlexPrice.ultra` forces `IsNonarchimedean v`, so the complex modulus
+  admits **no** `PlanePrice` at all.
+* **What a magnitude-sensitive valuation sees.** For every `v` and every price,
+  `log (v (a.coeff l d)) + a.score d ≤ a.pressure p` for every nonzero coefficient: the precise
+  sense in which a nontrivial `v` sees the coefficients, and the generalization of the MA21.2 floor
+  (which is the instance `a.coeff l d = 1`). For the (E) encoding of MA23 the pressure is computed
+  **exactly**, for every `v` and every price: `pressure (corrArray U N) p = log (v (φ(N)·T^×(U,N)))`.
+  Consequently the (C)-statement `pressure ≤ -δ` on that encoding is *equivalent* to
+  `v (φ(N)·T^×(U,N)) ≤ e^{-δ}` — a valuation statement about the correlation, not an Archimedean
+  one.
+* **The consequence for M3.** A magnitude-sensitive valuation does **not** escape the Item 167
+  no-go. If `v c₀ < 1` and `1 < ‖c₀‖` — which is automatic for every Dwork-type valuation, with
+  `c₀` a rational prime — then for every price, every array with a nonzero sector and every
+  `δ, B`, some nonzero scaling has `pressure ≤ -δ` **and** encoded magnitude `> B`. So on the
+  scale-closed (E) class no (M)-statement exists for any such `v`, and the no-go is now
+  *unconditional*: the scaling itself supplies the contraction, so no free score choice and no
+  contracting encoding from (C) is needed. The scaling direction that lowers the pressure is
+  exactly the direction that raises the Archimedean magnitude. **M3 therefore still needs a
+  normalization plus a second Archimedean size input (or a product formula tying the two); it is a
+  different problem, and "just use a nontrivial `v`" is not a route.**
+
+## 2. What is proved
+
+| declaration | content |
+|---|---|
+| **Part 0 — the exact scaling law, for every `v`** | |
+| `scaleCoeffK`, `scaleCoeffK_eq_scaleCoeff` | uniform coefficient scaling over an arbitrary coefficient field; over `ℂ` it is the Item 160 `scaleCoeff` (definitionally) |
+| `scaleCoeffK_sector`, `scaleCoeffK_sector_fun`, `scaleCoeffK_sectorView`, `scaleCoeffK_sector_ne_zero_iff`, `scaleCoeffK_scaleCoeffK`, `scaleCoeffK_one` | the sector scales by `c ^ n`, the sector view and the score/placements/label are unchanged, and for `c ≠ 0` the nonzero sectors are the same |
+| `cost_scaleCoeffK` | `cost (scaleCoeffK a c) = logBot (v (c ^ n)) + cost a` |
+| `rate_scaleCoeffK` | `rate (scaleCoeffK a c) = rate a + log (v c)` for `c ≠ 0`, `n > 0`, sector `≠ 0` |
+| `pressure_scaleCoeffK` | `pressure (scaleCoeffK a c) = pressure a + log (v c)` for `c ≠ 0` |
+| **Part 1 — the determination** | |
+| `ScaleBlind`, `scaleBlind_iff_eq_trivial` | `ScaleBlind v ↔ v = trivAV K`: scale-blindness is exactly the trivial absolute value |
+| `literalAV_scaleBlind` | the Item 160 valuation is scale-blind |
+| `cost_scaleCoeffK_eq_of_scaleBlind`, `pressure_scaleCoeffK_eq_of_scaleBlind` | for scale-blind `v` the cost and the pressure are invariant (the Item 160 statement, for every scale-blind `v`) |
+| `cost_scaleCoeffK_ne_of_not_scaleBlind` | for `v c ≠ 1` the cost of a nonzero sector **changes** under scaling by `c`: a nontrivial `v` sees magnitude |
+| `exists_v_lt_one_of_not_scaleBlind` | every nontrivial `v` has an element of absolute value `< 1` |
+| `isEmpty_planePrice_of_not_isNonarchimedean`, `not_isNonarchimedean_of_one_add_one` | no `PlanePrice` exists over a `v` that is not nonarchimedean |
+| `complexAV`, `complexAV_apply`, `not_isNonarchimedean_complexAV`, `isEmpty_planePrice_complexAV` | the usual Archimedean absolute value on `ℂ` is not nonarchimedean, hence admits **no** `PlanePrice`: the Archimedean candidate is not a candidate |
+| **Part 2 — what a magnitude-sensitive valuation sees** | |
+| `log_v_coeff_add_score_le_pressure` | for every `v`, every price and every nonzero coefficient, `log (v (a.coeff l d)) + a.score d ≤ a.pressure p` |
+| `pressure_nonneg_of_coeff_eq_one`, `literalCharArray_pressure_nonneg_v` | the MA21.2 floor, re-derived as the instance `a.coeff l d = 1`: the bare Item 159 array has `pressure ≥ 0` for **every** `v` and **every** price |
+| `pressure_scaleCoeff_literalCharArray` | the floor is not scale-invariant: scaling the Item 159 array by `c` shifts its pressure by exactly `log (v c)` |
+| `cost_eq_logBot_of_trivial_placements` | general-`v` form of MA23's `cost_eq_zero_literalAV`: with trivial label view and origin placements the cost is `logBot (v (·))` at a largest entry |
+| `corrArray_coeff_eq`, `cost_corrArray`, `rate_corrArray` | every nonzero `n`-copy sector of the MA23 correlation encoding has cost `logBot (v (κ ^ n))` and rate `log (v κ)`, where `κ = φ(N)·T^×(U,N)` |
+| `pressure_corrArray` | **the exact pressure of the (E) encoding for every `v` and every price:** `pressure (corrArray U N) p = log (v (φ(N)·T^×(U,N)))` |
+| `corrArray_pressure_le_iff` | `(corrArray U N).pressure p ≤ -δ ↔ v (φ(N)·T^×(U,N)) ≤ e^{-δ}`: what a magnitude-sensitive valuation buys for (C) |
+| **Part 3 — the consequence for M3** | |
+| `MagnitudeBridgeV` | (M) for an arbitrary valuation: on every member of the class, `pressure ≤ -δ` bounds the encoded magnitude by `B` |
+| `exists_scaleCoeff_pressure_le_sector_gt` | for `v c₀ < 1` and `1 < ‖c₀‖`, every price, every array with a nonzero sector and non-`⊤` pressure, and every `δ, B`: some nonzero scaling has `pressure ≤ -δ` and encoded magnitude `> B` |
+| `not_magnitudeBridgeV_of_scale_closed` | no (M)-statement on a scale-closed class, for any such `v` — **unconditionally**, no contracting encoding has to be supplied |
+| `CorrMagnitudeBridgeV`, `not_corrMagnitudeBridge_v` | the (E)-interface instance: for every such `v`, every price, every `δ`, every `ε` and every `(U, N)` with `N > 1` and `T^×(U,N) ≠ 0`, no statement of the form "on every encoding of `φ(N)·T^×(U,N)`, `pressure ≤ -δ` implies encoded magnitude `≤ ε·N`" holds |
+| `not_corrMagnitudeBridge_v_20` | the concrete instance at `N = 20`, from the MA18 certificate `T^×(20) < -2` |
+| `not_corrMagnitudeBridge_v_of_prime` | **the Dwork/Artin–Hasse candidate:** if `v q < 1` for a prime `q ≥ 2`, the hypothesis is automatic with `c₀ = q`, so the Dwork-type valuation sees coefficient magnitude and still gives no magnitude bridge |
+
+## 3. The determination, in words
+
+The price structure records coefficient magnitude in exactly one place: `FlexPrice.val_smul`,
+`val L (c • T) = logBot (v c) + val L T`. Everything else — the direct-sum law, the kernel
+monotonicity, the tensor-product law — is insensitive to the scalar. So the whole question "which
+`v` makes the price see coefficient magnitude" is the question "for which `v` is `log v` nonzero on
+some scalar", and the answer is: for every `v` except the trivial one. Under `literalAV` the
+valuation term is identically `0`, which is why the Item 161 value `0` and the Item 167 scale
+invariance hold; under any nontrivial `v` the term is a genuine `log v`-magnitude, and since the
+sector of `n` copies is scaled by `c ^ n`, the rate and the pressure move by exactly `log (v c)`
+per copy. The exact pressure law `pressure (scaleCoeffK a c) = pressure a + log (v c)` is proved
+for **every** absolute value and **every** price, and specializes to MA20's
+`pressure_scaleCoeff_literalAV` when `v` is scale-blind.
+
+The Archimedean candidate does not need a separate analysis: `FlexPrice.ultra : IsNonarchimedean v`
+is a field of the structure, so a `PlanePrice` exists only over a nonarchimedean `v`, and the
+complex modulus fails the ultrametric inequality at `1 + 1`. The price can therefore never read an
+Archimedean coefficient magnitude; what it can read is a nonarchimedean one, and only that.
+
+What a nontrivial `v` buys is real but narrow. The entry bound `entry_le_cost` makes the pressure
+see every coefficient from below (`log (v (a.coeff l d)) + a.score d ≤ a.pressure p`), so the MA21.2
+floor of the bare Item 159 array is the instance `a.coeff l d = 1` — and it holds for **every** `v`,
+including the nontrivial ones, so a strict contraction on the bare encoding still cannot come from
+the valuation alone. For the (E) encoding of MA23 the value is computable: the one-label array with
+the single coefficient `κ = φ(N)·T^×(U,N)` at `corrDeg` has `cost = logBot (v (κ ^ n))` on every
+nonzero `n`-copy sector and therefore `pressure = log (v κ)` exactly. So with a magnitude-sensitive
+valuation the pressure statement of (C) is not the vacuous `0 ≤ 0` of Item 161 but the genuine
+arithmetic statement `v (φ(N)·T^×(U,N)) ≤ e^{-δ}`. That is a valuation statement about the
+correlation, and it is the precise content that M2 adds to the route.
+
+It does not, however, produce a magnitude bridge. If `v` has an element `c₀` that is `v`-adically
+small and Archimedeanly large — automatic for every Dwork-type valuation, since a rational prime
+`q` with `v q < 1` has `‖q‖ = q > 1` — then scaling the encoding by `c₀ ^ k` drives the pressure to
+`-∞` (by `k · log (v c₀)`) while the encoded magnitude grows like `‖c₀‖ ^ (k·n)`. The direction that
+makes the calculus contract is exactly the direction that makes the encoded number large. Hence
+`not_corrMagnitudeBridge_v`: for every such `v` and every price over it, no (M)-statement holds on
+the scale-closed (E) class, and — unlike the Item 167 no-go — this needs no contracting encoding
+from (C) and no free score choice, because the scaling itself produces encodings with arbitrarily
+negative pressure. The Item 167 escape (a normalized encoding) is unaffected by the choice of `v`,
+and remains the only escape; a magnitude-sensitive valuation changes *what* the pressure means, not
+*whether* it bounds the encoded magnitude.
+
+## 4. Scope and what remains
+
+* **What is closed.** The node `pressure-magnitude-sensitivity` (Item 168): the determination per
+  candidate `v`, its consequence for M3, and its interaction with the MA21.2 floor. The
+  determination is exhaustive over all `v : AbsoluteValue K ℝ` (Part 0 and Part 1 are stated for an
+  arbitrary field `K`), and the two candidates named in the node are covered explicitly: the
+  Archimedean modulus admits no price (`isEmpty_planePrice_complexAV`), and the Dwork/Artin–Hasse
+  candidate `v q < 1` sees magnitude and still has no bridge (`not_corrMagnitudeBridge_v_of_prime`).
+* **What this does not give.** No contraction (Item 165) and no magnitude bridge for a normalized
+  encoding (Item 169) is supplied. In particular `pressure_corrArray` computes the pressure of the
+  (E) encoding, but the pressure of a *contracting* transform of it is not computed for any `v`; the
+  exact value `log (v κ)` is the value of the bare encoding.
+* **The hypothesis `v c₀ < 1 ∧ 1 < ‖c₀‖` is honest, not an artifact.** The scaling no-go of Part 3
+  needs one element that is `v`-adically small and Archimedeanly large. Every Dwork-type valuation
+  has one (`c₀ = q`), and more generally every `v` that is nontrivial on `ℚ` does: a nonarchimedean
+  `v` has `v n ≤ 1` on the integers, so nontriviality on `ℚ` forces `v q < 1` for some prime `q ≥ 2`,
+  and `‖q‖ = q > 1`. For a hypothetical nonarchimedean `v` on `ℂ` that is trivial on `ℚ` and whose
+  `v`-small elements are all Archimedeanly bounded, the scaling argument of Part 3 does not apply;
+  such a valuation is in any case non-canonical on `ℂ`, and the question would then be about that
+  valuation's arithmetic, not about the sector calculus. This is recorded as a scope note, not as a
+  gap in the determination: Parts 0–2 hold for every `v` without any hypothesis.
+* **Non-vacuity caveat.** As in Items 160–161, 164 and 167 the statements quantify over
+  `p : PlanePrice v`; no such price is constructed in the repository, so they are conditional on its
+  existence. The library contains the ingredients for a nontrivial `v` as well:
+  `Price/Envelope/Admissible.lean` builds admissible `FlexPrice Plane v` for every nonarchimedean
+  `v` (`exists_approx`), and `Price/Envelope/Close.lean` upgrades a wire-tight admissible point to a
+  `PlanePrice v`; neither is exported as an instance.
+* **Interaction with the other no-gos.** The MA21/MA22 obstructions on M3 (transport-invariance and
+  sparse rational changes of the prime weights) are untouched: `pressure_corrArray` is a statement
+  about the price of one fixed array, not a predicate on a weight class. The MA21.2 floor is
+  re-derived and generalized here; `ma21_floor.lean` is unchanged.
+
+## 5. Verification
+
+```text
+cd ~/github.com/fuck-tencent/goldbach-atg
+lake env lean -o .lake/build/lib/lean/ma24_magnitude_nogo.olean  ma24_magnitude_nogo.lean
+lake env lean ma25_magnitude_sensitivity.lean     # exit 0; only the 41 #print axioms lines
+```
+
+`#print axioms` on all 41 exported declarations gives `[propext, Classical.choice, Quot.sound]`. No
+numerical claim is made, so no check script is added; the only numerical input is the MA18
+certificate `unitTypeII 20 < -2`, already kernel-checked in `ma18_bridge_audit.lean`.
+
+## 6. Viewer sync and files
+
+In the viewer, `pressure-magnitude-sensitivity` (Item 168) is `verified` with evidence
+`ma25_magnitude_sensitivity.lean` and difficulty `0`; its sibling `pressure-magnitude-construction`
+(Item 169) is unchanged, as are `pressure-contraction` (Item 165) and `pressure-final-assembly`
+(Item 162). `ATG.json` is synchronized with this status change.
+
+* `ma25_magnitude_sensitivity.lean` — the formalization.
+* `ma24_magnitude_nogo.lean` — the (E) interface class `CorrEncodes` and the Item 167 no-go.
+* `ma23_corr_encoding.lean` — the (E) encodings (Item 164).
+* `ma20_literal_encoding.lean`, `ma20_literal_valuation.lean`, `ma20_literal_rate.lean` — Items
+  159–161.
+* `ma21_floor.lean` — the MA21.2 floor, re-derived and generalized here.
+* `ma18_bridge_audit.lean` — the `N = 20` certificate.
+* `PROBLEM-162.md` — §4.1 (M) and §4.2 (sub-problem M) are the statements this milestone answers.

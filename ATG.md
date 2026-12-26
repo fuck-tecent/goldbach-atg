@@ -8825,3 +8825,337 @@ In the viewer, `pressure-magnitude-sensitivity` (Item 168) is `verified` with ev
 * `ma21_floor.lean` — the MA21.2 floor, re-derived and generalized here.
 * `ma18_bridge_audit.lean` — the `N = 20` certificate.
 * `PROBLEM-162.md` — §4.1 (M) and §4.2 (sub-problem M) are the statements this milestone answers.
+
+---
+
+# MA26 — Item 165, (C3): a sharp lower bound for the separate-prime-output certificate class
+
+**Milestone type:** an external paper result (`Item-165-C3.pdf`, written against `PROBLEM-165.md`),
+independently audited by hand; no Lean formalization is claimed and no Type-II estimate is claimed.
+No production module, trusted import list, or platform catalogue was changed. **Item 165 is not
+resolved**: the result is a scoped no-go for one natural family of certificates, not a refutation of
+the node.
+
+## 1. Verdict
+
+The document delivers the second form of (C3) from `PROBLEM-165.md` §0 — "any contraction
+certificate of a natural, explicitly specified shape is impossible" — with all constants, plus a
+sharpness example. The shape is the **separate-prime-output** class:
+
+* the two prime bases `q, s` underlying the von Mangoldt weights are separately readable at two
+  sites `y, x` at distance `D_N ≥ d₀ > 0`;
+* the **matrix** of prime contributions (not only its sum) is recoverable from `k_N` copies of the
+  array by a sum of `J` pure local kernels of bounded degree support, at cost `B_N` satisfying
+  `k_N A_N^* + B_N ≤ (4/5 − ε)·D_N·log N` for some `0 < ε ≤ 4/5` and some baseline `A_N^*`;
+* the valuations satisfy `−log v_N(ℓ) ≤ c₀` on rational primes (automatic for a fixed `v`).
+
+For every such certificate the pressure obeys, along an unbounded sequence of even `N`,
+
+```latex
+k_N\,P(b_N)+B_N\;\ge\;\Bigl(\tfrac45-o(1)\Bigr)\,D_N\log N ,
+```
+
+and quantitatively `P(b_N) − A_N^* ≥ ε D_N L/(2k_N) > 0` once `L ≥ (6K₀/ε)²`. So in this class there
+is **no** uniform `P(b_N) ≤ 0`, and a fortiori no uniform `P(b_N) ≤ −δ`. Equivalently: a contraction
+in this class needs a score/valuation gain of at least `(4/5)·D·log N` **per copy**, while the
+counting half of the calculus (`Transform.pick`, `Graded.count`) supplies only `o(1)` per copy — so
+the gain would have to come from the additive score, which is exactly the "free score" territory that
+`PROBLEM-165.md` §5 B3 rules out as unjustified. The class is **not vacuous** (the sharpness example
+is in it with `k = J = 1` and `B = 0`), and the exponent `4/5` is optimal for the class.
+
+**Item 165 stays open.** The existing (E) encodings are outside the class: their labels are
+characters, and the prime structure sits inside the coefficients `D_χ`, `conj P_χ`; once the
+character legs are contracted — which is exactly what turns the correlation into a single sector
+value — the prime-pair matrix is no longer locally recoverable, so the recovery hypothesis fails.
+
+## 2. The statement
+
+For `q, s` primes below `N` put
+
+```latex
+C_N(q,s)=\varphi(N)\!\!\sum_{\substack{\alpha,\beta\ge 1,\ m>U,\ q^{\alpha}>U\\
+m q^{\alpha}+s^{\beta}=N,\ 2m q^{\alpha}<N,\ (s^{\beta},N)=1}} a_m ,
+\qquad
+W_N(q,s)=(\log q)(\log s)\,C_N(q,s),
+```
+
+so that `Σ_{q,s} W_N(q,s) = φ(N)·T^×(N)` exactly (the `q^α`, `s^β` grouping of the Type-II pairs).
+Let `b = b_N` be a graded array with additive score `σ`, `k = k_N ≥ 1`, and for a word
+`z = ((l_i,d_i))_{i≤k}` write `A(z) = Π_i b(l_i,d_i)` and `d(z) = Σ_i d_i`. The certificate
+hypothesis is a refinement of the scalar readout into the **matrix identity**
+
+```latex
+W_N(q,s)=\sum_{j=1}^{J}\sum_z A(z)\,F_j(z,q,s),
+```
+
+each `F_j` pure over the word view times the two output atoms and vanishing outside a finite box in
+the degree coordinates, with the recovery cost
+
+```latex
+h_j=\max_{A(z)G_j(z,q,s)\neq 0}\bigl(\log v(G_j(z,q,s))-\sigma(d(z))\bigr),
+\qquad
+B_N=D\log\sum_{j=1}^{J}e^{h_j/D},\qquad G_j=\frac{F_j}{(\log q)(\log s)} .
+```
+
+**Theorem (Item-165-C3).** Suppose `D_N ≥ d₀ > 0` and `−log v_N(ℓ) ≤ c₀` for every rational prime
+`ℓ`. For any `0 < ε ≤ 4/5` and finite baselines `A_N^*` satisfying eventually
+`k_N A_N^* + B_N ≤ (4/5 − ε)·D_N·log N`, one has `P(b_N) > A_N^*` at arbitrarily large even `N`.
+
+With trivial `v`, zero score and `J = 1` this reads `k_N P(b_N) ≥ (4/5 − o(1))·D_N·log N`.
+
+## 3. The proof, in outline
+
+1. **An arithmetic diagonal of near-maximal size.** For every prime `r ≥ 2^{16}`, with `X = r^5`,
+   `L = log X`, `u = ⌈8 log₂ L⌉`, some even `X/(32L) < N < X` satisfies: `C_N` contains
+   `−φ(N)·I_R` with `R ≥ X^{4/5}/(2^{13}L^3)`, and `ν_ℓ(φ(N)) ≤ u(u+1)` for every prime `ℓ`. The
+   construction takes `q ∈ (r, r^4/(32L)]`, `s ∈ (X/(32L), X/2]`, `N = rq + s`, discards the moduli
+   with `ω(n) > u` or `ℓ^u | n` or `ℓ^u | p − 1` for some `p | n` (at most `8X/L^7 ≤ X/(32L)`
+   integers), and averages over the surviving moduli. Each diagonal entry is `φ(N)·a_r = −φ(N)`
+   because `U < r` forces `a_r = μ(r) = −1`, and every off-diagonal entry vanishes because
+   `s_j > N/2` forces `β = 1` and then `q_i^α | r q_j`.
+2. **The two-site price.** The width of `{x,y}` is `√(2π)·E[(g·(y−x))₊] = D`, and the axioms give
+   `V(cI_R) = log v(c) + D log R` and `V(Σ_i M_i) ≤ D log Σ_i exp(V(M_i)/D)`; restriction to a
+   submatrix cannot increase the price. Page 6 of the document also realizes the two-site price
+   explicitly as `V_D(M) = D log Σ_{i≥1} s_i(M)^{1/D}` with `s_i(M)` the `v`-distance from `M` to
+   the matrices of rank `< i`, and shows that any global price must agree with it there.
+3. **From local recovery to a pressure bound.** For one pure kernel `G`, with `Y(q,s) = Σ_z A(z)G(z,q,s)`,
+   the document proves `V(Y) ≤ k·P(b) + h`. The argument takes `t` copies, groups the input words by
+   total degree and by the **histograms of the local factor values across the `t` copies** — which
+   makes the restricted kernel have a constant `v`-value `c` on each group, so that dividing by `c`
+   makes it integral everywhere, as kernel monotonicity requires — and then recombines the
+   `(ktM+1)^g·(t+1)^a` groups. The score cancels: `cost(kt,d) ≤ kt·P(b) − σ(d)` against
+   `log v(c) ≤ t·h + σ(d)`. Letting `t → ∞` at fixed `N` gives the inequality with no exchange of
+   limits.
+4. **The contradiction and the sharp exponent.** Summing over `j` gives
+   `V(C_N) ≤ k_N P(b_N) + B_N`, while the diagonal gives
+   `k_N P(b_N) + B_N ≥ D_N log R + log v_N(φ(N))`. At most one rational prime has `v_N(ℓ) < 1`
+   (Bézout), so `log v_N(φ(N)) ≥ −c₀ u(u+1)`. With `K₀ = 16 + 182c₀/d₀` and
+   `L ≥ (6K₀/ε)²` this yields `P(b_N) − A_N^* ≥ ε D_N L/(2k_N) > 0`. The sharpness example — the
+   degree-free array with labels `(q,s)` and coefficients `W_N(q,s)`, `q` visible at `y`, centered
+   at `0` — has `P = D log m_N` and `limsup_{N→∞, 2|N} P/(D log N) = 4/5`, so the leading coefficient
+   cannot be increased for this class.
+
+## 4. Independent audit
+
+The argument was checked line by line against the framework definitions in the repository
+(`Price/Defs.lean`, `Price/Basic.lean`, `Price/View/API.lean`, `Price/View/Sum.lean`,
+`Pressure/Sector/{Defs,Basic,Rate,Law,Comparison,Count,Kernel}.lean`,
+`Pressure/Tag/Contraction.lean`, `Tensor/Flat/Defs.lean`). **No mathematical error was found.** The
+checks performed:
+
+* the Erdős count `π(z) ≥ z/(4 log z)` for `z ≥ 8`, the interval counts `|Q| ≥ r^4/(256L^2)` and
+  `|S| ≥ X/(16L)`, the discarding count `≤ 8X/L^7 ≤ X/(32L)`, the totient bound, the averaging step
+  and the diagonal/off-diagonal analysis;
+* the two-site identities, including the width computation `w({x,y}) = D`, the value
+  `V(cI_R) = log v(c) + D log R` (direct-sum axiom on the single-entry blocks plus the rank/determinant
+  lower bound), the subadditivity bound (the discharged `cost_exists_term`), and the explicit
+  realization `V_D` with its uniqueness;
+* the kernel/histogram estimate, including purity of the box and histogram masks over the sector
+  view, the constant-`v` kernel on each group, the cancellation of the score, and the `t → ∞`
+  threshold;
+* the final constants (`u ≤ 12 log L + 1`, `u(u+1) ≤ 182(log L)²`, `3 log L + 13 log 2 ≤ 16(log L)²`,
+  `max z²e^{−z/2} = 16/e² < 3`) and the sharpness computation `limsup = 4/5`.
+
+Expository points, none of them errors: the maximum in `h_j` should be read over all triples
+`(z,q,s)`; the histogram restriction is best stated as a condition on the local data at one site
+across all `kt` copies; the price-zero claim for a single-column block in the sharpness example is
+more directly the purity statement `val_pure`; and the `t`-threshold on p. 4 is stated with a square
+where `t ≥ 2Dg log(kM+1)/ρ` already suffices.
+
+## 5. Scope: what is and is not ruled out
+
+* **Ruled out.** Uniform `P(b_N) ≤ −δ` (indeed uniform `P(b_N) ≤ 0`) for certificates of the stated
+  shape, for every absolute value with `−log v_N(ℓ) ≤ c₀` on the rational primes — in particular for
+  the trivial valuation with zero score and `J ≤ N^{4/5−ε}`. Along the constructed moduli the
+  pressure is at least `(4/5 − o(1))·D log N / k_N − B_N/k_N`.
+* **Not ruled out.** (i) Encodings that sum the prime indices before they can be recovered
+  separately — in particular the Item 159/164 encodings, whose labels are characters; (ii) shrinking
+  `D_N`; (iii) recovery cost `B_N ≥ (4/5)·D_N·log N`, i.e. a score or valuation budget of that size.
+  The document states all three explicitly.
+* **Not claimed.** The existence of a global price (the theorem is conditional on it, except for the
+  two-site-supported special case, which is unconditional through the explicit `V_D`), the magnitude
+  bridge (Item 166), and the Type-II estimate.
+* **What would turn this into a refutation of Item 165.** The missing step is to show that *every*
+  legitimate encoding of the correlation — any array satisfying (i)–(v) of `PROBLEM-165.md` §4 —
+  necessarily admits a recovery identity of the stated shape with `D_N ≥ d₀` and
+  `B_N ≤ (4/5−ε)·D_N·log N`, or else that violating these costs is itself impossible. That step is
+  not established, and the document does not claim it.
+
+## 6. Viewer sync and files
+
+In the viewer the result is recorded as a **split**. `pressure-contraction` (Item 165) moves from
+`unstarted` to `pending` and is resized to the remaining contraction problem, with difficulty
+unchanged at `1.0`; the closed route becomes its child `pressure-contraction-separate-primes`
+(Item 170, `dead`, difficulty `0`, `offPath`), which carries the certificate class, the sharp bound,
+the arithmetic and price ingredients, the sharpness example and the explicit list of what is *not*
+ruled out. The parent keeps one sentence and a pointer to the child. `ATG.json` records the new
+milestone, the evidence and the split.
+
+* `Item-165-C3.pdf` — the paper result (6 pages).
+* `PROBLEM-165.md` — the self-contained problem statement the paper answers, including the (C1)/(C2)/(C3)
+  acceptance criteria and the boundary facts B1–B7.
+* `ma21_floor.lean`, `ma20_literal_rate.lean`, `ma23_corr_encoding.lean`, `ma24_magnitude_nogo.lean`,
+  `ma25_magnitude_sensitivity.lean` — the kernel-checked boundaries quoted in the audit.
+
+---
+
+# MA27 — Item 165, (C1): a strict contraction from prime-power support, and (C3) refuted
+
+**Milestone type:** an external paper result (`Item-165.pdf`, written against `PROBLEM-165-v2.md`),
+independently audited by hand, with two numerical checks of the audit. No Lean formalization is
+claimed and no Type-II estimate is claimed. No production module, trusted import list, or platform
+catalogue was changed. **Item 165 is resolved as a component verdict**; the route still needs the
+magnitude bridge (Item 166/169).
+
+## 1. Verdict
+
+The document delivers `(T-yes)` in the sense of `PROBLEM-165-v2.md` §0, and with it (C1); it also
+delivers (C2) and refutes (C3). The construction is a law-7 transform `a → b` on labels
+`(k,h) ∈ Ω²` (with `Ω = {1 ≤ k < N/2 : (k,N) = 1}`) and one row leg per nonempty `A ⊆ Ω`:
+
+```latex
+F(k)=\sum_{\substack{mn=k\\ m,n>U}}a_m\Lambda(n),\qquad
+G(k)=\Lambda(N-k),\qquad B=\operatorname{supp}G,
+```
+
+so that `T^\times(N)=\langle F,G\rangle`, with
+
+```latex
+a\bigl((k,h),e_\Omega\bigr)=\varphi(N)F(k)G(h),\qquad
+b\bigl((k,h),e_A\bigr)=\varphi(N)F(k)G(h)\mathbf 1_{k=h\in A}\quad(\varnothing\ne A\subseteq B),
+```
+
+the `ℤ`-valued kernel `K((k,h),d,e)=\mathbf 1_{d=e_\Omega}\sum_{\varnothing\ne A\subseteq B}
+\mathbf 1_{e=e_A}\mathbf 1_{k=h\in A}`, and the shared score
+
+```latex
+\sigma(e_A)=\log\frac{\|F_A\|_2}{\|F\|_2}
+```
+
+(the sharp relative norm of a linear functional on the support `A`, determined by `F` alone). Then,
+for one fixed price over the trivial absolute value and for every even `N` with `L=\log N\ge 10^{40}`,
+
+```latex
+P_p(a)=0,\qquad
+P_p(b)=\log\frac{\|F_B\|_2}{\|F\|_2}\;\le\;-\log 2 .
+```
+
+The one-copy sector sum of `b` at `e_B` is exactly `\varphi(N)T^\times(N)`. The gain is the sieve
+theorem
+
+```latex
+\frac{\|F_B\|_2^2}{\|F\|_2^2}\;\le\;10^{15}\frac{(\log L)^2}{L},
+```
+
+i.e. the `L²`-mass of the first leg on the products `k=mn` for which `N-k` is a prime power is a
+vanishing fraction of its total mass. The paper states plainly that this gives no `o(N)` bound: the
+bridge it supplies is Cauchy–Schwarz, `|T^\times|\le e^{P_p(b)}\|F\|_2\|G\|_2=\|F_B\|_2\|G\|_2`, and
+`\|F\|_2\|G\|_2\ge NL/400`.
+
+**Item 165 is therefore closed positively as a component verdict.** Its dead child
+`pressure-contraction-separate-primes` (Item 170, MA26) is unaffected: the new encoding keeps the
+labels as *products* `k=mn`, so the prime indices are hidden inside the coefficients — the escape
+hatch H1 of MA26.
+
+## 2. What is proved, and how
+
+* **Calculus part.** `P_p(a)=0` by B1 (`\sigma(e_\Omega)=\log 1=0`). The kernel is pure — trivial
+  label view and origin placements make the label and both degrees visible at the origin — and
+  `ℤ`-valued, so law 7 applies with multiplier ring `ℤ`. The contributing score differences are
+  `\sigma(e_A)-\sigma(e_\Omega)=\log(\|F_A\|_2/\|F\|_2)\le\log(\|F_B\|_2/\|F\|_2)`, attained at
+  `A=B`; the counting charge is zero because the only contributing source total is `mn\,e_\Omega`,
+  so `|t|=1`. The floor at `e_B` gives the matching lower bound, so `P_p(b)` is *exactly* the log of
+  the improved Cauchy–Schwarz factor.
+* **Arithmetic part.** (i) `a_{mp}=a_m` for `p>U`, and at most four primes per product, hence
+  `D\le\|F_1\|_2^2\le4D` with `D=\sum_{m\in\mathcal M}a_m^2D_m`,
+  `D_m=\sum_{U<p<X_m,\ p\nmid N}(\log p)^2`. (ii) A dyadic-interval lower bound `D\ge NL/4000`,
+  `E^*=L^2J/25\in[D/25,D]`, `V=\|G\|_2^2\ge NL/8`. (iii) A uniform two-prime sieve
+  `|\mathcal S|\le 2\cdot10^{11}H(\log L)^2/L^2` for `r\in(U,X_m)` with both `r` and `N-mr` prime,
+  by a Fourier/Selberg argument with `W=6mN`, `Q=N^{1/20}`. (iv) The thin interval
+  `H_m<X_m/L^4` and the proper prime powers on either leg contribute `O(N/L^3)`. (v)
+  `\|F_B\|_2^2\le 8RD+484N/L^3` with `R=3\cdot10^{12}(\log L)^2/L`, and
+  `\|F\|_2\ge\frac34\sqrt D`.
+
+## 3. Independent audit
+
+The argument was checked line by line against the framework definitions used in the repository.
+**No unfixable error was found.** Checks performed:
+
+* the same-sign lemma, the "at most four primes" bound, and both inequalities of (5);
+* the dyadic lower bound `D\ge NL/4000`, the bounds on `E^*` and `V`, and the error term in
+  `D_m\ge LH_m/12` (with the noted slip below);
+* the Fourier inequality `\sum_{(a,d)=1}|S(a/d)|^2\ge|\mathcal S|^2\prod_{\ell\mid d}2/(\ell-2)`,
+  by hand for `d=\ell` and `d=15` and numerically for `d` up to `3\cdot5\cdot7\cdot11` (minimum
+  ratio exactly `1.0`, never below); the squarefree extraction `Z\ge M^2/4`; the inverse Euler
+  product bound `\le 10^3\log L` (including `4/(y\log y)\cdot\log(\lfloor y\rfloor!)\le4` and
+  `\zeta(1+1/\log y)=\log y+\gamma+O(1/\log y)\le1+\log y`);
+* the final constants `32R+7\,744\,000/L^4\le10^{15}(\log L)^2/L`;
+* a numerical sanity check of the arithmetic core:
+  `\|F_B\|_2^2/\|F\|_2^2=0.304,\,0.237,\,0.180,\,0.161` at `N=10^3,10^4,10^5,10^6` — decreasing and
+  slightly above `1/\log N`, consistent with the claimed bound.
+
+Defects found, none of them fatal:
+
+1. **A false inequality on p. 5 (repairable).** `Σ_{m∈I}τ_4(m)≤4[M_0L^{-4}(1+L)^3+M_0(1+L)^2]≤40M_0/L`:
+   the second term is `~4M_0L^2`, so the last step does not follow. The fix is to use that the largest
+   of four factors is `≥m^{1/4}`, hence the complementary product is `≤M_0^{3/4}`; then the second
+   term is `4M_0^{3/4}(1+L)^2≤8M_0/L` for `L≥10^{40}` and the conclusion survives. Without the fix
+   the thin-interval contribution is `~6N`, not `60N/L^3`.
+2. **Garbled justification.** `τ(k)≤N^{1/40}` is true for `L≥10^{40}`, but "primes below `2^{50}`
+   contribute a factor at most `(1+2L)^2`" is false (a primorial of the primes below `2^{50}` has
+   `τ=2^{π(2^{50})}`).
+3. **Inconsistent display in (1).** The derivation gives
+   `\|F_B\|_2^2/\|F\|_2^2≤10^{15}(\log L)^2/L`, i.e. `\|F_B\|_2/\|F\|_2≤10^{7.5}(\log L)/\sqrt L`;
+   the displayed `log((1/2)10^{15}(\log L)^2/L)` is not that. The final `≤-\log 2` is correct.
+4. **Prose/display mismatch.** "At most `2LN` values of `k`" does not match
+   `\|(F_1)_{B_2}\|_2^2≤2N^{11/20}L^3`, which needs `|B_2|≤2N^{1/2}L` (true).
+5. **Inaccurate local description.** The sieve factor `1-\mathbf 1_{r\bmod\ell\in\{0,N/m\}}` has mean
+   `(\ell-2)/\ell` and mean square `(\ell-2)/\ell`, not "zero mean and mean square
+   `(\ell-2)/\ell^2`". The inequality it supports is nevertheless correct.
+6. **Minor.** The error term `4\cdot10^5\cdot6^5X_m/L^5+2L` should carry `~L^2` for the removal of the
+   primes dividing `N`; negligible at `L≥10^{40}`.
+
+**Unverifiable dependency.** The price is built from "one compatible Euclidean spectral system over
+`ℂ` in dimension two by [1, Def. 3.4, Thm. 3.15(3)]" (arXiv:2611.38525), via
+`val(L,T)=w(S)\log\Phi_S(T_S)`; the axiom verification is a sketch, and two points deserve scrutiny:
+independence of the value from the *choice* of the containing site set `S`, and
+`\Phi_S(T_S)\ge1` for nonzero `T` (otherwise `val` could be negative, contradicting `cost≥0` over the
+trivial valuation). Existence of a price over the trivial valuation on `ℂ` is not in doubt — the
+library contains one (a cold price from a tight conic profile) — but the paper's specific
+construction rests on the citation.
+
+## 4. Scope
+
+* **What is closed.** `pressure-contraction` (Item 165): a strictly contracting comparison now
+  exists, with `\delta=\log 2`, for every even `N` with `\log N\ge10^{40}`, with a shared
+  norm-calibrated score and an explicit law-7 transform. (C2) is delivered as well (the scalar test
+  `|t|^2≤\tfrac{61}{768}E^*V` suffices, with the side bounds proved and the non-vacuity conditions
+  N1–N5 checked); (C3) is refuted, since a contraction exists.
+* **What this does not give.** No Type-II estimate and no magnitude bridge. The bridge supplied by
+  this construction is Cauchy–Schwarz, and `\|F\|_2\|G\|_2\ge NL/400`, so the resulting bound is
+  larger than `N`. The contraction measures how much support the diagonal discards; it gives no
+  control on the signs of the surviving terms.
+* **Relation to MA26.** The scoped no-go of MA26 (Item 170) stands: the new encoding evades it
+  through the escape hatch H1, since its labels are the products `k=mn` and the prime indices are
+  not separately readable.
+* **Not Lean-verified.** The proof is paper-level. The natural next steps are (i) the thin-interval
+  fix of defect 1, (ii) a Lean formalization of the transform and of the pressure identity, and
+  (iii) the price, which should be replaced by the library's own cold price over the trivial
+  valuation if the cited construction is not formalized.
+* **Threshold.** `L=\log N\ge10^{40}` is far beyond numerical reach; the construction is asymptotic
+  in nature, and the constants are large.
+
+## 5. Viewer sync and files
+
+In the viewer, `pressure-contraction` (Item 165) moves from `pending` to `verified` with difficulty
+`0`: a component verdict resting on an audited paper proof, with the caveats of §3 recorded in the
+node. Its child `pressure-contraction-separate-primes` (Item 170, `dead`) is unchanged, with a note
+that the new construction evades it through H1. The parent `pressure-final-assembly` (Item 162) now
+has (C) closed, so its only remaining open child is `pressure-magnitude-bridge` (Item 166), and
+inside it `pressure-magnitude-construction` (Item 169). `ATG.json` records the new milestone, the
+evidence, the verdicts and the caveats.
+
+* `Item-165.pdf` — the paper result (6 pages).
+* `PROBLEM-165-v2.md` — the self-contained second-round statement it answers (deliverable (T)+(V)+(P)).
+* `PROBLEM-165.md` — the first-round statement, which produced the MA26 scoped no-go.
+* `Item-165-C3.pdf` — the MA26 scoped no-go (Item 170).

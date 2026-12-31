@@ -1,0 +1,522 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=24mm,top=24mm,bottom=24mm,headheight=25pt,headsep=9mm,footskip=12mm]{geometry}
+\usepackage{amsmath,amssymb,mathpazo,helvet,fancyhdr,xcolor,booktabs,tabularx,microtype}
+\usepackage[colorlinks=true,linkcolor=teal,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Hypothesis C | A finite spectral test and a mean-square bound},pdfauthor={Research note}}
+\definecolor{ink}{HTML}{182F45}
+\definecolor{accent}{HTML}{006E68}
+\definecolor{muted}{HTML}{526879}
+\definecolor{shade}{HTML}{EDF5F3}
+\definecolor{rulec}{HTML}{B3C8C9}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\color{accent}\sffamily\bfseries\small ANALYTIC NUMBER THEORY}
+\fancyhead[R]{\color{muted}\sffamily\small HYPOTHESIS C \quad / \quad RESEARCH NOTE}
+\fancyfoot[L]{\color{muted}\sffamily\small 30 DECEMBER 2026 \quad / \quad PARTIAL RESULT}
+\fancyfoot[R]{\color{accent}\sffamily\bfseries\thepage}
+\renewcommand\headrule{\hbox to\headwidth{\color{rulec}\leaders\hrule height .5pt\hfill}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\abovedisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\belowdisplayskip}{8pt plus 2pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\linespread{1.135}
+\raggedbottom
+\newcommand{\sect}[2]{\clearpage\pdfbookmark[1]{#2}{sec#1}{\sffamily\bfseries\LARGE\color{ink}{\color{accent}#1}\hspace{.65em}#2\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{4pt}{\large\sffamily\bfseries\color{accent}#1\par}\nopagebreak}
+\newcommand{\tagg}[1]{\textcolor{accent}{\sffamily\bfseries #1}}
+\newcommand{\panel}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{shade}{\parbox{\dimexpr\linewidth-2\fboxsep}{#1}}\par\endgroup\smallskip}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\sS}{\mathfrak S}
+\newcommand{\dm}{\,d^\times\!}
+\newcommand{\dd}{\,d}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\avg}{\mathop{\mathbb E}\nolimits_M}
+\newcommand{\cut}{\mathcal P}
+\newcommand{\pos}{\mathcal E}
+\newcommand{\Bcal}{\mathcal B}
+\newcommand{\Mcal}{\mathcal M}
+\newcommand{\Vcal}{\mathcal V}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\grad}{\mathcal D}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\lam}{\lambda_{\min}}
+\newcommand{\tw}{\widetilde}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\di}{\operatorname{diag}}
+\newcommand{\p}{\varphi}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\lra}{\Longrightarrow}
+\newcommand{\half}{\tfrac12}
+\begin{document}
+\color{ink}
+\pdfbookmark[0]{Hypothesis C}{start}
+{\sffamily\bfseries\color{accent} DIRECTIONAL SPECTRAL ESTIMATES \quad / \quad PARTIAL THEOREM\par}
+\vspace{6pt}
+{\sffamily\bfseries\fontsize{25}{29}\selectfont A finite test for Hypothesis C\\[2pt] and a bound on the short range\par}
+\vspace{5pt}
+The full positive part depends on how the operator acts outside the two prescribed directions. This note gives a finite approximation to that positive part for every eligible modulus. It then identifies which part of the two columns still needs cancellation for most moduli.
+\panel{\textbf{Status.} Hypothesis C remains open. The main estimate is a mean square over moduli. It leaves a long range of prime correlations and allows exceptional moduli, including a sparse sequence such as powers of two.}
+\sub{Conventions that matter}
+I use the defining series $\sum_{k\ge1}\sS(kN)k^{-w}$ in \texttt{Hypo-C.md}, \S2. For $p>2$, $p\nmid N$, putting $r=p^{-w}$, its local factor after division by $\sS(N)$ is
+\[
+ 1+\frac{p-1}{p-2}\frac{r}{1-r}
+   =\frac{1+r/(p-2)}{1-r}.
+\]
+Thus $\mathcal P_N(w)=\prod_{p>2,\,p\nmid N}(1+p^{-w}/(p-2))$. The printed product with $p^{-w}-1$ tends to zero for real $w>1$ by divergence of $\sum_p1/p$. It cannot represent the positive series. All results below concern the series-defined operator. The argument derives its model directly, so it needs no assumption about the printed continuation.
+
+Both Mellin variables are holomorphic. For real weights the second factor in a double upward Mellin integral is $\overline{\widetilde\Phi(\bar z)}=\widetilde\Phi(z)$. The unreflected conjugate in \S2 would invert a different function. We check the signed form directly in real variables.
+
+A unit vector means $v=Va=a_1v_1+a_2v_2$ with $a\in\R^2$ and $a^Ta=1$, as in \S6.2. The Hardy norm squared is $a^TQa$ for $Q=V^*V$. Replacing it by 1 would change the question.
+\sub{How to read the result}
+Section 1 gives the theorem and the exact outstanding inequality. Sections 2--5 establish the real kernel and the finite spectral test. Sections 6--8 prove the mean square. Sections 9--10 isolate the remaining prime sums and quantify the sharpest bound obtainable from those columns alone. Section 11 gives the verdicts and the logical obstruction to the requested conditional route.
+
+The most direct open question is whether the two-by-two matrix in (4) has a small enough eigenvalue. Its entries use prime sums with explicit signs, displayed in (18). A high value would require investigating the complementary operator before drawing any conclusion about C.\par
+The estimates below are analytic. No numerical test of the eigenvalues or external platform verification is assumed.
+
+\sect{1}{The theorem}
+Eligibility means even $N>e^{10}$ and GRH for primitive conductors dividing $N$. Write $L=\log N$, $S=\sS(N)$, $\tau=1/(4U)$, $A=T_N/S$ and $J=VQ^{-1/2}$. The two real matrices of interest are
+\[
+ \pos_N=V^*(A-\tau I)_+ V,\qquad Q=V^*V.
+\]
+The positive part is taken before compression. The assertion at $N$ is $\lam(\pos_N)\le1/4$. Set $R_N=\exp(32L\log L)$. Use the log coordinate $r=\log x$ of \S2, and write $P_X$ for multiplication by $\ind_{x\le X}$. Let $\avg$ denote $M^{-1}\sum_{M\le N<2M,\,2\mid N}$ without renormalizing by the number of eligible integers.
+
+\sub{Theorem T \quad Finite approximation and localization}
+\textbf{(i) Every sufficiently large eligible even $N$.} There is an explicit real symmetric matrix $D_N^{\rm fin}$ of order at most $\lceil32 L^{65}\log L\rceil$ and a real matrix $Z_N$ with two columns, given in \S5, such that
+\[
+ \Big\|\pos_N-Z_N^T(D_N^{\rm fin}-\tau I)_+Z_N\Big\|_{\op}
+ \le L^{-16}. \tag{1}
+\]
+Only $\mathrm{GRH}(N)$ is used. All entries use finite sums, integrals over bounded sets and the fixed constants. This is a dimension bound. The arithmetic work to form the entries can be much larger.
+
+\textbf{(ii) Mean square of the initial part.} For any fixed $B>0$ and $D>0$,
+\[
+ \frac1M\!\!\sum_{\substack{M\le N<2M\\N\ {\rm eligible}}}\!\!\|P_{NL^B} A J\|_{\HS}^2
+       \ll_{B,D}(\log M)^{-D}. \tag{2}
+\]
+The underlying arithmetic estimate uses no GRH. Under global Dirichlet GRH, for fixed $0<\delta<1/2$ and any $\ep>0$,
+\[
+ \avg \|P_{N^{3/2-\delta}} A J\|_{\HS}^2
+      \ll_{\delta,\ep} M^{-\delta+\ep}. \tag{3}
+\]
+In fact the corresponding square block satisfies
+$\avg\|P_{N^{4/3-\delta}} A P_{N^{4/3-\delta}}\|_{\HS}^2
+\ll_{\delta,\ep} M^{-3\delta/2+\ep}$ for $0<\delta<1/3$ under global GRH.
+
+\textbf{(iii) The remaining columns.} Use $X=NL^{60}$ for (2), or $X=N^{3/2-\delta}$ for (3). For every fixed $D>0$, outside $O_D(M/(\log M)^D)$ exceptions among eligible moduli, the explicit prime matrix $H_X$ of \S9 satisfies
+\[
+ \pos_N\preceq
+ \tfrac12 Q^{1/2}\big[(\tau^2I+H_X)^{1/2}-\tau I\big]Q^{1/2}
+       +L^{-16}I. \tag{4}
+\]
+The leading matrix is the optimal upper bound for the idealized columns with zero signed compression, allowing arbitrary self-adjoint completions. The proof in \S10 also gives the error at each individual $N$.
+
+\tagg{What is left.} A uniform upper bound $1/4-L^{-16}$ on the least eigenvalue of the finite compression in (1) suffices. A least eigenvalue strictly above $1/4+L^{-16}$ at arbitrarily large eligible $N$ suffices for refutation. Neither estimate follows from (2) or (3).
+
+\sect{2}{A real kernel for the whole operator}
+Keep $y_0=8(u-1/2)$ and $b(u)=\exp[-1/(1-y_0^2)]$ on $|y_0|<1$, zero elsewhere. With $m=\int y_0^2 b^2/\int b^2$, normalize $b,(y_0^2-m)b$ separately in $L^2(du)$ to obtain $F_1,F_2$. Set $Df=f/2-uf'$, $U=e^2\sum_i\|DF_i\|_2^2/(2\pi)$ and
+\[
+ \alpha=L^{-1},\quad \beta=\tfrac18,\quad
+ \omega(x)=x^{-2\alpha}+x^{-2\beta},\quad d^\times x=dx/x .
+\]
+The Fourier--Laplace convention of the brief, with its variable equal to $-\log x$, identifies the Hardy space unitarily with $L^2(\R,dr)$ via
+\[
+ h(s)=\frac1{\sqrt{2\pi}}\int_0^\infty
+       \frac{g(\log x)}{\sqrt{\omega(x)}}\, x^{-s}\dm x,\qquad
+ v_i(\log x)=\frac{\sqrt{x/N}\,DF_i(x/N)}{\sqrt{2\pi\omega(x)}} .
+\]
+Indeed the two boundary Plancherel weights sum to $\omega$. In these coordinates
+\[
+ Q_{ij}=\frac{1}{2\pi}\int \frac{DF_i(u)DF_j(u)}{\omega(Nu)}\dd u,\quad
+ Q\longrightarrow Q_\infty=\frac{e^2}{2\pi}\left(\int DF_i DF_j\right)_{ij},
+ \qquad \tr Q\le U.
+\]
+Here $1/\omega(Nu)\le e^2$ on the support and converges uniformly there. A compactly supported solution of $Df=0$ is zero, so $Q_\infty\succ0$, and $Q^{-1/2}$ is uniformly bounded for large $N$. These facts require no GRH. The real kernel below preserves the real subspace in log coordinates, so the resulting compressions are real symmetric.
+
+\sub{Three signed lines}
+For $d>0$, write $\int f\,d\nu_d$ for
+\[
+  \int_0^\infty [f(v+d,v)+f(v,v+d)]\dd v
+           -\int_0^d f(d-v,v)\dd v .
+\]
+Let $W_x(u)=\sqrt{u/x}\,\ind_{0<u\le x}$, extended by zero. Define
+\begin{align*}
+ H_d(x,y)&=\frac1{\sqrt{xy}}\int W_x(u)W_y(v)\dd\nu_d(u,v),\\
+ \Mcal_N(x,y)&=\sum_{k\ge1}\sS(kN)H_{kN}(x,y),\\
+ \grad_N(x,y)&=\frac{1}{\sqrt{xy}}\!
+ \sum_{\substack{n,m\ge1\\(nm,N)=1}}
+ \Lambda(n)\Lambda(m) W_x(n)W_y(m)
+ \left(\ind_{N\mid n-m}-\ind_{n=m}-\ind_{N\mid n+m}\right).
+\end{align*}
+All sums at fixed $x,y$ are finite. Put $\Bcal_N=\grad_N-\Mcal_N$. The kernel of $A$ relative to $dr\,ds$ in the log coordinates $x=e^r,y=e^s$ is
+\[
+ \mathcal K(r,s)=\frac{2\pi}{S}\sqrt{\omega(x)\omega(y)}\,\Bcal_N(x,y).
+ \tag{5}
+\]
+The next two sections justify the identification. In particular, the model is evaluated on the full rectangle of test variables.
+
+
+\sect{3}{The Beta model and its endpoints}
+\sub{Summation in the shift}
+For $d$ squarefree, odd and coprime to $N$, put $g(d)=\prod_{p\mid d}(p-2)^{-1}$, and set it to zero otherwise. Then $\sS(kN)/S=\sum_{d\mid k}g(d)$. Uniformly for $H\ge1$,
+\[
+ \sum_{d\le H}g(d)\ll\log(2H),\qquad
+ \sum_{k\le H}\sS(kN)=S\big(c_N H+O(\log(2H))\big),
+ \qquad c_N=\sum_d g(d)/d .
+\]
+For the first bound, expand $d^{-1}\prod_{p\mid d}(1+2/(p-2))$ and sum the harmonic series over multiples. The extra factor is at most $\prod_{p>2}(1+2/[p(p-2)])<\infty$. The second follows by counting multiples and bounding $H\sum_{d>H}g(d)/d$ by dyadic summation. For $0\le H<1$ the counting error is $O(S)$. The first bound with the coprimality restriction dropped also gives $S\ll\log(2N)$. We always have $S\ge2C_2>0$.
+
+Fix $u\le x$ and sum the three line contributions in the $v$ coordinate. As a function of the shift $d>0$, the integrand apart from the factor $\sqrt u$ is
+\[
+ f_y(u-d)+f_y(u+d)-f_y(d-u),\qquad f_y(v)=\sqrt v\,\ind_{0<v\le y}.
+\]
+Its integral in $d$ vanishes, its variation is $O(\sqrt y)$ and it vanishes for $d>u+y$. Summation by parts with the displayed counting formula therefore gives
+\[
+ |\Mcal_N(x,y)|\ll S\log(2+(x+y)/N)
+             \sqrt{\min(x,y)/\max(x,y)}. \tag{6}
+\]
+Indeed integrate the resulting $O(S\sqrt y\log(2+(x+y)/N))$ against $\sqrt u\,du/(xy)$, and use symmetry. Endpoint inclusions at isolated $u$ do not affect the integral. The model vanishes for $x+y<N$.
+
+\sub{Mellin identification without a divergent interchange}
+For a single $d$, the double Mellin transform uses $x^{-s}y^{-z}\dm x\dm y$. In $0<\Re s,\Re z<1/2$ one may integrate each line separately. Since
+$\int_u^\infty \sqrt u\,x^{-1-s}\dm x=u^{-1/2-s}/(1+s)$, the result is
+\[
+ \frac{d^{-s-z}}{(1+s)(1+z)}
+ \left[B(\half-s,s+z)+B(\half-z,s+z)-B(\half-s,\half-z)\right]. \tag{7}
+\]
+The transform of the combined lines is absolutely convergent for $0<\Re s,\Re z<3/2$. To check this, scale to $d=1$. For $x<1/2$ there is no mass below $y=1-x$, the size on $|y-1|\le x$ is $O(\sqrt x)$, and for $y>1+x$ it is $O(x^{3/2}/y)$ by subtracting $\sqrt{1-u}$ from $\sqrt{1+u}$. Interchange the variables for small $y$. On $x,y\ge1/2$ the separate line bounds are $O(1)$. This proves the stated extension of (7) by analyticity.
+
+\sect{4}{The arithmetic kernel and the signed form}
+For the sum over $d=kN$, (6) suffices on $x,y\ge1$. On $x<1$, the preceding small-$x$ estimate after scaling gives
+\[
+ \int_{x<1}\!\int_0^\infty |H_d(x,y)|x^{-\sigma}y^{-\rho}\dm y\dm x
+       \ll_{\sigma,\rho}d^{-3/2-\rho}
+       \qquad(0<\sigma,\rho<3/2).
+\]
+Thus the combined transform of $\Mcal_N$ is holomorphic on that product of strips. Where $\Re(s+z)>1$ the sum of individual transforms is absolutely justified by scaling and (7). Analytic continuation identifies it everywhere in the strips with the series-defined $K_N(s,z)/[(1+s)(1+z)]$. This proof used no GRH.
+
+\sub{Local GRH and a useful bound}
+For $0<\eta\le1/4$ and $\Re z\in[1/2+\eta,2]$, a character $\chi$ modulo $q$ under GRH for its inducing character satisfies
+\[
+ \left|\frac{L'}{L}(z,\chi)+\frac{\ind_{\chi=\chi_0}}{z-1}\right|
+ \ll \eta^{-2}\log(2q(3+|\Im z|)). \tag{8}
+\]
+The principal pole is interpreted by continuity. To see this, take a logarithm of
+$L(w,\chi)(w-1)^{\ind_{\chi=\chi_0}}$ in the disk about $2+\ii\Im z$ of radius $3/2-\eta/4$. It is nonvanishing by the assumed GRH and the location of the omitted Euler factors. Its log modulus has upper bound $O(\log(2q(3+|\Im z|)))$ by partial summation of the periodic coefficients after removing the mean. In detail, write $L(w,\chi)=\bar c\,\zeta(w)+w\int_1^\infty (\sum_{n\le u}(\chi(n)-\bar c))u^{-w-1}\dd u$ with $\bar c$ the period mean. The partial sums are $O(q)$ and the pole-cleared zeta function has polynomial growth here by the same integral formula with the floor error. The Euler product at the center bounds the logarithm there with a suitable branch. Borel--Carath\'eodory on radius $3/2-\eta/2$ and Cauchy's derivative estimate give (8).
+
+Under $\mathrm{GRH}(N)$ every odd character is nonprincipal and the smoothed sum estimate in \S7 at frequency zero gives
+$\sum_n\Lambda(n)\chi(n)W_x(n)\ll\sqrt x\log^4(2Nx)$ for $x\ge1$.
+Odd-character orthogonality and the subtracted diagonal now give
+$|\grad_N(x,y)|\ll\log^8(2Nxy)$ for $x,y\ge1$. Its transform, initially for $\Re s,\Re z>1/2$, is $(P_N(s,z)-D_N(s+z))/[(1+s)(1+z)]$ by absolute summation. The bound continues the identity to positive real parts. Together with (6), double Plancherel gives (5). Indeed the evaluation vector at $z$ has log density $x^{-\bar z}/\sqrt{2\pi\omega(x)}$. Pairing (5) against two such vectors gives the transformed residual divided by $S$, including the two linear denominators. The evaluation vectors span a dense subspace.
+
+\sub{Evaluation in the frozen directions}
+The identity $\int_m^\infty \sqrt{y/N}\,DF_i(y/N)\,dy/y^2=F_i(m/N)/\sqrt{mN}$ follows by differentiation. Applying it on both sides of (5) leaves only $n+m=N$ and $u+v=N$ by support. The model integral there is $-S\int F_i(u)F_j(1-u)\,du$. Hence
+\[
+ V^* A V=I-G_F/S,\qquad
+ (G_F)_{ij}=\frac1N\!\sum_{\substack{n+m=N\\(nm,N)=1}}\!
+        \Lambda(n)\Lambda(m)F_i(n/N)F_j(n/N). \tag{9}
+\]
+This also proves the signed identity for the sign-changing second weight.
+
+
+\sect{5}{A finite test with a two-sided error}
+Take $b_*=32L\log L$, $h=L^{-64}$ and divide $[0,b_*]$ into $m_*=\lceil b_*/h\rceil$ equal intervals $I_j$. Write $e_j=\ind_{I_j}/\sqrt{|I_j|}$ and let $\Pi$ project onto their span. The matrices in (1) are
+\[
+ (D_N^{\rm fin})_{ij}=\iint e_i(r)\mathcal K(r,s)e_j(s)\dd r\dd s,
+ \qquad (Z_N)_{ji}=\int e_j(r)v_i(r)\dd r .
+\]
+In these integrals $x,y\le R_N$, $k\le2R_N/N$. In particular no estimate of an unknown eigenbasis is part of the definition.
+\sub{Tail and mesh errors}
+On the quadrant $r,s\ge0$ the absolute kernel is
+$\ll e^{-(r+s)/L}(L+r+s)^8$ by \S\S3--4. Its $L^2$ norm where $\max(r,s)>b_*$ is
+$\ll L^9(1+b_*/L)^8e^{-b_*/L}=o(L^{-20})$.
+For $x<1$ only the model occurs and $y\ge N/2$. Squaring (6) and using $\omega(x)\le2x^{-1/4}$ gives $O(1/N)$ for the squared norm there, since
+$\int_{N/2}^\infty\log^2(2+2y/N)\,dy/y^2\ll1/N$.
+The same holds for $y<1$.
+
+For the arithmetic term set $F(r,s)=e^{-\alpha(r+s)}\grad_N(e^r,e^s)$ on the whole plane. By its transform and (8), with $u,v$ Fourier variables,
+\[
+ |\widehat F(u,v)|\ll
+ \frac{L^4(L+\log(2+|u|))(L+\log(2+|v|))}
+ {(1+|u|)(1+|v|)} .
+\]
+Here the diagonal series is $O(L^3)$ by $\Lambda(n)\le\log n$. Plancherel, using
+$|e^{\ii u a}-1|\le\min(2,h|u|)$ for $|a|\le h$ and splitting at $1/h$, gives an $L^2$ translation error $\ll L^6\sqrt h$ in either variable for the chosen $h$. On the nonnegative quadrant the remaining multipliers $\sqrt{1+e^{-2(\beta-\alpha)r}}$ and its analogue in $s$ are bounded and Lipschitz. Their additional cost is $O(hL^6)$.
+
+For the model, changing $x$ by a factor $e^a$, $|a|\le h$, costs
+$O(S\log(2+2R_N)\,h\sqrt{x/y})$ on the square, by integrating the fixed-$u$ estimate of \S3 only over the increment and adjusting the denominator. Take the minimum with (6) to obtain $O(S\log(2+2R_N)\sqrt h)$. The same argument works in $y$. After weighting, the $L^2$ cost is $O(b_*\log(2+2R_N)\sqrt h)$. Cell averaging satisfies these bounds up to an absolute factor by Jensen's inequality, averaging translations within each cell. Therefore $\|A-\Pi A\Pi\|_{\HS}=o(L^{-16})$.
+
+\sub{Why the spectral cutoff survives}
+For compact self-adjoint $C,D$ and a 1-Lipschitz function $f$ vanishing at zero,
+$\|f(C)-f(D)\|_{\HS}\le\|C-D\|_{\HS}$. Include bases for both kernels. In the two eigenbases, the squared sums compare termwise by $|f(c_i)-f(d_j)|^2\le |c_i-d_j|^2$ times the squared overlap. Use $f(u)=(u-\tau)_+$ and $\|V\|^2\le U$ to get (1). This argument uses the full spectrum.
+
+
+\sect{6}{Averaging the signed shifts}
+Here $x\ge y$ by symmetry, and $x\ge M/2$ since otherwise the kernel vanishes for every $N$ in the average. We use $x\le M^2$, $1\le y\le x$. Set $e(t)=e^{2\pi\ii t}$ and
+\[
+ S_z(\theta)=\sum_n\Lambda(n)W_z(n)e(n\theta),
+ \qquad I_z(\xi)=\int W_z(u)e(\xi u)\dd u,\qquad
+ |I_z(\xi)|\ll\frac{z}{1+z|\xi|}.
+\]
+The last bound follows from bounded variation. For $\sigma=\pm1$ and integer $l\ne0$ put
+\begin{align*}
+ C_\sigma(l)&=\int_{\R/\Z} S_x(\theta)S_y(\sigma\theta)e(-l\theta)\dd\theta,\\
+ J_\sigma(l)&=\int_{\R} I_x(\xi) I_y(\sigma\xi)e(-l\xi)\dd\xi,\\
+ \Delta_\sigma(l)&= C_\sigma(l)-\sS(|l|)J_\sigma(l)\qquad (l\text{ even}).
+\end{align*}
+These are the discrete and continuous lines $n+\sigma m=l$ by Fourier inversion. In particular $|J_\sigma(l)|\le y$. The signs of the model are essential. With $K=\lfloor(x+y)/M\rfloor$, one has
+\[
+ \Bcal_N(x,y)=
+ \frac1{\sqrt{xy}}\sum_{1\le k\le K}
+ \big[\Delta_-(kN)+\Delta_-(-kN)-\Delta_+(kN)\big]
+       +O\left(\frac{\log^5(2M)}{\sqrt{xy}}\right). \tag{10}
+\]
+The discrepancy removes nonunits. If a prime factor of $N$ divides either member of a contributing pair, it divides both. Both are then powers of the same prime. Counting these powers and their log weights gives the stated bound. For small $y$ one can instead count directly, using at most $O(1+x/N)$ choices per $m$ and the same bound for the continuous lines. Thus
+\[
+ |\Bcal_N(x,y)|\ll \log^2(2M)\,\frac{\sqrt{xy}}{M}. \tag{11}
+\]
+
+\sub{Main terms on disjoint arcs}
+Consider the reduced fractions $a/q$ with $q\le Q_0$ and arcs $|\xi|=|\theta-a/q|\le H/y$ on the circle, with $2HQ_0^2<y$. On each arc replace $S_z(a/q+\xi)$ by $\mu(q)I_z(\xi)/\p(q)$ for $z=x,y$ and use zero off the arcs. Denote the replacement by $M_z$. The product $M_x(\theta)M_y(\sigma\theta)$ has coefficient at $l$ equal to the truncated real integral times $\sum_{q\le Q_0}\mu(q)^2 c_q(l)/\p(q)^2$, with $c_q$ the Ramanujan sum.
+
+For even $l\ne0$ the full series equals $\sS(|l|)$ by its Euler factors. Extending both truncations costs at most
+\[
+ \ll_\ep y\left(Q_0^{\ep}/H+d(|l|)Q_0^{-1+\ep}\right), \tag{12}
+\]
+where $d$ counts divisors. Indeed the integral tail is $\ll y/H$, and $\sum_{q\le Q_0}1/\p(q)\ll_\ep Q_0^\ep$. For the series tail use $|c_q(l)|\le(q,l)$ for squarefree $q$, sum $q^{-2+\ep}$ over multiples of each divisor of $l$, and use $\p(q)^{-1}\ll_\ep q^{-1+\ep/2}$.
+
+\sect{7}{The power range under global GRH}
+\sub{A twisted estimate, including the sharp endpoint}
+For $z\ge 3$, $q\ge1$, $|\xi|\le1$ and $\chi\bmod q$ under GRH for its inducing character, write
+\[
+ b_\chi(z,\xi)=\sum_n\Lambda(n)\chi(n)W_z(n)e(n\xi)
+          -\ind_{\chi=\chi_0} I_z(\xi).
+\]
+We claim
+\[
+ |b_\chi(z,\xi)|\ll \sqrt{z(1+z|\xi|)}\,\log^4(2qz). \tag{13}
+\]
+It suffices to prove this for large $z$, since bounded $z$ is immediate. Replace the cutoff at $z$ by a smooth cutoff that equals one up to $z$, vanishes beyond $z+1$ and has bounded derivatives of each fixed order. This changes sum and integral by $O(\log(2z))$. Let $a(u)$ be the resulting weight including the twist. For $\lambda=1/2+1/\log z$ its Mellin transform satisfies
+\[
+ \int_{\R}|\widetilde a(\lambda+\ii t)|\log(2q(3+|t|))\dd t
+ \ll z^\lambda\sqrt{1+z|\xi|}\,\log^2(2qz). \tag{14}
+\]
+Here are details. Put $B_0=1+z|\xi|$. Plancherel and Cauchy--Schwarz give the bound on $|t|\le 30B_0$ since $\|u^\lambda a(u)\|_{L^2(d^\times u)}\ll z^\lambda$. Beyond this, the derivative in $\log u$ of the phase $t\log u+2\pi\xi u$ has modulus $\gg |t|$ throughout the support. One integration by parts gives $O(z^\lambda/|t|)$, since the untwisted amplitude has total variation $O(z^\lambda)$. A second gives $O(z^\lambda(1+z)/t^2)$, since its second log derivative has $L^1$ norm $O(z^\lambda(1+z))$ and higher phase derivatives are $O(B_0)$. Integrating the first bound up to $100z^2$ and the second thereafter proves (14).
+Shift the Mellin integral against $-L'/L$ from 2 to $\lambda$. Only the principal pole contributes, and (8) with (14) gives (13). Decay on horizontal sides follows by the same integrations by parts. This proof also covers imprimitive characters.
+
+\sub{A mean square over the numerators}
+Let $E_z(a,q,\xi)=S_z(a/q+\xi)-\mu(q)I_z(\xi)/\p(q)$. Character expansion on the units gives a sum of $b_\chi$ with coefficients $\chi(a)\tau(\bar\chi)/\p(q)$, with $\tau(\bar\chi)$ here the Gauss sum, plus $O(\log^2(2qz))$ from prime factors of $q$. By orthogonality and $\sum_\chi|\tau(\chi)|^2=\p(q)^2$,
+\[
+ \sum_{a\bmod q}^{*}|E_z(a,q,\xi)|^2
+       \ll qz(1+z|\xi|)\log^8(2qz). \tag{15}
+\]
+This bound also holds for any single summand on the left. We use the single bound for the short variable and the sum for the long one. These denominators need not divide $N$, which is why global GRH is used for (3).
+
+
+\sect{8}{From circle estimates to the Hardy norm}
+\sub{Power saving}
+Assume global GRH. When $y\ge\sqrt x$, choose $Q_0=H=y^{1/4}$. The arcs are disjoint for large $M$. We first show
+\[
+ \|S_y-M_y\|_\infty\ll_\ep M^\ep y^{3/4}.
+\]
+On the arcs this follows from (15) since $q(1+y|\xi|)\ll\sqrt y$. Off the arcs choose a Dirichlet approximation with $q\le\sqrt y$, $|\xi|\le 2/(q\sqrt y)$. The same error bound applies. The main term is $\ll_\ep M^\ep y^{3/4}$ since either $q>Q_0$ or $|\xi|>H/y$.
+
+Let $r_\sigma(l)$ be the Fourier coefficient of $S_x S_y-M_x M_y$ with the second argument reflected when $\sigma=-1$. Parseval and the last supremum estimate bound the squared norm of $S_x(S_y-M_y)$ by $\ll_\ep M^\ep xy^{3/2}$. For the second term, (15) gives
+\begin{align*}
+ \|(S_x-M_x) M_y\|_2^2
+ &\ll \log^8(2M)\sum_{q\le Q_0}\frac{qx}{\p(q)^2}
+ \int_{-H/y}^{H/y} \frac{y^2(1+x|\xi|)}{(1+y|\xi|)^2}\dd\xi\\
+ &\ll_\ep M^\ep (xy+x^2).
+\end{align*}
+Reflection makes no difference to these norms. Hence $\sum_l |r_\sigma(l)|^2\ll_\ep M^\ep(xy^{3/2}+x^2)$. The conventional $\ep$ may decrease in intermediate estimates.
+
+In (10) apply Cauchy--Schwarz over $k$. A nonzero $l$ occurs for at most $d(|l|)\ll_\ep M^\ep$ factorizations $|l|=kN\le 2K M$. The multiplier for the sum of squared Fourier errors is therefore $\ll_\ep M^\ep K/(Mxy)$. The extension error (12) is $O_\ep(M^\ep y^{3/4})$ per shift. Since $K\le 2x/M$, this yields
+\[
+ \avg|\Bcal_N(x,y)|^2\ll_\ep M^\ep
+ \left(\frac{x\sqrt y}{M^2}+\frac{x^2}{M^2 y}+\frac1{xy}\right)
+ \qquad (y\ge\sqrt x). \tag{16}
+\]
+For $1\le y<\sqrt x$ use (11), whose square is $\ll_\ep M^\ep x^{3/2}/M^2$. This last bound holds also in (16).
+
+\sub{Integration}
+In the square $1\le x,y\le (2M)^{4/3-\delta}$ the last bound is $O_\ep(M^{-3\delta/2+\ep})$. For the columns, one variable belongs to $[3M/8,5M/4]$ by support. When the larger variable is $O(M)$, the bound is $O_\ep(M^{-1/2+\ep})$. Otherwise the smaller is $\asymp M$, and at $x\le(2M)^{3/2-\delta}$ the first two terms of (16) are $O(M^{-\delta}+M^{-2\delta})$. Integrate with (5), using $\omega\le2$ above 1, the $O(M^{-1})$ squared tail below 1, and $O(\log^2 M)$ log area. Restricting input to the orthonormal columns of $J$ can only decrease the squared Hilbert--Schmidt norm. This proves (3) and the square estimate.
+
+\sect{8b}{The initial range without global GRH}
+The next argument gives arbitrary logarithmic savings in the arithmetic kernel. No GRH is required for those savings. The identification of that kernel with the Hardy operator at an eligible $N$ still uses local GRH.
+
+Write $\ell=\log M$. For any fixed $B>0$, let $M/2\le x\le 2M(\log(2M))^B$, $1\le y\le x$. For any prescribed $D_0>0$ we show
+\[
+ \avg|\Bcal_N(x,y)|^2\ll_{B,D_0}\ell^{-D_0}. \tag{17}
+\]
+Choose $C=B+D_0+10$. For $y<M/\ell^C$ this follows from (11). Otherwise put
+$P=20(B+C+D_0+10)$, $Q_0=\ell^P$ and $H=2\ell^P$. In particular $x/y\ll_B\ell^{B+C}$.
+
+\sub{Two classical inputs}
+On the arcs, Siegel--Walfisz [1] and partial summation give
+\[
+ S_z(a/q+\xi)=\frac{\mu(q)}{\p(q)}I_z(\xi)
+        +O_{B,C,P,A_0}(z\ell^{-A_0}),\qquad z=x,y,
+\]
+for every fixed $A_0$. Indeed the variation cost is $O(1+z|\xi|)$, which is at most a fixed log power. Split the partial sums below $\sqrt z$ off trivially. Above that point the moduli are bounded by a fixed power of the log of the summation endpoint. Summing over the unit classes costs at most $q$, and nonunits contribute $O(\ell^2)$. The constants from Siegel--Walfisz are ineffective.
+
+Off the arcs, Dirichlet approximation with bound $\lfloor y/\ell^P\rfloor$ gives $\ell^P<q\le y/\ell^P$ and $|\xi|\le q^{-2}$. The classical Vinogradov--Vaughan estimate [2] at every endpoint $2\le t\le y$ is bounded by
+\[
+ \ll (y/\sqrt q+y^{4/5}+\sqrt{yq})\log^4(2y).
+\]
+For $t<q$ the trivial estimate suffices. Partial summation against $\sqrt{u/y}$ thus yields $\|S_y-M_y\|_\infty\ll y\ell^{4-P/2}$.
+
+\sub{The divisor loss in this range}
+By the product decomposition in \S8 and $\|M_y\|_2^2\ll y\ell^2$ (from its disjoint arcs), $\sum_l |r_\sigma(l)|^2\ll xy^2\ell^{10-P}$, taking $A_0$ large enough. For the major-arc product error one may use $x/y\ll_B\ell^{B+C}$ here. With $\ep=1/4$, (12) contributes $\ll y(1+d(|l|))\ell^{-3P/4}$. The sum of its squares over $0<|l|\le 4x$ is $\ll xy^2\ell^{3-3P/2}$ since $\sum_{n\le T} d(n)^2\ll T\log^3(2T)$. Indeed, sum $T/\operatorname{lcm}(a,b)$ over $a,b\le T$, write $a=gr,b=gs$ with $g=(a,b)$, and use the three harmonic sums in $g,r,s$.
+
+Use multiplicity at most $K$ in (10), in addition to the factor $K$ from Cauchy--Schwarz. This gives $\ll K^2(y/M)\ell^{10-P}+\ell^{10}/(xy)$, proving (17). Integrate as in \S8 with $D_0=D+4$, restricting the nonnegative sum to eligible moduli before using (5). This proves (2).
+
+
+\sect{9}{Removing prime powers in the long range}
+Now assume only $\mathrm{GRH}(N)$. Take $NL^{60}\le X\le R_N$. For a prime $p$ let $w_x(p)=\sqrt{p/x}\,\ind_{p\le x}$. Define a row vector $b_X(r)$, supported on $X< x=e^r\le R_N$, with entries
+\[
+ (b_X)_i(r)=
+ \frac{\sqrt{2\pi\omega(x)}}{S\sqrt{Nx}}\!
+ \sum_{\substack{p,q\ {\rm prime}\\p\le x,\ 3N/8\le q\le5N/8\\(pq,N)=1}}
+ (\log p)(\log q)\,w_x(p)F_i(q/N)
+ \left(\ind_{N\mid p-q}-\ind_{p=q}-\ind_{N\mid p+q}\right).
+ \tag{18}
+\]
+Regard $B_X=b_X Q^{-1/2}$ as a map from $\R^2$ into the real log space. The finite prime matrix in (4) is
+\[
+ H_X=B_X^*B_X=Q^{-1/2}
+ \left(\int_{\log X}^{\log R_N} b_X(r)^T b_X(r)\dd r\right)Q^{-1/2}.
+\]
+It can also be written as a finite sum by integrating between successive prime endpoints. The diagonal exclusion in (18) matters because $p=q$ is included by the cumulative cutoff even at large $x$.
+
+\sub{Uniform error in the two columns}
+We claim
+\[
+ \|(I-P_X)AJ-B_X\|_{\HS}=o(L^{-18}). \tag{19}
+\]
+The part above $R_N$ has this bound by \S5. On the remaining interval the entire model in (5), restricted to the input support, costs in squared Hilbert--Schmidt norm at most
+\[
+ \ll \int_X^\infty \log^2(2+2x/N)\frac{N}{x}\dm x
+ \ll \frac{N}{X}\log^2(2+2X/N)=o(L^{-36}),
+\]
+by (6). Applying the one-variable integration identity of \S4 to the arithmetic part gives (18) first with both variables weighted by $\Lambda$.
+
+To discard proper powers in the short variable, define $c_m=\Lambda(m)F_i(m/N)$ on those powers, zero otherwise. Since $m<N$, odd-character orthogonality or the full character Parseval bound gives
+\[
+ \frac2{\p(N)}\sum_{\chi\ {\rm odd}}\Big|\sum_m c_m\bar\chi(m)\Big|^2
+ \le 2\sum_m |c_m|^2\ll \sqrt N L^3 .
+\]
+Use Cauchy--Schwarz with (13) at zero twist in the long variable. After division by $\sqrt{Nx}$ the cost is $O(N^{-1/4}L^{3/2}\log^4(2Nx))$. The diagonal removal adds $O(\sqrt N L^3/\sqrt{Nx})$. For each remaining long proper power there are at most two admissible short integers in the two residue classes. Counting $O(\sqrt x\log(2x))$ powers costs $O(N^{-1/2}L\log^2(2x))$ after normalization. Since $\log R_N=32L\log L$, integrating over $dr$ preserves a power saving in $N$. The factors $\sqrt{\omega(x)}/S$ and $Q^{-1/2}$ are bounded. This proves (19).
+
+\sect{10}{What a two-column estimate can decide}
+Work relative to $\operatorname{ran}J\oplus(\operatorname{ran}J)^\perp$, identifying the first space with $\R^2$ via $J$. The support of $B_X$ is orthogonal to that of $J$. Replace the first two columns of $A$ and their adjoint rows by
+\[
+ A_0=\begin{pmatrix}0&B_X^*\\ B_X&D_0\end{pmatrix},
+ \qquad D_0=(I-JJ^*)A(I-JJ^*)\big|_{(\operatorname{ran}J)^\perp}.
+\]
+By (19) and the orthogonal supports of the two error terms,
+\[
+ \|A-A_0\|_{\HS}\le \sqrt2\,\|AJ-B_X\|_{\HS}
+ \le \sqrt2\,\|P_XAJ\|_{\HS}+o(L^{-18}). \tag{20}
+\]
+Consequently the error on the compressed positive part is at most $U$ times the right side by \S5. This is the individual-modulus error promised in (iii).
+
+\sub{The sharp upper matrix}
+For $Y=A_0-\tau I$, positivity of $J^*|Y|(I-JJ^*)|Y|J$ gives
+$(J^*|Y|J)^2\preceq J^*Y^2J=\tau^2 I+H_X$. Apply monotonicity of the positive square root (also immediate by integrating $D(D+sI)^{-1}s^{-1/2}/\pi$ for $D\succeq0$). Since $2Y_+=|Y|+Y$, the compression with $V$ is bounded by
+\[
+ \mathcal U_X=\tfrac12 Q^{1/2}
+ \big((\tau^2I+H_X)^{1/2}-\tau I\big)Q^{1/2}.
+\]
+Equality is possible for an abstract completion. Set $D_0=2\tau I$ on $\operatorname{ran}B_X$ and zero elsewhere. Then $Y^2$ has zero off-diagonal blocks. Conversely, choose $D_0=-cI$ on that range and zero elsewhere, with $c\ge\|H_X\|/\tau$. A Schur complement gives $Y\preceq0$. Both completions have finite rank before the shift. Thus even large values of $H_X$ alone cannot establish failure. Neither completion is asserted to be arithmetic.
+
+By (2) with an arbitrarily large saving, or (3) with $\ep=\delta/2$, Markov's inequality permits $\sqrt2 U\|P_XAJ\|_{\HS}\le L^{-16}/2$ outside the stated exceptional set. This proves (4), completing Theorem T. In the global case the exceptional count here is even $O_\delta(M^{1-\delta/2}(\log M)^{32})$.
+
+\sub{A necessary long-range obstruction}
+If C fails at a modulus satisfying (4), then for every $\|a\|_2=1$, writing $q_a=a^TQa$,
+\[
+ \|b_X a\|_2^2 >
+       \tau(1-4L^{-16})+\frac{(1/2-2L^{-16})^2}{q_a}. \tag{21}
+\]
+Indeed apply Cauchy--Schwarz to the square root in $\mathcal U_X$ on $Q^{1/2}a$, then square the resulting positive inequality. Since $q_a\le U$, the right side is at least $1/(2U)-O_U(L^{-16})$. This is a necessary obstruction in both directions, with the normalization by $S$ already in (18).
+
+
+\sect{10b}{A sharp test from two exact moments}
+The following corollary also applies to the exceptional moduli of (4). Use $\mathrm{GRH}(N)$ for the arithmetic statements. The matrix argument itself is unconditional.
+
+First, $(u-\tau)_+\le u^2/(4\tau)=Uu^2$ gives the sufficient condition
+\[
+ \lam((T_NV)^*T_NV)\le S^2/(4U).
+\]
+This permits four times the squared norm proposed in the brief. A truncated column matrix $W$ with $\lam(W^*W)\le S^2/(16U)$ suffices if $\|W-T_NV\|_{\op}\le S/(4\sqrt U)$, by the triangle inequality on a minimizing coefficient vector. Neither Gram bound is assumed here.
+
+Let $Y=A-\tau I$, $C=V^*YV$, $D=V^*Y^2V$. By (9), $C=I-G_F/S-\tau Q$. The second moment is the Gram matrix of $YV$, computable by (5). Maximize a real $s$ over six real symmetric two-by-two matrices subject to
+\[
+ \begin{pmatrix}Q_\pm&F_\pm\\ F_\pm&D_\pm\end{pmatrix}\succeq0,\quad
+ F_\pm\succeq0,\quad Q_++Q_-=Q,\quad D_++D_-=D,\quad
+ F_+-F_-=C,\qquad F_+\succeq s I. \tag{22}
+\]
+Call the maximum $\Theta$. Feasibility follows by separating the nonnegative and negative spectra of $Y$, taking moments of $1,|Y|,Y^2$ on each part. The blocks are bounded by the fixed diagonal sums and positivity. Thus the maximum exists and $\lam(\pos_N)\le\Theta$. In particular $\Theta\le1/4$ suffices at this $N$.
+
+\sub{Why the optimum is exact among completions}
+For the present columns $M_0=\left(\begin{smallmatrix}Q&C\\C&D\end{smallmatrix}\right)$ is positive definite for all sufficiently large eligible $N$. To see this, $V$ is injective, and $AVa$ cannot lie in $\operatorname{ran}V$ for $a\ne0$. Choose two distinct primes $m$ in $(3N/8,N/2)$, coprime to $N$, using (13) for the principal character at frequency zero and subtraction of endpoints. Proper powers contribute $O(\sqrt N\log^2 N)$. The two values of $y_0^2$ differ, so at least one $m$ has $F_a(m/N)\ne0$, where $F_a=\sum_i a_iF_i$.
+There is a prime $p>N$ with $p\equiv m\bmod N$ by the prime number theorem for this fixed progression, also a consequence of (13) by orthogonality. At $x=p$ the arithmetic column has a jump proportional to
+$F_a(m/N)(\Lambda(m)-\Lambda(N-m))\ne0$ by the one-variable formula of \S4. Indeed $m<N-m<2m$. The model column is continuous by local finiteness of the line integrals. This precludes equality almost everywhere with a column supported below $N$. The four vectors in $[V,YV]$ are therefore independent.
+
+To obtain a strictly feasible split of the moments, subtract a small $\eta I_4$ from $M_0$. The remainder is realized as a Gram matrix $[V',Y'V']^*[V',Y'V']$ with $Y'$ self-adjoint. Factor the Gram matrix and map the first two vectors to the last two. Symmetry of the mixed block lets one complete this map by its adjoint off the first span and a zero complementary block. Split its spectrum as above. Add $\eta I_2/2$ to each diagonal block of each sign and $\eta I_2/4$ to each $F_\pm$. The signed first moments still sum correctly and both four-by-four blocks are now positive definite.
+
+
+\sect{10c}{Completions and endpoint precision}
+Mix an optimizer of (22) with an arbitrarily small positive amount of that strict split. For each sign realize the resulting block as the Gram matrix of $[V_\pm,W_\pm]$. The prescription $Y_\pm V_\pm=W_\pm$ on the first span has positive definite compression there, since $F_\pm\succ0$. It extends to a positive operator on the four-dimensional span by taking the adjoint block and a sufficiently large multiple of the identity on the complement, by the Schur complement.
+
+Take $Y_+\oplus(-Y_-)$ with columns $V_+\oplus V_-$. The three moments are exactly $Q,C,D$, and the positive-part compression is the mixed $F_+$. Identify the four column and image vectors with the original ones by their common Gram matrix. Extend the resulting $A'=Y'+\tau I$ by zero outside the finite realizing space. This produces a compact self-adjoint completion agreeing on the actual columns. We work on the real log space. Allowing complex completions cannot increase the guarantee, since taking real parts of the spectral blocks preserves (22) and its lower bound on $F_+$. Letting the mixing amount tend to zero proves
+\[
+ \Theta=\sup_{\substack{A'=A'^*,\ A'\ {\rm compact}\\ A'V=AV}}
+      \lam\!\left(V^*(A'-\tau I)_+V\right).
+\]
+Thus (22) is the strongest possible uniform guarantee from those columns alone over this abstract class. An optimizer above $1/4$ need not be the Li--Liu operator.
+
+\sub{Corollary of (1) \quad A test including equality}
+The one-sided sufficient tests in \S1 leave a narrow band. There is a way to cover its boundary exactly without changing the spectral threshold. For integers $j\ge0$ repeat the construction of \S5 with interval and maximal mesh
+\[
+ [-8j,\,b_j],\qquad b_j=L(32\log L+4j),\qquad
+ h_j=L^{-64}2^{-8j}.
+\]
+Use $\lceil(b_j+8j)/h_j\rceil$ equal cells. Denote the resulting least eigenvalue of the two-by-two compression by $d_{N,j}$ and put $\epsilon_{N,j}=2^{-j}L^{-16}$. Then for all sufficiently large eligible $N$, simultaneously for all $j$,
+\[
+ |d_{N,j}-\lam(\pos_N)|\le\epsilon_{N,j}. \tag{23}
+\]
+Indeed the lower discarded squared norm in \S5 gains $e^{-6j}$ from integrating $x^{3/4}\dm x$ below $e^{-8j}$. The upper norm gains $e^{-4j}$ with the log polynomial replaced by $(1+32\log L+4j)^8$. For the arithmetic extension, the multipliers may be kept constant below zero since the arithmetic kernel vanishes there. The Fourier split now costs $O(L^6(1+j)^2\sqrt{h_j})$. For the model the two square-root weights and their derivatives cost at most $O(e^{2j})$, so the mesh error is $O((1+b_j+8j)^2 e^{2j}\sqrt{h_j})$. Since $e^2/16<1/2$, these errors are $o(2^{-j}L^{-16})$ uniformly in $j$. Apply \S5 and the Rayleigh principle.
+
+Consequently C at $N$ is equivalent to $d_{N,j}\le1/4+\epsilon_{N,j}$ for every $j$. Failure is equivalent to strict violation for some $j$. This is a sequence of finite tests. Equality need not be decidable at any single finite precision.
+
+
+\sect{11}{Verdicts and open obligations}
+\tagg{V \quad Route verdicts.} All quantifiers below refer to sufficiently large eligible even $N$ with the exact coefficients, weights, $U$ and threshold of the brief.
+\par\medskip
+{\renewcommand{\arraystretch}{1.25}
+\begin{tabularx}{\linewidth}{@{}p{.19\linewidth}X@{}}
+\toprule
+\textbf{Route}&\textbf{Verdict and justification}\\\midrule
+Proof & \textbf{Reduced to} $d_{N,j}\le 1/4+\epsilon_{N,j}$ for every $j$ and all such $N$, by (23). The sufficient condition at $j=0$ uses $1/4-L^{-16}$.\\
+Refutation & \textbf{Reduced to} arbitrarily large eligible $N$ each having at least one $j$ with $d_{N,j}>1/4+\epsilon_{N,j}$, by (23). A refutation using (21) alone would be invalid.\\
+Conditional\newline reduction & \textbf{Refuted as specified} under the usual logical meaning of strictly weaker. The incompatibility below concerns the requested form of the theorem. Hypothesis C itself remains undecided.\\
+\bottomrule
+\end{tabularx}}
+\sub{The quantifier obstruction}
+Work over the same background assumptions throughout. Strict weakness means that C implies $H$ and $H$ does not imply C. The requested theorem supplies precisely the latter implication. Equivalently, by (23) let $F$ be the uniform family of finite inequalities. The demands imply $F\Rightarrow H\Rightarrow F$, contradicting non-equivalence. This applies either pointwise with the same hypotheses, or to the two eventual statements. If \emph{weaker} means easier to check, a different comparison must be specified. The bounds $\lam(\mathcal U_X)\le1/4-L^{-16}$ where (4) holds, or $\Theta\le1/4$ in (22), are sufficient. Neither has been established uniformly.
+
+\sub{P \quad What remains open}
+The main missing estimate for the column approach is cancellation in (18) between $X$ and $R_N$. Even a solution there for typical $N$ leaves the exceptional moduli of (2) or (3). No estimate here controls that set along the powers of two. If the optimal guarantee (22) fails, additional information about the complementary block is needed. The finite tests in (23) preserve that information. No unbounded sequence of eligible counterexamples has been produced.
+
+\textbf{Conditional consequence only.} If C holds at $N$, the scalar inequality $u\le\tau+(u-\tau)_+$ and (9) give $a^T G_F a\ge S(1-1/4-\tau U)=S/2$ for the chosen unit coefficients. Since $|F_a|^2\le\|F_1^2+F_2^2\|_\infty$, removing proper powers costs $O(N^{-1/2}\log^3 N)$ and leaves $\gg S N/\log^2 N$ ordered prime pairs. Applying this to every sufficiently large even integer would require both C and a reason for eligibility, such as global GRH.
+
+\sub{Sources and scope}
+{\small \texttt{Hypo-C.md}, \S\S1--3 and 6--10, supplies the definitions and task. No claim of having checked the separate platform files is made. The external inputs to \S8b are\\
+{}[1] T. Tao, \href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}{\emph{254A, Notes 2}}, Exercise 64, Siegel--Walfisz theorem.\\
+{}[2] J. Bell, \href{https://jordanbell.info/LaTeX/mathematics/vinogradov-estimate/}{\emph{Vinogradov's estimate for exponential sums over primes}}, Theorem 7.}
+\end{document}

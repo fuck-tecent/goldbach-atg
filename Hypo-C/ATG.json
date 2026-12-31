@@ -1,0 +1,482 @@
+{
+  "meta": {
+    "title": "Hypothesis C — topic map",
+    "subtitle": "Route status for the directional spectral bound",
+    "updated": "2026-12-30",
+    "source": "Hypo-C.md (definitions and task). Hypothesis-C.pdf (analytic arguments, Theorem T and corollaries). External inputs in section 8b: T. Tao, 254A Notes 2, Exercise 64, and J. Bell, Vinogradov’s estimate for exponential sums over primes, Theorem 7. No independent platform or proof-assistant verification is claimed.",
+    "statusHelp": {
+      "dead": "Closed analytically, refuted, or shown insufficient for the stated encoding.",
+      "pending": "Work in progress or partially established; not yet proved or disproved.",
+      "verified": "Kernel-checked or source-checked result, or an explicitly identified independently audited paper result.",
+      "unstarted": "Open, with no substantive work yet; untried."
+    },
+    "difficultyHelp": "Estimated REMAINING effort to resolve the node (rough planning heuristic, not a measurement). Closed nodes = 0. Anchors: ~0.1 routine formalization of understood math; ~0.4-0.6 moderate construction/estimate; 1.0 hard unstarted synthetic construction (the reference); ~1.2-1.5 harder analytic core / decisive gain; ~2-3 breakthrough-level or fundamental open problem. Difficulty is not additive across coupled nodes; containers reflect the whole sub-route. Off-path nodes are scored but not prioritized."
+  },
+  "root": {
+    "id": "hypo-c",
+    "label": "Hypothesis C",
+    "status": "pending",
+    "difficulty": 1.4,
+    "milestone": "Prove or disprove the directional spectral bound uniformly under GRH(N).",
+    "evidence": "Hypothesis-C.pdf, Theorem T and §11.",
+    "summary": "Partial result. Exact finite tests and two mean-square ranges are proved. The full inequality and its negation remain open.",
+    "tags": [
+      "open",
+      "partial",
+      "directional"
+    ],
+    "children": [
+      {
+        "id": "operator",
+        "label": "Identify the series-defined operator",
+        "status": "dead",
+        "difficulty": 0,
+        "milestone": "Verify the signed kernel and normalization.",
+        "evidence": "Note §§2–4 and introductory conventions.",
+        "summary": "These calculations fix the interpretation of the input and apply to both routes.",
+        "tags": [
+          "closed"
+        ],
+        "children": [
+          {
+            "id": "product",
+            "label": "Resolve the inconsistent Euler factor",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note p. 1 and brief §2.",
+            "summary": "The defining series has factor 1+p^(-w)/(p-2) after extracting zeta. The printed product vanishes for real w>1.",
+            "tags": [
+              "closed",
+              "correction"
+            ],
+            "children": [],
+            "itemId": 3
+          },
+          {
+            "id": "norm",
+            "label": "Use unit real coefficients",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §2.",
+            "summary": "The Hardy Gram matrix Q is positive definite, tends to Q_infinity and has trace at most U. The spectral threshold is unchanged.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 4
+          },
+          {
+            "id": "lines",
+            "label": "Evaluate the complete Beta model",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §§3–4, (6)–(7).",
+            "summary": "Summing signed line integrals cancels the uniform density. The model is identified by analytic continuation from an absolutely convergent region.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 5
+          },
+          {
+            "id": "riesz",
+            "label": "Recover the signed compression",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §4, (9).",
+            "summary": "Under local GRH the compression equals I minus the normalized correlation matrix for both frozen weights, including their mixed entry.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 6
+          }
+        ],
+        "itemId": 2
+      },
+      {
+        "id": "spectral",
+        "label": "Control the finite positive part",
+        "status": "pending",
+        "difficulty": 1.4,
+        "milestone": "Bound the smallest compressed eigenvalue uniformly.",
+        "evidence": "Theorem T(i), note §§5 and 10c.",
+        "summary": "Both sides of the true spectral threshold are approximated with controlled error.",
+        "tags": [
+          "open"
+        ],
+        "children": [
+          {
+            "id": "log-cutoff",
+            "label": "Tail and mesh estimates",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §5.",
+            "summary": "Under GRH(N) cut log x to [0,32 log N log log N] and use mesh at most (log N)^(-64).",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 8
+          },
+          {
+            "id": "functional",
+            "label": "Transfer the error through the positive part",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §5, (1).",
+            "summary": "Compare two eigenbases in Hilbert–Schmidt norm, shift by 1/(4U) after scaling by the singular series, then compress.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 9
+          },
+          {
+            "id": "limits",
+            "label": "Retain the equality case",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §10c, (23).",
+            "summary": "Refinement j has error at most 2^(-j)(log N)^(-16) uniformly in j for sufficiently large eligible N.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 10
+          },
+          {
+            "id": "all-j",
+            "label": "The uniform eigenvalue inequality",
+            "status": "pending",
+            "difficulty": 1.4,
+            "milestone": "Show d(N,j) ≤ 1/4 + 2^(-j)(log N)^(-16) for every j ≥ 0 and all sufficiently large eligible N.",
+            "evidence": "Note §11, proof row.",
+            "summary": "This is an exact remaining obligation. The simpler j=0 sufficient test requires a margin below 1/4.",
+            "tags": [
+              "open"
+            ],
+            "children": [],
+            "itemId": 11
+          }
+        ],
+        "itemId": 7
+      },
+      {
+        "id": "short",
+        "label": "Bound the initial part of both columns",
+        "status": "pending",
+        "difficulty": 1.25,
+        "milestone": "Upgrade the dyadic average to pointwise control or handle exceptional N separately.",
+        "evidence": "Theorem T(ii).",
+        "summary": "The mean estimates leave the individual exceptional moduli unconstrained.",
+        "tags": [
+          "open"
+        ],
+        "children": [
+          {
+            "id": "shifts",
+            "label": "Convert the kernel into three signed additive shifts",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §6, (10)–(12).",
+            "summary": "The zero shift is excluded. The exact line density gives the singular-series term and nonunits have a small separate cost.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 13
+          },
+          {
+            "id": "external",
+            "label": "Classical prime estimates",
+            "status": "verified",
+            "difficulty": 0,
+            "milestone": "Check the two inputs used for the initial range.",
+            "evidence": "Tao, 254A Notes 2, Exercise 64. Bell, Vinogradov’s estimate for exponential sums over primes, Theorem 7.",
+            "summary": "The published statements of Siegel–Walfisz and the Vinogradov–Vaughan bound were checked. No new estimate is attributed to these sources.",
+            "tags": [
+              "source-checked"
+            ],
+            "children": [],
+            "itemId": 14
+          },
+          {
+            "id": "log-average",
+            "label": "Initial range up to N times any fixed log power",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §8b, (17) and (2).",
+            "summary": "Arithmetic mean square has arbitrary log savings without GRH. The translation to the operator uses GRH(N).",
+            "tags": [
+              "closed",
+              "mean-square",
+              "local-GRH"
+            ],
+            "children": [],
+            "itemId": 15
+          },
+          {
+            "id": "power-average",
+            "label": "Longer initial range under global GRH",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §§7–8, (13)–(16) and (3).",
+            "summary": "The two columns reach N^(3/2−δ) with mean square O(M^(−δ+ε)). The whole compressed square reaches N^(4/3−δ) for 0<δ<1/3.",
+            "tags": [
+              "closed",
+              "mean-square",
+              "global-GRH"
+            ],
+            "children": [],
+            "offPath": true,
+            "itemId": 16
+          },
+          {
+            "id": "exceptional",
+            "label": "Exceptional even moduli",
+            "status": "pending",
+            "difficulty": 1.3,
+            "milestone": "Control exceptions uniformly for the short-column method.",
+            "evidence": "Note §§8b, 10 and 11.",
+            "summary": "A small count does not exclude an infinite sparse sequence. An eligibility condition alone does not improve the average.",
+            "tags": [
+              "open"
+            ],
+            "children": [],
+            "itemId": 17
+          },
+          {
+            "id": "dyadic",
+            "label": "Truncated Gram matrix for powers of two",
+            "status": "unstarted",
+            "difficulty": 1.2,
+            "milestone": "Prove the separate dyadic estimate, if pursuing that subroute.",
+            "evidence": "Brief §6.4 and note §11.",
+            "summary": "A dyadic interval average says nothing decisive about its one power of two.",
+            "tags": [
+              "open"
+            ],
+            "children": [],
+            "offPath": true,
+            "itemId": 18
+          }
+        ],
+        "itemId": 12
+      },
+      {
+        "id": "columns",
+        "label": "Bound the remaining prime matrix",
+        "status": "pending",
+        "difficulty": 1.4,
+        "milestone": "Obtain a sufficient two-direction upper bound, with control of the initial error.",
+        "evidence": "Theorem T(iii) and note §§9–10b.",
+        "summary": "The long sum has been isolated and the spectral cost quantified.",
+        "tags": [
+          "open"
+        ],
+        "children": [
+          {
+            "id": "prime-only",
+            "label": "Remove the model and proper powers in the long range",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §9, (18)–(19).",
+            "summary": "Above N(log N)^60 the long columns agree with explicit prime sums up to o((log N)^(-18)) under GRH(N).",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 20
+          },
+          {
+            "id": "upper",
+            "label": "Sharp completion bound when the signed compression vanishes",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §10, (4) and (20).",
+            "summary": "The upper matrix is attained for a finite-rank abstract completion. The observed initial error enters separately.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 21
+          },
+          {
+            "id": "budget",
+            "label": "Exact and truncated Gram budgets",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §10b.",
+            "summary": "A least squared norm of at most S²/(4U) suffices for the exact two images. At S²/(16U) the truncated matrix allows a column operator error up to S/(4√U).",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 22
+          },
+          {
+            "id": "two-moments",
+            "label": "Optimal guarantee from two column moments",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §§10b–10c, (22).",
+            "summary": "The semidefinite optimum is the supremum of the least compressed positive eigenvalue over compact self-adjoint completions agreeing on the columns.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 23
+          },
+          {
+            "id": "long-gain",
+            "label": "Cancellation on X < x ≤ exp(32 log N log log N)",
+            "status": "pending",
+            "difficulty": 1.4,
+            "milestone": "Bound the smaller eigenvalue of the matrix in (4) below 1/4 by at least the error, or exploit complementary spectral information.",
+            "evidence": "Note §§9–11.",
+            "summary": "No uniform estimate is proved for the signed prime sums in (18).",
+            "tags": [
+              "open"
+            ],
+            "children": [],
+            "itemId": 24
+          },
+          {
+            "id": "complement",
+            "label": "Use arithmetic of the complementary block",
+            "status": "unstarted",
+            "difficulty": 1.3,
+            "milestone": "Improve on abstract completions where the moment test is inconclusive.",
+            "evidence": "Note §§10–10c.",
+            "summary": "This is an alternative to making the optimal two-column guarantee sufficient everywhere.",
+            "tags": [
+              "open"
+            ],
+            "children": [],
+            "itemId": 25
+          }
+        ],
+        "itemId": 19
+      },
+      {
+        "id": "negative",
+        "label": "Refutation by actual eligible moduli",
+        "status": "pending",
+        "difficulty": 1.6,
+        "milestone": "Produce arbitrarily large eligible N with some j violating (23)'s upper threshold.",
+        "evidence": "Note §§10–11.",
+        "summary": "Eligibility must itself be justified. The finite witness is equivalent to strict failure at a sufficiently large eligible modulus.",
+        "tags": [
+          "open"
+        ],
+        "children": [
+          {
+            "id": "obstruction",
+            "label": "Necessary long-range energy",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §10, (21).",
+            "summary": "Away from the allowed exceptional set, a failure forces a lower bound for every unit coefficient pair.",
+            "tags": [
+              "closed",
+              "analytic"
+            ],
+            "children": [],
+            "itemId": 27
+          },
+          {
+            "id": "gram-alone",
+            "label": "Large Gram data alone are insufficient in the abstract model",
+            "status": "dead",
+            "difficulty": 0,
+            "milestone": "Closed for the stated scope.",
+            "evidence": "Note §10.",
+            "summary": "Two finite-rank completions of the same idealized columns can give the upper bound or zero. This observation does not refute C.",
+            "tags": [
+              "closed",
+              "insufficient"
+            ],
+            "children": [],
+            "offPath": true,
+            "itemId": 28
+          },
+          {
+            "id": "witness",
+            "label": "An unbounded eligible sequence with strict violations",
+            "status": "unstarted",
+            "difficulty": 1.6,
+            "milestone": "Exhibit such a sequence and prove its eligibility.",
+            "evidence": "Note §11, refutation row.",
+            "summary": "No arithmetic witnesses have been established.",
+            "tags": [
+              "open"
+            ],
+            "children": [],
+            "itemId": 29
+          }
+        ],
+        "itemId": 26
+      },
+      {
+        "id": "conditional",
+        "label": "Conditional reduction as worded",
+        "status": "dead",
+        "difficulty": 0,
+        "milestone": "Closed for the stated scope.",
+        "evidence": "Brief §7.3 and note §11.",
+        "summary": "Under one background theory strict weakness of H precludes H implying C. This closes the requested logical form only.",
+        "tags": [
+          "closed",
+          "logical-obstruction"
+        ],
+        "children": [],
+        "offPath": true,
+        "itemId": 30
+      },
+      {
+        "id": "consequence",
+        "label": "Conditional prime-pair consequence",
+        "status": "dead",
+        "difficulty": 0,
+        "milestone": "Closed for the stated scope.",
+        "evidence": "Note §§4 and 11.",
+        "summary": "If C holds at an eligible N, the selected weighted correlation is at least half the singular series. This gives no all-moduli theorem here.",
+        "tags": [
+          "closed",
+          "conditional-consequence"
+        ],
+        "children": [],
+        "offPath": true,
+        "itemId": 31
+      }
+    ],
+    "itemId": 1
+  }
+}

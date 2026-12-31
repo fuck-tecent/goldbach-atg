@@ -1,0 +1,280 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,array,xcolor,microtype,fancyhdr}
+\usepackage[margin=23mm,top=24mm,bottom=23mm,headheight=16pt,headsep=10mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{132E47}
+\definecolor{teal}{HTML}{00675F}
+\definecolor{grayblue}{HTML}{466078}
+\definecolor{paper}{HTML}{EDF6F4}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 1pt minus 1pt}
+\setlength{\emergencystretch}{1em}
+\raggedbottom
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\bfseries\color{ink} ITEM 169\hspace{1em}\textcolor{teal}{/}\hspace{1em}THE MAGNITUDE BRIDGE}
+\fancyhead[R]{\sffamily\small\color{grayblue}Second round\hspace{1em}\textcolor{teal}{T-nogo}}
+\fancyfoot[L]{\sffamily\small\color{grayblue}Type-II sums \enspace / \enspace Signed cancellation}
+\fancyfoot[R]{\sffamily\color{teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.45pt}
+\newcommand{\heading}[2]{\noindent{\sffamily\bfseries\color{teal}\small #1}\par\vspace{1pt}{\sffamily\bfseries\color{ink}\LARGE #2\par}\vspace{4pt}}
+\newcommand{\sub}[1]{\par\smallskip{\sffamily\bfseries\large\color{teal}#1}\par\nobreak}
+\newcommand{\lead}[1]{\textbf{\textcolor{ink}{#1}}}
+\newcommand{\panel}[1]{\par\smallskip\noindent\begingroup\setlength{\fboxsep}{10pt}\colorbox{paper}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{#1}}\endgroup\par\smallskip}
+\newcommand{\Tx}{T^\times(N)}
+\newcommand{\calK}{\mathcal K}
+\newcommand{\calP}{\mathcal P}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\ii}{\mathcal I}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\vol}{\mathcal V}
+\newcommand{\A}{\mathcal A_X}
+\begin{document}
+\heading{RESULT \enspace / \enspace R5}{How much cancellation must be nonlocal?}
+For the normalized array in \S3.2 of the problem, even one permitted sign change between two words can be enough to authorize cancellation of their \emph{entire} matched mass. I show that this freedom still leaves too much mass uncancelled. The obstruction persists at distances exceeding $\log N$ by a power of the logarithm.
+
+\sub{The signed data}
+Write $\ell=\log N$, $U=\lfloor N^{1/5}\rfloor$ and $a_m(V)=\sum_{d\mid m,\,d>V}\mu(d)$. For an integer cutoff $V$ put
+\[
+ F_V(k)=\sum_{\substack{mn=k\\m,n>V}}a_m(V)\Lambda(n),\qquad
+ x_k=F_U(k)\Lambda(N-k),\qquad T_*=\Tx=\sum_{k\in B}x_k .
+\]
+Here $B$ consists of $1\le k<N/2$ with $(k,N)=1$ and $\Lambda(N-k)>0$. Use $C=\{k\in B:x_k\ne0\}$ as the alphabet. For $w\in C^h$, write $x(w)=\prod_i x_{w_i}$.
+
+\sub{The cancellation rule}
+Join letters of opposite sign using the graph on page 2. In its simplest form one may use distances up to $\ell^{1.08}$, rank distances up to $\ell^{0.08}$ in the ordered set $B$, or equality of the small-prime parts $s_N$. The full graph permits longer paths and extra arithmetic relations.
+
+Two words with opposite product signs may cancel if \emph{one} letter of one word is joined to \emph{one} letter of the other. Positions need not agree. Every other letter is unrestricted. Split each word mass $|x(w)|$ fractionally among pairs and leave any unused part unmatched. Let $\vol_h(\tau)$ be the minimum total unmatched mass when at most $\tau\ge0$ units may be paired without this permission. A pair of mass $v$ uses $v$ on each side and costs $v$ if unpermitted. The resulting majorant for $|T_*|$ is $\vol_h(\tau)^{1/h}$.
+
+\panel{\lead{Theorem (T-nogo).} Let $L=\log X$, $A=\log L\ge10^6$. For every fixed choice of the extra relations on page 2, at least $10^{-20}X$ even $N\in(X,2X]$ satisfy, simultaneously for every $h\ge1$ and $\tau\ge0$,
+\[
+ \boxed{\displaystyle \vol_h(\tau)+\tau\ \ge\ \big(10^{-12}N\ell^{1/5}\big)^h.} \tag{1}
+\]
+For the same rule, let $\ii$ be the letters with no incident edge and $M=\sum_{k\in\ii}|x_k|$. For every $N$ with this graph the optimum obeys
+\[
+ \inf_{h\ge1}\vol_h(0)^{1/h}=\max\{|T_*|,M\}. \tag{2}
+\]
+The finite-copy formula (4) below gives the exact tradeoff for every $\tau$.}
+
+\lead{Why the lower bound grows.} The first round supplied many negative letters. The new estimate (11) shows that a potential neighbor rarely has a nonzero first leg, even along an affine relation. After also imposing the prime-power condition on the second leg, many negative letters have no permitted sign change at all. Their total mass gives (1).
+
+This is a partial resolution of the magnitude problem. The signed Type-II estimate remains open. All references to numbered sections refer to the supplied Item 169, second round.
+
+\newpage
+\heading{DEFINITIONS \enspace / \enspace CONTINUATION OF (T)}{The graph and the exact optimum}
+Put $\lambda=1/\log 2$, $\delta=1-\lambda+\lambda\log\lambda$ and
+\[
+ H(u)=\frac{u^{1+\delta}}{(\log u)^{30}},\qquad
+ J(u)=\frac{u^\delta}{(\log u)^{35}} .
+\]
+Then $H(\ell)\ge\ell^{1.08}$ and $J(\ell)\ge\ell^{0.08}$. Indeed $1.44<\lambda<1.45$ and $\log 1.44>0.3646$ give $\delta>0.085$, and $0.005A>35\log A$. The log bounds follow, for example, by taking ten terms in $\log y=2\sum_{i\ge0}v^{2i+1}/(2i+1)$, $v=(y-1)/(y+1)$, and bounding the tail geometrically.
+
+\sub{Relations on letters}
+On $C$ first make an undirected graph $\mathcal G$ without regard to signs. Join distinct $k,j$ if $|k-j|\le H(\ell)$ or if their ranks in $B$ differ by at most $J(\ell)$. Also allow both of the following additions, fixed for the whole dyadic interval before selecting the targets.
+\begin{itemize}
+\setlength\itemsep{3pt}
+\item Any graph on the integers in $[1,X]$ with maximum degree at most $L/A^{12}$, restricted to $C$.
+\item Any list of at most $H(L)$ integer triples $(a,b,t)$ with $1\le a,b\le X$, $0<|t|\le X^2$. Each gives edges, in either orientation, when
+\[
+ bj=ak+t,\qquad \rad\gcd(ak,|t|)\le L^2. \tag{3}
+\]
+Here $\rad n$ is the product of the distinct prime divisors of $n$. The gcd is unchanged on reversal. The restriction is automatic for $|t|\le L^2$.
+\end{itemize}
+The graph used for cancellation is $\mathcal E$. It joins opposite signs if the letters lie in the same connected component of $\mathcal G$ \emph{or} have the same $s_N(k)=\prod_{p\le U}p^{v_p(k)}$. Take components before adding the small-prime relation. The good targets may depend on the chosen additions. Once the targets are selected, all subrelations and all splittings are allowed simultaneously in (1).
+
+\sub{Formula for the entire tradeoff}
+Write $b(D)=\sum_{k\in D}|x_k|$, $s(D)=\sum_{k\in D}x_k$, $B_0=b(C)$, and $p_h^\pm(D)=(b(D)^h\pm s(D)^h)/2$. For $D,F\subseteq C$, write $D\perp F$ if no $\mathcal E$-edge crosses from $D$ to $F$. They may overlap. Define
+\[
+ R_h=2\max_{D\perp F}\{p_h^+(D)+p_h^-(F)\}-B_0^h.
+\]
+The finite-copy assertion of the theorem is
+\[
+ \boxed{\displaystyle\vol_h(\tau)=\max\{|T_*|^h,\ R_h-2\tau\}.} \tag{4}
+\]
+For $C\ne\varnothing$ put $b_{\min}=\min_{k\in C}|x_k|$. Whenever $h\ge (B_0/b_{\min})\log 4$,
+\[
+ R_h=M^h+\big|T_*^h-s(\ii)^h\big| . \tag{5}
+\]
+The empty alphabet gives zero throughout.
+
+\newpage
+\heading{PROOF \enspace / \enspace 1}{Fractional cancellation as a cut problem}
+\lead{Connection to the sector.} The $e_B$ diagonal of the output in \S3.2 has entries $\varphi(N)x_k$. On $h$ copies of that diagonal the common factor is $\varphi(N)^h$. Dividing it out gives exactly the masses used here. The fixed trivial-valuation price of \S3.2 is available since $L\ge10^{40}$, with $P_p(a)=0$ and $P_p(b)\le-\log 2$. Its comparison has one contributing total, so the counting charge is zero at every copy number. No choice of price, score or scale enters the proof.
+
+For a nonnegative partition of unity $w_c(w)$ on words, cancel positive against negative pieces within each block until one sign is exhausted. The unmatched mass is precisely
+\[
+ D_h(w_\bullet)^h=\sum_c\left|\sum_{w\in C^h}w_c(w)x(w)\right|.
+\]
+Conversely every partial matching gives such a splitting by making one block per matched pair and singleton blocks for the remainder. Zero words can be put aside. Thus (4) optimizes over splittings admitting a within-block pairing of cost at most $\tau$. In particular, every splitting from \S4.1 has cost zero here. A compatible permutation between opposite products must have at least one sign change, which gives the required edge. For example, the new rule permits $(k,u)$ to cancel against $(j,v)$ whenever $k,j$ form an edge and $x_u,x_v$ have the same sign. There need be no relation at all between $u$ and $v$.
+
+\sub{Proof of (4)}
+Make a bipartite network with positive words on the left and negative words on the right. Give source and sink arcs their word capacities and give each permitted pair capacity $2B_0^h$. Assume $B_0>0$. A largest flow exists by compactness. In the residual network its source cannot reach the sink, since a positive augmentation would improve it. The reachable cut has every forward arc saturated and every backward arc empty, proving equality of maximum flow and minimum cut.
+
+A minimum cut uses no pair arc. Let $U_+$ be left words on its source side and $U_-$ right words on its sink side. The cut capacity is $B_0^h$ minus their combined mass. There is no permitted pair between them. The unions $D,F$ of letters occurring in $U_+,U_-$ therefore satisfy $D\perp F$. Conversely all positive words on $D$ and all negative words on $F$ give such a cut for $D\perp F$. Their masses are $p_h^+(D)$ and $p_h^-(F)$ by expansion. Subtracting twice the maximum flow from $B_0^h$ gives $R_h$.
+
+A maximum permitted matching leaves no permitted pair of opposite remainders. A further budget $\tau$ can therefore remove exactly $\min(2\tau,R_h-|T_*|^h)$ mass, by arbitrary pairing until the budget or one side runs out. No matching can do better, since deleting its unpermitted part leaves a permitted matching, and the absolute net sum is always a lower bound. This proves (4).
+
+\sub{Proof of (5) and (2)}
+If both $D,F$ are proper, their combined word mass in the maximum is at most $2(B_0-b_{\min})^h\le B_0^h/2$ at the stated threshold. Taking $D=C$ or $F=C$ attains at least half. In those two cases the other set can be taken to be $\ii$. Evaluating the two choices gives (5). For every $h$, words on $\ii$ alone are unmatchable at cost zero, so $R_h\ge M^h$. Also $R_h\ge |T_*|^h$. Now (5) and $|s(\ii)|\le M$ give (2) by taking roots and letting $h$ increase.
+
+\lead{A threshold in $N$ alone.} One may use $h\ge 2N^{N+2}\ell^2$ for (5). Indeed $|a_m(U)|\le N$ on these terms and $\sum_{n\mid k}\Lambda(n)=\log k$ by factorization. Thus $B_0\le N^2\ell^2$ and $F_U(k)$ is the log of a ratio of positive integers each at most $N^N$. When unequal their logs differ by at least $N^{-N}$ by integration, so $b_{\min}\ge(\log2) N^{-N}$. The obstruction (1) has no lower threshold on $h$ beyond $1$.
+
+\newpage
+\heading{PROOF \enspace / \enspace 2}{Arithmetic inputs and elementary bounds}
+\lead{What is used from the first round.} Take the pool and witnesses from \S\S4.2--4.3 of the problem as given. In the notation there, the distinct multipliers $m$ satisfy $m\le X^{1/4}$ by the bounds on $d,t$. For each of them write $Q=X/m$. The pool $\calK$ consists of uniquely represented $k=mq$ with $q$ prime, $Q/4<q\le Q/2$. Its size $K$ and the supplied target count satisfy
+\[
+ K\ge10^{-8}XL^{-4/5},\qquad
+ \#\{N\text{ as supplied with } |W_N|\ge K/(100L)\}\ge10^{-19}X. \tag{6}
+\]
+These $W_N$ lie in $\calK$, with $r=N-k$ prime in $(3X/4,3X/2]$, $x_k\le-\ell^2/4$, and no positive letter with their small-prime part. The old short-distance isolation will not be needed. The task is to retain witnesses with no other active letter in their component of $\mathcal G$.
+
+\sub{A comparison for the pool}
+We will use $\sum_m Q\le20LK$. Here are elementary details to fix constants. With $\theta(y)=\sum_{p\le y}\log p$, the primes in $(y/2,y]$ divide the central binomial coefficient at $n=\lfloor y/2\rfloor$, apart from at most the last integer $2n+1$. Thus for $y\ge2$,
+\[
+ \theta(y)-\theta(y/2)\le y\log 2+\log y,\qquad
+ \theta(y)\le 2y\log 2+(\log y)^2/\log 2 .
+\]
+For $n\ge e^{100}$, primes in $(2n/3,n]$ do not divide $\binom{2n}{n}$. Each prime contributes at most $\log(2n)$ to its logarithm, since each power contributes at most one copy of $\log p$ by the factorial floor formula. Bounding all primes up to $\sqrt{2n}$ separately gives
+\[
+ \theta(2n)-\theta(n)\ge
+ 2n\log 2-\log(2n+1)-\theta(2n/3)-\sqrt{2n}\log(2n)\ge n/4.
+\]
+For the last inequality the three error terms after removing $(4n/3)\log 2$ from the bound on $\theta(2n/3)$ total less than $n/10$, by division by $n$ and monotonicity. Apply this with $n=\lfloor Q/4\rfloor\ge Q/5$. There are at least $Q/(20L)$ primes in the pool interval, proving the comparison by uniqueness.
+
+\sub{Products over small primes}
+Set $S=L/A^2$ and $Z=\exp S$. For $y\ge2$,
+\[
+ \log y\le E(y):=\prod_{p\le y}(1-1/p)^{-1}\le10^4\log y,\qquad
+ \log\log y-1\le\sum_{p\le y}1/p\le\log E(y). \tag{7}
+\]
+The lower product bound follows by including the harmonic sum through $\lfloor y\rfloor$. For the upper bound, $\sum_{p\le y}\log p/p\le4\log y$ by intervals $(2^{i-1},2^i]$, using $\theta(2^i)-\theta(2^{i-1})\le2^i\log2$. Changing the Euler factors to exponent $1+1/\log y$ loses at most $\exp(\sum_{p\le y}\log p/((p-1)\log y))\le e^8$ by integration. The changed product is at most $1+\log y$ by the integral test. Higher powers in $\log E$ cost at most $\sum_{n\ge2}1/(n(n-1))=1$. For $1\le d\le X^{10}$ this also gives
+\[
+ \exp\!\left(\sum_{p\mid d}1/p\right)\le \prod_{p\mid d}(1-1/p)^{-1}\le10^5 A, \tag{8}
+\]
+using (7) through $L^2$ and at most $10L/\log 2$ remaining primes, each costing at most $2/L^2$ in the logarithm.
+
+\newpage
+\heading{PROOF \enspace / \enspace 3}{Counting possible neighbors}
+\lead{An elementary upper sieve.} In an interval of length $R$ take one residue class modulo $d$ with $R/d\ge X^{1/10}$. For each prime $p\le Z$ not dividing $d$, mark at most two distinct residues with deductions in $[0,1]$ of sum $\nu_p$. Let $u_p(n)$ be the deduction at $n$, zero on unmarked residues. Then
+\[
+ \sum_{\substack{n\text{ in interval}\\ n\equiv c\bmod d}}\ \prod_p(1-u_p(n))
+ \le \frac Rd\left(\prod_p(1-\nu_p/p)+L^{-100}\right). \tag{9}
+\]
+Indeed truncate the expansion after the even order $r_0=2\lceil50A\rceil$. This is an upper bound, with error bounded by the next elementary symmetric sum, by inclusion-exclusion for independent events of probabilities $u_p(n)$. Each selected set of residues gives one progression by the Chinese remainder theorem. For half-open intervals the total rounding cost is at most $(3Z)^{r_0+1}\le X^{1/100}$. For the main term the next symmetric sum in $\nu_p/p$ is at most $(3eA/(r_0+1))^{r_0+1}\le L^{-200}$ using (7) and $n!\ge(n/e)^n$. The two errors fit (9). We use half-open intervals throughout.
+
+In applying (9), marking one residue at every prime with deduction 1 through $P=e^u\le Z$ and $1-z$ thereafter, $0\le z\le1$, gives the product bound
+\[
+ e\,S^{z-1}u^{-z} \tag{10}
+\]
+by $1-v\le e^{-v}$ and (7), also when $1<P<2$. For all deductions 1 the bound $S^{-1}$ follows directly. Omitting primes dividing a nonzero integer of absolute value at most $X^{10}$ costs at most $10^5 A$ in the exponential bound by (8). Two distinct marks can be estimated together by adding their deductions in the exponent.
+
+\sub{The estimate that gains a power of the logarithm}
+Put $Y=X^{1/5}$ and $\A=\{1\le j\le X:F_V(j)\ne0\text{ for some integer }Y/2\le V\le 2Y\}$. This set contains every $C$ in the dyadic interval. For a fixed $m$ in the pool and a fixed oriented triple (3), we show that the number of primes $q$ in its pool interval giving an integer $j=(amq+t)/b\in\A$ satisfying (3) is at most
+\[
+ \boxed{10^{18}A^8 Q L^{-1-\delta}.} \tag{11}
+\]
+Set $f(q)=amq+t$, $\calP=\{p\le Z:p\nmid amt\}$ and $\omega(n)=\#\{p\in\calP:p\mid n\}$. For each $p\in\calP$, $f$ has one nonzero root modulo $p$.
+
+\lead{Many prime factors.} If $\omega(j)\ge\lambda A$, then the sum of $(\lambda-1)^{\omega(d)}$ over squarefree $d\mid f(q)$ on $\calP$ with $\omega(d)\le\lceil\lambda A\rceil$ is at least $\lambda^{\lambda A}$, by using all subsets of $\lceil\lambda A\rceil$ primes dividing $j$. Each $d\le Z^{\lceil\lambda A\rceil}\le X^{1/100}$ gives one class modulo $d$. Sieve $q$ for primality in that class with (9), omitting primes dividing $d$. The total count is bounded by
+\[
+ \lambda^{-\lambda A}\,\frac{10^6 A Q}{S}
+ \prod_{p\le Z}(1+(\lambda-1)/p)
+ \le 10^{10}A^3 Q L^{-1-\delta}.
+\]
+Here the product is at most $(10^4 S)^{\lambda-1}$ and $q>Z$ throughout.
+
+\lead{Choice of exponent.} This upper tail has exponent $\lambda-2-\lambda\log\lambda$ in $L$. In the complementary range a divisor and its cofactor lead to two weighted counts with weight parameter $z=\lambda/2$. Their exponent is $\lambda-3-\lambda\log(\lambda/2)$. Equating the exponents gives $\lambda\log2=1$. This is why both cases gain the same $L^{-\delta}$ over $Q/L$, up to powers of $A$.
+
+\newpage
+\heading{PROOF \enspace / \enspace 4}{The divisor near the cutoff}
+\lead{No prime factors from $\calP$.} If $\omega(j)=0$, sieve $q$ against zero at all $p\le Z$ and against the root of $f$ for $p\in\calP$ with $p\nmid b$. This is valid because $f(q)=bj$. Equations (8)--(10) bound the count by $10^6 A^5 Q/L^2$.
+
+\lead{Few prime factors.} Assume $0<\omega(j)<\lambda A$, and take the least $p\in\calP$ dividing $j$. Discard first all cases where some $p'\in\calP$ has a power at least $X^{1/6}$ dividing $j$. For the least such exponent at each $p'$, divisibility of $f(q)$ forces one residue modulo that power. This costs at most $Z(QX^{-1/6}+1)\le QL^{-10}$.
+
+Take $V$ witnessing $j\in\A$. Some $j=wn$ has $w,n>V$, $\Lambda(n)\ne0$, and $a_w(V)\ne0$. Since $n$ is a prime power exceeding $X^{1/6}$, the exclusion above implies $p\mid w$ and $p\nmid n$. Now $\sum_{d\mid w,\,d\le V}\mu(d)=-a_w(V)\ne0$. Pairing squarefree divisors $d,pd$ with $p\nmid d$ forces a squarefree $d\mid w$ with $V/p<d\le V$ and $p\nmid d$.
+
+Remove from $d$ its primes dividing $amt$, obtaining $D$. Each removed prime divides both $ak$ and $t$ because $bj=ak+t$ and $k=mq$. Their product is at most $L^2$ by (3). Group $p$ by $u<\log p\le2u$, $u=2^i$, $i\ge-1$, $u\le S$, and put $P=e^u$. Then
+\[
+ \frac{Y}{2L^2 e^{2u}}< D\le2Y,\qquad D\mid j,\qquad (D,amt)=1,\qquad
+ D\text{ has no prime factor }\le P. \tag{12}
+\]
+
+\sub{Two weighted counts}
+Let $z=\lambda/2$. For a fixed $u,D$, bound the sum of $z^{\omega(j)}$ over the cases just obtained. Use $D\mid f(q)$, one class modulo $D$, and extract $z^{\omega(D)}$. For primes not dividing $D$ sieve $q$ against zero. For $p'\in\calP$ not dividing $bD$, mark the root of $f$ with deduction 1 up to $P$ and $1-z$ above $P$. For these $q$, the extracted factor times the sieve weight is at least $z^{\omega(j)}$. Indeed $j$ has no $\calP$-prime through $P$, the primes of $D$ have already been counted, and skipping primes of $b$ only enlarges the bound. By (8)--(10) the bound is
+\[
+ 10^{12} A^2 Q\, S^{z-2}u^{-z}\ \frac{z^{\omega(D)}}D .
+\]
+In detail, the zero mark contributes at most $e S^{-1}\cdot10^5 A$ and the root mark at most $eS^{z-1}u^{-z}\cdot10^5 A$ in the exponential bound. The omitted prime sets divide $D$ and $|ambtD|$, both at most $X^{10}$. Also $Q/(4D)\ge X^{1/10}$, so (9) applies.
+
+For $D$ in (12), $\omega(D)$ counts \emph{all} distinct primes through $Z$ dividing $D$. After this replacement drop coprimality and squarefreeness. Cover (12) downward from $2Y$ by at most $10(u+A)$ intervals $(V'/2,V']$. Each has length at least $X^{1/10}$ since the lower endpoint in (12) exceeds $X^{0.18}$. By (9)--(10) applied to the zero residue and $1/D\le2/V'$, each contributes at most $4S^{z-1}u^{-z}$ to the sum of $z^{\omega(D)}/D$ with the roughness restriction in (12).
+
+Finally $\sum_{i\ge-1}(2^i+A)2^{-i\lambda}\le20A$ by geometric series. Removing the weight costs at most $z^{-\lambda A}$. Thus the remaining count is at most
+\[
+ 10^{15}A^3 Q\,S^{\lambda-3}z^{-\lambda A}
+ \le10^{16} A^7 Q L^{-1-\delta},
+\]
+since $\lambda-3-\lambda\log z=-1-\delta$. Adding the other cases proves (11).
+
+\newpage
+\heading{PROOF \enspace / \enspace 5}{Retaining isolated letters}
+\lead{Fixed relations.} First ignore rank edges. A witness can meet another active letter only along an incidence $(k,j)\in\calK\times\A$ with $k\ne j$. The arbitrary bounded-degree graph contributes at most $KL/A^{12}$ incidences. Since $H(\ell)\le2H(L)$, the distance edges are covered by at most $4H(L)$ oriented triples $(1,1,t)$ with $0<|t|\le2H(L)\le L^2$. The list in (3) adds at most $2H(L)$ oriented triples including reversals. By (11) and the pool comparison their total is bounded by
+\[
+ 6H(L)\cdot10^{18}A^8 L^{-1-\delta}\sum_m Q
+ \le 120\cdot10^{18}KL/A^{22}\le KL/A^{12}. \tag{13}
+\]
+
+For each such incidence, $r=N-k$ is prime and $N-j=r+(k-j)$ is a prime power in $(N/2,N)$. If both are primes, sieve $r\in(3X/4,3X/2]$ against zero and $j-k$ modulo each prime through $Z$, marking a coincident residue only once. Both primes exceed $Z$. The product in (9) is at most $S^{-2}\prod_{p\mid |k-j|}(1-1/p)^{-1}$ since $1-2/p\le(1-1/p)^2$. Higher powers contribute at most $\sqrt{2X}\log(2X)/\log 2$ possibilities. By (8)--(9) there are at most $10^7 A^5 X/L^2$ targets per incidence. Together the fixed relations thus spoil at most
+\[
+ \frac{2\cdot10^7}{A^7}\,\frac{KX}{L}
+\]
+witness occurrences $(N,k)$.
+
+\sub{Rank edges, which depend on the target}
+For fixed $k$ consider a rank neighbor $j$ at distance greater than $2H(L)$. The interval of length $2H(L)$ from $r=N-k$ towards $N-j$, excluding $r$, lies inside $(N/2,N)$. Every prime there is coprime to $N$ and gives a member of $B$ strictly between $k$ and $j$. There are at most $J(\ell)\le2J(L)$ such primes.
+
+Partition $(3X/4,3X/2]$ into at most $X/H(L)$ intervals of length at most $2H(L)$. In each, $r$ must be among the first or last $\lfloor2J(L)\rfloor+1$ primes. Thus the number of such $r$ per $k$ is at most $6XJ(L)/H(L)=6X/(LA^5)$. Shorter edges were already counted. This argument uses no assertion about primes in individual short intervals.
+
+\sub{The obstruction}
+Both estimates count occurrences, without requiring independence between the support and the prime gaps. The two losses total at most $10^{-28}KX/L$ since $A\ge10^6$. Fewer than $10^{-25}X$ targets can lose at least $K/(200L)$ witnesses. By (6), at least $10^{-20}X$ even targets retain a set $W'_N$ of at least $K/(200L)$ witnesses. Each is a singleton in $\mathcal G$ and has no opposite sign with the same $s_N$. Hence $W'_N\subseteq\ii$, all negative, and
+\[
+ b(W'_N)\ge\frac{K\ell^2}{800L}\ge10^{-12}N\ell^{1/5}. \tag{14}
+\]
+Every word on $W'_N$ has the same sign $(-1)^h$. None has a permitted partner, so one unit of exceptional pairing can remove at most one unit of their mass. This gives (1) and completes the proof. \hfill$\square$
+
+\newpage
+\heading{CONSEQUENCES \enspace / \enspace (V) AND (P)}{What a bridge must still do}
+\sub{Corollaries of the theorem}
+\lead{1. The obstruction applies to an optimized majorant.}
+For the full graph, every splitting allowing only permitted pairings gives
+\[
+ |T_*|\le D_h(w_\bullet), \qquad
+ \inf_{h,w_\bullet}D_h(w_\bullet)=\max\{|T_*|,M\}.
+\]
+On the targets in (1) this is at least $10^{-12}N\ell^{1/5}$. Every upper bound that dominates this optimum also fails to be uniformly $o(N)$. This includes the larger bounds from requiring every opposite-sign pair in a block to meet the rule. The new rule dispenses with matching the other $h-1$ coordinates, even if they are arbitrarily far apart.
+
+\lead{2. Exceptional cancellation has a necessary size.}
+If a splitting with copy number $h=h(N)$ achieves $D_h\le\eps N$, then any pairing realizing all its within-block cancellations must use at least
+\[
+ \tau\ \ge\ (10^{-12}N\ell^{1/5})^h-(\eps N)^h \tag{15}
+\]
+on unpermitted pairs at these targets. For a more precise test at any $N$, (4) shows the minimum cost compatible with $D_h\le d$ is $\max(0,R_h-d^h)/2$ when $d\ge |T_*|$. No budget suffices for $d<|T_*|$. Thus even permitting a budget with $\tau^{1/h}=o(N\ell^{1/5})$ cannot salvage this class.
+
+\lead{3. A condition confined to the class cannot suffice.}
+If a uniform hypothesis true on all large even $N$ implied that one of these restricted majorants was $o(N)$, applying it on the targets of (1) would give a contradiction. Inequality (15) is necessary for a successful splitting. It provides no sufficient hypothesis for the signed estimate.
+
+\sub{Verdicts}
+{\small
+\renewcommand{\arraystretch}{1.26}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.216\linewidth}@{\hspace{.022\linewidth}}>{\raggedright\arraybackslash}p{.762\linewidth}@{}}
+\toprule
+\textbf{Route} & \textbf{Verdict and scope}\\
+\midrule
+Construction & \textbf{Refuted within the stated class} by Corollaries 1--2. A construction using splittings must control at least the exceptional mass in (15) and the remaining signed error.\\
+Conditional reduction & \textbf{Reduced to an explicit obligation.} Give an N1--N5 input yielding a uniform signed bound outside the class, or one controlling the cancellations in (15) to a residual of at most $(\eps N)^h$ for each $\eps>0$ eventually. Corollary 3 excludes reductions through the restricted optimum.\\
+No-go (R5) & \textbf{Delivered} for the graph and pairing rule of (1)--(5), including the smaller exceptional budgets in Corollary 2.\\
+\bottomrule
+\end{tabular}}
+
+\sub{Open questions}
+The signed estimate $\Tx=o(N)$, equivalently $T(N)=o(N)$ by \S3.4, is open here. So are a construction or admissible conditional reduction outside this class, including a two-object valuation and size argument (R2), a different encoding (R3), or a direct signed estimate (R4). The proof gives no universal impossibility result for \S3.2. In particular it does not cover arbitrary target-dependent extra edges or taking connected components \emph{after} adding the small-prime relation.
+\end{document}

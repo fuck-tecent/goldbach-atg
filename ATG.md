@@ -9159,3 +9159,946 @@ evidence, the verdicts and the caveats.
 * `PROBLEM-165-v2.md` — the self-contained second-round statement it answers (deliverable (T)+(V)+(P)).
 * `PROBLEM-165.md` — the first-round statement, which produced the MA26 scoped no-go.
 * `Item-165-C3.pdf` — the MA26 scoped no-go (Item 170).
+
+---
+
+# MA28 — Item 169: two no-gos for the magnitude bridge (surviving norm, local signed majorization)
+
+**Milestone type:** two external paper results (`Item-169.md` / `Item-169.pdf` and
+`Item-169-no-go.tex` / `Item-169-no-go.pdf`, both written against `PROBLEM-169-v2.md`),
+independently audited by hand. No Lean formalization is claimed and no Type-II estimate is claimed.
+No production module, trusted import list, or platform catalogue was changed. **Item 169 is not
+resolved**: the two natural mechanisms for the bridge are refuted, and the remaining routes are
+unchanged.
+
+Throughout, on `Ω = {1 ≤ k < N/2 : (k,N) = 1}`,
+
+```latex
+F(k)=\sum_{\substack{mn=k\\ m,n>U}} a_m\Lambda(n),\qquad
+G(k)=\Lambda(N-k),\qquad
+B=\operatorname{supp}G,\qquad
+x_k=F(k)G(k),
+```
+
+so `T^\times(N)=\sum_{k\in B}x_k`, and `\ell=\log N`.
+
+## 1. Verdict
+
+Two independent no-gos now close the two natural ways of turning the (C) contraction into the
+estimate.
+
+* **(N1) The surviving-norm route is refuted.** On a positive proportion of even `N` in every
+  sufficiently large dyadic interval, `\lVert F_B\rVert_2\lVert G\rVert_2\ge10^{-7}N\ell^{3/5}`,
+  so the Cauchy–Schwarz bound on `supp G` — even with the exact contraction factor
+  `e^{P_p(b)}=\lVert F_B\rVert_2/\lVert F\rVert_2` of MA27 — is **larger than `N`**.
+* **(N2) The local signed-majorization route is refuted.** For blockwise triangle-inequality bounds
+  in which cancellation is permitted only between words linked by a *sparse* relation (distance,
+  rank, bounded-degree graphs, affine relations, the small-prime part) and in which **one** joined
+  letter per word pair suffices, the majorant optimized over all splittings, all copy numbers and an
+  exceptional-pairing budget is `≥ 10^{-12}N\ell^{1/5} ≥ 10^{-4}N` on a positive proportion of even
+  `N`. The exceptional budget is *priced*, not forbidden.
+
+Neither result closes Item 169: other representations of the correlation, non-sparse or
+target-dependent cancellation rules, a two-object valuation/size argument, and a direct signed
+estimate are all outside the refuted classes. The paper states this itself.
+
+## 2. The first no-go: the surviving norm
+
+For `h\ge1`, words `z\in B^h`, `x(z)=\prod_i x_{z_i}`, call two indices **compatible** if
+`|k-j|\le10^{-12}\ell` or `s_N(k)=s_N(j)` with `s_N(k)=\prod_{p\le U}p^{v_p(k)}`, and two words
+compatible if a permutation pairs their coordinates compatibly. A **splitting** is a family of
+weights `w_c(z)\ge0`, `\sum_c w_c(z)=1`, such that whenever `w_c(z)w_c(z')>0` and `x(z)x(z')<0` the
+words are compatible; put
+
+```latex
+D_h(w)=\left(\sum_c\left|\sum_{z\in B^h}w_c(z)x(z)\right|\right)^{1/h}.
+```
+
+> **Theorem.** For every real `X` with `L=\log X\ge10^{40}`, at least `10^{-20}X` even integers
+> `X<N\le2X` satisfy, simultaneously for every `h\ge1` and every splitting,
+>
+> ```latex
+> \|F_B\|_2\|G\|_2\;\ge\;10^{-7}N\ell^{3/5},
+> \qquad
+> D_h(w)\;\ge\;10^{-12}N\ell^{1/5}.
+> ```
+
+The proof produces, for each such `N`, a witness set `W_N\subseteq B` with
+`|W_N|\ge10^{-11}N\ell^{-9/5}`, every `k\in W_N` of the form `k=mq` with `q>U` and `r=N-k` prime,
+`s_N(k)=m` squarefree, `m>U`, `a_m=-1`, `\log q,\log r\ge\ell/2`, and isolation
+`B\cap[k-10^{-12}\ell,k+10^{-12}\ell]=\{k\}`. Hence `x_k=-(\log q)(\log r)<0`, and every `j\in B`
+with `s_N(j)=m` also has `x_j\le0`. This gives `\lVert F_B\rVert_2^2\ge|W_N|\ell^2/4\ge10^{-12}N\ell^{1/5}`,
+`\lVert G\rVert_2^2\ge N\ell/100`, and `D_h(w)^h\ge(\sum_{k\in W_N}|x_k|)^h`.
+
+The witnesses are built from a tree of squarefree products `d=p_1\cdots p_j` with weight
+`V(d)=2^j/(d(\log d)^{6/5})`, whose leaves satisfy `\sum2^j/d\ge10^{-10}L^{6/5}`; the growth rule
+makes each pair `(e,p_1e)` consecutive among the divisors of `d`, which is what forces
+`a_m=-1` for `m=dt` with `t` in a prescribed interval; a pool `k=mq` of size
+`K\ge10^{-8}XL^{-4/5}` and a second-moment argument over `N` then give the target count.
+
+**Necessary cancellation.** With `A_N=\sum_{k\in W_N}|x_k|` and
+`S_N=\sum_{j\in B\setminus W_N}x_j`, one has `T^\times(N)=S_N-A_N`, so the estimate is *equivalent*
+to `S_N=A_N+o(N)` with `A_N\ge10^{-12}N\ell^{1/5}`. This condition cannot serve as the hypothesis of
+a conditional reduction.
+
+## 3. The second no-go: local signed majorization
+
+Put `\lambda=1/\log2`, `\delta=1-\lambda+\lambda\log\lambda`,
+`H(u)=u^{1+\delta}/(\log u)^{30}`, `J(u)=u^\delta/(\log u)^{35}`, and `A=\log L\ge10^6`.
+
+**The rule.** Two words of opposite product sign may cancel if **one** letter of one is joined to
+**one** letter of the other; positions need not agree and every other letter is unrestricted. Letters
+are joined if they lie in the same connected component of a graph `G` or have the same `s_N`. The
+graph `G` joins distinct `k,j` when `|k-j|\le H(\ell)`, or their ranks in `B` differ by at most
+`J(\ell)`, and it may be enlarged by any graph of maximum degree at most `L/A^{12}` and by any list
+of at most `H(L)` triples `(a,b,t)` giving edges when `bj=ak+t` and
+`\operatorname{rad}\gcd(ak,|t|)\le L^2`. Components are taken before adding the small-prime
+relation.
+
+Let `V_h(\tau)` be the minimum unmatched mass when at most `\tau\ge0` units may be paired without
+permission.
+
+> **Theorem.** For every fixed choice of the extra relations, at least `10^{-20}X` even `N\in(X,2X]`
+> satisfy, simultaneously for every `h\ge1` and every `\tau\ge0`,
+>
+> ```latex
+> V_h(\tau)+\tau\;\ge\;\bigl(10^{-12}N\ell^{1/5}\bigr)^h .
+> ```
+>
+> Moreover `\inf_{h\ge1}V_h(0)^{1/h}=\max\{|T^\times(N)|,M\}`, where `M` is the total mass of the
+> letters with no incident edge, and the exact tradeoff is
+> `V_h(\tau)=\max\{|T^\times(N)|^h,\ R_h-2\tau\}` with
+> `R_h=2\max_{D\perp F}\{p_h^+(D)+p_h^-(F)\}-B_0^h`.
+
+In particular the majorant optimized over splittings, copy numbers and exceptional budgets is
+`\ge10^{-12}N\ell^{1/5}\ge10^{-4}N` on those targets, hence not `o(N)`; and a splitting achieving
+`D_h\le\varepsilon N` must use at least
+`\tau\ge(10^{-12}N\ell^{1/5})^h-(\varepsilon N)^h` of unpermitted pairings.
+
+The proof combines (i) a max-flow/min-cut computation of the exact optimum over fractional
+pairings; (ii) an elementary upper sieve and a two-case divisor count whose exponents are balanced by
+the choice `\lambda\log2=1`, giving a gain `L^{-\delta}` over the trivial `Q/L` count of possible
+neighbours; (iii) a counting argument showing that at least `10^{-20}X` targets retain
+`\ge K/(200L)` witnesses that are singletons of `G` and have no opposite sign with the same `s_N`.
+
+## 4. Independent audit
+
+Both arguments were checked line by line. **No error was found.**
+
+* **First no-go.** The prime estimates (`|A(y)-y|\le10`, `\#\{p\in(t,2t]\}\ge t/(10\log t)`, the
+  latter via the sharper iterated bound `\psi(x)\le2\log2\,(x+\lceil\log_2x\rceil)`); the leaf-weight
+  comparison (`2\int_{1/64}^{1/2}t^{\beta-1}/(1-t)\,dt\ge1.0139>1.01` after the partial-summation
+  error `\le1/250`); the consecutive-divisor pairing (the growth rule gives
+  `\log p_i>\log(p_1\cdots p_{i-1})`, hence `\log(e'/e)>\log p_1`); the `a_m=-1` computation; the
+  pool `K\ge10^{-8}XL^{-4/5}` with unique representation; the two Selberg bounds (pair and
+  progression); the `J`-average over the pool (7); the second moment over `N`; and the
+  isolation/sign/norm step. A numerical cross-check at `N=10^6` gives
+  `\lVert F_B\rVert_2\lVert G\rVert_2\approx3.3N`, consistent with the theorem's qualitative
+  content.
+* **Second no-go.** The cut formula (4) and its reduction (5) via max-flow/min-cut, and (2) by
+  taking roots; the elementary `\theta` bounds; the Euler-product bounds (7)–(8); the truncated
+  inclusion–exclusion sieve (9) and the product bound (10); the two-case split of the neighbour
+  count, with the exponent balance verified numerically (`\delta=0.086071`, both exponents
+  `-1.086\ldots=-1-\delta`); the "few prime factors" mechanism (the involution `d\mapsto pd` forcing
+  a squarefree `d\mid w` with `V/p<d\le V`, the conditions (12), the weighted counts with
+  `z=\lambda/2`, and the conversion `1\le z^{-\lambda A}z^{\omega(j)}`); the incidence count (13);
+  the rank-edge argument, which uses no assertion about primes in individual short intervals; and
+  the final obstruction.
+
+## 5. Scope: what is and is not ruled out
+
+* **Ruled out.** (i) Cauchy–Schwarz on `supp G` with the exact contraction factor. (ii) Every
+  blockwise triangle-inequality bound whose cancellation rule is a sparse relation of the stated
+  type (distance `\le(\log N)^{1.086}`, rank `\le(\log N)^{0.086}`, graphs of maximum degree
+  `\le\log X/(\log\log X)^{12}`, at most `(\log X)^{1.086}/(\log\log X)^{30}` affine triples, plus
+  the small-prime part), optimized over splittings, copy numbers and an exceptional budget.
+* **Not ruled out.** (i) Other representations of the correlation — the character form
+  `\sum_\chi\chi(-1)D_\chi\overline{P_\chi}` and the `n`-copy split-power form are not covered by
+  either no-go. (ii) Non-sparse relations (degree `\gg\log X`), target-dependent edges, and
+  components taken after adding the small-prime relation. (iii) The exceptional-pairing budget,
+  which is priced rather than forbidden. (iv) A two-object valuation/size argument, which is not a
+  majorization at all. (v) A direct signed estimate, which is the Type-II estimate itself.
+* **Not claimed.** No Type-II estimate, and no universal impossibility for the (C1) encoding; the
+  second paper states this explicitly.
+
+## 6. Viewer sync and files
+
+In the viewer, `pressure-magnitude-construction` (Item 169) moves from `unstarted` to `pending`: it
+is still open, and it now carries two refuted mechanisms with their scope and their quantitative
+price. Its difficulty is raised from `1.2` to `1.4`, since the two natural mechanisms are closed and
+what remains is a second size input, a different representation, or the estimate itself. No new node
+was created at the MA28 milestone; MA29 below records the subsequently requested decomposition into
+scoped children. `ATG.json` records the milestone, the evidence, the scope and the difficulty change.
+
+* `Item-169.md` / `Item-169.pdf` — the first no-go (surviving norm and compatible signed blocks).
+* `Item-169-no-go.tex` / `Item-169-no-go.pdf` — the second no-go (local signed majorization with
+  sparse relations and an exceptional budget).
+* `PROBLEM-169-v2.md` — the self-contained second-round statement both papers answer.
+* `PROBLEM-169.md` — the first-round statement.
+* `Item-165.pdf` — the (C1) contraction whose surviving-norm bridge is refuted here.
+
+---
+
+# MA29 — Item 169 decomposition: an umbrella and four scoped children
+
+**Milestone type:** bookkeeping and problem decomposition only. No new mathematical result, Lean
+formalization, Type-II estimate, production module, trusted import list, or platform catalogue change
+is claimed. This milestone acts on the scope distinction recorded in MA28: the two refuted mechanisms
+are closed, but Item 169 as a whole is not.
+
+## 1. Verdict and new tree
+
+Item 169 is retained as `pressure-magnitude-construction`, relabelled **(M3) Magnitude bridge —
+umbrella**, and kept `pending` with difficulty `1.4`. It is no longer treated as one actionable work
+item. Its remaining constructive and negative questions are separated by the encoding and interface
+to which they apply.
+
+| item | viewer id | status | precise scope |
+|---|---|---|---|
+| **171** | `pressure-magnitude-surviving-norm` | **dead** | The surviving-norm/Cauchy–Schwarz bridge on `supp G`, with MA27's exact contraction factor, and the compatible signed-block majorants of MA28/N1 |
+| **172** | `pressure-magnitude-sparse-majorization` | **dead** | The sparse local signed-majorization class of MA28/N2, including its splittings, copy numbers and priced exceptional-pairing budget |
+| **173** | `pressure-magnitude-existing-encoding` | **pending** | A magnitude bridge for the existing normalized MA27 encoding, or a no-go broad enough to close that fixed-encoding interface |
+| **174** | `pressure-magnitude-alternative-encoding` | **pending** | A different representation, encoding, or cancellation rule, including the character and `n`-copy forms and non-sparse or target-dependent relations |
+
+Items 171 and 172 are `offPath`, with difficulty `0`. Their `dead` verdicts are component verdicts
+based on the independently audited MA28 papers, not Lean verification. Items 173 and 174 each retain
+difficulty `1.4`; this is inherited remaining-effort bookkeeping, not a new quantitative estimate.
+
+## 2. The fixed-encoding problem (Item 173)
+
+Item 173 fixes the normalized MA27 encoding and its pressure statement. A positive resolution must
+convert that statement into `|T^×(N)| ≤ εN`, uniformly for every `ε > 0` and all sufficiently large
+even `N`, while carrying content beyond the pressure alone. The main surviving constructive family
+is R2: a second Archimedean size input combined with divisibility/valuation information, with the
+**two budgets on two different objects** (O6). Product-formula, exact-wire, embedding-tied, and other
+genuinely arithmetic inputs remain admissible only when their precise interface is stated.
+
+A negative resolution must cover the fixed normalized encoding, not merely another named majorant.
+The scale-closed no-gos of MA24–MA25, the transport and sparse-weight obstructions of MA21–MA22, and
+the two MA28 no-gos are constraints and evidence, but none is a universal impossibility theorem for
+Item 173. In particular, the surviving-norm obstruction does not make the MA27 encoding itself dead.
+
+## 3. The alternative-interface problem (Item 174)
+
+Item 174 contains R3 and the cancellation rules outside MA28's sparse class: other representations of
+the correlation, the character and `n`-copy split-power forms, non-sparse or target-dependent edges,
+and components taken after adding the small-prime relation. A proposal must specify its encoding or
+representation, the exact sector identity, its normalization, and the pressure statement it consumes.
+
+It must also say whether it reuses MA27's contraction. If a new strictly contracting comparison is
+needed, that is a separate **(C)** dependency: Item 165's verified component verdict supplies MA27's
+contraction, not a contraction for an arbitrary replacement encoding. This dependency is recorded in
+the node rather than silently assumed.
+
+## 4. Closing rules and the direct estimate
+
+A positive bridge through either Item 173 or Item 174, with all its stated dependencies discharged,
+closes Item 169 positively. Closing only Item 173 negatively does **not** close Item 169, because the
+alternative-interface route remains. Item 169 becomes `dead` only after a no-go covering its full
+stated scope, or after every legitimate route in that scope has been closed.
+
+No child is created for R4, the direct signed estimate. As `PROBLEM-169-v2.md` §5.1 states, that is
+the Type-II estimate itself rather than a magnitude-bridge reduction; it remains the target of Item
+162 (`pressure-final-assembly`). Likewise, the balance `S_N = A_N + o(N)` is not an admissible
+conditional hypothesis.
+
+`ATG.json` is synchronized with this decomposition. Item 169 and its ancestors now cite MA29, and the
+four children carry their own evidence, scope, status, and closing conditions.
+
+---
+
+# MA30 — Item 173: independent audit of the parity obstruction for the fixed normalized sector
+
+**Milestone type:** independent audit, by hand and with independent numerical checks, of the external
+paper result `Item-173-Parity-Obstruction.tex` / `Item-173-Parity-Obstruction.pdf`, written against
+`PROBLEM-173.md`. No new mathematical result, Lean formalization, Type-II estimate, production module,
+trusted import list, or platform catalogue change is claimed. **Item 173 is not resolved**: the paper
+itself reports a partial resolution, and this milestone only records the verdict of the audit.
+
+Throughout, `Ω = {1 ≤ k < N/2 : (k,N) = 1}`, `G(k) = Λ(N−k)`, `B = supp_Ω G`, `ℓ = log N`, `L = log X`,
+`x_k = F(k)G(k)`, and
+
+```latex
+F(k)=(\mu_{>U}*\mathbf 1*\Lambda_{>U})(k)
+    =\sum_{\substack{mn=k\\ m,n>U}}a_m\Lambda(n),\qquad
+\mathcal L_h(u)=\sum_{z\in B^h}u(z)\prod_{i=1}^h x_{z_i},\qquad
+\mathcal L_h(1)=(T^\times(N))^h .
+```
+
+## 1. Verdict
+
+**The mathematics is correct.** Every step of the argument was checked, and the three cited sources
+contain exactly the results attributed to them. One small gap was found in the last section (the
+singular-series tail); it is repairable by a standard Euler-product argument which in fact gives a
+stronger bound. Two further points are cosmetic. Nothing affects the theorem.
+
+The paper proves, for the test class `V_{N,h}` of its page 2 and outside at most `O(XL^{-H})` even
+targets, simultaneously for every `h\ge1` and `0<\kappa\le1`,
+
+```latex
+|T^\times(N)|\ll NL^{-H},\qquad
+\mathcal R_{N,h}(\kappa):=\sup_{v\in\mathcal V_{N,h}}
+   \big|\mathcal L_h(1+\kappa v)\big|^{1/h}
+ =\kappa^{1/h}\frac{\mathfrak S(N)}{2}\,N+O(NL^{2-A}),
+```
+
+with constants and starting point depending only on the five fixed parameters `η, s, C, A, H`. Hence
+every procedure whose final comparison is `|\mathcal L_h(1+\kappa v)|^{1/h}\le B_{N,h}` for every
+`v\in\mathcal V_{N,h}` has `B_{N,h}\ge\mathcal R_{N,h}(\kappa)`, and for fixed `\kappa>0` the infimum
+over `h` leaves `\ge\mathfrak S(N)N/2-O(NL^{2-A})\gg_\kappa N`. The paper's own verdict table records:
+construction **refuted**, conditional reduction **refuted**, no-go **delivered** for the specified
+subclass of `PROBLEM-173.md` §6.2(6).
+
+## 2. What was checked, and how
+
+* **Setup.** `F=\mu_{>U}*\mathbf 1*\Lambda_{>U}` reproduces `F(k)=\sum_{mn=k,\,m,n>U}a_m\Lambda(n)` of
+  `PROBLEM-173.md` §1.2; `\mathcal L_h(1)=(T^\times(N))^h`; `\varphi(N)^h\mathcal L_h(u)` is the
+  pairing of `u` with the sector of `b` at `h\,e_B`. The price paragraph matches §3.3.
+* **Identity (10), `F=\mathcal P+Z+J_0`.** Re-derived independently:
+
+```latex
+F=(\mu-\mu_U)*\mathbf 1*(\Lambda-\Lambda_U)
+  =\Lambda-\Lambda_U-\mu_U*\log+\mu_U*\mathbf 1*\Lambda_U ,
+```
+
+  and `\mathcal P+Z=\Lambda_{>U}`, so `J_0` is exactly the remaining two terms (here `\mu*\mathbf 1`
+  is the convolution unit, so no `\mathbf 1*\Lambda_U` term occurs). Numerically exact:
+  `\max_k|F(k)-(\mathcal P+Z+J_0)(k)|=2.6\cdot10^{-14}` at `N=10^7`.
+* **Averaging lemma (5).** Extending the `N`-sum by nonnegativity and substituting `n=N-dt` gives
+
+```latex
+\sum_N\|f_N\|_{s,[Y]}^{2^s}
+ =Y^{-s-1}\sum_{h\in\mathbb Z^s}
+   \Big(\sum_t\Delta_h a_Y(t)\Big)\Big(\sum_n\Delta_{-dh}g(n)\Big),
+```
+
+  the second bracket is at most `2XW^{2^s}`, there are at most `(2Y)^s` relevant shifts, and
+
+```latex
+\sum_h\Big|\sum_t\Delta_h a_Y(t)\Big|^2
+ =Y^{s+2}\|a\|_{s+1,[Y]}^{2^{s+1}}
+```
+
+  exactly, because the difference `t'-t` of the two bases becomes an `(s+1)`-st shift. Cauchy–Schwarz
+  then gives the constant `2^{s/2+1}`, uniformly in `d`.
+* **Reference [1].** Checked against arXiv:2405.12190v3 (Matthiesen–Teräväinen–Wang). Proposition 4.1
+  is `\|\mu\|_{U^k[N]}\ll_A(\log N)^{-A}`, and Remark 4.2 states the same for `\lambda`. The paper's
+  normalization remark is also correct: [1] divides by `\|\mathbf 1_I\|_{\widetilde U^s}`, and
+  `\|\mathbf 1_{[N]}\|_{\widetilde U^2}^4=\tfrac23N^3+\tfrac13N` against the `N^3` of the paper's (2).
+* **Norm facts.** The lifting of a box into `\prod\mathbb Z/(s+2)Y_i` is injective on supported cubes
+  because `(s+1)Y_i<(s+2)Y_i`; `c_s=(s+2)^{1-(s+1)/2^s}` is `|G|/|B|` times the normalization;
+  polynomial phases of degree `<s` cancel in every cube; multiplication by a function of supremum plus
+  total variation `V` costs `O(V\log 2Y)`.
+* **The bound for `T^\times`.** Grouping `F=\mu_{>U}*h` with `h(d)=\sum_{n\mid d,\,n>U}\Lambda(n)\le\log d`
+  is correct, `(dt,N)=1` is automatic when `N-dt` is prime and `dt<N/2`, and the two moving endpoints
+  cost one bounded-variation factor. The proper prime powers contribute `O(N^{1/2+o(1)})`.
+* **The parity test `r`.** `\mathcal D_{\{1\}}(\rho)\ll NL^{1-K}` follows from complete
+  multiplicativity and the interval cutoff `1_{dt<N/2}`. The moment conditions (1) lie in the span of
+  (8): for `p>M\ge q` the indicator `1_{p\equiv b\ (q)}` is a combination of characters mod `q`, each
+  induced by a primitive one of conductor `\le M`, and `\log p` is affine in `r_j` on each bin. The
+  inner products are negligible after expanding the character in at most `q\le M` linear phases. The
+  Gram matrix has least eigenvalue `\gg_C1/M`, because each `(bin,\chi)`-block is
+  `(\log 2/2M)\cdot H_C` with `H_C` the `(C+1)\times(C+1)` Hilbert matrix. Finally
+  `\|w\|_\infty\le O_C(M^4)\max|\langle\rho,\varphi\rangle|` follows from `\|G^{-1}\|\ll_C M` and
+  `O_C(M^3)` basis elements.
+* **Tensor power and (3).** The box norm factors exactly for products of functions of separate
+  coordinates, so `\mathcal D_J(r^{\otimes h})\le\mathcal D_{\{1\}}(r)^{|J|}`.
+* **Upper bound for arbitrary joint tests.** Writing
+  `J_0(z_i)=\sum_{d_i\le U^2,\,d_i\mid z_i}b_{d_i}(z_i/d_i)` turns the sum over labels into a sum over
+  `t_i\in[1,Y_{d_i}]`, which is exactly the object of (3) with `\psi=1`; the `b_{d_i}` are expanded in
+  linear phases at cost `O(L^2)` each. Since `f_{\mathbf d,1}` is not a product, this Fourier route —
+  not the factorization — is the correct one.
+* **Lower bound.** `\mathcal L_1(r)=Q_N+O_K(NL^{-K})`, and
+
+```latex
+\mathcal L_h(1\pm\kappa r^{\otimes h})
+   =(T^\times)^h\pm\kappa\,\mathcal L_1(r)^h
+```
+
+  is correct because the multiplier is `1\pm\kappa\prod_i r(z_i)` (a sum), not
+  `\prod_i(1\pm\kappa r(z_i))`. The upper bound in (11) is linearity plus
+  `|\mathcal L_h(v)|\le(Q_N+E)^h`; the lower bound is the choice of sign.
+* **Circle method and singular series.** The major/minor arc estimates, the `O(XL^{-H})` exceptional
+  set and the Euler factors are correct. Reference [2] (Notes 2, Exercise 64) is the Siegel–Walfisz
+  theorem; reference [3] (Notes 8, Proposition 18) is the minor-arc estimate, and Exercise 34 there is
+  even Goldbach for most `N`.
+* **Consequence (12).** The lower bound uses (1) with `b` increased by one and (7)+(9) with saving
+  `>K+R`; the upper bound takes `H_0=J_0`, whose Fourier expansion costs `O(L^2)` per divisor.
+
+## 3. Numerical cross-checks (evidence, not proof)
+
+| check | result |
+|---|---|
+| identity (10) at `N=10^5,2\cdot10^5,10^6,2\cdot10^6,10^7` | `\max|F-(\mathcal P+Z+J_0)|\le2.6\cdot10^{-14}` |
+| `\mathcal L_1(\rho)-Q_N` at the same `N` | `-0.12N,\,-0.08N,\,-0.052N,\,-0.047N,\,-0.027N` |
+| `Q_N/N` at the same `N` | `0.881,\,0.882,\,0.878,\,0.879,\,0.881` against `\mathfrak S(N)/2=0.6602\cdot\tfrac43=0.8802` |
+| inequality (5) at `X=300,\,d=10,\,Y=30` | LHS/RHS `=0.097` (`s=1`), `0.278` (`s=2`) |
+| Gram matrix of (8) at `N=10^6,\,M=5,\,C=2` | 6 primitive characters, 90 basis elements, `\lambda_{\min}=2\cdot10^{-4}=0.001/M`, `\lambda_{\max}=0.188` |
+| projection at `N=10^6,\,M=5,\,C=2` (moment basis, same span) | `\max|\langle\rho,\varphi\rangle|=0.0019`, `\|w\|_\infty=0.34`, (1) holds to `2.7\cdot10^{-10}`, `|r|\le1`, `\mathcal L_1(r)/Q_N=0.715` |
+
+The last row is the expected behaviour at accessible `N`: `\|w\|_\infty` is `O(1)` there, because
+"negligible" in the paper means `O_K(L^{-K})` and `L=13.8`. The construction is nevertheless
+mechanically exact.
+
+## 4. Issues found
+
+1. **Singular-series tail (page 8), small gap.** From `|c_q(N)|\le\sum_{d\mid(q,N)}d` the mean over
+   `N\in(X,2X]` is at most `\tau(q)+\sigma(q)/X`, so "the mean of `|c_q(N)|` is `\ll\tau(q)`" only
+   follows for `q\le X`; for `q\gg X` the term `\sigma(q)/X` is not `\ll\tau(q)`. The conclusion is
+   true, uniformly in `N` and without any averaging, from the absolutely convergent Euler product: with
+   `a_p=c_p(N)/(p-1)^2`,
+
+```latex
+\big|\mathfrak S(N)-\mathfrak S_P(N)\big|
+ \ll \sum_{p>z}|a_p|+\frac1P \ll \frac{1}{P\log P},
+```
+
+   comparing both the truncated series and the full product with `\prod_{p\le z}(1+a_p)`. This is
+   stronger than the `P^{-1/2}` claimed and needs no Markov step. Only this one line needs replacing.
+2. **Cosmetic.** The inner-product estimate "`\ll_K ML^{2-K}`, including the factor `\ell` in the
+   normalization" should read `ML^{3-K}`. Immaterial, since `K` is arbitrary.
+3. **Presentation.** The sentence "Choosing the sign … and applying the upper bound gives (11)"
+   compresses two different arguments (upper bound: linearity plus `|\mathcal L_h(v)|\le(Q_N+E)^h`;
+   lower bound: the two signs). Both are correct.
+
+## 5. Scope, and what remains open
+
+* **The no-go is interface-relative, as the paper states.** It covers procedures whose final
+  comparison holds for every `v\in\mathcal V_{N,h}`, where `\mathcal V_{N,h}` is defined by the moment
+  conditions (1) and the divisor-slice Gowers conditions (3) of the paper's page 2. A bridge that uses
+  the multiplier's values at individual labels, or a different notion of uniformity, is outside the
+  class. The paper says so itself.
+* **The almost-all bound for `T^\times` is a genuine positive statement** — an almost-all Type-II
+  estimate with a logarithmic saving, resting on [1, Proposition 4.1] — and it is invisible at
+  accessible `N`. Over 400 sampled even `N\in[10^6,2\cdot10^6]`, `T^\times/N` has mean `-0.68`,
+  standard deviation `0.78`, range `-2.95\ldots0.19`, and only `7.75\%` satisfy
+  `|T^\times/N|<0.1`; this agrees with the table of `PROBLEM-173.md` §1.3 and does not contradict the
+  theorem, whose threshold is `X\ge\exp(10^{40})` with ineffective constants. Heuristically
+  `T^\times/N\approx-\tfrac12\log(N/U^2)\sum_{d\le U}\mu(d)/\varphi(d)`, so the decay is governed by a
+  PNT error term. The proof is sound given the cited result; the point is that this component deserves
+  its own scrutiny rather than being read off numerics.
+* **Not claimed.** No Lean verification of the paper, and no Type-II estimate. Item 173 remains
+  `pending`: the paper leaves the unrestricted bridge, a conditional reduction outside its class, and
+  a general no-go open.
+
+## 6. Viewer sync and files
+
+`ATG.json` records MA30 in `meta.source`, and Item 173 (`pressure-magnitude-existing-encoding`) now
+cites the paper in its milestone, evidence and summary. Its status stays `pending` and its difficulty
+stays `1.4`: the closed class is the paper's own formulation, so an audit does not justify a
+re-sizing. Following the MA28 precedent, no new node was created; a later decomposition may give the
+scoped class `\mathcal V_{N,h}` its own off-path child, as MA29 did for the two MA28 mechanisms.
+Items 169, 166 and 162 cite MA30 in their milestones.
+
+* `Item-173-Parity-Obstruction.tex` / `Item-173-Parity-Obstruction.pdf` — the audited paper.
+* `PROBLEM-173.md` — the self-contained statement it answers.
+* `Item-165.pdf` — the MA27 contraction whose fixed encoding is at issue.
+
+---
+
+# MA31 — Item 173, second round: independent audit of the divisor-index threshold
+
+**Milestone type:** independent audit, by hand, with independent numerical checks and with the two
+cited sources fetched and read, of the external paper result `Item-173-v2.md` / `Item-173-v2.pdf`,
+written against `PROBLEM-173-v2.md`. No new mathematical result, Lean formalization, Type-II estimate,
+production module, trusted import list, or platform catalogue change is claimed. **Item 173 is not
+resolved**: the paper delivers a second scoped no-go for the fixed normalized encoding, and the
+unrestricted interface remains open.
+
+Throughout, the notation of `PROBLEM-173-v2.md` is used: `N` even in `(X,2X]`, `L=\log X`,
+`U=\lfloor N^{1/5}\rfloor`, `F(k)=\sum_{mn=k,\,m,n>U}a_m\Lambda(n)`, `G(k)=\Lambda(N-k)`,
+`B=\operatorname{supp}G`, `x_k=F(k)G(k)`,
+`\mathcal L_h(u)=\sum_{z\in B^h}u(z)\prod_i x_{z_i}` and `\mathcal L_h(1)=(T^\times(N))^h`.
+
+## 1. Verdict
+
+**The argument is coherent and no fatal error was found.** The paper proves a sharp threshold for the
+number of divisor indices a comparison must retain. With `0<\delta<2/5`, `0<\omega<1/100`,
+`Z=X^{1/5}`, `P_-=(0.7Z,0.8Z]`, `P_+=(1.3Z,1.6Z]`, `P=P_-\cup P_+`,
+`Q=(X^{0.19},X^{0.21}]\setminus P`, `\mathcal B_0=\{n:\exists\,p\in P,\ q\in Q,\ pq\mid n\}` and
+`\mathcal S_N=\{k\in B:N-k\ \text{prime},\ k\in\mathcal B_0\}`, the comparison is granted for free the
+index set
+
+```latex
+\mathcal D_0=\{1\le d\le D:\ d\notin\mathcal B_0,\ 
+|\log_X d-3/5|>\omega,\ |\log_X d-4/5|>\omega\}
+```
+
+and may add at most `X^{2/5-\delta}` further indices and read at most `XL^{-K}` labels exactly. Then,
+outside `O(XL^{-H})` even targets, and simultaneously for every `h\ge1`, every `0<\kappa\le1`, every
+admissible `E` and every `\mathcal D\subseteq[1,D]` with
+`|\mathcal D\setminus\mathcal D_0|\le X^{2/5-\delta}`,
+
+```latex
+\sup_{v}\bigl|\mathcal L_h(1+\kappa v)\bigr|^{1/h}\ \ge\ c_{\delta,\omega}\,\kappa^{1/h}N .
+```
+
+There is one admissible one-copy `v_1` for each `N,E,\mathcal D` with
+`|\mathcal L_1(v_1)|\ge c_{\delta,\omega}N`, and the two signs of `v_1^{\otimes h}` suffice. With all
+indices through `U^2` the same supremum lies between `|T^\times(N)|` and
+`|T^\times(N)|+O_s(NL^{2-A})`, so the exponent `2/5` is sharp. The paper's own verdict table records
+construction refuted, conditional reduction refuted and no-go delivered, all within this interface,
+and its (P) section records that the unrestricted bridge, a conditional reduction outside the class,
+and a no-go covering the unrestricted inputs of §6.2 remain open.
+
+## 2. What was checked, and how
+
+* **The two cited sources.** `arXiv:2402.17994` (Leng, Sah, Sawhney), Theorem 1.2, gives degree `s`,
+  dimension `\log(1/\delta)^{O_s(1)}` and complexity `\exp(\log(1/\delta)^{O_s(1)})`, matching the
+  paper's `T=\exp((\log L)^{O(1)})`. `arXiv:2610.03707v2` (Teräväinen) contains Lemma 3.10 (efficient
+  vertical reduction), Definition 4.1 (Type I sums `\alpha*\beta` with `\alpha` supported on `[1,A_I]`
+  and `\beta` of bounded variation), Proposition 4.3 (range alternative `H\le\mathcal R A_I`, or step
+  descent `g=\varepsilon g_*\gamma`) and Proposition 7.1. The paper's use matches these statements,
+  including that `R_d=a'*1` is a Type I sum with `A_I=YX^{-\omega/3}` and that the range alternative
+  reads `x\le TYX^{-\omega/3}`.
+* **Identity (6)** for `F`, by hand and numerically.
+* **Equation (9)**, the reflection/averaging step: the powers of `Y` cancel exactly, as in the audited
+  round-one argument.
+* **The `(a,b)` classification of §6**: every contributing pair is `(p,q)` or `(qt,p)`.
+* **The bookkeeping of (11)**: at `N=10^8` the `W(d)`-part of the slice sum equals `S_{11}` exactly,
+  and the prime-power term is zero.
+* **The counting of §8–§9 at the paper's threshold**: the number of pairs `pq`, about
+  `2.5\rho X^{2/5-2\rho}/L`, exceeds the budget `X^{2/5-\delta}`, so the witness survives the
+  deletion, and `|E'|\le 2XL^{-K}` is valid there.
+
+## 3. Numerical cross-checks (evidence, not proof)
+
+| check | result |
+|---|---|
+| identity (6) at `N=10^7` | `\max_k\lvert F_{\rm def}-F_{(6)}\rvert=3.1\cdot10^{-14}` over `1\,784\,882` nonzero entries |
+| families with `W(ab)\ne0`, `\Lambda(b)\ne0`, `\mu(a)\ne0` at `N=10^8` | `4`, all of the form `(p,q)` or `(qt,p)` |
+| `W(d)`-part of the slice sum against `S_{11}` at `N=10^8` | `-665\,780.2` against `-665\,780.2` |
+| `\lvert\mathcal S_N\rvert` at `N=10^8` | `30\,262` measured, `32\,610` from `(N/2)(\sum_p\frac1{p-1})(\sum_q\frac1{q-1})/L`, against `X/L^2=294\,706` |
+| `\sum_{t\le y}\mu(t)/\varphi(t)` at `y=10^6` | `3.1\cdot10^{-4}`; its primitive `\int_1^y(\sum_{t\le u})\,\mathrm du/u` stays near `0.24` |
+
+## 4. Issues found
+
+1. **Group size in the proof of (5), repairable.** The cyclic group is taken "of size between `4Y_d`
+   and `8Y_d`", while identifying the group cube sum with the integer box norm needs a size above
+   `(s+1)Y_d`. For `s\ge3` the size should be at least `(s+2)Y_d`, as in the round-one paper. The
+   Fourier `\ell^1` bound is unchanged.
+2. **The crux is sketched.** Equation (7), the Gowers uniformity of `R_d(t)=W(dt)-W(d)` for regular
+   `d`, is the decisive step, and its descent is only sketched. The cited tools have the required
+   form, but the descent itself was not re-derived line by line.
+3. **Numerics cannot test the mechanism.** At `N=10^8` the intervals hold one to three primes, `Q_+`
+   is empty so the weights cannot be balanced, and the paper's savings `X^{-\omega/3}\approx0.94`,
+   `X^{-0.18}` and `L^{-B'}` are vacuous. A direct check there gives `S_{\rm direct}=+412\,421`
+   against `S_{11}=-665\,780`; the diagnostic shows the whole gap is the `R_d` term (for example
+   `d=29` contributes `+789\,119`, since `R_{29}(t)=\mathbf 1_{37\mid t}`). This neither supports nor
+   contradicts the paper, whose threshold is `X\ge\exp(10^{40})`.
+
+## 5. Scope, and what remains open
+
+* **What is closed.** A second subclass of the admissible inputs of §6.2(6) for the fixed normalized
+  encoding: comparisons whose final bound must hold for every multiplier supported on
+  `(\mathcal S_N\setminus E)^h` and satisfying the moments (1) and the box conditions over
+  `\mathcal D^J`, with `\mathcal D_0` granted for free, at most `X^{2/5-\delta}` further indices and
+  at most `XL^{-K}` exactly read labels. Adaptive exact readings are covered by the paper's adversary
+  argument, and a conditional premise shared across the admitted multipliers is covered by its
+  corollary.
+* **The structural fact.** The exponent `2/5` is the threshold for the number of divisor indices: the
+  `\mathcal B_0`-indices below `U^2` are exactly the ones whose omission costs the comparison `cN`.
+* **What is not closed.** The paper's own (P) list: the uniform estimate for `T^\times(N)` including
+  the exceptional targets of the round-one almost-all set; an unrestricted bridge or a conditional
+  reduction meeting N1–N5, which may exploit the specific all-ones multiplier or information
+  distinguishing it from the two witnesses; and a no-go covering the unrestricted inputs of §6.2,
+  since the results do not restrict arithmetic data used outside the comparison requirement. Even
+  inside the tested interface, the optimal logarithmic cost at the exponent `2/5` is undetermined.
+* **Not claimed.** No Lean verification of the paper, and no Type-II estimate. Item 173 remains
+  `pending`.
+
+## 6. Viewer sync and files
+
+`ATG.json` records MA31 in `meta.source`, and Item 173 (`pressure-magnitude-existing-encoding`) now
+carries its closed classes as dead off-path children: Item 175 `pressure-magnitude-uniform-tests` for
+the round-one class `\mathcal V_{N,h}` (MA30) and Item 176 `pressure-magnitude-divisor-threshold` for
+the class closed here. The parent's status stays `pending` and its difficulty stays `1.4`: the two
+audits do not justify a re-sizing. Items 169, 166 and 162 cite MA31 in their milestones.
+
+* `Item-173-v2.md` / `Item-173-v2.pdf` — the audited paper.
+* `PROBLEM-173-v2.md` — the self-contained statement it answers.
+* `PROBLEM-173.md` and `Item-173-Parity-Obstruction.tex` / `.pdf` — the first round (MA30).
+* `Item-165.pdf` — the MA27 contraction whose fixed encoding is at issue.
+
+---
+
+# MA32 — Item 173, third round: independent audit of the polynomial-extraction obstruction
+
+**Milestone type:** independent audit, by hand, of the external paper result
+`Item-173-Obstruction.tex` / `Item-173-Obstruction.pdf`, written against `PROBLEM-173-v3.md`. No new
+mathematical result, Lean formalization, Type-II estimate, production module, trusted import list, or
+platform catalogue change is claimed. **Item 173 is not resolved**: the paper delivers a third scoped
+no-go, the first one that applies to the actual all-ones input, and the unrestricted interface remains
+open.
+
+The paper attaches a formal variable `z_p` to each prime `p<N`, splits them into
+`x=(z_p)_{p\le N/2}` and `y=(z_p)_{N/2<p<N}`, and writes the sector as
+
+```latex
+\mathcal P_N(x,y)=\sum_{k\in B}\Lambda_z(N-k)
+  \sum_{\substack{mn=k\\ m,n>U}}a_m\Lambda_z(n),
+\qquad \Lambda_z(p^i)=z_p\log p ,
+```
+
+so that `\mathcal P_N(\mathbf 1,\mathbf 1)^h` is the sector sum at `h\,e_B` divided by
+`\varphi(N)^h`. A certificate is an identity `\mathcal P_N^h=H+A+\sum_{j=1}^g f_jB_j+J` with
+`\Pi H=0`, `\operatorname{rank}(\Pi A)\le R`, each `f_j` homogeneous of positive degree in one set of
+variables, and a remainder paid by the projective tensor norm `\Gamma(J)` of the paper's (3).
+
+## 1. Verdict
+
+**The argument is coherent and no error was found.** With
+`D_N=\pi(N/(2U))\sim\frac58 N^{4/5}/\log N` and
+`s_h(R)=\min\{t:\binom{t+h-1}{h}\ge R\}`, the paper proves that outside `O_\delta(X^{4/5}L^4)` even
+targets, for a set `\mathcal C\subseteq B\setminus\mathcal S_N` of size `\asymp_\delta X/L^2`, and
+simultaneously for every `|E|\le c_\delta X/L^2`, every `h\ge1` and every identity of the stated form,
+
+```latex
+g+s_h(R)\le(1-\delta)D_N
+\quad\Longrightarrow\quad
+\Gamma(J)^{1/h}\ge c_\delta N .
+```
+
+At the threshold an exact identity with `J=0` exists, so the threshold is sharp for algebraic
+extraction. The paper's verdict table records construction refuted, conditional reduction refuted and
+no-go delivered for certificates of this form, and its (P) section records three remaining
+obligations.
+
+## 2. What was checked, and how
+
+* **Mean square (5).** The Dirichlet-approximation argument for `T_q`, the cases `b'=1` and `b'>1`,
+  the geometric-sum bound `\sum_{1\le j\le b'/2}\min(M,b'/j)^2\ll b'M` (or `b'^2` when `b'\le M`),
+  the large-`d` part and the Minkowski step.
+* **Parseval step (6)** and the **sieve lower bound (7)**: the PNT in fixed progressions for
+  `p\le W`, the Brun–Titchmarsh step for `W<p\le X^{1/4}`, and the count of multiples of `p^2` above
+  `X^{1/4}`.
+* **Counting (8)**: the discarding bound `O_\delta(X^{4/5}L^4)` follows from (6), (7) and
+  `D_N\asymp Y/L`.
+* **The diagonal block**: disjointness of the labels for distinct `q`,
+  `\mathcal C\cap\mathcal S_N=\varnothing`, `a_{m_r}=\mu(m_r)` for `U<m_r<2U`, and the coefficient
+  `c_{ir}=\mu(m_r)\log q_i\log r`.
+* **The substitution (9)**: the left side becomes `w^h(\sum_i u_iv_i)^h`; `H` is killed, the rank
+  does not increase, and each factor still divides its projected product.
+* **Quotient dimensions (10)–(12)**: the Hilbert-function bound for `S/(F_1,\ldots,F_g)`, the
+  genericity argument, and `R\le b_h(s)\le (s/t)H_h`.
+* **Bad monomials (13) and the factorial bound (14)**: the level-`k` loss
+  `\binom{d}{m_k}\rho^{j_km_k}\le((e/M_0)\rho^{j_k/2})^{m_k}` and the estimate
+  `\alpha!\le(C_\delta B_*)^h` for good indices, including the `h\log B_*` bookkeeping.
+* **Trace estimate (15)** and the return to (3) through
+  `\|U_0V_0^{\mathsf T}\|_*\le\|U_0\|_{\rm HS}\|V_0\|_{\rm HS}` and Parseval on the unit torus.
+* **Sharpness**: the `(1,1)` part of `\mathcal P_N` is `\sum_{p\le N/(2U)}x_pL_p(y)`, which is where
+  `D_N` comes from, and the multinomial expansion of the remaining `h`-th power has at most
+  `b_h(D_N-g)` separated terms.
+
+No numerical check was run: the paper uses none, and its threshold is `X\ge\exp(10^{40})`.
+
+## 3. Issues found
+
+1. **`qI` must be the interval `(qaZ,qbZ]`.** With `l_q(k)=q^{-1}\mathbf 1_{k\in qI}\mu^2(k)` read
+   as supported on the multiples of `q`, one has `f_q=q\,l_q`, hence
+   `\widehat f_q-\widehat l_q=((q-1)/q)\widehat f_q`, and (5) is false at `\alpha=0`:
+   `\sum_q|\widehat f_q(0)|^2\asymp|\mathcal Q|(0.6|I|)^2\gg YZL^2`. The rest of the paper — the
+   interval-sum comparison, "`|qI|` is real length", the change of variable in the `b'=1` case — uses
+   the interval reading, so this is a notational ambiguity rather than a gap.
+2. **The local density in (7).** It is written `\prod_{p\le W,\ p\nmid N}(1-1/(p(p-1)))`; the exact
+   density for `p\nmid N` is `\prod(1-1/(p^2-1))`. The written product is smaller, hence a valid lower
+   bound, and both are bounded below by a positive absolute constant, so (7) is unaffected.
+3. **Sources.** The two references are lecture notes (Sutherland for the PNT in fixed progressions,
+   Ramaré for the Montgomery–Vaughan Brun–Titchmarsh bound). Both results are standard, but the
+   citations are not archival.
+
+## 4. Scope, and what remains open
+
+* **What is closed.** A third subclass of the admissible inputs of §6.2(6) for the fixed normalized
+  encoding, and the first one that applies to the actual all-ones input: certificates that record the
+  proof's use of the prime logarithms as a formal polynomial identity, extract `g` homogeneous
+  factors and a rank-`R` separated part, and pay for the remainder by the projective tensor norm of
+  (3). The paper states that this covers uses of §6.2(1), (2) and (5) that end in an identity of this
+  type, and that the round-two witnesses are absorbed: all words with a coordinate in
+  `\mathcal S_N` can go into `H` with their true values available.
+* **The structural fact.** The threshold `D_N\sim\frac58 N^{4/5}/\log N` is sharp for algebraic
+  extraction: below it the remainder charge is at least `c_\delta N` after the `h`-th root, uniformly
+  in `h`, and at it an exact identity with `J=0` exists.
+* **What is not closed.** The paper's own (P) list: the unrestricted construction, since the matching
+  identity supplies no signed estimate and the exceptional targets remain; a conditional reduction
+  meeting N1–N5 outside this class; and an unrestricted no-go, since identities with more factors,
+  cancellation between `J` and the extracted part, and methods that operate directly on the numerical
+  values without a formal identity are open.
+* **A limit of the no-go programme.** The paper records that the allowed data determine the scalar to
+  arbitrary precision, so a lower bound for all sound numerical upper bounds would have to address the
+  actual size of `T^\times(N)`. Interface-relative no-gos are therefore the only kind this programme
+  can produce.
+* **Not claimed.** No Lean verification of the paper, and no Type-II estimate. Item 173 remains
+  `pending`.
+
+## 5. Viewer sync and files
+
+`ATG.json` records MA32 in `meta.source`, and adds the dead off-path child Item 177
+`pressure-magnitude-polynomial-extraction` under Item 173, whose status stays `pending` and whose
+difficulty stays `1.4`. Items 169, 166 and 162 cite MA32 in their milestones.
+
+* `Item-173-Obstruction.tex` / `Item-173-Obstruction.pdf` — the audited paper.
+* `PROBLEM-173-v3.md` — the self-contained statement it answers.
+* `PROBLEM-173-v2.md` and `Item-173-v2.md` / `.pdf` — the second round (MA31).
+
+---
+
+# MA33 — Item 173, fourth round: independent audit of the adaptive-certificate obstruction
+
+**Milestone type:** independent audit, by hand, with independent numerical checks, of the external
+paper result `Item-173-adaptive-certificates.md` / `Item-173-adaptive-certificates.pdf`, written
+against `PROBLEM-173-v4.md`. No new mathematical result, Lean formalization, Type-II estimate,
+production module, trusted import list, or platform catalogue change is claimed. **Item 173 is not
+resolved**: the paper delivers a fourth scoped no-go, and the unrestricted interface remains open.
+
+The paper keeps the fixed price, array, kernel and score of `PROBLEM-173-v4.md` §3, puts
+`S=T^\times(N)`, `U=\lfloor N^{1/5}\rfloor`, `D=D_N=\pi(N/(2U))`, and expands the one-copy sector
+value into the real table
+
+```latex
+M_{qr}=(\log q)(\log r)
+ \sum_{\substack{i,l\ge1,\ m>U,\ q^i>U\\ k=mq^i\in\Omega,\ N-k=r^l}}a_m ,
+\qquad \sum_{q,r}M_{qr}=S ,
+```
+
+indexed by primes `q\le N/(2U)` and `r<N`. For `h=tj` it collects `M^{\otimes t}` by the multisets of
+row and column primes into `M^{[t]}` and keeps the rectangle `C` on all multisets of size `t` from
+`d=\lfloor(1-\delta)D\rfloor` chosen rows `q>\sqrt N` and all multisets of size `t` from disjoint
+column sets `R_q\subset(N/2,N)`, so that `C` has `m=b_t(d)=\binom{d+t-1}{t}` rows. A certificate writes
+
+```latex
+S^h=\sum_{i=1}^{j}\binom ji A^iP_*^{\,j-i}+\Phi(\mathbf1,\mathbf1),
+\qquad
+\Phi(x,y)=P(x,y)^j,\quad
+P(x,y)=c+u^Tx+v^Ty+x^T(C+K)y ,
+```
+
+with real test weights in `[1-\rho,1]`, a real `K` of rank at most `R`, and evaluates
+`\Phi(\mathbf1,\mathbf1)` through a two-party protocol: one party sees `x`, the other `y`; the public
+data and the previous messages fix the speaker, message type and stopping rule; each message depends
+only on the speaker's input; the terminal approximation is `L_\tau(x)+H_\tau(y)`. The two rules are a
+continuous transcript with `g` slots, or at most `g` exact affine real messages and `b` bits per path,
+a bit being any Borel yes-or-no test. The charge is
+
+```latex
+\mathcal E=\tfrac14\sup\bigl\{|\Delta\Phi|:\ \text{all four corners have the same transcript}\bigr\}.
+```
+
+## 1. Verdict
+
+**The argument is coherent and no error was found.** With `k=m-R-g\ge\delta m`, the paper proves that
+outside `O_\delta(X^{4/5}L^4)` even targets, and simultaneously for every `t,j,\rho` and every choice
+of `c,u,v,K` and of the protocol,
+
+```latex
+B_N\ \ge\ \mathcal E^{1/h}\ \ge\
+c_\delta N\rho^{2/t}\,2^{-b/[h(k-\mathbf1_{j>1})]} ,
+```
+
+with `b=0` under the continuous rule, and matches it from above on the selected submatrix by
+`E_0^{1/h}\le C_\delta N\rho^{2/t}2^{-b/(hk)}`, so that at `t=1` the threshold of `(1-o(1))D_N` real
+messages is asymptotically sharp for the approximation. With `R+g\ge m` zero error is possible under
+either rule. For affine messages alone there is a local version `\mathcal E_*`, on the two-sided box
+`[1-\rho,1+\rho]` and over rectangles having `(\mathbf1,\mathbf1)` as a corner, which satisfies the
+same bound with `b=0`. For fixed `C_0,C_1` the charge stays `\gg_{\delta,C_0,C_1}N` when
+`\rho\ge e^{-C_0t}` and `b\le C_1hm`, so inside this interface the error cost alone prevents a
+uniform `o(N)` bound. The paper's own verdict table records construction refuted, conditional
+reduction refuted and no-go delivered, all within this interface, and its (P) section records the
+remaining obligations.
+
+## 2. What was checked, and how
+
+* **The table and the sector identity.** `\sum_{q,r}M_{qr}=S` follows from
+  `F(k)=\sum_{mq^i=k}a_m\log q` and `G(k)=\sum_{r^l=N-k}\log r`. At degree `h\,e_B` every factor has
+  degree `e_B`, since the `e_A` are free on distinct nonempty `A\subseteq B`, so the sector sum is
+  `\varphi(N)^hS^h`, as `PROBLEM-173-v4.md` §2.3 and §3.1 require.
+* **The prime rows (§4).** The reduction to §4.9 at one copy is correct: the removed rows go into `A`
+  with `s_1` the identity, the columns killed by the projection go into `H`, and the monomial-wise
+  factorization with factors `\sqrt{|z|}` gives
+  `\Gamma(J)\le\sum_{q\ \mathrm{remaining}}w_q\le D\,w=aN/2` against the quoted lower bound `aN`. Each
+  surviving column has one nonzero entry among the rows `q>\sqrt N`, the entry is
+  `(\log q)(\log r)a_{(N-r)/q}=o(w)`, and the greedy selection gives `w\le w'_q\le2w` with disjoint
+  `R_q`. This is the only invocation of a polynomial certificate in the paper.
+* **Row masses and the geometric mean (§5).** `(6)` is correct. The generating function gives
+  `\mathbb E\sum_i\alpha_i^2=t+2t(t-1)/(d+1)`, and `(7)` follows because the ratio is a `t`-th power,
+  so `\log^+(C_\delta X)^t=t\log^+(C_\delta X)\le tC_\delta X`. `(8)` follows from `(7)` together with
+  Cauchy–Binet, which makes `\det(D_*|_V)` a convex combination of products of `s` diagonal entries.
+* **The constant-sign region (§6).** The signed column substitution turns the cross term into
+  `\kappa p^T(D_*+KS)z` with `\operatorname{rank}KS\le R`; the vertex of `[−1,1]^m\cap\ker J` has at
+  least `m-R` saturated coordinates, giving `M_0\ge\kappa(c_\delta N)^t`; and `2(1-\theta)^2-1>1/2`
+  at `\theta=1/16`, which is what makes `(11)` valid for even `j`.
+* **The continuous rule (§7).** The odd map `v:S^n\to[-1,1]^m` with `m-n` saturated coordinates
+  exists, and Borsuk–Ulam applied to `(\tau(v,v),J_2v,\ell_1(v),\ell_2(v))\in\mathbb R^{g+R+2}` gives
+  four corners `(\pm w_1,\pm w_1)` in one transcript, so `4\mathcal E\ge 4j(M_0/2)^{j-1}D_0`.
+* **The affine-and-binary rule (§8–§9).** The Gaussian slicing is legitimate: a level of the
+  functional with conditional measure at least the original always exists, a bit costs a factor `1/2`,
+  and the common direction dimension drops by at most `R+g`, plus one for the `j>1` anchor slice.
+  `(D_*|_V)H_2\subset T_0H_1^\circ` uses the symmetry of `H_2` and the extension of `(12)` to the
+  convex hulls.
+* **The volume product bound (§9–§10).** `|H|\,|H^\circ|\le|B_2^s|^2\le(2\pi e/s)^s` is the symmetric
+  Blaschke–Santaló inequality, and the paper's proof is a valid symmetrization argument: centering
+  the chords preserves the volume and the ball inclusions and does not decrease the polar volume,
+  while the second moment is strictly decreased unless the chords are already centered, so the
+  minimizer is a ball. There is no circularity, because `H` itself lies in the minimized class.
+* **The upper construction (§10)** and **the actual-path version (§11)** were re-derived, including
+  the two-sided box, the frozen affine path and the full-table corollary.
+* **Uniformity in `t` and `j`.** The only `j`-dependent factor in the chain is
+  `(\theta^2j2^{-(j-1)}/8)^{1/(tj)}\ge2^{-11}`, so one choice of rows works for every `t,j,\rho`, as
+  the theorem states.
+
+Independent numerical checks, on small instances outside the paper's threshold: each column of `C`
+has exactly one nonzero row, and `(6)` and `\sum_\alpha\lambda_\alpha=(\sum_iw'_i)^t` hold exactly;
+`(7)` holds with room to spare (`\sum\log^+=4.7\cdot10^5` against `C_\delta tm=1.7\cdot10^7` at
+`d=140`, `t=3`); `\det(D_*|_V)^{1/s}` over random subspaces stays above the geometric mean of the
+`s` smallest diagonal entries, as Cauchy–Binet predicts; `|H|\,|H^\circ|\le\pi^2` and
+`|(H')^\circ|\ge|H^\circ|` hold for chord-centering on five planar test bodies; the transcript set of
+an adaptive protocol is an exact product set on `40\,000` sampled pairs; and the slicing rule
+increases the conditional measure at the optimal level.
+
+## 3. Issues found
+
+1. **The row-mass derivation in §5 is stated loosely.** The number of ordered tuples contributing to
+   a column `\beta` is `t!/\prod_r\beta_r!`, not `t!/\prod_i\alpha_i!`; the row-sum identity `(6)`
+   then follows by the multinomial theorem. The formula as printed is correct.
+2. **The constant in `(7)\Rightarrow(8)`.** The paper states the conclusion without the constant. The
+   average log-deficit per row is at most `2C_\delta t/\delta`, so the constant is
+   `c_\delta=e^{-2C_\delta/\delta}`; it is positive and uniform in `t`, and nothing else depends on it.
+3. **The upper-bound difference estimate in §10** uses
+   `\max_\alpha|\widehat x_\alpha-x_\alpha|\le a_12^{-\lfloor b/k\rfloor}` together with
+   `\sum_\alpha\lambda_\alpha\le(C_\delta N)^t`, rather than a sum over rows. The bound as printed is
+   correct.
+4. **Standard results are sketched.** Borsuk–Ulam, Brunn–Minkowski and the existence of the minimizer
+   in §10 are given as sketches. All three are standard, so this is a presentation matter.
+5. **The arithmetic input is imported.** The only arithmetic starting point is §4.9 at one copy with
+   gap `\delta/2`, that is the third-round theorem audited in MA32, which is itself paper-level.
+
+## 4. Scope, and what remains open
+
+* **What is closed.** A fourth subclass of the admissible inputs of §6.2(6) for the fixed normalized
+  encoding: certificates that write the sector identity in the form above, with a rank-`R` correction,
+  and pay separately for the numerical error of `\Phi(\mathbf1,\mathbf1)` obtained through an
+  adaptive protocol with `g` real messages and `b` bits. On the paper's own reading this covers
+  proofs that estimate the error of a separated approximation, and it needs neither an identity in
+  prime-logarithm variables nor a projective norm bound on a residual.
+* **The structural fact.** At fixed radius the one-copy threshold is asymptotically sharp for the
+  approximation: `(1-o(1))D_N` real messages are necessary for an `o(N)` error charge under the
+  continuous rule with no rank correction, and `D_N` coordinates suffice. A fixed fractional shortfall
+  in real messages still costs `\gg N` after the `h`-th root when the number of bits per row per copy
+  is bounded.
+* **What is not closed.** The paper's own (P) list: the signed part of the identity still needs a
+  uniform estimate even at zero approximation error; a proof may charge only a central error, cancel
+  the error against the signed part, use other information rules, or avoid these approximations
+  entirely; and the actual-path version excludes bits, because a bit may isolate
+  `(\mathbf1,\mathbf1)` in a singleton leaf. The uniform estimate for `T^\times(N)` including the
+  exceptional targets, an unrestricted bridge, and a conditional reduction meeting N1–N5 remain open.
+* **A limit of the no-go programme.** The paper records again that the allowed data determine the
+  scalar to arbitrary precision, so interface-relative no-gos are the only kind this programme can
+  produce.
+* **Round accounting.** Rounds one to four close the subclasses recorded as Items 175, 176, 177 and
+  178. All four are interface-relative, and none of them touches §6.2(1)–(5), the constructive route,
+  or a conditional reduction outside these classes. Item 173 therefore stays `pending`.
+* **Not claimed.** No Lean verification of the paper, and no Type-II estimate.
+
+## 5. Viewer sync and files
+
+`ATG.json` records MA33 in `meta.source`, and adds the dead off-path child Item 178
+`pressure-magnitude-adaptive-certificates` under Item 173, whose status stays `pending` and whose
+difficulty stays `1.4`. Items 169, 166 and 162 cite MA33 in their milestones.
+
+* `Item-173-adaptive-certificates.md` / `Item-173-adaptive-certificates.pdf` — the audited paper.
+* `PROBLEM-173-v4.md` — the self-contained statement it answers.
+* `Item-173-Obstruction.tex` / `Item-173-Obstruction.pdf` — the third round (MA32), whose §4.9 is the
+  paper's only arithmetic input.
+* `PROBLEM-173-v3.md`, `PROBLEM-173-v2.md` and `Item-173-v2.md` / `.pdf` — the second round (MA31).
+
+---
+
+# MA34 — Hypothesis C route: independent audit of the note `Hypo-C/Hypothesis-C.tex`
+
+**Milestone type:** independent audit, by hand, with independent numerical checks, of the external
+note `Hypo-C/Hypothesis-C.tex` / `Hypo-C/Hypothesis-C.pdf` and its topic map `Hypo-C/ATG.json`,
+written against the brief `Hypo-C.md`. No new mathematical result, Lean formalization, Type-II
+estimate, production module, trusted import list, or platform catalogue change is claimed.
+**Hypothesis C is not resolved**: the note's central mean-square theorem is mislabelled, and the
+route survives with the correction recorded here.
+
+## 1. What the note establishes, and what was checked
+
+The note fixes the series-defined operator, proves a finite two-sided approximation of the positive
+part, reduces the long-range columns to explicit prime sums, computes the optimal guarantee from two
+column moments, and observes that the requested form of a conditional reduction is logically
+unsatisfiable. The following were re-derived and found correct: the log-coordinate kernel (5) with
+its constant `2π/S`; the Beta model transform (7) and the model bound (6); the exact compression
+`V*AV = I − G_F/S` in (9), for both frozen weights; the GRH bound (8), including imprimitive
+characters; the tail and mesh estimates behind (1); the twisted estimate (13), the Mellin bound (14)
+and the mean square (15), with the conventions `I_z(ξ)` for the principal main term,
+`μ(q)I_z(ξ)/φ(q)` for the circle-method main term, and `Σ_χ|τ(χ)|² = φ(q)²`; the long-range
+reduction (19); the sharp upper matrix and the statement that the two-column data cannot refute C;
+the necessary energy (21); the finite test including equality (23); and the quantifier obstruction of
+§11. The realization argument behind the semidefinite optimum (22) was not verified line by line;
+its scalar case was checked.
+
+## 2. The mislabelling, and why it is repairable
+
+The kernel of the note contains the diagonal term
+
+```latex
+\mathfrak B_N^{\mathrm{diag}}(x,y)
+=-\frac1{xy}\sum_{n\le\min(x,y)}\Lambda(n)^2n
+\;\approx\;-\frac{\min(x,y)\log\min(x,y)}{2\max(x,y)},
+```
+
+but the shift identity (10) is written for the off-diagonal lines only, and §6's claim that the
+kernel vanishes for `x < M/2` is false for `𝓑_N`. Below the support of the frozen densities the
+diagonal's contribution to `(Av_j)(r)` does vanish, because the sum over `n ≤ x` factors out and
+multiplies `∫u^{-3/2}DF_j(u)\,du = 0` (verified to `6·10^{-13}` and `2·10^{-13}`). Above the
+support, on `x ∈ [5N/8, 11N/8)`, there are no difference lines, so the diagonal is uncancelled:
+
+```latex
+(Av_j)(r)\approx-\frac{2\pi}{\mathfrak S(N)\sqrt{2\pi}}\,
+ \sqrt{\omega(x)}\,\frac{N}{x}\,\log N\,D_j,
+\qquad D_j=\int\sqrt u\,F_j(u)\,du\neq0.
+```
+
+At `N = 10^6` the `y`-integral is `0.95·N log N·D_j` for both weights, and the `L²` contribution of
+the diagonal alone over `x ∈ [5N/8, 11N/8]` is `≈ 19.3/𝔖(N)²` and `≈ 2.1/𝔖(N)²`, against the
+claimed `≪ (log M)^{-D}` in (2) and `≪ M^{-δ+ε}` in (3). So (16), (17), (2), (3) are false as
+printed. The pointwise bound (11) survives, since `log M ≪ log²M`.
+
+The omitted term is, however, **negative semidefinite**: the diagonal part of the kernel is
+`−(2π/S)Σ_nΛ(n)²n·g_n(r)g_n(s)` with `g_n(r) = √(ω(e^r))e^{-r}1_{n≤e^r}`, a negative sum of
+rank-one kernels (checked at `N = 10⁴` on a 160-point grid: largest eigenvalue `1.7·10^{-16}`,
+smallest `−0.82`). Hence `A ≤ A′ := A − A_diag`, and by monotonicity of `x ↦ (x−τ)_+`
+
+```latex
+\mathcal P_N=V^*(A-\tau I)_+V\ \le\ V^*(A'-\tau I)_+V .
+```
+
+So (16) and (17) are correct as derived, for the off-diagonal kernel; (2) and (3) hold for `A′` with
+the same exceptional sets; and Theorem T(ii), T(iii), (4) and (21) are **mislabelled, not dead** —
+they survive with `A′` in place of `A`, and (4) bounds `𝒫_N` itself. The diagonal must not be dropped
+in the refutation direction, nor in the exact identities (9), (22) and (23).
+
+## 3. Defects found in the brief `Hypo-C.md`
+
+1. **The printed Euler factor.** §2 reproduces the paper's `∏_{p>2,p∤N}(1 + (p^{-w}−1)/(p−2))`,
+   which is wrong; the series-defined local factor is `(1 + p^{-w}/(p−2))/(1 − p^{-w})` (checked at
+   `p = 3, 5, 7, 11`). The note's correction is right.
+2. **The conditional-reduction wording.** (N2) together with (N3) makes a theorem "if `H` then C"
+   unsatisfiable, as the note's §11 observes.
+
+## 4. Repair path and what remains open
+
+Write `A = A′ + A_diag` with `A_diag ≤ 0`, so `A ≤ A′` and `(A−τI)_+ ≤ (A′−τI)_+`. Then (16) and
+(17) apply to `A′` as the note derived them, (2), (3), (4) and (21) hold for `A′`, and (4) bounds
+`𝒫_N` itself. The exact identities (9), (22) and (23) keep the true operator; the first moment
+`C = V*YV = I − G_F/S − τQ` is explicit by (9), and the second moment `D = V*Y²V` splits into an
+explicit diagonal part and a mean-square-small off-diagonal part. What remains open is unchanged:
+the exceptional moduli, including the powers of two; the dyadic Gram task; and any arithmetic
+witness for or against C. **Hypothesis C stays open, and no verdict on it follows from this audit.**
+
+* `Hypo-C/AUDIT.md` — the full audit record, self-contained.
+* `Hypo-C/Hypothesis-C.tex` / `Hypo-C/Hypothesis-C.pdf` — the audited note.
+* `Hypo-C/ATG.json` — the note's own topic map; its nodes `short`, `log-average`, `power-average`,
+  `exceptional`, `columns/upper` and `negative/obstruction` are affected by §2 above.
+* `Hypo-C.md` — the brief, with the two defects of §3 above.

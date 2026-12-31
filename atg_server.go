@@ -9,6 +9,7 @@ package main
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"flag"
 	"fmt"
@@ -18,6 +19,7 @@ import (
 	"os/signal"
 	"path/filepath"
 	"runtime"
+	"sort"
 	"strings"
 	"syscall"
 	"time"
@@ -54,6 +56,15 @@ func main() {
 	}
 
 	mux := http.NewServeMux()
+	mux.HandleFunc("/routes.json", func(w http.ResponseWriter, r *http.Request) {
+		if r.Method != http.MethodGet && r.Method != http.MethodHead {
+			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json; charset=utf-8")
+		w.Header().Set("Cache-Control", "no-store")
+		_ = json.NewEncoder(w).Encode(discoverRoutes(root))
+	})
 	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
 		if r.Method != http.MethodGet && r.Method != http.MethodHead {
 			http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
@@ -130,4 +141,73 @@ type statusRecorder struct {
 func (r *statusRecorder) WriteHeader(code int) {
 	r.status = code
 	r.ResponseWriter.WriteHeader(code)
+}
+
+
+type routeInfo struct {
+	ID       string `json:"id"`
+	Label    string `json:"label"`
+	Subtitle string `json:"subtitle,omitempty"`
+	Path     string `json:"path"`
+}
+
+type routeMeta struct {
+	Meta struct {
+		Title    string `json:"title"`
+		Subtitle string `json:"subtitle"`
+	} `json:"meta"`
+}
+
+// discoverRoutes lists ATG.json files at the repository root and in
+// immediate subdirectories (e.g. Hypo-C/ATG.json).  The viewer uses this
+// manifest to populate its route selector without hard-coding route names.
+func discoverRoutes(root string) []routeInfo {
+	candidates := []string{"ATG.json"}
+	entries, err := os.ReadDir(root)
+	if err == nil {
+		for _, entry := range entries {
+			if !entry.IsDir() || strings.HasPrefix(entry.Name(), ".") {
+				continue
+			}
+			candidate := filepath.Join(entry.Name(), "ATG.json")
+			if info, statErr := os.Stat(filepath.Join(root, candidate)); statErr == nil && !info.IsDir() {
+				candidates = append(candidates, candidate)
+			}
+		}
+	}
+	routes := make([]routeInfo, 0, len(candidates))
+	for _, rel := range candidates {
+		if info, err := os.Stat(filepath.Join(root, rel)); err != nil || info.IsDir() {
+			continue
+		}
+		route := routeInfo{Path: filepath.ToSlash(rel)}
+		if rel == "ATG.json" {
+			route.ID = "atg"
+			route.Label = "ATG Path Trees"
+		} else {
+			base := filepath.ToSlash(filepath.Dir(rel))
+			route.ID = strings.ToLower(strings.ReplaceAll(base, "/", "-"))
+			route.Label = base
+		}
+		if data, err := os.ReadFile(filepath.Join(root, rel)); err == nil {
+			var meta routeMeta
+			if json.Unmarshal(data, &meta) == nil {
+				if strings.TrimSpace(meta.Meta.Title) != "" {
+					route.Label = meta.Meta.Title
+				}
+				route.Subtitle = meta.Meta.Subtitle
+			}
+		}
+		routes = append(routes, route)
+	}
+	sort.SliceStable(routes, func(i, j int) bool {
+		if routes[i].Path == "ATG.json" {
+			return true
+		}
+		if routes[j].Path == "ATG.json" {
+			return false
+		}
+		return routes[i].Path < routes[j].Path
+	})
+	return routes
 }

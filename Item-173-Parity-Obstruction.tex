@@ -1,0 +1,341 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,geometry,xcolor,booktabs,array,tabularx,microtype}
+\geometry{left=23mm,right=23mm,top=22mm,bottom=23mm}
+\definecolor{ink}{HTML}{162B42}
+\definecolor{teal}{HTML}{006B67}
+\definecolor{light}{HTML}{EBF5F3}
+\usepackage[colorlinks=true,urlcolor=teal,linkcolor=teal]{hyperref}
+\hypersetup{pdftitle={Item 173 | A parity obstruction for the fixed normalized sector}}
+\usepackage{fancyhdr}
+\setlength{\headheight}{15pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\bfseries\footnotesize\color{teal}ITEM 173 \quad / \quad M3-FIXED}
+\fancyhead[R]{\sffamily\footnotesize\color{ink}\nouppercase{\rightmark}}
+\fancyfoot[L]{\sffamily\footnotesize\color{ink}A parity obstruction for the fixed sector}
+\fancyfoot[R]{\sffamily\footnotesize\color{ink}\thepage\quad / \quad 8}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\linespread{1.105}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.6pt plus 0.5pt}
+\setlength{\abovedisplayskip}{6pt}
+\setlength{\belowdisplayskip}{6pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\renewcommand{\arraystretch}{1.16}
+\newcommand{\heading}[1]{{\sffamily\bfseries\color{ink}\LARGE #1\par}\vspace{3pt}}
+\newcommand{\sub}[1]{\par\vspace{3pt}{\sffamily\bfseries\color{teal}\large #1\par}\nobreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\color{teal}#1}}
+\newcommand{\callout}[1]{\par\begingroup\setlength{\fboxsep}{9pt}\noindent\colorbox{light}{\begin{minipage}{\dimexpr\linewidth-18pt\relax}\color{ink}#1\end{minipage}}\par\endgroup}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\la}{\lambda_{\rm L}}
+\newcommand{\Si}{\mathfrak S}
+\newcommand{\bx}{\mathcal B}
+\newcommand{\dd}{\mathbf d}
+\newcommand{\ttt}{\mathbf t}
+\newcommand{\e}{\mathrm e}
+\newcommand{\vphi}{\varphi}
+\newcommand{\pc}{\mathcal P}
+\newcommand{\T}{T^\times(N)}
+\newcommand{\full}{\mathcal V_{N,h}}
+\newcommand{\bnd}{NL^{2-A}}
+\newcommand{\SV}{\mathcal D}
+\begin{document}
+\color{ink}
+\markright{The theorem}
+\heading{A parity obstruction for the fixed sector}
+\lead{Partial resolution of Item 173 \quad / \quad T-nogo, \S6.2(6)}
+
+For almost every even target, the Type-II sum is small. A bound that must also hold for the tests on page 2 has size at least a constant times $N$ at any fixed positive tolerance. Its leading term comes from prime pairs. The proof uses the parity of the number of prime factors of the first label, counted with multiplicity.
+
+\sub{The fixed functional}
+Use the notation of the problem. For even $N$, write $\ell=\log N$, $U=\lfloor N^{1/5}\rfloor$, $\Omega=\{1\le k<N/2:(k,N)=1\}$, $G(k)=\Lambda(N-k)$ and $B=\operatorname{supp}_{\Omega}G$. With $*$ denoting Dirichlet convolution, the first leg is
+\[
+ F(k)=(\mu_{>U}*\ind*\Lambda_{>U})(k),\qquad x_k=F(k)G(k).
+\]
+Here $\ind(n)=1$. Indeed $(\mu_{>U}*\ind)(m)=a_m$ vanishes for $m\le U$. For $u:B^h\to\R$ put
+\[
+ \LL_h(u)=\sum_{z\in B^h}u(z)\prod_{i=1}^h x_{z_i},\qquad \LL_h(1)=(\T)^h .
+\]
+This pairs a test function with the fixed sector at $h e_B$ and divides the result by $\vphi(N)^h$. Every nonzero factor must have degree $e_B$ and diagonal label. The test is external to the sector. All array entries, scores, placements and prices stay fixed.
+
+Use precisely the price supplied in \S3.3 over the trivial absolute value. For $\ell\ge10^{40}$ it gives $P_p(a)=0$ and $P_p(b)=\log(\|F_B\|_2/\|F\|_2)\le-\log 2$. The only source total at $mh$ copies is $mh\,e_\Omega$, so the counting charge is zero. No additional price is assumed.
+
+\sub{Theorem (T-nogo)}
+Fix $0<\eta<1$, integers $s\ge2$, $C\ge1$, and reals $A>2$, $H>0$. Take $X<N\le 2X$, $L=\log X$. For the class $\full$ on page 2, set
+\[
+ \RR_{N,h}(\kappa)=
+ \sup_{v\in\full}\big|\LL_h(1+\kappa v)\big|^{1/h},
+ \qquad
+ \Si(N)=2\prod_{p>2}\left(1-\frac{1}{(p-1)^2}\right)
+ \prod_{\substack{p\mid N\\p>2}}\frac{p-1}{p-2}.
+\]
+The products run over primes. For every allowed choice of auxiliary tests, outside at most $O(XL^{-H})$ even targets, \emph{simultaneously for every} $h\ge1$ and $0<\kappa\le1$,
+\callout{\[
+ |\T|\ll NL^{-H},\qquad
+ \RR_{N,h}(\kappa)=\kappa^{1/h}\frac{\Si(N)}{2}\,N+O(\bnd).
+\]}
+Constants and the starting point depend only on the five fixed parameters. For fixed $\kappa$ in this range, optimizing $h$ leaves a lower bound $\gg_\kappa N$. This rules out every bridge required to be valid throughout this class, including nonlinear uses of the fixed data. The estimate for $\T$ leaves the exceptional targets open.
+
+Take $X\ge\max\{\exp(10^{40}),X_0(\eta,s,C,A,H)\}$. The analytic threshold is ineffective because of the Siegel--Walfisz input. The exceptional set can depend on the lists on page 2.
+
+\newpage
+\markright{Admissible tests}
+\heading{The arithmetic information allowed}
+Fix $0<\kappa\le1$ independently of $N,h$. Allow any procedure that uses the full fixed instance and auxiliary arithmetic information to select $h$ and a bound $B_{N,h}$. The subclass consists of procedures whose final comparison guarantees
+\[
+ |\LL_h(1+\kappa v)|^{1/h}\le B_{N,h}\quad\text{for every }v\in\full .
+\]
+For example, this holds if the proof uses the final multiplier only through the constraints below. They include $v=0$, the desired sector sum. A comparison that uses the exact identity of the multiplier at individual labels can fall outside this subclass.
+
+\sub{Exact information}
+Write $M=\lceil L^C\rceil$, $p_k=N-k$ and partition $(N/2,N]$ into $M$ intervals $I_j$ by cutting $y(p)=\log(2p/N)/\log 2$ into equal parts. Use right-closed bins. Require $v:B^h\to\R$, $|v|\le1$ and $v(z)=0$ if any $p_{z_i}$ is a proper prime power. Thus $1+\kappa v$ is nonnegative. For every coordinate with the others fixed, require
+\[
+ \sum_{\substack{k\in B,\ p_k\in I_j\\ k\equiv a\pmod q}}
+ v(\ldots,k,\ldots)\,G(k)^b=0
+ \qquad(q\le M,\ a\bmod q,\ 1\le j\le M,\ 0\le b\le C).
+ \tag{1}
+\]
+All moduli and exponents here are integers. This fixes counts and prime weights exactly in each cell, even conditionally on all the other labels.
+
+\sub{Signed information on divisors and their cofactors}
+Put $D=\lfloor X\exp(-L^\eta)\rfloor$, $Y_d=\lfloor X/d\rfloor$. For each $d\le D$ choose up to $M$ functions $\psi:[1,2X]\cap\Z\to\mathbb C$, including $1$, with $|\psi|\le M$. The lists may depend on $X,d$ and must be fixed before selecting $N$ in the interval. They can include rounded logarithms or any other bounded tables of the reflected integer.
+
+For a box $\bx=\prod_{i=1}^m[1,Y_i]\cap\Z^m$, extend $f$ by zero, and define
+\[
+ \|f\|_{s,\bx}^{2^s}=|\bx|^{-s-1}\!
+ \sum_{t,h_1,\ldots,h_s\in\Z^m}
+ \prod_{\omega\in\{0,1\}^s}
+ \mathcal C^{|\omega|} f(t+\omega\cdot h),
+ \tag{2}
+\]
+where $\mathcal C$ conjugates. For every nonempty $J\subseteq[h]$, fix the remaining labels arbitrarily. For $\dd=(d_i)_{i\in J}$, put $\bx_{\dd}=\prod_{i\in J}[1,Y_{d_i}]\cap\Z^{J}$. Set $z_i=d_it_i$ on $J$, and use the following function, extended by zero unless all $z_i\in B$.
+\[
+ f_{\dd,\psi}(\ttt)=v(z)\prod_{i\in J}G(d_it_i)\psi_i(N-d_it_i).
+\]
+The last condition defining $\full$ is, on \emph{every} such slice,
+\[
+ \SV_J(v):=\sum_{\dd\in[1,D]^J}|\bx_{\dd}|
+ \left(\prod_{i\in J}\tau(d_i)^C\right)
+ \max_{\psi_i\ {\rm on\ list}\ d_i}\|f_{\dd,\psi}\|_{s,\bx_{\dd}}
+ \ \le\ (NL^{-A})^{|J|}. \tag{3}
+\]
+Here $\tau$ counts divisors. The norm controls joint polynomial phases of degree $<s$, with unrestricted real coefficients, as shown on page 4. The phases, slices and choices within the lists may depend on $N$. For each fixed $\delta>0$, eventually $D>N^{1-\delta}$.
+
+\newpage
+\markright{Averaged uniformity}
+\heading{Why the parity test passes the bounds}
+\lead{Proof of (T-nogo).} Write $\la(n)=(-1)^{\sum_p v_p(n)}$ for the Liouville function. In this proof a quantity is \emph{negligible} if it is $O_K(L^{-K})$ for any prescribed fixed $K$, chosen before the exceptional set. All uses below need only finitely many such exponents.
+
+\sub{An averaged estimate with an arbitrary second factor}
+Let $a=\mu$ or $\la$. The quantitative Gowers uniformity result [1, Proposition 4.1 and Remark 4.2] gives
+\[
+ \|a\|_{s+1,[Y]}\ll_{s,R}(\log Y)^{-R}\quad(R>0).
+ \tag{4}
+\]
+The normalization in (2) differs from the interval convention by bounded factors for fixed $s$. Fix $d\le D$, $Y=Y_d$, and any $g$ supported in $[1,2X]$ with $|g|\le W$. Put $f_N(t)=a(t)g(N-dt)$ on $[Y]$. We claim
+\[
+ \frac1X\sum_{X<N\le2X}\|f_N\|_{s,[Y]}^{2^s}
+ \ll_s W^{2^s}\|a\|_{s+1,[Y]}^{2^s}. \tag{5}
+\]
+To prove it, extend the sum over $N$ to all integers by nonnegativity. Write $\Delta_h$ for the cube product in (2), and $a_Y=a\ind_{[Y]}$. Change variables $n=N-dt$ at each cube base. Before normalization the enlarged sum is
+\[
+ \sum_{h\in\Z^s}\left(\sum_t\Delta_h a_Y(t)\right)
+                       \left(\sum_n\Delta_{-dh}g(n)\right).
+\]
+The second bracket is at most $2XW^{2^s}$ in modulus. There are at most $(2Y)^s$ relevant shifts. Squaring the first bracket in modulus and summing over $h$ gives exactly $Y^{s+2}\|a\|_{s+1,[Y]}^{2^{s+1}}$, by taking the difference of its two bases as a new shift. Cauchy--Schwarz proves (5), uniformly in $d$.
+
+\sub{Summing the estimates}
+Use $g(p)=\ind_{\PP}(p)\log p\,\psi(p)$ on $[1,2X]$ for all listed functions and also $g=\ind_{\PP}$ there. Here $\PP$ denotes the primes. Since $\log Y\gg L^\eta$, (4)--(5) give an arbitrarily large logarithmic saving in the mean of each norm. A maximum over the list costs at most $M+1$ by summation. Moreover
+\[
+ \sum_{d\le D}Y_d\tau(d)^C\ll X(1+L)^{2^C}.
+\]
+Indeed $\tau(d)^C\le\tau_{2^C}(d)$ by recording, at each prime exponent level, which of $C$ divisors reach it. Here $\tau_r$ counts ordered $r$-factor products. Summing $1/d$ over these products gives at most $(1+\log D)^r$. Markov's inequality now gives, off $O(XL^{-H})$ targets, for both choices of $a$,
+\[
+ \sum_{d\le D}Y_d\tau(d)^C
+ \max_g\|a(t)g(N-dt)\|_{s,[Y_d]}\ll_K NL^{-K}. \tag{6}
+\]
+More explicitly, the mean of the left side is $\ll X L^{2^C+2C+1-\eta R}$ by (4), (5) and the power mean inequality. It suffices to take $\eta R>K+H+2^C+2C+2$. No maximum over $N$ was taken before averaging.
+
+\newpage
+\markright{Prime support}
+\heading{Exact matching on the prime support}
+\sub{Cutoffs and the actual sum}
+We record two facts about (2). Embedding a box of side lengths $Y_i$ in the product of cyclic groups of orders $(s+2)Y_i$ makes every supported cube lift uniquely to an integer cube. Indeed each edge difference has modulus $<Y_i$ in the lifted coordinate and no sum of $s$ such differences can wrap back into the interval. The finite group Gowers norm is a norm for $s\ge2$ by repeated Cauchy--Schwarz. It bounds the absolute mean. Rescaling gives, with $m$ the dimension,
+\[
+ \left|\sum_{\bx} f(t)\e(P(t))\right|\le c_s^m|\bx|\|f\|_{s,\bx},
+ \qquad c_s=(s+2)^{1-(s+1)/2^s},\quad \e(x)=e^{2\pi i x}. \tag{7}
+\]
+Here any real polynomial $P$ of degree $<s$ cancels in every cube. On $[Y]$, multiplication by a function of supremum plus total variation $V$ costs $O(V\log(2Y))$ in the norm. Indeed its normalized Fourier coefficients modulo $Y$ are $O(V/(1+\min(j,Y-j)))$ for $0\le j<Y$ by summation by parts. Each linear phase preserves the norm.
+
+If $p_k$ is prime, then $p_k>N/2>k$ and $(k,N)=(k,p_k)=1$. Grouping the convolution for $F$ by the product $d$ of the last two variables gives the prime part of $\T$ as
+\[
+ \sum_{d\le X/U}
+ \left(\sum_{\substack{n\mid d\\n>U}}\Lambda(n)\right)
+ \sum_{U<t<N/(2d)}\mu(t)\,\ind_{\PP}(N-dt)\log(N-dt).
+\]
+The parentheses are bounded by $\log d$, and $X/U\le D$ eventually. Apply (6) with $a=\mu$ and (7) with the interval cutoff. In detail, the inner sum has modulus $\ll L Y_d\|\mu(t)g(N-dt)\|_{s,[Y_d]}$ with $g(p)=\ind_{\PP}(p)\log p$ on $[1,2X]$. The two moving endpoints thus cost only a factor $O(L)$. The omitted $p_k$ are proper prime powers, contributing $O(N^{1/2+o(1)})$ since $|F(k)|\le\tau(k)\log k$ and there are $O(\sqrt N)$ such powers. This proves the asserted bound for $\T$ by taking $K>H+3$.
+
+\sub{Making the parity test satisfy (1)}
+Start with $\rho(k)=-\la(k)$ on the prime support and zero elsewhere in $B$. Complete multiplicativity and (6) with the cutoff $dt<N/2$ give $\SV_{\{1\}}(\rho)/N\ll_K L^{1-K}$. On primes $N/2<p<N$ use the inner product with mass $\ell/N$ per prime. In bin $j$ put $r_j(p)=M y(p)-j+1$. Project $\rho(N-p)$ onto the span of
+\[
+ \ind_{I_j}(p)\,\chi(p)\,r_j(p)^b,\qquad
+ 1\le j\le M,\quad 0\le b\le C,\quad
+ \chi\text{ primitive of conductor }\le M
+ \tag{8}
+\]
+including conductor $1$. This span contains the moment tests (1) restricted to the primes. In fact all primes here exceed $M$, characters modulo $q$ are induced by primitive ones, and $\log p$ is affine in $r_j$ on each bin.
+
+\newpage
+\markright{Exact matching}
+\heading{The size of the matching correction}
+All inner products of $\rho(N-p)$ with (8) are negligible. In (6) use $d=1$ and $g=\ind_{\PP}$. The character evaluated at $N-t$ has a Fourier expansion with coefficient sum in absolute value at most $M$. The remaining cutoff and power have bounded variation. Thus (7) and the cutoff estimate give an inner product $\ll_K M L^{2-K}$, including the factor $\ell$ in the normalization.
+
+The Gram matrix of (8) has least eigenvalue $\gg_C 1/M$. To see this, apply Siegel--Walfisz [2] by partial summation to each entry. Different bins are disjoint. In a common bin the product $\chi\overline{\chi'}$ is principal on the units of the least common multiple of the conductors exactly when $\chi=\chi'$, by uniqueness of the primitive inducing character. The modulus is at most $M^2$. Each entry therefore equals
+\[
+ \ind_{\chi=\chi'}\,\frac{\ell}{N}
+ \int_{I_j}\frac{r_j(t)^{b+b'}}{\log t}\,dt
+   +O_{C,R}(L^{-R})\quad\text{for every fixed }R.
+\]
+After the substitution $r=r_j(t)$ the density is bounded above and below by positive constants times $1/M$ on $[0,1]$. The Gram matrix of $1,r,\ldots,r^C$ there is positive definite. There are $O_C(M^3)$ basis elements, so the entry errors give operator norm $o(1/M)$.
+
+Consequently the orthogonal projection $w$ has negligible supremum norm. Indeed its coefficient vector is the inverse Gram matrix times the inner products, and the functions in (8) are bounded by $1$. In particular $\|w\|_\infty$ is at most $O_C(M^4)$ times the largest inner product in modulus, by Cauchy--Schwarz in the coefficient space. The span is closed under conjugation, so $w$ is real. Set
+\[
+ r(k)=
+ \begin{cases}
+ (\rho(k)-w(N-k))/(1+\|w\|_\infty), & p_k\text{ prime},\\
+ 0, & \text{otherwise}.
+ \end{cases}
+\]
+This gives $|r|\le1$ and (1) exactly. Since (2) is bounded by a constant to the power $m$ times the supremum norm, the divisor sum bound on page 3 implies
+\[
+ \|r-\rho\|_\infty\ll_K L^{-K},\qquad
+ \SV_{\{1\}}(r)\ll_K NL^{-K} \tag{9}
+\]
+for any prescribed saving, increasing the input exponent of (6) first.
+
+\sub{Every copy number on the same targets}
+Take $v(z)=\prod_{i=1}^h r(z_i)$. In (3), the norm of a product of functions of separate coordinates factors exactly by (2). The fixed coordinates have absolute product at most $1$, the maxima over the lists separate, and the divisor sums multiply. Thus
+\[
+ \SV_J(v)\le\SV_{\{1\}}(r)^{|J|}\le (NL^{-A})^{|J|}.
+\]
+Both $v$ and $-v$ belong to $\full$ for every $h$. No union over copy numbers is needed. When $\kappa<1$, the two multipliers $1\pm\kappa v$ are strictly positive. By (1) they preserve every one-coordinate conditional mass against $G$, including the total mass.
+
+\newpage
+\markright{Tensor powers}
+\heading{The sharp bound at every copy number}
+Set $\pc(k)=\ind_{\PP}(k)\log k$ and $Q_N=\sum_{k\in B}\pc(k)G(k)$. The convolution on page 1 gives the exact identity
+\[
+ \begin{split}
+ F&=\pc+Z+J_0,\qquad Z=\Lambda_{>U}-\pc,\\
+ J_0(k)&=\sum_{\substack{d\mid k\\d\le U^2}}b_d(k/d),\qquad
+ b_d(t)=-\ind_{d\le U}\mu(d)\log t+
+ \sum_{\substack{an=d\\a,n\le U}}\mu(a)\Lambda(n).
+ \end{split}\tag{10}
+\]
+Indeed $\mu*\ind$ is the convolution unit and $\ind*\Lambda=\log$. Also
+$\sum_B G|Z|\ll\sqrt N\,\ell^2$ by counting small primes and proper powers. Each $b_d$ has supremum plus variation $O(L)$ on $[Y_d]$, since $\sum_{n\mid d}\Lambda(n)=\log d$.
+
+\sub{Upper bound for arbitrary joint tests}
+In $\LL_h(v)$ expand each $F$ as $(\pc+Z)+J_0$. For the term with $J_0$ on a nonempty set $J$, fix all other labels. Since $U^2\le D$, use (10) and expand each $b_{d_i}$ in linear phases, at cost $O(L^2)$ in absolute coefficient sum. Apply (7) on the joint box with $\psi_i=1$. By (3) the sum over those coordinates has modulus at most
+\[
+ (c'_s L^2)^{|J|}\SV_J(v)\le(c'_s NL^{2-A})^{|J|}.
+\]
+Sum the remaining coordinates absolutely. For $J=\varnothing$ use $|v|\le1$. The binomial theorem yields $|\LL_h(v)|\le(Q_N+E)^h$ with $E=c''_s NL^{2-A}$ for large $X$.
+
+\sub{A matching lower bound}
+By (9)--(10) the contribution of $J_0$ to $\LL_1(r)$ is negligible on scale $N$. At prime $k$ with $p_k$ prime we have $\rho(k)=1$. The missing proper powers $p_k$ cost $O(\sqrt N\,\ell^2)$ and $Q_N\le N\ell^2$. Hence $|\LL_1(r)-Q_N|\ll_K NL^{-K}$ for any prescribed $K$. The identity
+\[
+ \LL_h(1\pm\kappa r^{\otimes h})=(\T)^h\pm\kappa\LL_1(r)^h
+\]
+uses the same array for both signs. Choosing the sign that adds the two absolute values and applying the upper bound gives
+\[
+ |\T|^h+\kappa (Q_N-E)_+^h
+ \ \le\ \RR_{N,h}(\kappa)^h
+ \ \le\ |\T|^h+\kappa (Q_N+E)^h . \tag{11}
+\]
+Taking roots costs at most $|\T|$ additively. In the estimate on page 4 use a saving larger than $\max(H,A)$, retaining at most $O(XL^{-H})$ exceptional targets. This proves
+\[
+ \RR_{N,h}(\kappa)=\kappa^{1/h}Q_N+O(NL^{2-A})\quad\text{uniformly in }h,\kappa .
+\]
+\sub{Why prime pairs appear}
+For prime $k>U$ the coefficient $F(k)$ vanishes because $J_0(k)=-\log k$. The test $r$ is close to $1$ on the prime pairs. Since the entire tested sum of $J_0$ is small, the composite labels must compensate for that negative contribution to $J_0$. It is these composites that give the large value of $\LL_1(r)$ in the actual sector.
+
+\newpage
+\markright{Singular series}
+\heading{Evaluating the prime-pair term}
+For completeness, the needed almost-all Goldbach estimate follows by the classical circle method [2,3]. Apart from proper powers in either variable and the midpoint, symmetry gives
+\[
+ 2Q_N=\sum_{a+b=N}\Lambda(a)\Lambda(b)+O(\sqrt N\,\ell^2).
+\]
+Here $a,b$ are positive. Two distinct primes in such a pair are automatically units modulo $N$. Fix any desired accuracy $R>0$. Put $S(\alpha)=\sum_{1\le n\le2X}\Lambda(n)\e(\alpha n)$. The displayed convolution is Fourier coefficient $N$ of $S^2$.
+
+\sub{Minor and major arcs}
+Take $P=L^b$ with $b$ sufficiently large in terms of $R,H$. Use the disjoint arcs $|\alpha-a/q|\le P/X$ on the circle for reduced fractions with $q\le P$. By the minor arc estimate [3, Proposition 18], on the complement $\mathfrak m$ one has $\sup|S|\ll XL^{-J}$ for any prescribed $J$ by choosing $b$ large enough. Parseval gives
+\[
+ \sum_N\left|\int_{\mathfrak m}S(\alpha)^2\e(-N\alpha)\,d\alpha\right|^2
+ \le (\sup_{\mathfrak m}|S|)^2\int_0^1|S|^2\ll X^3L^{2-2J}.
+\]
+This costs $O(XL^{-H})$ exceptions at error $XL^{-R}$ for $2J>2R+H+2$.
+
+On each arc Siegel--Walfisz and partial summation give, for any fixed $K$,
+\[
+ S(a/q+\beta)=\frac{\mu(q)}{\vphi(q)}V(\beta)+O_{K,b}(XL^{-K}),
+ \qquad V(\beta)=\int_0^{2X}\e(\beta t)\,dt .
+\]
+Indeed the sum over reduced classes gives the Ramanujan sum $\mu(q)$, prime powers sharing a factor with $q$ cost $O(L\log(2q))$, and losses $q(1+X|\beta|)$ are absorbed by starting with a stronger saving. The part $t\le\sqrt X$ is harmless. Total arc length is $O(P^3/X)$, so the integrated error is $O(XL^{-R})$ for large $K$. The main term is
+\[
+ \sum_{q\le P}\frac{\mu(q)^2 c_q(N)}{\vphi(q)^2}
+ \int_{-P/X}^{P/X} V(\beta)^2\e(-N\beta)\,d\beta ,
+ \qquad c_q(N)=\sum_{a\bmod q}^{*}\e(aN/q).
+\]
+The full integral is $N$ by convolution. Its tail is $O(X/P)$ since $V(\beta)\ll|\beta|^{-1}$, and the absolute coefficient sum to $P$ is $\ll\sum_{q\le P}1/\vphi(q)\ll\log(2P)$.
+
+\sub{Completion of the singular series}
+The mean over the interval of $|c_q(N)|$ is $\ll\tau(q)$ by $|c_q(N)|\le\sum_{d\mid(q,N)}d$ and counting multiples up to $2X$. Thus the mean absolute series tail is $\ll\sum_{q>P}\tau(q)/\vphi(q)^2\ll P^{-1/2}$ by the elementary divisor bound. Increasing $b$ gives the required saving by Markov's inequality. For prime $p$, $c_p(N)$ equals $p-1$ if $p\mid N$ and $-1$ otherwise. The Euler factors $1+c_p(N)/(p-1)^2$ give $\Si(N)$ for even $N$. Its first infinite product is positive since $\sum_{p>2}(p-1)^{-2}$ converges. Taking $R>A$ proves the formula on page 1. \hfill$\square$
+
+\newpage
+\markright{Verdicts and open questions}
+\heading{Consequences and limits}
+\sub{A consequence for the original, unweighted test}
+Let $P_0$ be any sum of the moment functions in (1) with $0\le b\le C-1$ on the prime support, extended arbitrarily to reflected proper powers. Permit arbitrary coefficients in $P_0$. Also permit
+\[
+ H_0(k)=P_0(k)+\sum_{\substack{d\le D\\d\mid k}}
+ \sum_{\nu}a_{d,\nu}\psi_{d,\nu}(N-k)\e(P_{d,\nu}(k/d)),
+ \qquad \sum_\nu |a_{d,\nu}|\le L^K\tau(d)^C ,
+\]
+with finite sums, listed functions, arbitrary real polynomials of degree $<s$ and fixed $K>2$. All choices after fixing the lists may depend on the full instance. For any fixed $R>0$, outside $O(XL^{-H})$ targets,
+\[
+ \inf_{H_0}\sum_{k\in B}G(k)|F(k)-H_0(k)|=Q_N+O_{R,K}(NL^{-R}). \tag{12}
+\]
+Indeed $r$ annihilates $G P_0$ by (1), since multiplying by $G$ increases $b$ by one. For the rest use (7) and (9) with saving $>K+R$. Pairing the error with $r$ proves the lower bound. The Fourier expansion of $J_0$ in (10) costs $O(L^2)$ per divisor, so taking $H_0=J_0$ proves the upper bound. This statement concerns only the given $F,G$.
+
+\sub{Verdicts within the stated interface}
+\small
+\begin{tabularx}{\linewidth}{@{}p{.235\linewidth}p{.158\linewidth}X@{}}
+\toprule
+\textbf{Route} & \textbf{Verdict} & \textbf{Consequence of (T-nogo)}\\
+\midrule
+Construction & Refuted & By (11), taking an infimum over $h$ leaves at least $\kappa(Q_N-E)_+$ for any fixed $\kappa>0$.\\[3pt]
+Conditional reduction & Refuted & An eventual hypothesis meeting N1--N5 cannot yield a comparison of this class. On the same targets where it holds, (11) still forces a linear bound.\\[3pt]
+No-go & Delivered & The leading cost is $\kappa^{1/h}\Si(N)N/2$ for the specified subclass of \S6.2(6), with all fixed data available.\\
+\bottomrule
+\end{tabularx}
+\normalsize
+\sub{What remains open}
+For $h=1$, (10) gives $\LL_1(v)=\sum_{k\in B}v(k)\pc(k)G(k)+O(NL^{2-A})$ for admissible $v$. A successful one-copy refinement must control this prime-pair test or avoid the uniformity requirement. For example, imposing $v(k)=0$ at prime $k$ removes this source of variation while leaving the original sum to be estimated. The unrestricted bridge, a conditional reduction outside this class, and a general no-go remain open. Controlling the exceptional targets is necessary for a uniform estimate. The given bound on $R_N$ transfers the almost-all estimate to $T(N)$.
+
+\sub{Analytic inputs}
+\begingroup\small
+[1] L. Matthiesen, J. Ter\"av\"ainen and M. Wang, \href{https://arxiv.org/pdf/2405.12190}{\emph{Quantitative asymptotics for polynomial patterns in the primes}}, Proposition 4.1 and Remark 4.2.\\
+{}[2] T. Tao, \href{https://terrytao.wordpress.com/2014/12/09/254a-notes-2-complex-analytic-multiplicative-number-theory/}{\emph{254A, Notes 2}}, Exercise 64 (Siegel--Walfisz).\\
+{}[3] T. Tao, \href{https://terrytao.wordpress.com/2015/03/30/254a-notes-8-the-hardy-littlewood-circle-method-and-vinogradovs-theorem/}{\emph{254A, Notes 8}}, Proposition 18 and Exercise 34.
+\par\endgroup
+\end{document}

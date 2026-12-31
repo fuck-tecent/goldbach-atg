@@ -1,0 +1,336 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,booktabs,array,microtype}
+\usepackage[left=23mm,right=23mm,top=23mm,bottom=23mm]{geometry}
+\definecolor{ink}{HTML}{182D41}
+\definecolor{sea}{HTML}{07695F}
+\definecolor{muted}{HTML}{475E72}
+\usepackage[colorlinks=true,urlcolor=sea,linkcolor=sea]{hyperref}
+\hypersetup{pdftitle={A sharp obstruction for prime-logarithm identities},pdfauthor={Item 173, third round}}
+\pagestyle{plain}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt plus 0.5pt minus 0.5pt}
+\setlength{\emergencystretch}{1.8em}
+\linespread{1.082}
+\newcommand{\sect}[1]{\par\noindent{\sffamily\bfseries\fontsize{18}{21}\selectfont\color{ink}#1\par}\vspace{2pt}}
+\newcommand{\subh}[1]{\par\addvspace{7pt}\noindent{\sffamily\bfseries\large\color{sea}#1\par}\nobreak}
+\newcommand{\lead}[1]{\textcolor{sea}{\textsf{\textbf{#1}}}}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\CC}{\mathcal C}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\RR}{\mathcal R}
+\newcommand{\one}{\mathbf{1}}
+\newcommand{\C}{\mathbb C}
+\newcommand{\pr}{\mathbb P}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\pbreak}{\par\newpage}
+\begin{document}
+\color{ink}
+\setlength{\abovedisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{6pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{3pt}
+\setlength{\belowdisplayshortskip}{4pt}
+
+{\sffamily\bfseries\fontsize{24}{27}\selectfont A sharp obstruction for\\prime-logarithm identities\par}
+\vspace{3pt}
+{\sffamily\large\color{sea}Partial T-nogo for the fixed normalized sector\par}
+\vspace{5pt}
+\textbf{Result.} For almost every even target, a proof that extracts polynomial factors in the prime logarithms and estimates the remaining terms by Hilbert space bounds faces a sharp dimension threshold. Its leading term is
+\[
+ D_N=\pi\bigl(N/(2U)\bigr)\sim \frac{5}{8}\frac{N^{4/5}}{\log N}.
+\]
+Below any fixed fraction of this threshold the $h$th root of the remainder charge is at least $cN$, uniformly in the number of copies $h$. At the threshold there is an exact algebraic decomposition. Estimating its signed value remains open.
+
+\textbf{Scope.} The obstruction concerns identities for the actual all-ones input. A proof can see all of $N,F,G$, every sign, every logarithm and the complete array. It may treat every word touched by the perturbations of \S4.7 separately. The restriction is on the form of the certificate that it produces. Page 2 specifies the certificates and the last page gives the verdicts.
+
+\textbf{Why this scale appears.} The largest possible first prime is about $N/(2U)$. Almost every prime up to that cutoff contributes many distinct terms with a squarefree cofactor just above $U$. Their reflected primes separate the contributions into independent rows. An argument with polynomial ideals keeps enough of those rows after arbitrary powers and factor extractions.
+
+\subh{The fixed sector and its logarithms}
+Use the notation of the supplied Item 173, third round. In particular $N$ is even, $U=\lfloor N^{1/5}\rfloor$, $a_m=\sum_{d\mid m,\,d>U}\mu(d)$, and $B$ consists of $1\le k<N/2$ with $(k,N)=1$ and $N-k$ a prime power. Keep the given price over the trivial absolute value and the exact statement of \S3.3,
+\[
+ P_p(b)=\log(\|F_B\|_2/\|F\|_2)\le -\log 2,\qquad
+ \varphi(N)^{-1}\sum_{k,j} b((k,j),e_B)=T^\times(N).
+\]
+To record how a proof uses the logarithms, attach one formal variable $z_p$ to each prime $p<N$. Put $\Lambda_z(p^i)=z_p\log p$ for $i\ge1$, and zero elsewhere. Write $x=(z_p)_{p\le N/2}$ and $y=(z_p)_{N/2<p<N}$. The polynomial to be decomposed is
+\[
+ \PP_N(x,y)=\sum_{k\in B}\Lambda_z(N-k)
+              \sum_{\substack{mn=k\\m,n>U}} a_m\Lambda_z(n).
+ \tag{1}
+\]
+Thus $\PP_N(\one,\one)^h$ is the sum of the sector at $h e_B$ divided by $\varphi(N)^h$. Repeated occurrences of a prime use the same variable, also across copies. The variables record formal identities in a proof. No price or pressure is evaluated at other variable values, and no independence of prime logarithms is assumed.
+
+\pbreak
+\sect{The certificate and the threshold}
+For $\CC\subseteq B$ with $N-k$ prime on $\CC$, and a set $E$ of labels, let $\Pi$ keep the component of bidegree $(h,h)$ in $(x,y)$ after setting $y_r=0$ unless $N-r\in\CC\setminus E$. In particular, $\Pi$ kills every word having a label outside $\CC\setminus E$. A reflected proper power contributes no large prime variable.
+
+Consider an identity over $\C$
+\[
+ \PP_N^h=H+A+\sum_{j=1}^{g} f_j B_j+J,
+ \qquad \Pi H=0,\quad \rank(\Pi A)\le R. \tag{2}
+\]
+Rank means matrix rank in the ordinary monomials $x^\alpha,y^\beta$. Thus $R$ counts separated products after collection. Each $f_j$ is homogeneous of positive degree in $x$ alone or in $y$ alone. The cofactors $B_j$ are arbitrary polynomials in both sets of variables. All polynomials and the nonnegative integers $g,R$ may depend on the entire input and on $h$. An inhomogeneous factor also works via its leading part when lower parts cannot reach the projected bidegree.
+
+The proof may use arbitrary signed estimates for the entire extracted part $H+A+\sum f_jB_j$, including cross-cancellation. It must pay separately for $J$, with cost at least
+\[
+ \Gamma(J)=\inf_{J=\sum_i u_i(x)v_i(y)}
+ \ \sup_{|x_p|\le1}\Big(\sum_i|u_i(x)|^2\Big)^{1/2}
+ \ \sup_{|y_r|\le1}\Big(\sum_i|v_i(y)|^2\Big)^{1/2}. \tag{3}
+\]
+The infimum runs over finite polynomial factorizations. Cauchy--Schwarz gives $|J(\one,\one)|\le\Gamma(J)$. Charging the sum of absolute coefficients is included by splitting each coefficient between the two factors using its square root in modulus. For example, if $M$ bounds the extracted part at $(\one,\one)$ in modulus, the certificate can return $(M+\Gamma(J))^{1/h}$. More generally we require only that the returned bound be at least $\Gamma(J)^{1/h}$. The case $J=0$ requires no norm estimate.
+
+Put $b_h(t)=\binom{t+h-1}{h}$ for $t\ge1$, $b_h(0)=0$, and $s_h(R)=\min\{t\in\mathbb Z_{\ge0}: b_h(t)\ge R\}$. The multinomial expansion of the $h$th power of a sum of $t$ separated products has at most $b_h(t)$ separated terms. Thus $s_h(R)$ measures the rank budget in units comparable across powers.
+\subh{(T) Theorem. A sharp obstruction to polynomial extraction}
+Fix $0<\delta<1/2$ and put $L=\log X$. For $X\ge\max\{\exp(10^{40}),X_0(\delta)\}$, outside $O_\delta(X^{4/5}L^4)$ even $N\in(X,2X]$, there exists $\CC\subseteq B\setminus\mathcal S_N$ of size $\asymp_\delta X/L^2$ consisting of composite labels with prime reflections. For some $c_\delta>0$, simultaneously for every $|E|\le c_\delta X/L^2$, every integer $h\ge1$ and every identity (2),
+\[
+ \boxed{\quad g+s_h(R)\le(1-\delta)D_N
+       \quad\Longrightarrow\quad \Gamma(J)^{1/h}\ge c_\delta N .\quad} \tag{4}
+\]
+For every sufficiently large target and every $0\le g\le D_N$, an exact identity with $J=0$ exists with $R\le b_h(D_N-g)$. Sharpness concerns algebraic extraction only.
+
+For $h=1$ the budget in (4) is just $g+R$. In particular even with $H=0$ and no extracted factors, approximating the coefficient matrix to error $o(N)$ in (3) requires almost its full possible row rank on a density-one set.
+
+\pbreak
+\sect{Finding many usable prime factors}
+\lead{Proof of (T).} Write $Z=X^{1/5}$, $Y=X^{4/5}$, $e(u)=\exp(2\pi i u)$, and let $\pr$ be the set of primes. We need many distinct primes $q\asymp_\delta Y$, each with many squarefree $m$ just above $U$ for which $N-qm$ is prime. We first prove a mean square estimate that keeps $q$ separate.
+
+Fix an interval $I=(aZ,bZ]$ with $1\le a<b\le2$. For any set of primes $\QQ\subseteq [\kappa Y,2Y]$, with $\kappa>0$ fixed, define
+\[
+ f_q(k)=\sum_{\substack{m\in I\\qm=k}}\mu^2(m),\qquad
+ l_q(k)=q^{-1}\one_{k\in qI}\mu^2(k),\qquad
+ \widehat f(\alpha)=\sum_k f(k)e(\alpha k).
+\]
+We claim the following bound, uniform in $\alpha$ and $I$,
+\[
+ \sum_{q\in\QQ}|\widehat f_q(\alpha)-\widehat l_q(\alpha)|^2
+       \ll_\kappa YZ L^2 . \tag{5}
+\]
+The point of the comparison is that $l_q$ dispenses with $q\mid k$ while retaining the squarefree condition on $k$. Its convolution with the primes can be bounded from below using only progressions to fixed moduli and an upper sieve.
+
+Expand $\mu^2(n)=\sum_{d^2\mid n}\mu(d)$. The part $d>\sqrt{2Z}$ of $\widehat l_q$ has modulus at most $2Z\sum_{d>\sqrt{2Z}}d^{-2}\ll\sqrt Z$ for each $q$. For $d\le\sqrt{2Z}$ put $I'=I/d^2$, $\theta=\alpha d^2$ and $M=1+2Z/d^2$. The difference at this $d$, apart from $\mu(d)$, is
+\[
+ T_q=\sum_{j\in I'}e(q\theta j)-q^{-1}\sum_{j\in qI'}e(\theta j).
+\]
+We show $\sum_q|T_q|^2\ll_\kappa YM$. Choose a reduced $a'/b'$ with $1\le b'\le\lceil 8Y\rceil$ and $|\theta-a'/b'|\le 1/(8Yb')$ by Dirichlet approximation.
+
+\textbf{If $b'=1$}, replace $\theta$ by $\theta-a'$. Both sums equal $\int_{I'}e(q\theta t)\,\dd t+O(1)$, using a change of variable in the second integral. Indeed for $|\xi|\le 1/2$ an interval sum of $e(\xi j)$ differs from its integral by $O(1)$, by the geometric sum formula and $(e(\xi)-1)^{-1}-(2\pi i\xi)^{-1}=O(1)$ with the zero frequency handled directly.
+
+\textbf{If $b'>1$}, the second term is $O(b'/q)=O_\kappa(1)$. The only possible $q$ with $b'\mid q$ is $q=b'$, costing $O(M^2)\ll YM$ in the square sum. Otherwise let $j$ denote the distance from $a'q$ to $b'\mathbb Z$. Then $\|q\theta\|_{\mathbb R/\mathbb Z}\ge(j-1/4)/b'$. Each $j$ occurs $O(Y/b'+1)$ times by counting all integers. The geometric sum estimate bounds the sum of squares of the first terms by
+\[
+ \displaystyle O(Y/b'+1)\sum_{1\le j\le b'/2}\min(M,b'/j)^2\ll YM .
+\]
+For the last step, if $b'\le M$ the sum over $j$ is $O(b'^2)$. Otherwise split at $b'/M$ to obtain $O(b'M)$. In either case the claimed bound follows from $b'\ll Y$. Minkowski's inequality now gives
+\[
+ \left(\sum_{q\in\QQ}|\widehat f_q-\widehat l_q|^2\right)^{1/2}
+ \ll_\kappa\sqrt{YZ}+\sqrt Y\sum_{d\le\sqrt{2Z}}\sqrt{1+2Z/d^2}
+ \ll_\kappa \sqrt{YZ} L,
+\]
+which proves (5).
+
+\pbreak
+\sect{From the mean square to a set of labels}
+Let $P(r)=\one_{r\in\pr,\ r\le2X}\log r$ on positive integers and zero otherwise. From (5), Parseval and $\sum_r P(r)^2\ll XL$ we have, with additive convolution,
+\[
+ \sum_{q\in\QQ}\sum_{N\in\mathbb Z}
+   |((f_q-l_q)*P)(N)|^2\ll_\kappa X Y Z L^3 . \tag{6}
+\]
+
+\subh{A uniform lower bound for the comparison sum}
+For $N\in(X,2X]$, $q\in[\kappa Y,2Y]$ and $qI\subseteq(0,N/2)$ with $b-a$ fixed and positive, we have
+\[
+ (l_q*P)(N)=\frac1q\sum_{k\in qI}\mu^2(k)P(N-k)\gg_{\kappa,b-a} Z . \tag{7}
+\]
+Here are details to ensure uniformity. First exclude $p^2\mid k$ for primes $p\le W$, with $W$ a large fixed constant. In the interval $N-qI$ the prime number theorem in reduced classes modulo $\prod_{p\le W}p^2$ [1] gives the surviving weight, before division by $q$, as
+\[
+ |qI|\prod_{\substack{p\le W\\p\nmid N}}
+       \left(1-\frac1{p(p-1)}\right)+o_W(X).
+\]
+Here $|qI|$ is real length. For $p\mid N$ no reduced residue is excluded. The product is bounded below by a positive absolute constant. For $W<p\le X^{1/4}$ with $p\nmid N$, Brun--Titchmarsh [2] gives
+\[
+ \pi(2X;p^2,N)\le\frac{4X}{p(p-1)\log(2X/p^2)}.
+\]
+Weighting by $\log(2X)$ and summing costs $\ll X\sum_{p>W}1/(p(p-1))$. Primes $p\mid N$ in this range cannot divide the reflected prime. For $X^{1/4}<p\ll\sqrt X$, counting multiples of $p^2$ costs $O(X^{3/4}L)$. Taking $W$ large in terms of $\kappa,b-a$ proves (7).
+
+\subh{Keeping almost all first primes}
+Take $\kappa=\delta/100$ and $T_0=N/(2U)$. Use primes in
+\[
+ \kappa Y\le q\le (1-\kappa)T_0.
+\]
+Since $T_0\ge Y/2$, the prime number theorem gives at least $(1-\delta/8)D_N$ such primes for large $X$. Choose $I\subset(U,(1+\kappa/2)U]$ from a fixed finite grid of intervals of length $\kappa Z/16$ in $[Z,2Z]$. Such a cell exists since $U\ge Z-1$ and $U\le 2^{1/5}Z$. Then $qI\subset(0,N/2)$.
+
+Use (6) for all grid cells and all primes in $[\kappa Y,2Y]$. By (7), pairs in the chosen ranges with $(f_q*P)(N)<cZ$ number $O_\delta(XYL^3/Z)$ for a suitable $c=c(\delta)>0$. Indeed each such pair contributes at least $c^2Z^2$ for one cell after choosing $2c$ as the lower bound constant in (7). Discard targets losing more than $\delta D_N/8$ primes. As $D_N\asymp Y/L$, the number discarded is
+\[
+ O_\delta(XL^4/Z)=O_\delta(X^{4/5}L^4). \tag{8}
+\]
+For each retained target at least $(1-\delta/4)D_N$ primes $q$ therefore have $\gg_\delta Z/L$ squarefree $m\in I$ with $r=N-qm$ prime.
+
+\pbreak
+\sect{A diagonal matrix inside the actual sector}
+For each retained $q$ take exactly $K=\lfloor c_1 Z/L\rfloor$ such $m$, where $c_1=c_1(\delta)>0$ is small. Form $\CC$ from the labels $k=qm$ thus chosen. Each such $q$ exceeds $\sqrt{2X}$ for large $X$, so distinct $q$ yield disjoint labels. Also $r=N-k>N/2$ is prime and cannot divide $N$, since $r<N<2r$. Thus $k\in B$ and
+\[
+ |\CC|\asymp_\delta X/L^2,\qquad \CC\cap\mathcal S_N=\varnothing .
+\]
+Indeed neither of the two primes required for $\mathcal B_0$ in \S4.7 can equal $q$, and their product is larger than $2U>m$. Also $q>m>1$, so $k$ is not a prime power.
+
+For any $|E|\le c_2 X/L^2$ with $c_2=c_2(\delta)>0$ small, at most $2|E|/K\le\delta D_N/8$ rows lose more than half their labels. Keep
+\[
+ d=\left\lfloor (1-\delta/2)D_N\right\rfloor
+\]
+surviving rows, with primes $q_1,\ldots,q_d$. Let $\RR_i$ consist of the reflected primes $r$ for the remaining selected labels in row $i$. For $r\in\RR_i$ write $m_r=(N-r)/q_i$. Because $U<m_r<2U$, the only divisor exceeding $U$ is $m_r$ itself, and $a_{m_r}=\mu(m_r)=\pm1$.
+
+\subh{A contraction of the formal coefficient matrix}
+Keep only $x_{q_i}$, setting all other $x$ variables to zero. In column $r\in\RR_i$ the sole remaining first prime power is $q_i$ itself, since $q_i^2>2X$. Its coefficient is
+\[
+ c_{ir}=\mu(m_r)\log q_i\log r,\quad
+ w_i=\sum_{r\in\RR_i}|c_{ir}|\gg_\delta ZL,\quad
+ w=\min_i w_i,\quad wd\gg_\delta N .
+\]
+Make the following substitutions into the polynomial identity, with new variables $u,v$,
+\[
+ x_{q_i}=u_i,\qquad y_r=\operatorname{sgn}(c_{ir})\,\frac{w}{w_i}v_i
+ \quad(r\in\RR_i).
+\]
+Send all other variables to zero and take bidegree $(h,h)$. The substitutions act separately and linearly on each set of variables, map unit polydiscs into unit polydiscs, and factor through $\Pi$ after degree selection. They turn the left side of (2) into
+\[
+ w^h\left(\sum_{i=1}^d u_i v_i\right)^h . \tag{9}
+\]
+They kill $H$ and do not increase the rank of the projected $A$. Indeed every separated product in $\Pi A$ stays separated. Each $f_j$ goes to zero or to a homogeneous polynomial in one set of variables. In the latter case it still divides the projected product because bidegree selection simply selects the complementary degrees in its cofactor. Denote the resulting remainder by $J_0$. This is a calculation on the identity (2). In particular, we require no bound on the values of extracted terms at the substituted points.
+
+\pbreak
+\sect{Quotient dimensions for unrestricted degrees}
+Use the same monomial indexing on both sides of (9). In $S=\C[u_1,\ldots,u_d]$ form a list $F_1,\ldots,F_g$ from the surviving factors, renaming $v$ as $u$ and conjugating the coefficients of factors from the right. Zero factors may just be omitted, reducing $g$. Put $t=d-g$ and $s=s_h(R)$. Under the budget in (4), for sufficiently large $X$,
+\[
+ t-s\ge\delta D_N/3,\qquad t\ge\delta d/3,\qquad s/t\le1-\delta/3 .
+ \tag{10}
+\]
+For fixed degrees $e_j=\deg F_j\ge1$, first work with generic coefficients. Write $H_n$ for the degree $n$ dimension of $S/(F_1,\ldots,F_g)$, and $H_n=0$ for $n<0$. We need only degrees through $h$. In this range
+\[
+ H_n=[z^n]\,(1-z)^{-t}\prod_{j=1}^g(1+z+\cdots+z^{e_j-1}).
+ \tag{11}
+\]
+
+\subh{Why generic coefficients suffice}
+For $F_j=u_j^{e_j}$, the monomials with the first $g$ exponents below $e_j$ give (11), also for each prefix with the corresponding $t$. For each prefix and degree $\le h$, the matrix whose columns are the coefficient vectors of all monomial multiples of the given degree has rank at least its rank at this example on a dense open set, by a nonvanishing minor. Intersect these finitely many sets. On the intersection the quotient dimensions are at most their example values. Inductively, adjoining $F_j$ can remove at most the previous quotient dimension in degree $n-e_j$ from degree $n$, by multiplication. This gives the reverse inequality since the monomial example attains the difference at every step.
+
+For arbitrary coefficients approximate the factors by such lists, keeping the cofactors and the projected $A$ fixed in the transformed identity. Assign the difference to $J_0$. Its ordinary coefficient matrix converges entrywise for fixed $N,h$. Below we prove a uniform lower bound for its trace norm, which is continuous. Thus no genericity assumption remains.
+
+\subh{How much dimension can one monomial remove?}
+Write $\rho=h/(t+h-1)$. By (11),
+\[
+ H_h\ge b_h(t),\qquad
+ \frac{H_{h-j}}{H_h}\le \rho^j\quad(j\ge1),\qquad
+ R\le b_h(s)\le(s/t)H_h . \tag{12}
+\]
+For the ratio, compare successive coefficients of $(1-z)^{-t}$ up to degree $h$. Each preceding coefficient divided by the next is at most $\rho$, and the convolution in (11) has nonnegative coefficients. The rank bound follows by comparing the factors in $b_h(s)/b_h(t)$. In particular all degree $h$ multiples of a given monomial of degree $j$ span a space of dimension at most $H_{h-j}$ in this quotient. This last bound will control repeats when $h$ is arbitrarily large.
+
+\pbreak
+\sect{Controlling repeated prime factors}
+In the ordinary monomial basis the coefficient matrix in (9) is diagonal with entries $w^h h!/\alpha!$, where $|\alpha|=h$ and $\alpha!=\prod_i\alpha_i!$. Using just the smallest entry would lose the desired bound for growing $h$. We show that we can discard the monomials with too many repeats at a cost of at most $(\delta/6)H_h$ dimensions in the quotient.
+
+Write $B_*=1+h/t$. For integers $k\ge2$ put
+\[
+ j_k=\lceil 2^k B_*\rceil,\qquad
+ m_k=\left\lceil M_0 d \rho^{j_k/2}\right\rceil ,
+\]
+where $M_0>e$ will depend only on $\delta$. Call $\alpha$ bad if at some level $k$ it has at least $m_k$ coordinates $\ge j_k$. For a fixed choice of those coordinates the monomial is a multiple of their product with each raised to $j_k$. By (12), the fraction of dimension lost to all such multiples at level $k$ is at most
+\[
+ \binom{d}{m_k}\rho^{j_km_k}
+ \le\left(\frac{e}{M_0}\rho^{j_k/2}\right)^{m_k}
+ \le\frac{e}{M_0}\rho^{j_k/2}.
+ \tag{13}
+\]
+If $m_k>d$ or $m_k j_k>h$, the loss is zero. By (10) we can take $t\ge2$. Then $1-\rho\ge1/(2B_*)$ and $j_k/2-1\ge 2^{k-2} B_*$. Hence
+\[
+ \rho^{j_k/2}\le \rho\exp(-2^{k-3}).
+\]
+This makes the sum in (13) at most $\delta/6$ upon choosing $M_0$ large enough.
+
+\subh{A uniform lower bound on the remaining diagonal}
+For a good multi-index the number of coordinates $\ge j_k$ is less than $M_0d\rho^{j_k/2}$, by the ceiling convention. Splitting the coordinates into $\alpha_i< j_2$ and $j_k\le\alpha_i<j_{k+1}$ gives, with zero coordinates omitted,
+\[
+\begin{aligned}
+ \log(\alpha!) &\le \sum_i\alpha_i\log\alpha_i\\
+ &\le h\log B_*+O(h)
+    +O\left(M_0 d B_*\rho\sum_{k\ge2}(k+1)2^k e^{-2^{k-3}}\right)\\
+ &\le h\log B_*+O_\delta(h).
+\end{aligned}
+\]
+Indeed $d B_*\rho\le 2dh/t\ll_\delta h$. Thus $\alpha!\le(C_\delta B_*)^h$ for every good index. Together with (12) this yields
+\[
+ H_h\min_{\alpha\ \mathrm{good}}\frac{h!}{\alpha!}
+ \ \ge\ \frac{t(t+1)\cdots(t+h-1)}{(C_\delta B_*)^h}
+ \ \ge\ (c'_\delta t)^h . \tag{14}
+\]
+The numerator is at least $\max(t^h,h!)\ge ((t+h)/(2e))^h$. All constants here are independent of the degrees of the extracted factors and of $h$.
+
+\pbreak
+\sect{The trace estimate and the matching identity}
+Use the usual Hermitian inner product on ordinary coefficient vectors. Let $P_*$ be the orthogonal projection onto the complement of the sum of the following three subspaces in degree $h$.
+
+\begin{itemize}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{2pt}\setlength{\topsep}{2pt}
+\item The degree $h$ part of the ideal $(F_1,\ldots,F_g)$.
+\item The coordinate space of the bad monomials from page 7.
+\item The column space of the transformed $A$.
+\end{itemize}
+Equations (10)--(13) give
+\[
+ \tr P_*\ge H_h-(\delta/6)H_h-R\ge(\delta/6)H_h .
+\]
+Write $M(J_0)$ for the ordinary coefficient matrix of the transformed remainder. For each extracted left factor all columns of its term lie in the ideal, so $P_*$ annihilates them. For a right factor, the conjugates of its rows lie in the ideal, so right multiplication by $P_*$ kills that matrix. Cyclicity of trace handles both. The diagonal of $P_*$ is nonnegative and zero at every bad index. Therefore (9) and (14) imply
+\[
+\begin{aligned}
+ \|M(J_0)\|_* &\ge |\tr(P_*M(J_0))|
+   = w^h\sum_{|\alpha|=h}(P_*)_{\alpha\alpha}\frac{h!}{\alpha!}\\
+ &\ge (\delta/6)(c'_\delta wt)^h\ge(c_\delta N)^h ,
+\end{aligned} \tag{15}
+\]
+where $\|\cdot\|_*$ denotes the sum of singular values. We used $t\gg_\delta d$ and $wd\gg_\delta N$. The limiting argument on page 6 now removes genericity.
+
+\subh{Returning to the certificate}
+For any factorization in (3), perform the substitutions of page 5 in each factor. Let $U_0,V_0$ be the matrices with the respective degree $h$ coefficient vectors as columns. Then $M(J_0)=U_0 V_0^{\mathsf T}$. Its trace norm is bounded by $\|U_0\|_{\HS}\|V_0\|_{\HS}$, by the triangle inequality on rank-one matrices and Cauchy--Schwarz. Parseval on each unit torus bounds each Hilbert--Schmidt norm by the corresponding supremum in (3), since our substitutions are contractions of the polydiscs. Taking the infimum proves (4), decreasing $c_\delta$ as needed.
+
+\subh{Sharpness}
+The $(1,1)$ part of (1) is $\sum_{p\le N/(2U)}x_p L_p(y)$ for linear forms $L_p$, because $n<N/(2U)$. Terms of $\PP_N^h$ with fewer than $h$ large primes go into $H$. Of the remaining terms, those using any of $g$ designated first primes belong to the ideal generated by their $x_p$. The other terms are an $h$th power in $D_N-g$ first variables and have rank at most $b_h(D_N-g)$. This gives $J=0$ and finishes the proof. \hfill$\square$
+
+\pbreak
+\linespread{1.01}\selectfont
+\sect{What the obstruction settles}
+\subh{(V) Corollaries for the three routes}
+The following verdicts apply to certificates (2)--(3) with $g+s_h(R)\le(1-\delta)D_N$ for any fixed $0<\delta<1/2$. They allow a different $h$ at every target and arbitrary arithmetic inputs on the extracted part.
+
+\begingroup
+\renewcommand{\arraystretch}{1.18}
+\setlength{\tabcolsep}{4pt}
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{.215\linewidth}>{\raggedright\arraybackslash}p{.147\linewidth}>{\raggedright\arraybackslash}p{.582\linewidth}@{}}
+\toprule
+\textbf{Route} & \textbf{Verdict} & \textbf{Consequence of (T)}\\
+\midrule
+Construction & Refuted & Even a zero charge for the extracted part leaves $c_\delta N$ after taking the root. This happens on an unbounded set of even targets.\\[3pt]
+Conditional reduction & Refuted & Any auxiliary premise true on all sufficiently large targets still leaves (4) in force. This includes premises specific to the all-ones input.\\[3pt]
+No-go & Delivered & The lower bound holds simultaneously for all identities and copy numbers in the stated range. The matching identity locates the leading threshold.\\
+\bottomrule
+\end{tabular}
+\endgroup
+
+\subh{Why the previous witnesses do not give this conclusion}
+This is a subclass of \S6.2(6) and covers uses of \S6.2(1), (2) and (5) that end in the stated type of identity. For instance a logarithm of a rational product gives a linear form in prime logarithms. Its multiples can all be included using one generator if the primes lie on one side. Their values can be bounded by any valid means, including divisibility or approximation arguments.
+
+All words with a coordinate in $\mathcal S_N$ can go into $H$, with their true values available. A procedure can inspect every multiplier there and reject both witnesses of \S4.7. The rank argument uses no estimate for a perturbed sector. It applies even to the exact identity problem $J=0$. The counting step of \S2.5 never enters, since all arguments are at fixed $h$ and no transform is blocked.
+
+\subh{(P) Remaining obligations}
+\textbf{Unrestricted construction.} The task is still to control the signed value uniformly, including exceptional targets. For example, with $H=0$ and a separate charge as in (3), (4) forces $g+s_h(R)\ge (1-o(1))D_N$ on a density-one set for any uniform $o(N)$ certificate. The matching identity supplies no such signed estimate.
+
+\textbf{Conditional reduction.} A premise meeting N1--N5 outside this class is still required. The threshold alone gives no bound on the extracted part.
+
+\textbf{Unrestricted no-go.} Identities with more factors, cancellation between $J$ and the extracted part, and methods that operate directly on the numerical values without a formal identity are open. The allowed data determine the scalar to arbitrary precision. A lower bound for all sound numerical upper bounds would therefore need to address the actual size of that scalar.
+
+\medskip
+{\footnotesize\color{muted}
+[1] A. V. Sutherland, \href{https://math.mit.edu/~drew/PrimeGapsOberwolfach1.pdf}{\emph{Sieve theory and small gaps between primes}}, 2015, PNT in fixed progressions.\\
+{}[2] O. Ramar\'e, \href{https://www.imsc.res.in/~infr2016/talks/ramare.pdf}{\emph{On the Brun--Titchmarsh inequality}}, 2016, Montgomery--Vaughan bound.\par}
+
+\end{document}

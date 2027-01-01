@@ -173,3 +173,16 @@ diagonal dropped from the upper bounds, the sharp upper matrix (4), and, for the
 * **Open.** The exceptional moduli of the mean-square estimates, including the powers of two; no
   arithmetic witness for or against C; the dyadic Gram task.
 * **Status of C.** Unchanged: open. Nothing here proves or refutes it.
+
+---
+
+## 6. Later milestones
+
+The milestone log `ATG.md` in this folder continues the audit:
+
+* **MC3** — diagnosis: the pointwise short-range bound the route needs (Item 17 of `ATG.json`)
+  implies the binary Goldbach conjecture, so it is not a technical lemma.
+* **MC4** — reformulation attempt: (9) and (22) do not remove that estimate, because the two-moment
+  optimum needs the second moment, whose window part is the weighted Goldbach defect. The first
+  moment does give an estimate-free refutation criterion. Difficulty numbers re-priced:
+  `exceptional` 1.3 → 2.8, `short` 1.25 → 2.5, root 1.4 → 2.5.

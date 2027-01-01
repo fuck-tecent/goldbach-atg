@@ -1,0 +1,366 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,xcolor,booktabs,tabularx}
+\usepackage[a4paper,top=24mm,bottom=24mm,left=24mm,right=24mm]{geometry}
+\definecolor{ink}{HTML}{152D42}
+\definecolor{sea}{HTML}{006E68}
+\definecolor{pale}{HTML}{EAF5F2}
+\definecolor{muted}{HTML}{486072}
+\ifdefined\AddRunningHeads\pagestyle{empty}\else\pagestyle{plain}\fi
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt plus 1pt minus .5pt}
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 1pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{5pt}
+\setlength{\jot}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cQ}{\mathcal Q}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\lead}[1]{\par\smallskip{\sffamily\bfseries\color{sea}#1}\quad\ignorespaces}
+\newcommand{\topline}[1]{{\sffamily\bfseries\small\color{sea}#1}\par\vspace{1pt}}
+\newcommand{\pg}[2]{\newpage\topline{#1}{\LARGE\bfseries\color{ink}#2\par}\vspace{4pt}}
+\newcommand{\callout}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{9pt}%
+\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\par\endgroup\smallskip}
+\newcommand{\refsec}[1]{\S#1}
+\begin{document}
+\color{ink}
+\topline{ITEM 173 \quad / \quad FIFTH ROUND \quad / \quad PARTIAL T-NOGO}
+{\fontsize{24}{28}\selectfont\bfseries A moment threshold for signed errors\\in the normalized sector\par}
+\vspace{5pt}
+{\large\color{muted}A fifth obstruction and a criterion for vanishing error\par}
+\medskip
+
+The fourth round charges a supremum over rectangles that share a transcript. A large discrepancy on a single rectangle can have negligible probability. What happens if a proof first combines its signed terms, then pays only a moment of the resulting error?
+
+\callout{\textbf{One-copy consequence.} Let $k$ be the number of free directions left after exact messages and matrix corrections. With a fixed positive fraction of directions left, bounded bits per direction, fixed radius, and at most $(1-\delta)k$ terminal products, the optimal error charge for $2\le p<\infty$ is
+\[
+                  \cQ_p\asymp N\min\{1,\sqrt{p/k}\}.
+\]
+Thus the obstruction sets in at moment order comparable to $k$. A root-mean-square charge alone can be small. The general result also covers the first absolute moment, arbitrary copy numbers, and growing terminal rank.}
+
+\lead{The arithmetic object.}
+Section numbers refer to \emph{PROBLEM-173-v5.md}. Write $U=\lfloor N^{1/5}\rfloor$, $a_m=\sum_{d\mid m,\,d>U}\mu(d)$ and $\Omega=\{1\le k<N/2:(k,N)=1\}$. Use the fixed array, score, normalization and existing price of \refsec{3}. In particular
+\[
+ S=T^\times(N)=\varphi(N)^{-1}\sum_{k,h} b((k,h),e_B),\qquad
+ P_{p_{\rm fix}}(b)=\log(\|F_B\|_2/\|F\|_2)\le-\log 2 .
+\]
+We reserve $p$ for the moment order. The numerical table of \refsec{4.10} is
+\[
+ M_{qr}=(\log q)(\log r)
+ \sum_{\substack{i,l\ge1,\ m>U,\ q^i>U\\mq^i\in\Omega,\ N-mq^i=r^l}} a_m ,
+ \qquad \sum_{q,r}M_{qr}=S .
+\]
+Here $q\le N/(2U)$ and $r<N$ are primes. Collect the ordered entries of $M^{\otimes t}$ by row and column multiplicities to form $M^{[t]}$, with sum $S^t$. There is no factorial division.
+
+\lead{Scope.}
+The theorem concerns an explicit class in \refsec{6.2}(6). The probes below are arguments of a numerical estimate. No pressure is taken at any probe. The theorem leaves the uniform signed estimate and the unrestricted node open.
+
+\pg{CERTIFICATE INTERFACE}{The quantity a certificate pays for}
+Fix $0<\delta<1/2$. Let $D_N=\pi(N/(2U))$, $d=\lfloor(1-\delta)D_N\rfloor$ and $b_s(v)=\binom{v+s-1}{s}$ for $v\ge1$, with $b_s(0)=0$ for $s>0$. The selection in \refsec{4.10} gives $d$ rows, each with private columns. We specify the selection and its uniformity below. For $h=tj$ with $t,j\ge1$, the corresponding rectangle $C$ of $M^{[t]}$ has $m=b_t(d)$ rows. Each selected column $\beta$ has a nonzero entry in exactly one row $\alpha(\beta)$. Put
+\[
+ \lambda_\alpha=\sum_\beta |C_{\alpha\beta}|,\qquad W=\diag(\lambda_\alpha).
+\]
+Take independent uniform $x,y\in[-1,1]^m$ and $0<\rho\le1$. In the rectangle use the row and column weights
+\[
+  1+\rho x_\alpha,\qquad
+  1+\rho\,\sgn(C_{\alpha(\beta),\beta})y_{\alpha(\beta)} .
+\]
+Keep the rest of the table fixed. Call the resulting sum $Y$. It equals $S^t$ plus linear terms plus $\rho^2 x^TWy$. Thus its $j$th power equals $S^h$ at the origin, with highest total degree part $(\rho^2 x^TWy)^j$. The same part results from varying these rows and columns in the full table while fixing all other weights.
+
+\lead{Allowed information.}
+All fixed data are public, including $N,F,G$, every sign and logarithm, the pressure, all other sectors, and the exact all-ones input. A proof may reject every other multiplier. Independent public randomness is allowed. Given the history, one party sees $x$, the other $y$. The history and public data determine speaker, message type and stopping. Each path uses at most $g$ real messages affine in the speaker's input and $b$ arbitrary binary tests of that input. All rules and outputs are jointly Borel measurable. Here and below $b$ as a budget counts bits.
+
+\lead{Signed residual.}
+At each terminal transcript $\tau$, allow
+\begin{equation}
+ Z(x,y)=\big(\rho^2 x^T(W+K_\tau)y\big)^j+
+ Q_\tau(x,y)+\sum_{i=1}^{r} f_{\tau i}(x)g_{\tau i}(y),             \tag{1}
+\end{equation}
+where $\rank K_\tau\le R$, $Q_\tau$ is any polynomial of total degree at most $2j-1$, and the separated factors are arbitrary finite real functions subject to measurability. All coefficients may depend on $\tau$ and the public data. Both signs are free in every correction. This allows all lower terms, including the signed terms from raising the whole sum to a power, to cancel \emph{inside} the same error.
+
+The class requires a sound bound $B_N$ on $|S|$ to pay $B_N\ge\|Z\|_p^{1/h}$, including the seed in the norm. Let $\cQ_p$ be the infimum of this charge over (1) at fixed budgets. For example, with $D'=Y^j-Z$, Jensen and $\E Y=S^t$ give
+\[
+ |S|^h\le \E|Y^j|\le \|D'\|_1+\|Z\|_p .
+\]
+For even $j$, $|\E D'|$ suffices in place of $\|D'\|_1$, as it does for $j=1$ by linearity. Other recovery arguments are allowed. Soundness at the center must still be proved.
+
+\pg{(T) \quad / \quad THE DECISIVE THEOREM}{Two bounds and an exact vanishing criterion}
+\textbf{Theorem (partial T-nogo).}
+Write $L=\log X$. For $X\ge\max(\exp(10^{40}),X_0(\delta))$, outside $O_\delta(X^{4/5}L^4)$ even $N\in(X,2X]$, for every set $E$ of at most $c_\delta X/L^2$ extra labels there is a selection as above avoiding $\cS_N\cup E$ on its reflected labels. The following bounds hold simultaneously for every $t,j,\rho$, every $1\le p<\infty$, and all nonnegative integer budgets with
+\[
+ k=m-R-g\ge\delta m,\qquad r\le(1-\delta)b_j(k).
+\]
+Use the parameters
+\[
+ u=\min\{1,jp/k\},\qquad v=\min\{1,k/(r+1)\},\qquad
+ a_p=\begin{cases}1&1\le p<2,\\[1pt]1/2&p\ge2.\end{cases}
+\]
+For $j=1$ omit the $v$ factor in both minima. With $c,C>0$ depending only on $\delta$,
+\begin{align}
+ \frac{\cQ_p}{N}
+ &\ge c\,\rho^{2/t}2^{-Cb/(tk)}
+     \min\{u^{a_p/t},\,v^{1/(2t(j-1))}\},                       \tag{2}\\
+ \frac{\cQ_p}{N}
+ &\le C\,\rho^{2/t}2^{-b/(tk)}
+     \min\{u^{1/(2t)},\,v^{1/(2tj)}\}.                         \tag{3}
+\end{align}
+For $k>0$, $r\ge b_j(k)$ suffices for zero residual. So does $R+g\ge m$. These upper statements concern the error alone.
+
+\callout{\textbf{Criterion.} Denote the right side of (3) without $C$ by $\xi$. Then
+\[
+         c\,\xi^{C'}\le \cQ_p/N\le C\,\xi
+\]
+for a constant $C'=C'(\delta)\ge 2$. In particular $\cQ_p=o(N)$ exactly when $\xi=o(1)$ along any sequence in the theorem. This follows from $j/(j-1)\le2$ for $j\ge2$ and the fact that every factor in $\xi$ belongs to $(0,1]$.}
+
+\lead{A uniform no-go regime.}
+For any fixed $A>0$ the charge is $\gg_{\delta,A}N$ whenever
+\begin{equation}
+ \rho\ge e^{-At},\qquad b\le Atk,\qquad jp\ge k e^{-At},
+ \qquad r+1\le k e^{Atj}.                                      \tag{4}
+\end{equation}
+In particular a first-moment obstruction is possible at sufficiently high powers. No conclusion at small moment order follows by replacing that order with infinity.
+
+\lead{Proof plan.}
+We condition on the observations, retain a large product of sections and bound a determinant there. A polynomial in the \emph{whole} residual then removes the low-rank terms at a controlled cost in the moment order. This step is needed because an arbitrary separated factor may have very large values.
+
+\pg{PROOF \quad / \quad 1}{Mass and the effect of interaction}
+\lead{Private columns.}
+Use the one-copy row selection recorded in the mechanism of \refsec{4.10}, with its exceptional set and quantifier over $E$. It supplies $q_i>\sqrt N$ and disjoint sets of primes $r>N/2$ with $N-r\notin\cS_N\cup E$, of absolute row masses
+$w_i\asymp_\delta N/d$. Privacy follows since two distinct such $q_i$ cannot divide $N-r$. As in that selection, excess mass may be trimmed. Indeed a single entry is $O(N^{1/8}\log^2 N)=o(N/d)$ since the cofactor is below $\sqrt N$ and $\tau(n)\ll n^{1/4}$. For the latter inequality multiply $a+1\le p^{a/4}$ at $p\ge16$ and absorb the finite suprema of $(a+1)p^{-a/4}$ at smaller primes.
+
+Each selected column multiset determines its row multiset. Permuting a tuple of its columns preserves the product sign, so collection causes no loss of absolute mass. Summing over ordered row tuples gives
+\begin{equation}
+ \lambda_\alpha=\frac{t!}{\prod_i\alpha_i!}\prod_i w_i^{\alpha_i},
+ \qquad \sum_\alpha\lambda_\alpha=(\textstyle\sum_i w_i)^t .       \tag{5}
+\end{equation}
+We will use the following bounds, uniformly for every $k$-plane $V\subset\R^m$, $k\ge\delta m$. Write $W_V$ for orthogonal compression.
+\begin{equation}
+  \max_\alpha\lambda_\alpha\le (CN)^t/m,\qquad
+  \det(W_V)^{1/k}\ge(cN)^t/m .                                  \tag{6}
+\end{equation}
+The second is the row determinant estimate in \refsec{4.10}. For the first, if $t\le d$, use $mt!d^{-t}=\prod_{i=0}^{t-1}(1+i/d)\le2^t$. If $t>d$, the multinomial probability is at most one and $m\le 2^{d+t}\le4^t$.
+
+\lead{Slicing the transcript.}
+Fix the seed. Given the preceding messages, subtract from each affine observation its known part along already observed directions on that side. Normalize the remaining vector. If it vanishes, no coordinate is needed. Otherwise record the orthogonal coordinate it reads. For fixed bit answers each step is ordinary Fubini in orthogonal coordinates, with an indicator for each bit test. The two sides remain separate on a fixed history.
+
+At a leaf let $V$ be any $k$-plane perpendicular to \emph{both} lists of observed directions and contained in $\ker K_\tau$. The codimension cost is at most $g+R$. Choose it measurably by orthogonalizing the lists, the rows of $K_\tau$, and then the coordinate basis. Complete the recorded coordinates on each side to coordinates of $V^\perp$. The remaining variables are $x=x_0+z$, $y=y_0+w$, with $z,w\in V$. The conditional law is the uniform product on two measurable sections $A,B\subset V$, each inside the ball of radius $\sqrt m$.
+
+\pg{PROOF \quad / \quad 2}{Volume and polynomial coefficients}
+There are $q=2m-2k$ recorded real coordinates after completion. Their concatenation has squared norm at most $2m$. Given a bit string and these coordinates one can replay all choices, consuming a coordinate exactly when an independent observation occurs. Thus the joint measure of the records has density $2^{-2m}|A||B|$ in these coordinates, summed over fewer than $2^{b+1}$ bit strings. This follows also by induction with the preceding Fubini steps. The ball of records has volume at most $e^{2m}\pi^{q/2}$ by integrating $e^{-\|z\|^2}$, with volume one for $q=0$. Consequently with probability at least $3/4$,
+\begin{equation}
+                 |A||B|\ge e^{-C m}2^{-b}.                      \tag{7}
+\end{equation}
+Here $|\cdot|$ denotes $k$-volume. More explicitly, records violating (7) have probability at most $2^{b+1}2^{-2m}e^{-Cm}2^{-b}e^{2m}\pi^{q/2}$, which is below $1/4$ for a sufficiently large absolute $C$. The argument permits nonlinear bit tests and makes no assertion about the volume of the leaf containing the origin.
+
+Each section has volume at most $e^m\pi^{k/2}$ by the same ball bound. Thus on (7) the sum $\log^+(1/|A|)+\log^+(1/|B|)$ is $O(m+b)$, where $\log^+ a=\max(0,\log a)$.
+
+\lead{Leading monomials on a section.}
+Identify $V$ isometrically with $\R^k$. For a bounded positive-volume section $A$ as above, use normalized volume in $L^2(A)$. Let $\cP_D(A)$ be the degree-at-most-$D$ polynomials orthogonal to those of degree $<D$ \emph{within that polynomial space}. Its dimension is $B_D=b_D(k)$, since a nonzero polynomial has zero set of measure zero by univariate induction. Write $Z_A$ for the square matrix of projected columns
+$\sqrt{D!/\alpha!}\,z^\alpha$, $|\alpha|=D$, in any orthonormal basis of $\cP_D(A)$. We claim
+\begin{equation}
+ |\det Z_A|^{1/B_D}
+ \ge \big(c\sqrt{\min(D,k)}\big)^D
+          \exp\big[-C_\delta D(1+\log^+(1/|A|)/k)\big].                              \tag{8}
+\end{equation}
+
+Write $h_i$ for the mean differential entropy of $z_i$ given $z_1,\ldots,z_{i-1}$ under uniform volume on $A$. Thus $\sum h_i=\log|A|$ by factoring the density. All marginal entropies are finite since the densities are bounded and have bounded support. Each one-coordinate conditional density is also bounded for almost every fixed past, with a bound that can depend on that past. For a bounded density $f$ on a bounded subset of the line, put $h(f)=-\int f\log f$. For $a\in\mathbb C$,
+\[
+ \int f(s)\log|s-a|\,ds\ge
+ 2h(f)-2\int s^2 f(s)\,ds-C.
+\]
+Indeed the integral of $|s-a|^{-1/2}e^{-s^2}$ is bounded uniformly by splitting at $|s-\Re a|=1$. Apply Jensen to the logarithm of this weight divided by $f$ under $f$. This gives the displayed inequality including for the conditional densities used here.
+
+\pg{PROOF \quad / \quad 3}{Isolating the degree in the determinant}
+Order monomials lexicographically, prioritizing $z_k$, then $z_{k-1}$ and so on. If a monic polynomial has leading monomial $z^\alpha$ in this order, factor it first in $z_k$ and apply the last inequality conditionally, then continue on its leading coefficient. This gives
+\[
+ \E\log|P(z)|\ge
+ \sum_i\alpha_i(2h_i-2\E z_i^2-C).
+\]
+Leading coefficients vanish only on null sets. This induction also proves integrability of the negative logarithm since the positive part is bounded on the section.
+
+\lead{Comparing two orders.}
+Lexicographic order can put a lower-degree monomial after a higher-degree one. We use the determinant of \emph{all} degrees through $n$ before isolating $D$. Let $s_\alpha$ be the distance of $z^\alpha$ from the span of all lower total degrees and the preceding monomials of its own degree in the indicated lexicographic order. Write $l_a$ for the average of $\log s_\alpha$ over $|\alpha|=a$, $B_0=1$, and $w_A=k^{-1}\log^+(1/|A|)$.
+
+The volume of a list of vectors, the square root of its Gram determinant, is unchanged by reordering. Compute it once in total-degree order and once in pure lexicographic order on the finite set $|\alpha|\le n$. The preceding monic estimate applies in the second ordering. Using $\log\|P\|_2\ge \E\log|P|$ and averaging $\alpha_i$ gives
+\[
+ \sum_{a=0}^n B_a l_a\ge
+ \sum_{a=0}^n B_a a\left(\frac{2\log|A|-2m}{k}-C\right)
+ \ge -C_\delta n(1+w_A)\sum_{a=0}^n B_a .
+\]
+For uniform $|\alpha|=a\ge1$, the geometric mean $G_a$ of $\sqrt{a!/\alpha!}$ satisfies
+\[
+ G_a\ge(c\sqrt{\min(a,k)})^a .
+\]
+Indeed $\E\sum_i\alpha_i^2=a+2a(a-1)/(k+1)$ by differentiating the geometric series for one coordinate twice in $(1-z)^{-k}$. Jensen with weights $\alpha_i/a$ gives $\E\log(\alpha!)\le a\log(1+2(a-1)/(k+1))$. Now use $a!\ge(a/e)^a$.
+
+By the arithmetic-geometric mean inequality, since $\sum_{|\alpha|=a}(a!/\alpha!)s_\alpha^2\le \E\|z\|^{2a}\le m^a$ and $B_a\ge(k/\min(a,k))^a$, we get $l_a\le C_\delta a$. Also $s_{\alpha+e_i}\le\sqrt m\,s_\alpha$ by multiplying a minimizing polynomial by $z_i$. Adding $e_i$ with probability $(\alpha_i+1)/(a+k)$ sends the uniform law at degree $a$ to the uniform law at degree $a+1$, by summing over parents. Hence $l_{a+1}\le l_a+\tfrac12\log m$.
+
+Take $n=D+\lfloor D/k\rfloor$. The fraction of monomials in degrees $D$ through $n$ is
+$1-\prod_{a=D}^n a/(k+a)\ge 1-e^{-1/3}$, since $(n-D+1)k/(k+n)\ge1/3$. On these degrees $l_a\le l_D+C_\delta D$. Inserting these upper bounds in the sum above gives $l_D\ge-C_\delta D(1+w_A)$. Finally $|\det Z_A|^{1/B_D}=G_D e^{l_D}$, proving (8).
+
+\pg{PROOF \quad / \quad 4}{The leading part on two sections}
+Let $D\ge1$ and on a product satisfying (7) put $H(x,y)=\rho^2 x^TWy$, $A_0=\rho^2 N^t$. Use the orthogonal projections onto $\cP_D(A),\cP_D(B)$ for the two variables. Write $T_D$ for the square coefficient matrix of the projected kernel $H^D$. A monomial survives only if it has degree at least $D$ on \emph{each} side. Thus all terms involving the translations $x_0,y_0$ disappear. In the normalized monomial basis,
+\[
+ T_D=\rho^{2D}Z_A\,\mathrm{Sym}^D(W_V)\,Z_B^T .
+\]
+Here $\mathrm{Sym}^D$ acts on the symmetric tensor power in its orthonormal basis, so the coordinates of $z^{\otimes D}$ are $\sqrt{D!/\alpha!}\,z^\alpha$. Diagonalizing $W_V$ gives the geometric mean of the eigenvalues of its symmetric power as $\det(W_V)^{D/k}$.
+
+By (6)--(8), $k\ge\delta m$ and $B_D\ge(k/\min(D,k))^D$, we obtain
+\begin{equation}
+ |\det T_D|^{1/B_D}
+ \ge \frac{A_0^D}{B_D}\exp[-C_\delta D(t+b/k)] .              \tag{9}
+\end{equation}
+For the other direction, before projection $H^D$ is the inner product of $(\rho W^{1/2}x)^{\otimes D}$ and $(\rho W^{1/2}y)^{\otimes D}$. Their squared norms are bounded by $(\rho^2\sum\lambda_\alpha)^D$. Factoring through these features and using Cauchy--Schwarz gives $\|T_D\|_*\le A_0^D e^{C_\delta tD}$ for the sum of singular values. Indeed each feature matrix has squared Hilbert--Schmidt norm bounded by the same quantity and projection is contractive.
+
+\lead{Discarding singular values.}
+For any fixed $0<\eta\le1$ and any matrix $J$ of rank at most $(1-\eta)B_D$,
+\begin{align}
+ \|T_D+J\|_{\rm HS}&\ge
+ A_0^D e^{-C_{\delta,\eta} D(t+b/k)} B_D^{-1/2},               \tag{10}\\
+ \|T_D+J\|_{\rm op}&\ge
+ A_0^D e^{-C_{\delta,\eta} D(t+b/k)} B_D^{-1}.                 \tag{11}
+\end{align}
+Indeed normalize the singular values by $B_D/A_0^D$. The sum of their positive logarithms is at most $B_D\log(1+e^{C_\delta tD})$ by Jensen. By (9) the remaining smallest $s=B_D-\rank J$ have geometric mean at least $e^{-C_{\delta,\eta}D(t+b/k)}$. Restriction to $\ker J$ gives a squared Hilbert--Schmidt norm at least the sum of squares of those $s$ original singular values, by expanding an orthonormal basis in right singular vectors. The operator norm also dominates their root mean square. These observations give both bounds.
+
+The same estimates hold if $A,B$ are cut down separately by constant fractions, since this changes only the absolute constant in (7).
+
+\pg{PROOF \quad / \quad 5}{Low moments and the polynomial filter}
+On every section the $V$-by-$V$ part of $K_\tau$ vanishes. Its remaining affine contributions after translation go into lower total degree. Hence on that product
+\[
+        Z=P+Q+T,\qquad P=H^j,\quad \deg Q\le 2j-1,\quad
+        T=\textstyle\sum_{i=1}^r f_i(x)g_i(y).
+\]
+The section and seed are suppressed. If a sum of $r$ separated terms belongs to $L^1$ on the product, its pairing matrix against any two finite lists of bounded functions has rank at most $r$. Indeed almost every integrable slice lies in the intersection of $L^1$ with the span of the first factors, of dimension at most $r$. Pairing those slices on the first side and then integrating on the second preserves this bound. This avoids any integrability assumption on the individual factors.
+
+\lead{First absolute moment.}
+Let $M_1$ be the conditional mean of $|Z|$. If finite, keep the $x$'s of row mean at most $4M_1$ and the $y$'s of column mean at most $4M_1$. Each retains at least $3/4$ of its measure, including when $M_1=0$. After renormalization both means are at most $6M_1$ almost everywhere. Cauchy--Schwarz with measure $|Z|\,dx\,dy$ in probability coordinates bounds the kernel operator norm by $6M_1$. Projection at degree $D=j$ kills $Q$ and loses rank at most $r$ to $T$. Apply (11) on these smaller sections. Since
+\[
+                 B_D\le [e(1+k/D)]^D,                           \tag{12}
+\]
+we obtain $M_1^{1/h}\ge cN\rho^{2/t}2^{-Cb/(tk)}\min(1,j/k)^{1/t}$. Integrating over (7) proves (2) for $p<2$ by monotonicity, since $p<2$ costs at most a constant. Infinite norms are harmless.
+
+\lead{Higher moments.}
+Take $p\ge2$ and an integer $1\le n\le p/2$. Put $D=jn$. We construct a polynomial $F$ in the two values $P,Z$. For $1\le l\le n$, $q_0=n-l+1$, use
+\[
+ F=\sum_{a=q_0}^{n}\binom na Z^a(P-Z)^{n-a}
+  =P^n-\sum_{a=0}^{q_0-1}\binom na Z^a(P-Z)^{n-a}.              \tag{13}
+\]
+The first expression is small in $L^2$ if $Z$ is small in $L^{2n}$. On expanding $Z=P+(Q+T)$, the subtracted expression is a combination of $P^{n-a}(Q+T)^a$ with $a\ge l$. Its projection has small rank for the choices below. Thus we never need an upper bound on $Q$ or $T$ separately.
+
+For $n=1$ take $l=1$. Then $F=Z$, and the projected rank loss is at most $(1-\delta)B_j$. This case works for every $j$ including $j>k$.
+
+\pg{PROOF \quad / \quad 6}{Bounding the rank after taking powers}
+We give sufficient conditions ensuring that the degree-$(D,D)$ projection of $F$ is $T_D+J$ with $\rank J\le(1-\eta)B_D$ and $q_0\ge\eta n$, for some $\eta=\eta(\delta)>0$. Assume $n\ge2$.
+
+\lead{When $j=1$.}
+Absorb $Q$ into $T$ at cost at most two separated terms. For sufficiently large $k$, $r'=r+2\le(1-\delta/2)k$. Take $n\le\delta k/4$. On the section $H$ is a bilinear form in $(1,z),(1,w)$, of rank at most $k+1$. Thus $P^{n-a}$ has separated rank at most $b_{n-a}(k+1)$, with zeroth power of rank one. The rank loss divided by $B_n$ is at most
+\[
+ \sum_{a=l}^n\frac{b_a(r')b_{n-a}(k+1)}{b_n(k)}
+ \le(1+n/k)\sum_{a=l}^n\binom na\left(\frac{r'+n}{k}\right)^a .
+\]
+Here $b_s(k+1)/b_s(k)=1+s/k$ and $b_{n-a}(k)/b_n(k)\le \frac{n!}{(n-a)!}k^{-a}$. Choose $0<\epsilon<1/2$ so small that
+$H_2(\epsilon)+(1-\epsilon)\log(1-\delta/4)\le-\delta/8$, where $H_2(s)=-s\log s-(1-s)\log(1-s)$. For $l=\lceil(1-\epsilon)n\rceil$, the binomial tail without weights is at most $e^{nH_2(\epsilon)}$ by the binomial formula with probabilities $1-\epsilon,\epsilon$. The rank fraction is at most $e^{n/k-\delta n/8}\le e^{-\delta n/16}$ for $k\ge16/\delta$, and $q_0\ge\epsilon n$.
+
+\lead{When $j\ge2$.}
+Set $l=\lceil n/2\rceil$, $M=256$, $\theta=D/k$, and require
+\begin{equation}
+                \theta\le M^{-2},\qquad r\theta^j\le n/(4M).     \tag{14}
+\end{equation}
+In the expansion group by the power $T^u$. For $u=0$ the polynomial has total degree below $2D$ and its projection vanishes. For $1\le u\le n$ its polynomial coefficient has total degree at most $2D-2ju-(l-u)_+$. Each monomial therefore has degree at most $D-s_u$ on at least one side, where $s_u=ju+\lceil(l-u)_+/2\rceil$. Collecting by these smaller monomials gives rank at most $2\binom{k+D-s_u}{D-s_u}$ before multiplication by $T^u$, whose rank is at most $b_u(r)$. Use zero for a negative degree bound.
+
+After division by $B_D$, the total rank loss for $j\ge2$ is at most
+\[
+ 4\sum_{u=1}^n b_u(r)\theta^{s_u}
+ \le 4 M^{-l}(1-M\theta^j)^{-r}
+ \le 4 M^{-n/2}\exp(n/2)<1/2 .
+\]
+Indeed $\binom{k+D-s}{D-s}/B_D\le(1+D/k)(D/k)^s$, and $\sqrt\theta\le 1/M$. For the sum use the generating function of $b_u(r)$ with constant term one, then $-\log(1-z)\le2z$ for $0\le z\le1/2$. The rank calculation applies to the whole integrable difference $P^n-F$ by the slice argument, even if individual summands are unbounded.
+
+\pg{PROOF \quad / \quad 7}{Choosing the moment order}
+\lead{Converting rank to error.}
+The independent summands of $H$ have mean zero and absolute bounds $\rho^2\lambda_\alpha$. The moment generating function is at most $\exp(s^2\rho^4\sum\lambda_\alpha^2/2)$ at $s\in\R$, by convexity and $\cosh z\le e^{z^2/2}$. Optimizing the exponential tail and integrating, or using the trivial sum bound for $D\ge m$, gives by (5)--(6)
+\[
+ \|H\|_{2D}\le C_\delta^t A_0\sqrt{\min(1,D/m)} .
+\]
+In fact the squared scale in the exponential bound is at most $C_\delta^{2t}A_0^2/m$, and the Gaussian tail integration costs at most $C\sqrt D$. Markov's inequality therefore gives sections of total probability at least $1/2$ satisfying both (7) and
+\[
+ \|P\|_{2n,{\rm cond}}\le C^h\,J_0,\qquad
+ J_0=\left(A_0\sqrt{\min(1,D/k)}\right)^j .
+\]
+On each such section, (10) and (12) give
+$\|F\|_2\ge J_0^n\exp[-C_\delta D(t+b/k)]$.
+Conversely the first expression in (13) and H\"older give, if $z_*=\|Z\|_{2n,{\rm cond}}/J_0\le1$,
+\[
+                    \|F\|_2\le C_\delta^{hn}J_0^n z_*^{q_0}.
+\]
+Since $q_0\ge\eta n$, comparison, integration over these sections, and $p\ge2n$ yield
+\begin{equation}
+ \|Z\|_p^{1/h}\ge cN\rho^{2/t}2^{-Cb/(tk)}
+                    \min(1,jn/k)^{1/(2t)}.                     \tag{15}
+\end{equation}
+On a section with $z_*>1$ the conditional norm already exceeds $J_0$. To spell out the exponents when $z_*\le1$, the two estimates for $\|F\|_2$ give
+\[
+ \log z_* \ge -C_\delta\frac{D(t+b/k)+hn}{q_0}
+ \ge -C'_\delta h\left(1+\frac{b}{tk}\right).
+\]
+A set of sections of probability at least $1/2$ costs at most the factor $2^{-1/(2nh)}$ in the lower bound after taking roots. All constants are uniform in the seed.
+
+\lead{Selecting $n$.}
+For $j=1$ take the larger of $1$ and $\lfloor\min(p/2,\delta k/4)\rfloor$. For $j\ge2$ let
+\[
+ n=\max\left(1,\left\lfloor\min\left\{\frac p2,\frac{k}{j M^2},
+  \frac{k}{j}\left(\frac{k}{4Mj(r+1)}\right)^{1/(j-1)}\right\}\right\rfloor\right).
+\]
+When $n\ge2$ these choices meet the respective conditions. When $n=1$ there is no extra condition. Since $(4Mj)^{1/(j-1)}$ is bounded for $j\ge2$, we have $\min(1,jn/k)\gg_\delta\min(u,v^{1/(j-1)})$, dropping the second term for $j=1$. This proves (2).
+
+\pg{PROOF \quad / \quad 8}{Constructions for the error alone}
+Cancel $R$ diagonal entries of $W$ with $K$ and transmit $g$ further coordinates of $x$ exactly. For the remaining $k$ coordinates send $\lfloor b/k\rfloor$ bits each by equal subdivision of $[-1,1]$. Write $\widehat x_i$ for the interval midpoint, $\Delta=2^{-\lfloor b/k\rfloor}$, and $z_i=(x_i-\widehat x_i)/\Delta$. On the remaining coordinates, $z$ is uniform on $[-1,1]^k$ independently of $y$ and the messages. By choosing $Q_\tau$ we can leave exactly
+\begin{equation}
+             \left(\rho^2\Delta\sum_{i=1}^k\lambda_i z_i y_i\right)^j . \tag{16}
+\end{equation}
+Indeed in the base the removed terms are linear in $y$ at fixed history. Write the bilinear base after diagonal cancellation as $B'$ and the removed linear form as $L_\tau(y)$. Taking $Q_\tau=(B'-L_\tau)^j-(B')^j$ has the required degree at most $2j-1$ and gives (16) on the leaf. The moment calculation used for (15), at order $jp$ (use order two if $jp<2$), gives the first branch in (3) since $k\asymp_\delta m$.
+
+\lead{Using terminal products.}
+Write $\Lambda=\sum_{i=1}^k\lambda_i$ and $a(z)_i=\sqrt{\lambda_i/\Lambda}\,z_i$. After removing the scale $(\rho^2\Delta\Lambda)^j$, (16) is an inner product of $a(z)^{\otimes j}$ and $a(y)^{\otimes j}$. Both have norm at most one. A rank-$r$ approximation of this inner product has uniform error at most $C\sqrt{kj/r}$ for $r\ge kj$.
+
+To see this, first allow the $j$ copies on each side independent arguments in the cube. Use $r$ independent vectors $\epsilon_s$ of independent random signs in the tensor space and take the average of $\langle \epsilon_s,u'\rangle\langle \epsilon_s,v'\rangle$ for the two unit-ball tensor arguments $u',v'$. Each product has expectation $\langle u',v'\rangle$. The exponential estimate for signs gives $L^a$ norms at most $C\sqrt a$ for each linear form, so each centered product $Y$ has $\E |Y|^a\le (Ca)^a$ for integers $a\ge2$. Expanding the exponential gives $\E e^{sY}\le e^{C's^2}$ for $|s|\le c$. Independence and exponential Markov therefore bound the probability of error above $w$ by $2\exp[-cr\min(w^2,w)]$.
+
+Take $w=C\sqrt{kj/r}$ with $C$ large and use a union bound over the $2^{2kj}$ joint vertices. Multilinearity extends the bound to the whole product of cubes. Restrict back to repeated arguments and fix the signs. Use the negative of the resulting separated sum, restored to the scale of (16), in (1). The $h$th root absorbs $j^{1/(2h)}$ into a constant. For $r<kj$ the trivial error one suffices for this same branch after taking the root, since $v^{1/(2h)}\ge j^{-1/(2h)}$. Since $\Lambda\le(CN)^t$ and $\Delta\le 2\cdot 2^{-b/k}$, this proves (3). Finally (16) has a separated expansion of length $b_j(k)$ by the multinomial formula, and with no free coordinates the residual can be zero directly. \hfill$\square$
+
+\pg{(V) AND (P) \quad / \quad CONSEQUENCES}{Verdicts and remaining obligations}
+\lead{Corollary for certificates.}
+Restrict to the interface (1) with the theorem's two fractional gaps and with $\xi\ge c_0>0$, for example (4) for fixed $A$. Require the payment on the selections in the theorem, or on any selection with the same mass and privacy properties. Every admissible certificate then costs at least $c_{\delta,c_0}N$ on a density-one set of even targets in each sufficiently large dyadic interval. All choices can depend on $N$. Taking an infimum over the allowed parameters preserves this bound.
+
+\medskip
+{\renewcommand{\arraystretch}{1.35}
+\begin{tabularx}{\linewidth}{@{}p{.22\linewidth}p{.17\linewidth}X@{}}
+\toprule
+\textbf{Route}&\textbf{Verdict}&\textbf{Reason within the stated class}\\
+\midrule
+Construction & Refuted & The corollary rules out a uniform $o(N)$ return, even with all signed terms combined as in (1).\\
+Conditional\newline reduction & Refuted & Any premise true on all sufficiently large targets still leaves the corollary in force there, even if it singles out the all-ones input.\\
+No-go & Delivered & The same lower bound holds for every certificate in the class. This closes a fifth subclass only.\\
+\bottomrule
+\end{tabularx}}
+
+\lead{Separation from the earlier interfaces.}
+No multiplier has to be accepted besides the actual one. There is no formal prime-log identity and no projective norm. In the one-copy case with $K=0$, no messages, $r=0$ and $\rho=1$, the centered residual $x^TWy$ has root-mean-square norm $\sqrt{\sum\lambda_i^2}/3\asymp_\delta N/\sqrt m$. Its four-corner charge on the same cube is $\sum\lambda_i\asymp_\delta N$, by taking the all-positive and all-negative corners. Even for $p=k$ the $L^p$ norm is strictly below that supremum. The root-mean-square example gives an unbounded ratio. The new class also allows a transcript-dependent matrix, general lower-degree cancellation and nonlinear separated products.
+
+\lead{What remains open.}
+\begin{enumerate}
+\setlength\itemsep{3pt}
+\item \textbf{Construction.} Control the actual signed center uniformly, including exceptional $N$. Zero or small residual cost says nothing by itself about the remaining signed terms or recovery at the center.
+\item \textbf{Conditional reduction.} Find a premise meeting N1--N5 outside the refuted regimes and convert the fixed pressure statement into the uniform estimate.
+\item \textbf{Unrestricted no-go.} Cover the remaining inputs of \refsec{6.2}, including proofs charging only the actual central error, different information rules, or no numerical approximation. The precise rates in the gaps between (2) and (3) remain undetermined here.
+\end{enumerate}
+No additional price, blocking or counting limit is used. The only arithmetic input beyond the fixed setup is the supplied row selection and determinant estimate. The proof has not been formally verified.
+\end{document}

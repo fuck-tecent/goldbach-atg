@@ -10013,92 +10013,157 @@ difficulty stays `1.4`. Items 169, 166 and 162 cite MA33 in their milestones.
 
 ---
 
-# MA34 — Hypothesis C route: independent audit of the note `Hypo-C/Hypothesis-C.tex`
+# MA34 — Hypothesis C route: pointer to `Hypo-C/ATG.md`
+
+**Milestone type:** pointer. The Hypothesis C route is logged in `Hypo-C/ATG.md` under the
+**MC1–MC100** series, and its claims, checks and corrections live there. No new mathematical result,
+Lean formalization, Type-II estimate, production module, trusted import list, or platform catalogue
+change is claimed. **Hypothesis C is not resolved.**
+
+* `Hypo-C/ATG.md` — the Hypothesis C milestone log: MC1 (independent audit of the note) and MC2
+  (correction: the omitted diagonal term is negative semidefinite, so the route survives).
+* `Hypo-C/AUDIT.md` — the audit record, kept in step with that log.
+* `Hypo-C/Hypothesis-C.tex` / `Hypo-C/Hypothesis-C.pdf` — the audited note.
+* `Hypo-C/ATG.json` — the note's own topic map.
+* `Hypo-C.md` — the brief.
+
+---
+
+# MA35 — Item 173, fifth round: independent audit of the moment-threshold obstruction
 
 **Milestone type:** independent audit, by hand, with independent numerical checks, of the external
-note `Hypo-C/Hypothesis-C.tex` / `Hypo-C/Hypothesis-C.pdf` and its topic map `Hypo-C/ATG.json`,
-written against the brief `Hypo-C.md`. No new mathematical result, Lean formalization, Type-II
-estimate, production module, trusted import list, or platform catalogue change is claimed.
-**Hypothesis C is not resolved**: the note's central mean-square theorem is mislabelled, and the
-route survives with the correction recorded here.
+paper `Item-173-v5.tex` / `Item-173-v5.pdf`, written against `PROBLEM-173-v5.md`. No new mathematical
+result, Lean formalization, Type-II estimate, production module, trusted import list, or platform
+catalogue change is claimed. **Item 173 is not resolved**: the paper delivers a fifth scoped no-go,
+and the unrestricted interface remains open.
 
-## 1. What the note establishes, and what was checked
+## 1. What the paper proves
 
-The note fixes the series-defined operator, proves a finite two-sided approximation of the positive
-part, reduces the long-range columns to explicit prime sums, computes the optimal guarantee from two
-column moments, and observes that the requested form of a conditional reduction is logically
-unsatisfiable. The following were re-derived and found correct: the log-coordinate kernel (5) with
-its constant `2π/S`; the Beta model transform (7) and the model bound (6); the exact compression
-`V*AV = I − G_F/S` in (9), for both frozen weights; the GRH bound (8), including imprimitive
-characters; the tail and mesh estimates behind (1); the twisted estimate (13), the Mellin bound (14)
-and the mean square (15), with the conventions `I_z(ξ)` for the principal main term,
-`μ(q)I_z(ξ)/φ(q)` for the circle-method main term, and `Σ_χ|τ(χ)|² = φ(q)²`; the long-range
-reduction (19); the sharp upper matrix and the statement that the two-column data cannot refute C;
-the necessary energy (21); the finite test including equality (23); and the quantifier obstruction of
-§11. The realization argument behind the semidefinite optimum (22) was not verified line by line;
-its scalar case was checked.
-
-## 2. The mislabelling, and why it is repairable
-
-The kernel of the note contains the diagonal term
+The fifth round keeps the fixed price, array, kernel and score of `PROBLEM-173-v5.md` §3 and the
+one-copy table of §4.10, but replaces the fourth round's supremum charge by a **moment** charge and
+lets the certificate combine all signed terms before paying. At each terminal transcript `τ` the
+residual is
 
 ```latex
-\mathfrak B_N^{\mathrm{diag}}(x,y)
-=-\frac1{xy}\sum_{n\le\min(x,y)}\Lambda(n)^2n
-\;\approx\;-\frac{\min(x,y)\log\min(x,y)}{2\max(x,y)},
+Z(x,y)=\bigl(\rho^2x^{T}(W+K_\tau)y\bigr)^j
+ +Q_\tau(x,y)+\sum_{i=1}^{r}f_{\tau i}(x)g_{\tau i}(y),
 ```
 
-but the shift identity (10) is written for the off-diagonal lines only, and §6's claim that the
-kernel vanishes for `x < M/2` is false for `𝓑_N`. Below the support of the frozen densities the
-diagonal's contribution to `(Av_j)(r)` does vanish, because the sum over `n ≤ x` factors out and
-multiplies `∫u^{-3/2}DF_j(u)\,du = 0` (verified to `6·10^{-13}` and `2·10^{-13}`). Above the
-support, on `x ∈ [5N/8, 11N/8)`, there are no difference lines, so the diagonal is uncancelled:
+with `rank K_τ ≤ R`, `Q_τ` any polynomial of total degree at most `2j−1`, and arbitrary measurable
+separated factors; the certificate pays `B_N ≥ ‖Z‖_p^{1/h}`. With `D_N=π(N/(2U))`,
+`d=⌊(1−δ)D_N⌋`, `m=b_t(d)` rows, `k=m−R−g ≥ δm` and `r ≤ (1−δ)b_j(k)`, the theorem gives,
+simultaneously for every `t,j,ρ`, every `1 ≤ p < ∞` and all budgets, outside `O_δ(X^{4/5}L^4)` even
+`N ∈ (X,2X]` and for every set `E` of at most `c_δ X/L^2` extra labels,
 
 ```latex
-(Av_j)(r)\approx-\frac{2\pi}{\mathfrak S(N)\sqrt{2\pi}}\,
- \sqrt{\omega(x)}\,\frac{N}{x}\,\log N\,D_j,
-\qquad D_j=\int\sqrt u\,F_j(u)\,du\neq0.
+\frac{\mathcal Q_p}{N}\ \ge\
+ c\,\rho^{2/t}2^{-Cb/(tk)}
+ \min\{u^{a_p/t},\,v^{1/(2t(j-1))}\},
+\qquad
+\frac{\mathcal Q_p}{N}\ \le\
+ C\,\rho^{2/t}2^{-b/(tk)}
+ \min\{u^{1/(2t)},\,v^{1/(2tj)}\},
 ```
 
-At `N = 10^6` the `y`-integral is `0.95·N log N·D_j` for both weights, and the `L²` contribution of
-the diagonal alone over `x ∈ [5N/8, 11N/8]` is `≈ 19.3/𝔖(N)²` and `≈ 2.1/𝔖(N)²`, against the
-claimed `≪ (log M)^{-D}` in (2) and `≪ M^{-δ+ε}` in (3). So (16), (17), (2), (3) are false as
-printed. The pointwise bound (11) survives, since `log M ≪ log²M`.
+with `u=min{1,jp/k}`, `v=min{1,k/(r+1)}`, `a_p=1` for `p<2` and `a_p=1/2` for `p ≥ 2`. Consequently
+`c ξ^{C'} ≤ 𝒬_p/N ≤ C ξ` for `ξ` the right side of the upper bound without `C` and `C' ≥ 2`, so
+`𝒬_p = o(N)` exactly when `ξ = o(1)`; and under `ρ ≥ e^{−At}`, `b ≤ Atk`, `jp ≥ ke^{−At}`,
+`r+1 ≤ ke^{Atj}` the charge is `≫_{δ,A} N`. The one-copy consequence is
+`𝒬_p ≍ N min{1,√(p/k)}` for `2 ≤ p < ∞`, so the obstruction sets in at moment order comparable to
+`k` and a root-mean-square charge alone can be small.
 
-The omitted term is, however, **negative semidefinite**: the diagonal part of the kernel is
-`−(2π/S)Σ_nΛ(n)²n·g_n(r)g_n(s)` with `g_n(r) = √(ω(e^r))e^{-r}1_{n≤e^r}`, a negative sum of
-rank-one kernels (checked at `N = 10⁴` on a 160-point grid: largest eigenvalue `1.7·10^{-16}`,
-smallest `−0.82`). Hence `A ≤ A′ := A − A_diag`, and by monotonicity of `x ↦ (x−τ)_+`
+## 2. What was checked
 
-```latex
-\mathcal P_N=V^*(A-\tau I)_+V\ \le\ V^*(A'-\tau I)_+V .
-```
+All of the following were re-derived and found correct.
 
-So (16) and (17) are correct as derived, for the off-diagonal kernel; (2) and (3) hold for `A′` with
-the same exceptional sets; and Theorem T(ii), T(iii), (4) and (21) are **mislabelled, not dead** —
-they survive with `A′` in place of `A`, and (4) bounds `𝒫_N` itself. The diagonal must not be dropped
-in the refutation direction, nor in the exact identities (9), (22) and (23).
+* **The arithmetic input.** The private-column selection of §4.10 (audited in MA32) supplies
+  `q_i > √N` and disjoint prime sets `r > N/2` with `N−r ∉ 𝒮_N ∪ E`, of absolute row masses
+  `w_i ≍_δ N/d`. The entry bound `O(N^{1/8}log²N) = o(N/d)` follows from the stated divisor estimate
+  `τ(n) ≪ n^{1/4}`, whose proof (`a+1 ≤ p^{a/4}` for `p ≥ 16`, plus finite suprema) is correct.
+* **(5).** `λ_α = (t!/∏_i α_i!)∏_i w_i^{α_i}` and `Σ_α λ_α = (Σ_i w_i)^t`.
+* **(6).** For the first inequality, `t ≤ d` gives `m·t!·d^{−t} = ∏_{i<t}(1+i/d) ≤ 2^t`, and `t > d`
+  gives the multinomial probability at most one together with `m ≤ 2^{d+t} ≤ 4^t`, hence
+  `max_α λ_α ≤ (4CN)^t/m`. The determinant half is the imported row estimate.
+* **Transcript slicing and (7).** The codimension cost is at most `g+R`, the sections `A,B ⊂ V` lie
+  in the ball of radius `√m`, and the records violating (7) have measure at most
+  `2^{b+1}·2^{−2m}·e^{−Cm}2^{−b}·e^{2m}π^{q/2} = 2(e^{2−C}π/4)^m < 1/4` for large `C`.
+* **(8), the technical heart.** The identity `Σ_{|α|=a}(a!/α!)E[z^{2α}] = E‖z‖^{2a}` (multinomial)
+  is what makes the arithmetic-geometric-mean step give `l_a ≤ C_δ a`; the log-potential inequality
+  `∫f log|s−a| ≥ 2h(f) − 2∫s²f − C` is applied conditionally along the lexicographic order; the
+  entropy step `Σ_i h_i = log|A|` is the chain rule; and
+  `|det Z_A|^{1/B_D} = G_D e^{l_D}` is consistent with the normalized columns.
+* **(9).** `T_D = ρ^{2D}Z_A Sym^D(W_V)Z_B^T`, the eigenvalue geometric mean `det(W_V)^{D/k}`, and
+  the step `B_D·min(D,k)^D ≥ k^D ≥ (δm)^D`, which converts the `m^{−D}` from (6) into `B_D^{−1}`
+  at an `e^{−C_δ D}` loss.
+* **(10) and (11).** The singular-value discarding is correct: the Jensen step
+  `Σ log(1+σ̃_i) ≤ B_D log(1+e^{C_δ tD})` with `σ̃ = σB_D/A_0^D` is exactly what removes the
+  `log B_D` factor that a crude `σ_1` bound would leave. The Hilbert-Schmidt norm is then at least
+  `√s` times the geometric mean, and the operator norm at least the geometric mean.
+* **§6, the rank loss for `j ≥ 2`.** The degree bookkeeping `s_u = ju + ⌈(l−u)_+/2⌉` and the bound
+  `4Σ_u b_u(r)θ^{s_u} ≤ 4M^{−l}(1−Mθ^j)^{−r} ≤ 4·16^{−n}e^{n/2} < 1/2` with `M = 256`.
+* **§7.** The moment-generating bound `exp(s²ρ⁴Σλ_α²/2)`, the scale `C_δ^{2t}A_0²/m` from (5)-(6), and
+  `‖H‖_{2D} ≤ C_δ^t A_0 √(min(1,D/m))`.
+* **The criterion.** With `C' = 2`, `u^{a_p/t} ≥ u^{C'/(2t)}` and `v^{1/(2t(j−1))} ≥ v^{C'/(2tj)}`
+  because `j/(j−1) ≤ 2` for `j ≥ 2`; the `ρ` and `2^{−b/(tk)}` factors are monotone in the required
+  direction. The uniform regime (4) then gives `≫_{δ,A} N`.
+* **§8, the upper constructions.** The diagonal cancellation and the terminal-product approximation,
+  including the rank-`r` error `C√(kj/r)` from the random-sign averaging.
 
-## 3. Defects found in the brief `Hypo-C.md`
+## 3. Independent numerical checks
 
-1. **The printed Euler factor.** §2 reproduces the paper's `∏_{p>2,p∤N}(1 + (p^{-w}−1)/(p−2))`,
-   which is wrong; the series-defined local factor is `(1 + p^{-w}/(p−2))/(1 − p^{-w})` (checked at
-   `p = 3, 5, 7, 11`). The note's correction is right.
-2. **The conditional-reduction wording.** (N2) together with (N3) makes a theorem "if `H` then C"
-   unsatisfiable, as the note's §11 observes.
+* **(5)** exact on a six-row, three-copy instance (`681.472 = 681.472`).
+* **The geometric-mean bound** `G_a ≥ (√(min(a,k))/√(3e))^a` on four `(k,a)` pairs, with room.
+* **The log-potential inequality** on a Gaussian and a compactly supported bump, at four values of
+  `a`: the gaps are at least `−1.78`, so `C = 2` works.
+* **(8)** on six instances `(k,D,side) ∈ {(3,2,1),(3,2,0.3),(4,2,1),(3,3,1),(2,3,1),(4,3,0.5)}` with
+  exact moments on the cube: the inequality holds with the uniform constants `c = 0.6` and
+  `C_δ = 1.5`. The tightest instance is the cube of volume `1` in `R⁴` at `D = 3`.
 
-## 4. Repair path and what remains open
+## 4. Issues found
 
-Write `A = A′ + A_diag` with `A_diag ≤ 0`, so `A ≤ A′` and `(A−τI)_+ ≤ (A′−τI)_+`. Then (16) and
-(17) apply to `A′` as the note derived them, (2), (3), (4) and (21) hold for `A′`, and (4) bounds
-`𝒫_N` itself. The exact identities (9), (22) and (23) keep the true operator; the first moment
-`C = V*YV = I − G_F/S − τQ` is explicit by (9), and the second moment `D = V*Y²V` splits into an
-explicit diagonal part and a mean-square-small off-diagonal part. What remains open is unchanged:
-the exceptional moduli, including the powers of two; the dyadic Gram task; and any arithmetic
-witness for or against C. **Hypothesis C stays open, and no verdict on it follows from this audit.**
+No mathematical error was found. Four points are recorded.
 
-* `Hypo-C/AUDIT.md` — the full audit record, self-contained.
-* `Hypo-C/Hypothesis-C.tex` / `Hypo-C/Hypothesis-C.pdf` — the audited note.
-* `Hypo-C/ATG.json` — the note's own topic map; its nodes `short`, `log-average`, `power-average`,
-  `exceptional`, `columns/upper` and `negative/obstruction` are affected by §2 above.
-* `Hypo-C.md` — the brief, with the two defects of §3 above.
+1. **The constants in (8) are not tracked.** The paper writes `c` and `C_δ` without values; the
+   tested instances need a modest loss (`c ≈ 0.6`, `C_δ ≈ 1.5`), consistent with the proof but not
+   verified there.
+2. **The recursion for `l_a` is the least transparent step.** The two-orderings argument and the
+   step `s_{α+e_i} ≤ √m·s_α` were not re-derived line by line; every surrounding inequality checks
+   out.
+3. **The `j = 1` rank-loss bound and the assembly of the lower bound from (15)** were checked at the
+   level of the stated estimates, not line by line.
+4. **A presentational point.** In the arithmetic-geometric-mean step, `s_α` is introduced as the
+   distance of `z^α`, while the determinant uses the normalized monomials `√(a!/α!)z^α`; the two
+   are consistent with `|det Z_A|^{1/B_D} = G_D e^{l_D}`, but the text should say which distance is
+   meant.
+
+## 5. Scope, and what remains open
+
+* **What is closed.** A fifth subclass of the admissible inputs of §6.2(6) for the fixed normalized
+  encoding: certificates that combine all signed terms into a single residual of the displayed form
+  and pay a moment `‖Z‖_p^{1/h}` of it, with a transcript-dependent rank-`R` correction, a
+  polynomial cancellation of total degree at most `2j−1`, and `r` arbitrary separated products.
+  Unlike the fourth round, the charge is a moment rather than a supremum over rectangles, so the
+  class is not covered by MA33.
+* **The moment threshold.** At one copy `𝒬_p ≍ N min{1,√(p/k)}`, so the obstruction sets in at moment
+  order comparable to `k`; a root-mean-square charge alone can be small.
+* **What is not closed.** The paper's own list: the uniform signed estimate at the actual centre,
+  including exceptional `N`; conditional reductions outside the refuted regimes; the remaining
+  inputs of §6.2, including proofs charging only the central error, other information rules, or no
+  numerical approximation; and the precise rates in the gap between the two bounds.
+* **Round accounting.** Rounds one to five close the subclasses recorded as Items 175, 176, 177, 178
+  and 179. All five are interface-relative, and none of them touches §6.2(1)-(5), the constructive
+  route, or a conditional reduction outside these classes. Item 173 therefore stays `pending`.
+* **Not claimed.** No Lean verification of the paper, and no Type-II estimate.
+
+## 6. Viewer sync and files
+
+`ATG.json` records MA35 in `meta.source`, and adds the dead off-path child Item 179
+`pressure-magnitude-moment-threshold` under Item 173, whose status stays `pending` and whose
+difficulty stays `1.4`.
+
+* `Item-173-v5.tex` / `Item-173-v5.pdf` — the audited paper.
+* `PROBLEM-173-v5.md` — the self-contained statement it answers.
+* `Item-173-adaptive-certificates.md` / `Item-173-adaptive-certificates.pdf` — the fourth round
+  (MA33), whose supremum charge this round replaces by a moment charge.
+* `Item-173-Obstruction.tex` / `Item-173-Obstruction.pdf` — the third round (MA32), whose §4.9 is the
+  paper's only arithmetic input.
